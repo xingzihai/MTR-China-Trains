@@ -1,0 +1,35 @@
+MTR China Trains
+powered by xingzihai
+https://github.com/xingzihai/MTR-China-Trains
+
+Copyright (c) 2026 xingzihai, to the extent rights are held.
+Different parts of this distribution have different licences.
+
+1. Software
+   Original program code, including Python, Java and shell tools, is
+   licensed under the GNU Affero General Public License, version 3 only
+   (SPDX: AGPL-3.0-only). The program is provided without any warranty,
+   including the implied warranties of merchantability or fitness for
+   a particular purpose. The full terms are in
+   Fine/All/LICENSES/AGPL-3.0-only.txt.
+   No non-commercial condition is added to the software licence.
+
+2. Creative assets
+   The original artistic works in the train pack, including train and
+   track artwork, models, liveries, icon, original texture artwork and
+   previews, and original project documentation are licensed under
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+   (SPDX: CC-BY-NC-SA-4.0). See Fine/All/LICENSES/CC-BY-NC-SA-4.0.txt.
+   The free download notice and attribution are in Fine/All/NOTICE.txt.
+   This grant is for the creative works and does not relicense the software.
+
+3. Exceptions
+   The source texture sets in Fine/assets/textures retain CC0-1.0.
+   See Fine/assets/textures/SOURCES.md and Fine/All/LICENSES/CC0-1.0.txt.
+   Nothing here grants rights in third-party trademarks, logos or other
+   third-party works. Licence texts retain their own terms.
+   External games, mods, fonts, libraries and sound recordings are not
+   distributed with this source tree.
+
+These are separate grants for distinct materials. This repository as a
+whole is not distributed under a single open-source licence.

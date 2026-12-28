@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.zip
+*.zip.sha256
+*.class
+*.jar
+*.log
+*.tmp
+.DS_Store
+Fine/*/pack/
+Fine/*/gallery/

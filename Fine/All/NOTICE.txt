@@ -1,0 +1,28 @@
+MTR China Trains | 中国列车追加包
+powered by xingzihai
+https://github.com/xingzihai/MTR-China-Trains
+https://github.com/xingzihai/MTR-China-Trains/releases
+
+免费声明
+本项目由 xingzihai 免费发布。获取官方 ZIP、使用和更新本包均无需购买、付费入群或激活码。
+请认准以上仓库。任何第三方收费页面均不代表本项目。请勿冒充作者或官方渠道。
+如发现疑似倒卖，可在仓库 Issues 提交公开链接及已遮去个人信息的截图。
+
+授权范围
+© 2026 xingzihai。仅适用于作者有权许可的部分。
+本包原创列车与轨道造型、涂装、贴图设计、图标及其他原创美术作品采用
+CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享 4.0 国际）。
+未经另行许可，不得出售这些作品，也不得将含这些作品的追加包用于商业目的。
+非商业分享时请合理保留作者署名、作品来源与许可说明。改动须注明，分享改编作品须依照相同方式共享条款。
+建议署名为 “MTR China Trains · powered by xingzihai”，并附本仓库和许可链接。
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+完整条款见 LICENSES/CC-BY-NC-SA-4.0.txt。标识、商标及第三方权利归相应权利人。
+贴图原素材沿用 CC0 1.0，见 CREDITS.md 和 LICENSES/CC0-1.0.txt。
+生成及校验程序在仓库中另按 AGPL-3.0-only 提供，非商业条款不适用于这些程序。
+本项目是独立社区制作的 Minecraft Transit Railway 追加包，未获游戏、模组或铁路运营方官方背书。
+
+Official downloads and updates are free. No payment or activation key is required.
+Original visual assets are licensed under CC BY-NC-SA 4.0. No commercial resale
+of those assets without separate permission. Credit xingzihai, link to the source
+and licence, note changes and share adaptations alike. CC0 inputs remain CC0.
+The generator and validation code is separately licensed under AGPL-3.0-only.

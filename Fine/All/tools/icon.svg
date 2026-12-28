@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#102139"/><stop offset="1" stop-color="#17445b"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d9ecf5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#night)" d="M0 0H256V256H0Z"/>
+  <circle cx="172" cy="86" r="67" fill="#ff5146"/>
+  <path fill="#f5c477" d="M0 64H49L65 72H0ZM0 46H33L44 54H0Z"/>
+  <path fill="#09233a" d="M0 158H235L215 185L0 206Z"/>
+  <path fill="url(#paint)" d="M0 81H73C106 81 120 94 146 112C176 128 211 129 235 153Q246 166 227 171H0Z"/>
+  <path fill="#12263d" d="M0 92H69Q99 92 120 112L126 118Q94 107 60 107H0Z"/>
+  <path fill="#50839d" d="M78 92Q98 93 120 112L126 118L94 108Z"/>
+  <path fill="#dc253a" d="M0 116H55C111 116 129 143 225 153C159 154 97 134 57 134H0Z"/>
+  <path fill="#132b42" d="M150 128Q178 129 202 146Q176 142 150 128Z"/>
+  <path fill="#ffdfa1" d="M167 133L193 143L172 138Z"/>
+  <path fill="#8da7ba" d="M0 148Q123 153 236 166Q232 173 221 173H0Z"/>
+  <path fill="#66dfc9" d="M0 186H256V214H0Z"/>
+  <path fill="#008882" d="M0 211H256V217H0Z"/>
+  <path d="M-4 191H20V206H-4ZM29 191H66V206H29ZM75 191H112V206H75ZM121 191H158V206H121ZM167 191H204V206H167ZM213 191H250V206H213Z" fill="#102f43"/>
+  <path fill="#102139" d="M0 217H256V256H0Z"/>
+  <text fill="#ffffff" font-family="DejaVu Sans" font-size="19" font-weight="bold" x="128" y="243" text-anchor="middle">powered by xingzihai</text>
+</svg>
