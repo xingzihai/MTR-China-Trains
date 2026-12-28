@@ -6,6 +6,10 @@ locomotive, the low profile on monorails and the heritage tram plinth. Reused
 head/tail models are decorated once; MTR applies their native part transforms.
 """
 from io import BytesIO
+from pathlib import Path
+import json
+import interior_credit
+import mark_metro, mark_rail, mark_urban
 from math import sqrt
 from PIL import Image, ImageDraw, ImageFont
 
@@ -55,6 +59,7 @@ def _atlas(raw, credit, repo):
         atlas.paste(tile,(x,y))
         coords[old] = [((x+u)/w,1-(y+v)/h) for u,v in (
             (1,1),(1,HEIGHT-1),(WIDTH-1,HEIGHT-1),(WIDTH-1,1),(-3,4))]
+    coords["saloon"] = interior_credit.insert(atlas,credit,repo)
     out = BytesIO()
     atlas.save(out, format='PNG', compress_level=3)
     return out.getvalue(), (w,h), coords
@@ -142,7 +147,14 @@ def _mount(raw, size, coords):
 def overlays(index, read, credit=CREDIT, repo=REPO):
     """Return replacement OBJ/PNG data keyed by ZIP path, leaving inputs intact."""
     output, atlases, seen = {}, {}, set()
-    desks = 0
+    desks, cabs, plaques, cabins = 0, 0, 0, 0
+    source = Path(__file__).resolve().parents[2]
+    catalog = {}
+    for group,module in (('Rail',mark_rail), ('Metro',mark_metro), ('Urban',mark_urban)):
+        text = (source/group/'gallery/catalog.js').read_text(encoding='utf8')
+        for card in json.loads(text.split('=',1)[1].strip().rstrip(';')):
+            for car in card['cars']:
+                catalog[car['id']] = module,card
     for vehicle in index['vehicles']:
         model = vehicle['models'][0]
         obj = 'assets/'+model['modelResource'].replace(':','/',1)
@@ -151,8 +163,12 @@ def overlays(index, read, credit=CREDIT, repo=REPO):
             continue
         seen.add(obj)
         raw = read(obj)
-        if b'\ng cabopen\n' not in raw:
-            continue
+        module, card = catalog[vehicle['id']]
+        surfaces = module.placements(vehicle,raw,card)
+        if not surfaces:
+            if 'kind:freight' in vehicle['tags']:
+                continue
+            raise ValueError(f'No interior marks on {obj}')
         if tex not in atlases:
             try:
                 output[tex],size,coords = _atlas(read(tex), credit, repo)
@@ -160,9 +176,15 @@ def overlays(index, read, credit=CREDIT, repo=REPO):
                 raise ValueError(f'{tex}: {e}') from e
             atlases[tex] = size,coords
         try:
-            output[obj], count = _mount(raw,*atlases[tex])
+            if b'\ng cabopen\n' in raw:
+                raw, count = _mount(raw,*atlases[tex])
+                desks += count
+                cabs += 1
+            output[obj] = interior_credit.mount(raw,atlases[tex][1]['saloon'],surfaces)
         except ValueError as e:
             raise ValueError(f'{obj}: {e}') from e
-        desks += count
-    print(f'Cab plates: {desks} desk locations, {len(output)-len(atlases)} cab meshes, {len(atlases)} texture atlases.')
+        plaques += len(surfaces)
+        cabins += 1
+    print(f'Cab plates: {desks} desk locations, {cabs} cab meshes, {len(atlases)} texture atlases.')
+    print(f'Additional interior plates: {plaques} locations in {cabins} different vehicle meshes.')
     return output
