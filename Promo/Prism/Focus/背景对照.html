@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方块沿线 · 背景对照 | MTR 中国列车</title>
+<style>
+:root{font:15px/1.45 system-ui,"Noto Sans CJK SC",sans-serif;color:#eff4fd;background:#0b1019;--a:#80f2df;--b:#f1bb78;--grey:#96a7bb;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0 auto;width:min(96%,max(936px,calc(177.77vh - 521px)),1680px);padding:18px 0 26px}
+header,nav,footer,.ctl,.tabs,.scrub,.buttons,.meta{display:flex;align-items:center;gap:10px}nav,footer,.tabs,.ctl{flex-wrap:wrap}
+header,footer,.meta{justify-content:space-between}header{margin-bottom:16px}
+h1{margin:0;font-size:clamp(19px,2vw,26px);letter-spacing:.045em}header span{font-weight:760;letter-spacing:.11em;font-size:12px;color:var(--a)}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;font-weight:540;color:inherit;background:#162132;border:1px solid #314054;border-radius:6px;padding:7px 12px;cursor:pointer;min-height:40px}
+button:hover,select:hover{background:#233347}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav{justify-content:space-between;margin-bottom:11px}.buttons{flex:1;min-width:min(330px,100%);gap:5px}select{width:100%;min-width:0;padding-right:5px;max-width:545px}
+.tabs{gap:6px}.tabs button{font-size:13px;min-height:34px;padding:4px 9px;background:transparent;color:#c2d1e3}
+.tabs button[data-on]{color:var(--a);border-color:var(--a);background:#123538}
+#stage{position:relative;aspect-ratio:16/9;background:#080c13;isolation:isolate;border-radius:5px;overflow:hidden;--edge:50%;cursor:ew-resize;touch-action:none;user-select:none}
+video,.pane{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}video{object-fit:cover}.pane{overflow:hidden}.new{clip-path:inset(0 0 0 var(--edge))}
+#divider{position:absolute;inset:0 auto 0 var(--edge);width:2px;background:#fff9;box-shadow:0 0 9px #0008;transform:translateX(-50%)}
+#divider:after{content:"◂  ▸";position:absolute;left:50%;top:50%;width:40px;height:40px;font:800 18px/37px sans-serif;background:#091423e8;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #d4e4ef;text-align:center}
+#stage label,#status{position:absolute;top:7.8%;left:2.5%;letter-spacing:.05em;font-size:12px;border-radius:3px;padding:4px 10px;background:#071220e0;color:var(--b);pointer-events:none}
+#stage label:last-of-type{left:auto;right:2.5%;color:var(--a)}#status{top:auto;bottom:4%;left:50%;transform:translateX(-50%);color:inherit;max-width:92%}
+.ctl{margin:13px 0;justify-content:space-between}.ctl button{font-size:13px;min-height:36px;padding:5px 10px}
+.scrub{flex:1;min-width:min(100%,335px);font-size:14px}input{flex:1;min-width:40px;accent-color:var(--a);cursor:pointer}
+output{color:var(--a);font:600 14px monospace;font-variant-numeric:tabular-nums;min-width:51px}
+.meta{padding:14px 0 7px;border-top:1px solid #253247;gap:7px;flex-wrap:wrap}
+.meta b{font-size:18px}.meta span,#by,footer{font-size:13px;color:var(--grey)}#tc{color:var(--b);font-size:14px;font-family:monospace}
+footer{margin-top:8px}#by{font-size:12px}
+@media(max-width:660px){body{padding-top:10px}.tabs{gap:4px}.tabs button{font-size:12px;padding:2px 7px;min-height:29px}header span{font-size:10px}.ctl{gap:6px}.scrub{min-width:100%}#stage label{font-size:10px;padding:2px 5px}header a{font-size:13px}select{font-size:14px}nav{gap:8px}.buttons button{padding:4px 8px}.ctl button{padding:3px 7px}#divider:after{font-size:13px;line-height:26px;width:27px;height:27px}footer{font-size:12px}#by{display:none}}
+</style>
+<header><div><span>MTR · 中国列车追加包</span><h1>方块沿线 · 背景对照</h1></div><a href="沿线放映室.html">去放映室看成片 ↗</a></header>
+<nav><div class="buttons"><button id="prev" aria-label="上一款">←</button><select id="shots" aria-label="选择车型"></select><button id="next" aria-label="下一款">→</button></div>
+<div class="tabs" id="tabs"></div></nav>
+<main id="stage" aria-label="拖动左右对照" tabindex="0">
+<div class="pane"><video id="old" src="../Atlas/Atlas-154-Music.mp4" muted playsinline preload="metadata"></video></div>
+<div class="pane new"><video id="fresh" src="Focus-154-Music.mp4" muted playsinline preload="metadata"></video></div>
+<label id="l">上版 · ATLAS</label><label id="r">方块场景 · FOCUS</label>
+<div id="divider"></div><div id="status">正在读取本地画面…</div>
+</main>
+<div class="ctl">
+<div class="scrub"><button id="back" aria-label="前一帧">−1 帧</button><input type="range" id="frame" min="0" max="23" value="11" aria-label="镜头内帧号"><button id="step" aria-label="后一帧">＋1 帧</button><output id="pos"></output></div>
+<div class="tabs"><button id="justold">看上版</button><button id="both">居中对照</button><button id="justnew">看新版</button><button id="zoom">放大左侧细节</button></div></div>
+<div class="meta"><div><b id="location"></b>　<span id="note"></span></div><span id="tc"></span></div>
+<footer><span>左右拖动分界线，双击切换全景。按 ← → 切换列车，按 ↑ ↓ 逐帧。两边都取自实际成片。</span><span id="by">powered by xingzihai</span></footer>
+<script>
+const $=id=>document.getElementById(id),data=[["银川 花博园云轨", "阅海湖", "湖畔绿地衬出花博园的高架单轨", "byd"], ["香港 港島電車", "中環畢打街", "叮叮车沿中环商业街区穿行", "hkt"], ["香港 古典派對電車", "銅鑼灣", "霓虹映亮古典派对电车的半露天上层", "hkt2"], ["大连 201路", "大连火车站", "老电车沿市中心街轨驶过火车站一带", "dlold"], ["长春 54路", "长影", "从长影旧址旁启程的复古文旅专列", "ccold"], ["武汉 光谷空轨旅游线", "九峰山", "悬挂式列车沿森林公园一带的空中走廊运行", "whsky"], ["长春 G54路", "南阳路", "林荫街道与老工业街区交织的市区电车", "cc54"], ["成都 双流空铁试验线", "中唐空铁产业园", "熊猫空铁在双流园区悬挂试验线试跑", "cdsky"], ["大连 202路", "星海广场", "串联海滨广场与城市街区的现代电车", "dl202"], ["北京 西郊线", "香山", "西郊电车沿京西园林驶向香山脚下", "bjx"], ["香港 輕鐵610綫", "屯門碼頭", "轻铁从屯门海滨的码头总站驶向元朗", "lr1"], ["成都 蓉2号线", "郫县西站", "电车穿过郫都街区与川西平原春色", "cdt"], ["佛山 南海有轨电车1号线", "三山新城北", "轨道从三山新城延伸向文翰湖公园", "nh"], ["苏州 高新有轨电车2号线", "苏州新区火车站", "电车穿越高新区，衔接城际铁路", "szu2"], ["天津 开发区导轨电车1号线", "泰达", "旧时胶轮导轨电车沿洞庭路穿过开发区", "teda"], ["文山 普者黑4号线", "普者黑", "电车串联高铁站、丘北县城与峰林湖区", "ws"], ["嘉兴 有轨电车T1线", "嘉兴南站", "南湖号从高铁枢纽驶向江南水城", "jx"], ["丽江 雪山观光火车", "玉龙雪山", "全景观光列车从丽江游客中心驶向雪山", "lj"], ["苏州 高新有轨电车1号线", "狮子山", "有轨电车从狮子山方向驶向阳山南", "szu1"], ["青岛 城阳有轨电车1号线", "前旺疃", "串联城阳沿线高校与街区的低地板电车", "qd"], ["武汉 车都T1线", "得胜港", "车都工匠号沿开发区街道驶向车轮广场", "whc"], ["北京 1号线", "天安门东", "站台配色取自长安街沿线的朱红城墙", "bj1"], ["南京 河西线", "奥体中心东门", "河西地面电车沿江东中路连接元通商圈", "njhx"], ["佛山 高明氢能示范线", "沧江路", "氢能示范线曾沿城区街道通往智湖", "gm"], ["武汉 光谷L3线", "华中大", "光谷电车从大学片区沿关山大道南行", "wht"], ["北京 亦庄T1线", "定海园", "经开区地面电车在定海园一带折返", "bjy"], ["上海 松江T1线", "方塔北路", "蚕宝宝电车与松江古塔剪影相映", "sjt"], ["广州 海珠有轨电车1号线", "广州塔", "红木棉电车沿珠江南岸驶过广州塔", "gzh"], ["深圳 龙华有轨电车1路", "清湖", "电车在龙华街区串联清湖与新澜", "szlh"], ["香港 輕鐵751綫", "天逸", "天水围屋邨之间的轻铁走廊", "lr5"], ["沈阳 浑南5号线", "奥体中心", "浑南电车从体育场馆一带驶向沈抚新城", "sy"], ["淮安 有轨电车1号线", "河下", "运河沿岸的古镇与水巷意象", "ha"], ["黄石 有轨电车1号线", "磁湖路", "磁湖水色与山城街道映衬低地板电车", "hs"], ["南京 麒麟线", "麒麟科创园", "电车南北穿行园区，连接马群枢纽", "njql"], ["天水 有轨电车1号线", "藉河景观公园", "河滨公园与陇东南山谷相接", "ts"], ["广州 黄埔有轨电车1号线", "香雪", "岭南红梅在香雪一带衔接地铁六号线", "gzhp"], ["三亚 有轨电车1号线", "三亚河东路", "河岸椰林映衬热带城市街轨", "sytr"], ["重庆 3号线", "牛角沱", "嘉陵江南岸的单轨换乘站", "cq3"], ["北京 2号线", "北京站", "二号线接驳北京站广场", "bj2"], ["重庆 2号线·八编组", "大坪", "大坪地下站与一号线换乘", "cq2n"], ["重庆 2号线·六编组", "李子坝", "嘉陵江畔的穿楼单轨", "cq2"], ["赣州 兴国红轨试验线", "兴国西", "永丰站旁的悬挂式磁浮试验线", "red"], ["洛阳 1号线", "应天门", "隋唐洛阳城的宫门意象", "ly1"], ["香港 荃灣線", "尖沙咀", "荃湾线亮黄色的马赛克柱面", "hkm"], ["南昌 1号线", "八一广场", "红色一号线穿过英雄城中心", "nc1"], ["青岛 3号线", "五四广场", "五四广场的红色螺旋与浮山湾白帆", "qd3"], ["长沙 2号线", "橘子洲", "暮色湘江穿过桥孔，橘子洲绿意层叠", "cs2"], ["郑州 1号线", "二七广场", "二七广场双塔钟面与层层檐灯", "zz1"], ["武汉 6号线", "江汉路", "江汉路老建筑的穹顶和亮灯的步行街", "wh6"], ["芜湖 1号线", "鸠兹广场", "鸠兹广场的铜雕，镜湖畔天光映水", "wu1"], ["贵阳 1号线", "观山湖公园", "观山湖畔的滨水木径与朦胧山影", "gy1"], ["深圳 1号线", "世界之窗", "世界之窗铁塔与远处深圳楼群", "sz1"], ["合肥 1号线", "包公园", "包公园水色衬托清风阁的飞檐", "hf1"], ["北京 14号线", "园博园", "园博园林梢秋色，永定塔映入水面", "bj14"], ["广州 1号线", "陈家祠", "陈家祠屋脊上的岭南彩塑与红灯笼", "gz1"], ["无锡 1号线", "南禅寺", "南禅寺塔影与江南运河沿岸灯火", "wx1"], ["太原 2号线", "开化寺街", "钟楼街老城塔楼与成串红灯笼", "ty2"], ["大连 2号线", "中山广场", "中山广场弧形车流与石砌老建筑", "dl2"], ["上海 2号线", "陆家嘴", "陆家嘴塔群在黄浦江中映出霞光", "sh2"], ["杭州 1号线", "龙翔桥", "西湖的柳枝画舫和山间塔影", "hz1"], ["香港 觀塘線", "黃埔", "黃埔花園住宅群中的白色船形商場", "hkq"], ["上海 14号线", "豫园", "粉蓝起伏的弧形穹顶与园林漏窗", "sh14"], ["常州 1号线", "文化宫", "运河水镇壁画和交错的朱红色梁架", "cz1"], ["成都 3号线", "熊猫大道", "竹林熊猫马赛克与盼达号开门分屏", "cd3"], ["徐州 1号线", "彭城广场", "砖红色汉代画像石纹样与金色檐口", "xz1"], ["西安 2号线", "钟楼", "暖光宫灯、钟楼浮雕与朱漆梁柱", "xa2"], ["上海 1号线", "人民广场", "老式白瓷砖立柱与醒目的红色腰线", "sh1"], ["福州 1号线", "东街口", "海浪纹蓝绿马赛克与贝壳形天花", "fz1"], ["兰州 1号线", "西关", "黄河水纹壁画与起伏的砂金色吊顶", "lz1"], ["北京 S1线", "金安桥", "棕色磁浮站名牌与暖光钢架侧墙", "bs1"], ["宁波 1号线", "鼓楼", "蓝色站名带与波浪纹发光玻璃", "nb1"], ["成都 1号线", "天府广场", "蓝色站名牌与金色竖纹遮光翼", "cd1"], ["沈阳 1号线", "中街", "朱红色站名带与金色格纹背光", "sy1"], ["南通 1号线", "和平桥", "红色站名带与海蓝玻璃分格", "nt1"], ["呼和浩特 1号线", "新华广场", "朱色站名带与青铜檐口纹理", "hh1"], ["南宁 1号线", "会展中心", "翠绿色站名带与白色竖椽反光", "nn1"], ["石家庄 1号线", "北国商城", "金橙色站名带与玻璃幕墙晚霞", "sjz1"], ["天津 1号线", "小白楼", "小白楼音乐厅的金顶和罗马柱在雨中亮起", "tj1"], ["长春 1号线", "人民广场", "人民广场的纪念塔从暮色里的树丛间升起", "cc1"], ["南京 1号线", "鼓楼", "紫峰大厦错层塔冠映着鼓楼街区的灯火", "nj1"], ["武汉 2号线", "江汉路", "穿江隧道上方的江汉关钟楼投下暖光", "wh2"], ["哈尔滨 1号线", "工程大学", "哈工程的中式飞檐掩映在雨后林木间", "heb1"], ["乌鲁木齐 1号线", "二道桥", "以国际大巴扎砖塔与穹顶勾勒二道桥夜色", "wl1"], ["芜湖 2号线", "神山公园", "用湖岸抽象雕塑呼应神山公园站外的雕塑公园", "wu2"], ["厦门 1号线", "集美学村", "跨海地铁驶过海堤，远处是集美学村红瓦", "xm1"], ["苏州 1号线", "东方之门", "金鸡湖西岸的门形高楼", "su1"], ["广州 5号线", "珠江新城", "珠江北岸的双线换乘站", "gz5"], ["凤凰 磁浮观光快线", "沱江", "山腰上的磁浮俯瞰古城水岸", "fhm"], ["济南 1号线", "济南西站", "地铁与高铁交会的西部枢纽", "jn1"], ["重庆 10号线", "曾家岩", "公轨两用桥跨越嘉陵江", "cq10"], ["韶山 SS4G", "鹰厦铁路", "韶山 4 改的两节车体共同出力，曾承担鹰厦线等干线的货运。", "ss4g"], ["上海 11号线", "上海赛车场", "十一号线直达国际赛车场", "sh11"], ["北京 19号线", "积水潭", "德胜门附近的地铁换乘站", "bj19"], ["佛山 2号线", "湾华", "二号线转入佛陈路前的节点", "fs2"], ["昆明 1号线", "昆明南火车站", "一号线支线衔接高铁枢纽", "km1"], ["重庆 1号线", "双碑", "沙坪坝北部的一号线车站", "cq1"], ["东风 DF4B", "工矿支线", "这种绿涂装内燃机车也常见于工矿企业和铁路支线。", "df4b"], ["绍兴 1号线", "城市广场", "古城中心的地铁站", "sx1"], ["东风 DF8B", "内燃重载", "东风 8B 为干线大宗货运提供柴油动力。", "df8b"], ["长沙 磁浮快线", "磁浮机场", "换乘通道接入黄花机场航站楼", "csm"], ["金华 金义东线", "金华南站", "市域轨道与国铁相接", "jh1"], ["C70 通用敞车", "煤矿外运", "敞开的货厢适合装运煤炭、矿石和钢材。", "c70"], ["和谐 HXD3", "京沪货运", "和谐 3 型曾承担京沪铁路南京至济南段的货运牵引。", "hxd3"], ["25B 绿皮慢车", "秦岭慢车", "宝成铁路的 6064 次曾使用带吊扇的非空调 25B 车厢。", "25b"], ["和谐 HXD3C", "客货两用", "和谐 3C 兼顾货运和客运，曾牵引经韩原线的太原至大同列车。", "hxd3c"], ["深圳 11号线", "机场", "宝安国际机场三号航站楼", "sz11"], ["杭州 19号线", "御道", "彭埠大桥边的高架换乘站", "hz19"], ["东莞 2号线", "虎门火车站", "二号线接驳虎门高铁枢纽", "dg2"], ["和谐 HXD2", "湖东站", "和谐 2 型曾牵引万吨列车，从大同湖东出发驶上大秦线。", "hxd2"], ["和谐 HXD1", "大秦铁路", "和谐 1 型为大秦铁路重载运输而研发。", "hxd1"], ["25G 绿皮客车", "空调客车", "25G 的车顶设有集中式空调，可由机车或发电车供电。", "25g"], ["NX70 共用平车", "平集共用", "同一辆平车既能装集装箱，也能运送钢材或汽车。", "nx70"], ["GQ70 轻油罐车", "轻油运输", "圆筒形罐体可运输汽油、煤油和柴油，在罐顶装卸。", "gq70"], ["温州 S1线", "灵昆", "瓯江口的市域铁路换乘站", "wzs1"], ["P70 通用棚车", "棚车货运", "封闭货厢为袋装、箱装货物遮阳挡雨，侧门方便叉车作业。", "p70"], ["和谐 HXD1C", "六轴货运", "和谐 1C 借助六轴交流传动牵引重载货列。", "hxd1c"], ["广州 3号线", "广州塔", "珠江南岸的广州塔与媒体港", "gz3"], ["X70 集装箱专用平车", "集装箱专运", "低平的车面上可固定一只四十英尺集装箱。", "x70"], ["25K 快速客车", "提速客车", "蓝白相间的 25K 采用空气弹簧和盘式制动。", "25k"], ["成都 18号线", "天府机场", "十八号线衔接两座航站楼", "cd18"], ["东风 DF4D", "提速客运", "客运型东风 4D 为旅客列车提速而设计。", "df4d"], ["和谐 HXD1D", "干线客运", "和谐 1D 以大功率交流传动承担干线客运牵引。", "hxd1d"], ["广州 18号线", "冼村", "冼村站服务珠江新城东侧，画面将地下快线与珠江两岸合入同一幅画。", "gz18"], ["青藏 25T 高原型", "青藏铁路", "格尔木至拉萨的高原区间，25T 客车配备专用供氧系统。", "qz25t"], ["和谐 HXD3D", "京广铁路", "同型的 1893 号机车曾牵引北京至长沙的直达特快。", "hxd3d"], ["25T 特快客车", "直达特快", "铁路第五次大提速时，25T 客车开始用于直达特快。", "25t"], ["复兴号 CR200J", "动力集中", "画面借景广西。当地南宁至上海南采用同系列长编组，片中为短编组。", "cr200j"], ["韶山 SS9G", "干线提速", "韶山 9 改在第五次提速时担负京广铁路武昌方向的客车牵引。", "ss9g"], ["韶山 SS8", "快速客运", "四轴韶山 8 最初为广深线快速客运设计。", "ss8"], ["东风 DF11", "沪宁铁路", "沪宁线开行快速旅客列车时，戚墅堰厂为其赶制东风 11。", "df11"], ["东风 DF11G", "京宁直达", "双节东风 11G 曾牵引北京至南京的 Z49／Z50 次直达特快。", "df11g"], ["和谐号 CRH6A", "广珠城际", "广珠城际采用过广珠涂装的 CRH6A，连接珠三角城市群。", "crh6a"], ["和谐号 CRH1A", "广深铁路", "2007 年初，早期 CRH1A 从广州东开往深圳，开始载客试运行。", "crh1a"], ["复兴号 CR300BF", "银西高铁", "蓝色复兴号迎着西北风沙驶上银西线，开通时即采用该型动车。", "cr300bf"], ["和谐号 CRH5A", "哈齐高铁", "高寒平原上的哈齐客专开通时，由 CRH5A 从哈尔滨首发。", "crh5a"], ["和谐号 CRH2E-2121", "深蓉动卧", "2121 号曾担当 D962 次，经深圳北连夜开往成都东。", "crh2e"], ["复兴号 CR300AF", "贵广高铁", "该型在贵州首次载客，由贵阳北经桂林西开往广州南。", "cr300af"], ["和谐号 CRH2E-2463", "京沪动卧", "纵向卧铺版在北京南至上海的 D311 次首次亮相。", "crh2eng"], ["和谐号 CRH2G", "兰新高铁", "这款高寒抗风沙动车率先在兰新高铁投入运营。", "crh2g"], ["和谐号 CRH2A", "贵南高铁", "贵南高铁贵阳至荔波段开通初期投入过 CRH2A。", "crh2a"], ["和谐号 CRH380CL", "京沪高铁", "2013 年起，十六辆编组的 CRH380CL 投入京沪高铁运营。", "crh380cl"], ["和谐号 CRH380A", "沪杭高铁", "沪杭开通当天，长鼻头的 CRH380A 从杭州担当 G5002 次。", "crh380a"], ["和谐号 CRH3C", "京津城际", "京津城际开通之初，CRH3C 已在北京南与天津之间往返。", "crh3c"], ["和谐号 CRH380D", "成渝高铁", "成都局接收统型 CRH380D 后，将其用于成渝高铁等线路。", "crh380d"], ["和谐号 CRH380B", "郑徐高铁", "西安局为郑徐高铁开通后增开的列车引入 CRH380B。", "crh380b"], ["复兴号 CR400AF-A", "京广高铁", "十六辆编组的 2066 号曾担当北京西至香港的 G79 次，经停广州南。", "cr400afa"], ["复兴号 CR400BF-B", "京沪高铁", "北京南至上海虹桥的长途客流，曾由十七辆编组的金凤凰承运。", "cr400bfb"], ["复兴号 CR400AF-Z", "宝兰客专", "兰州西至北京西的 G91／G92 次曾采用这款智能复兴号。", "cr400afz"], ["复兴号 CR400BF-A", "京沪高铁", "十六辆长编组的金凤凰自 2018 年起陆续投入京沪高铁。", "cr400bfa"], ["复兴号 CR400AF-B", "京沪高铁", "十七辆编组的红神龙在京沪高铁亮相，担当 G9 和 G16 次。", "cr400afb"], ["复兴号 CR400BF-C", "京张高铁", "瑞雪迎春涂装的冬奥版列车从清河站发车，服务冬奥赛区。", "cr400bfc"], ["复兴号 CR400BF", "京津城际", "2018 年，金凤凰接过京津城际上和谐号的接力棒。", "cr400bf"], ["复兴号 CR400AF", "京沪高铁", "八辆编组红神龙与金凤凰曾在京沪高铁双向首发。", "cr400af"], ["上海 磁浮示范线", "龙阳路", "磁浮示范线的市区端点", "smt"]],shots=$('shots'),fr=$('frame'),stage=$('stage'),movies=[$('old'),$('fresh')],statusBox=$('status');
+const pad=(v,n=2)=>String(v).padStart(n,'0');
+let idx=85,loading=0,ready=false,enlarged=false,edge=50;
+data.forEach(([name,site],i)=>shots.add(new Option(pad(i+1,3)+'  '+name+' · '+site,i)));
+const tabs=[[2,'中环'],[10,'香山'],[62,'豫园'],[78,'小白楼'],[86,'苏州'],[107,'彭埠桥'],[151,'雪长城']];
+for(const [n,name] of tabs){
+ const b=document.createElement('button');b.textContent=name;b.dataset.n=n-1;b.onclick=()=>select(n-1);$('tabs').appendChild(b);
+}
+function split(x){
+ edge=Math.min(100,Math.max(0,x));
+ stage.style.setProperty('--edge',edge+'%');
+ $('divider').hidden=edge===0||edge===100;$('l').hidden=edge<19;$('r').hidden=edge>81;
+}
+function seek(){
+ let rel=+fr.value,N=96+idx*24+rel;
+ $('pos').textContent=pad(rel+1)+'/24';
+ $('tc').textContent=pad(Math.floor(N/3600))+':'+pad(Math.floor(N/60)%60)+':'+pad(N%60)+'  /  60p';
+ if(!ready)return;
+ const ticket=++loading;
+ for(const v of movies)v.currentTime=(N+.25)/60;
+ function synced(){
+   if(ticket!==loading)return;
+   if(movies.every(v=>!v.seeking&&v.readyState>=2)){
+     statusBox.hidden=true;stage.dataset.frame=N;return;
+   }
+   requestAnimationFrame(synced);
+ }
+ statusBox.hidden=false;statusBox.textContent='对齐画面…';requestAnimationFrame(synced);
+}
+function select(n){
+ idx=(n+data.length)%data.length;shots.selectedIndex=idx;
+ for(const b of $('tabs').children)b.toggleAttribute('data-on',+b.dataset.n===idx);
+ $('location').textContent=data[idx][1];
+ $('note').textContent=idx>=93&&idx<101?'蓝图段保留原版工程线稿。':idx===153?'尾段保留原有磁浮镜头。':data[idx][2];
+ seek();
+}
+function advance(delta){
+ let n=+fr.value+delta;
+ fr.value=(n+24)%24;
+ select(idx+(n<0?-1:n>23?1:0));
+}
+shots.onchange=()=>select(shots.selectedIndex);
+$('prev').onclick=()=>select(idx-1);$('next').onclick=()=>select(idx+1);
+fr.oninput=seek;$('step').onclick=()=>advance(1);$('back').onclick=()=>advance(-1);
+$('both').onclick=()=>split(50);$('justold').onclick=()=>split(100);$('justnew').onclick=()=>split(0);
+$('zoom').onclick=()=>{
+ enlarged=!enlarged;
+ for(const v of movies){v.style.transformOrigin='0% 23%';v.style.transform=enlarged?'scale(2.05)':''}
+ $('zoom').textContent=enlarged?'恢复全景':'放大左侧细节';split(50);
+};
+const drag=e=>{let box=stage.getBoundingClientRect();split(100*(e.clientX-box.left)/box.width)};
+stage.ondblclick=()=>$('zoom').click();
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)};
+document.onkeydown=e=>{
+ if(['SELECT','INPUT'].includes(e.target.tagName))return;
+ const moves={ArrowLeft:()=>select(idx-1),ArrowRight:()=>select(idx+1),ArrowUp:()=>advance(-1),ArrowDown:()=>advance(1)};
+ if(moves[e.key]){e.preventDefault();moves[e.key]()}
+};
+function init(){if(!ready&&movies.every(v=>v.readyState>=1)){ready=true;select(idx)}}
+function fail(){statusBox.hidden=false;statusBox.textContent='请保留旁边的 Atlas 文件夹及两版 154 款无旁白视频。'}
+for(const v of movies){v.addEventListener('loadedmetadata',init);v.addEventListener('error',fail)}
+select(85);$('zoom').click();split(26);init();if(movies.some(v=>v.error))fail();
+</script></html>

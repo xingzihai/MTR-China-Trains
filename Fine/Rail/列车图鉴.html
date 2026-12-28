@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>列车图鉴与编组指南 · 中国铁路精细版 · MTR 4</title>
+<style>
+:root {
+  --ink: #142a44;
+  --gray: #566b80;
+  --blue: #0756ae;
+  --line: #d7e0ea;
+  --paper: #f4f7fa;
+  --space: clamp(16px, 4vw, 72px);
+  font: 16px/1.5 Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  scroll-padding-top: 110px;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, ol, ul { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+button, a, input { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent }
+button, a { cursor: pointer; text-decoration: none; touch-action: manipulation }
+button { background: none; padding: 0; border: 0 }
+:focus-visible { outline: 3px solid #2589ee; outline-offset: 3px }
+svg { width: 1.26em; height: 1.26em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.wrap { width: min(100% - var(--space) * 2, 1344px); margin: 0 auto }
+.row { display: flex; align-items: center; gap: 10px }
+.grow { flex: 1; min-width: 0 }
+.sr { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; white-space: nowrap }
+.masthead { background: #073367; color: white; border-bottom: 4px solid #f2bc37; overflow: hidden }
+.masthead .wrap { min-height: 76px; gap: 20px }
+.brand { font-size: 21px; font-weight: bold; letter-spacing: .055em; white-space: nowrap }
+.logo { width: 54px; height: 39px; stroke-width: 0; fill: currentColor }
+.version { border-left: 1px solid #7791af; padding-left: 18px; color: #c8dff6; font-size: 14px; white-space: nowrap }
+.version b { color: white; font-size: 16px; margin-right: 12px }
+.network { align-self: stretch; width: 100%; max-width: 390px; height: 76px; margin: 0 auto; stroke: #5388b6; stroke-width: 2.5; color: #98c1e9 }
+.files { gap: 24px; font-size: 14px; font-weight: bold; white-space: nowrap }
+.files a { gap: 7px; padding: 9px 0 }
+.files a:hover { color: #ffdb7f }
+.files a:last-child { padding: 8px 14px; border: 1px solid #7ea2c7; border-radius: 7px }
+.files a:last-child:hover { background: #164981; color: white; border-color: white }
+.intro { gap: 22px; padding-top: 32px }
+h1 { font-size: clamp(27px, 2.7vw, 38px); line-height: 1.25; letter-spacing: .025em }
+#summary { font-size: 15px; color: var(--gray); border-left: 1px solid #bdc9d7; padding-left: 22px; white-space: nowrap }
+#summary b { font-size: 18px; color: var(--ink) }
+.toolbar { position: sticky; top: 0; background: var(--paper); padding: 21px 0; z-index: 1; gap: 16px; justify-content: space-between }
+#filters { gap: 6px; flex-wrap: wrap }
+#filters button { font-weight: bold; font-size: 15px; padding: 9px 15px; border-radius: 7px; white-space: nowrap; color: #354c66 }
+#filters button:hover { background: #e3ebf4 }
+#filters button[aria-pressed=true] { color: white; background: var(--blue) }
+#filters span { font-size: 13px; font-weight: normal; padding-left: 7px; opacity: .86 }
+.search { background: white; border: 1px solid #c9d5e0; border-radius: 8px; padding: 0 12px; height: 43px; width: min(32%, 346px); color: var(--gray) }
+.search:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #0756ae16 }
+input { min-width: 0; width: 100%; padding: 0; border: 0; outline: none !important; background: none; color: var(--ink); font-size: 15px }
+input::placeholder { color: #697d92 }
+#clear { justify-content: center; padding: 8px; margin-right: -8px }
+kbd { font: 14px Arial, sans-serif; padding: 2px 7px; border: 1px solid var(--line); border-radius: 4px }
+#grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 1.8vw, 26px) }
+.entry {
+  display: flex; flex-direction: column; overflow: hidden; text-align: left; background: white;
+  border-radius: 12px; box-shadow: 0 1px 3px #10264212, 0 0 0 1px #10264212;
+  transition: box-shadow .18s, transform .18s;
+}
+.entry:hover,.entry:focus-within { box-shadow: 0 10px 25px #19375a19, 0 0 0 1px #aac2da; transform: translateY(-2px) }
+.picture { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 2.56; background: #dce7ef; color: #466682 }
+.picture img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+.picture.unavailable::before { content: '未找到预览图'; font-size: 14px }
+.picture.unavailable img, .picture.unavailable .zoom { display: none }
+.caption { width: 100%; padding: 18px 20px; gap: 14px; flex: 1 }
+.caption::before, .train-name::before { content: ''; flex: none; border-radius: 2px; align-self: stretch; width: 5px; background: var(--paint) }
+.caption strong { display: block; font-size: clamp(17px, 1.38vw, 21px); line-height: 1.36; overflow-wrap: anywhere }
+.caption small { display: block; font-size: 14px; color: var(--gray); margin-top: 5px; overflow-wrap: anywhere }
+.caption svg { color: #668099; width: 23px; height: 23px; transition: transform .18s }
+.entry:hover .caption svg { color: var(--blue); transform: translateX(3px) }
+.empty { text-align: center; padding: 75px 0; color: var(--gray) }
+.empty strong { display: block; color: var(--ink); font-size: 20px; margin-bottom: 10px }
+.empty button, footer a { font-weight: bold; color: var(--blue); padding: 6px 0 }
+footer { justify-content: space-between; margin: 38px 0; padding: 20px 0; border-top: 1px solid var(--line); color: var(--gray); font-size: 14px }
+footer a { white-space: nowrap }
+dialog { padding: 0; border: 0; color: var(--ink); background: white; border-radius: 16px; box-shadow: 0 22px 90px #00122745 }
+dialog::backdrop { background: #06182fb5 }
+#details { width: min(1160px, 94vw); max-width: 100%; max-height: 92vh; max-height: 92dvh; overscroll-behavior: contain }
+.dialog-head { position: sticky; top: 0; background: white; z-index: 2; min-height: 68px; border-bottom: 1px solid var(--line); padding: 10px 20px 10px 28px }
+.train-name { gap: 13px }
+h2 { font-size: 23px; overflow-wrap: anywhere }
+.icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 7px; flex: none }
+.icon:hover { background: #ebf1f8; color: var(--blue) }
+.index { font-size: 14px; color: var(--gray) }
+#close { margin-left: 10px; background: #f0f4f8 }
+#close:hover { background: #e1eaf4 }
+.detail-grid { display: grid; grid-template-columns: 1.1fr 1fr }
+.profile, .guide { min-width: 0; padding: 26px 28px }
+.profile { border-right: 1px solid var(--line); background: #f7f9fc }
+.profile .picture { border-radius: 9px; overflow: hidden; cursor: zoom-in }
+.zoom { position: absolute; right: 10px; bottom: 10px; padding: 8px; color: white; background: #07192fba; border-radius: 7px }
+#subtitle { font-size: 15px; color: var(--gray); margin-top: 13px }
+.metrics { display: grid; grid-template-columns: .85fr 1.15fr 1.25fr; margin: 24px 0 18px; padding: 20px 0; border-block: 1px solid var(--line); white-space: nowrap }
+.metrics div + div { border-left: 1px solid var(--line); padding-left: 20px }
+.metrics span { display: block; color: var(--gray); font-size: 14px }
+.metrics b { display: inline-block; margin: 4px 3px 0 0; font-size: clamp(22px, 2.25vw, 30px); line-height: 1.25 }
+.metrics div:last-child { color: var(--blue) }
+#note { font-size: 15px; line-height: 1.8 }
+.hint { font-size: 13px; color: var(--gray); line-height: 1.6; margin-top: 10px }
+.guide { display: flex; flex-direction: column; max-height: calc(92vh - 74px); max-height: calc(92dvh - 74px) }
+.tabs { gap: 24px; border-bottom: 1px solid var(--line) }
+.tabs button { position: relative; padding-bottom: 11px; color: var(--gray); font-size: 17px; font-weight: bold }
+.tabs button[aria-pressed=true] { color: var(--blue) }
+.tabs button[aria-pressed=true]::after { content: ''; position: absolute; height: 3px; inset: auto 0 -1px; background: currentColor; border-radius: 2px }
+#direction { color: var(--gray); font-size: 14px; margin: 14px 0 6px }
+#cars { padding: 0; list-style: none; overflow-y: auto; min-height: 80px }
+#cars li { position: relative; gap: 15px; padding: 12px 4px 12px 0 }
+#cars li + li { border-top: 1px solid #e7edf3 }
+#cars strong, #cars small, #cars code { display: block; overflow-wrap: anywhere }
+#cars strong { font-size: 15px }
+#cars small { color: var(--gray); margin-top: 2px; font-size: 13px }
+#cars code { margin-top: 4px; color: var(--blue); font-size: 13px; user-select: all }
+.length { font-size: 14px; font-weight: bold; white-space: nowrap }
+.step { position: relative; z-index: 1; display: grid; place-items: center; border: 2px solid #86acd6; border-radius: 50%; flex: none; width: 31px; height: 31px; color: var(--blue); background: white; font-size: 14px; font-weight: bold }
+li:first-child .step, li:last-child .step { border-color: var(--blue); color: white; background: var(--blue) }
+li:has(.step):not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 50%; height: calc(100% + 2px); width: 3px; background: #b9cfe6 }
+#viewer { text-align: center; color: white; background: transparent; box-shadow: none; max-width: 100vw; max-height: 100vh; border-radius: 0 }
+#viewer::backdrop { background: #020a14f5 }
+#viewer img { display: block; max-width: 100vw; max-height: calc(100dvh - 70px); margin: auto; object-fit: contain }
+#viewer .row { justify-content: space-between; padding: 8px 15px }
+@media (max-width: 1090px) {
+  #filters button { padding: 9px 10px }
+  #filters { gap: 4px }
+  .caption { padding: 15px; gap: 10px }
+  .caption small { font-size: 13px }
+  .profile, .guide { padding: 22px 20px }
+  .metrics div + div { padding-left: 12px }
+}
+@media (max-width: 940px) {
+  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .toolbar { flex-direction: column-reverse; align-items: stretch; gap: 10px; padding: 16px 0 }
+  .search { width: 100% }
+  :root { scroll-padding-top: 140px }
+  .detail-grid { display: block }
+  #details { max-width: 700px }
+  .profile { border: 0 }
+  .guide { max-height: none }
+  #cars { overflow: visible }
+  .dialog-head { padding-left: 20px }
+  .network { display: none }
+  .version { flex: 1 }
+  .version span { display:none }
+  .files { gap: 15px }
+}
+@media (max-width: 730px) {
+  .masthead .wrap { min-height: 66px; gap: 12px }
+  .brand { font-size: 17px; gap: 7px }
+  .version { border: 0; padding: 0 }
+  .version span, kbd { display: none }
+  .version b { margin: 0; font-size: 14px }
+  .files { font-size: 13px; gap: 14px }
+  .logo { width: 42px }
+  .intro { padding-top: 24px; gap: 14px }
+  #summary { font-size: 13px; padding-left: 14px }
+  #summary b { font-size: 15px }
+  #filters { justify-content: space-between; gap: 1px }
+  #filters button { padding: 8px; font-size: 14px }
+  #filters span { display: none }
+  .caption svg { width: 20px }
+  .dialog-head { padding: 10px 12px 10px 18px; gap: 3px }
+  .train-name { gap: 9px }
+  h2 { font-size: 18px }
+  .index { display: none }
+  #close { margin-left: 3px }
+  input { font-size: 16px }
+}
+@media (max-width: 620px) {
+  #grid { grid-template-columns: 1fr }
+  .caption { padding: 16px 18px; gap: 12px }
+  .caption strong { font-size: 19px }
+  .files a:last-child { padding: 7px }
+  #details { width: 100%; max-height: 100vh; max-height: 100dvh; border-radius: 0 }
+  .profile, .guide { padding: 18px }
+  .metrics { margin: 17px 0; padding: 16px 0 }
+  .metrics span { font-size: 13px }
+  .metrics div { font-size: 14px }
+  .metrics b { font-size: 22px }
+  #cars li { gap: 10px }
+  footer { font-size: 13px; margin: 22px 0 }
+}
+@media (max-width: 620px) {
+  .masthead .wrap { gap: 7px }
+  .brand { font-size: 16px }
+  .version { padding-left: 5px; color: #c8dff6 }
+  .version b { color: inherit }
+  .files span { display: none }
+  .files { gap: 1px }
+  .files a, .files a:last-child { border: none; padding: 8px }
+  .files svg { width: 20px; height: 20px }
+  #filters button { padding: 8px 5px; font-size: clamp(12px, 3.6vw, 14px) }
+}
+@media (max-width: 400px) {
+  .version { display: none }
+  .intro { gap: 8px; flex-wrap: wrap }
+  #summary { border: none; padding: 0 }
+  .metrics div + div { padding-left: 8px }
+  .metrics b { font-size: 19px }
+  #filters button { padding-inline: 4px }
+}
+@media (max-height: 550px) { .toolbar { position: static } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; transform: none !important }
+}
+
+/* Each train offers a separate keyboard target for the formation, the 3D
+   model and the cab, with no nested interactive controls. */
+:root {--action:var(--blue);--mist:#eef4fc;--highlight:#dbe9fa;--marker:#0756ae}
+.entry {min-width:0}
+.entry .card {display:flex;flex-direction:column;flex:1;align-items:stretch;text-align:left}
+.entry .card:focus-visible {outline-offset:-3px}
+.entry .caption {padding-bottom:14px}
+.deck {display:flex;align-items:center;gap:8px}
+.deck a {display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:14px;font-weight:600;border-radius:7px;white-space:nowrap;transition:background .15s,color .15s}
+.deck a svg {width:18px;height:18px}
+.entry .deck {padding:0 clamp(13px,1.4vw,20px) 14px;gap:3px}
+.entry .deck a {color:var(--action);font-size:14px}
+.entry .deck a:first-child {margin-right:auto;padding:6px 5px 6px 1px}
+.entry .deck a:last-child {background:var(--mist);padding:6px 14px}
+.entry .deck a:first-child:hover {text-decoration:underline;text-underline-offset:4px}
+.entry .deck a:last-child:hover,#details .deck a:last-child {background:var(--action);color:white}
+#details .deck {margin-top:12px}
+#details .deck a {padding:8px 15px;color:var(--action);background:var(--mist);flex:1}
+#details .deck a:hover {background:var(--highlight)}
+#details .deck a:last-child:hover {filter:brightness(1.15)}
+h1 .edition {color:var(--marker);font-size:.41em;border:1px solid currentColor;border-radius:6px;display:inline-flex;vertical-align:middle;padding:4px 8px;margin:-.29em 0 0 12px;letter-spacing:.08em}
+.compare {display:inline-flex;align-items:center;gap:6px;color:var(--marker);font-weight:bold;font-size:14px;white-space:nowrap}
+.compare:hover {text-decoration:underline;text-underline-offset:4px}
+footer.row {flex-wrap:wrap;gap:12px}
+footer nav {display:flex;flex-wrap:wrap;gap:5px 18px;align-items:center}
+footer nav a {color:var(--action);white-space:nowrap;font-weight:bold}
+footer nav a:hover {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:535px){.deck a,#details .deck a,.entry .deck a,.compare {font-size:13px}h1 .edition{margin-left:9px;padding:4px 6px}}
+@media(max-width:339px){.entry .deck a:last-child{padding-inline:8px}#details .deck a{padding-inline:6px}}
+
+.intro {flex-wrap:wrap;row-gap:12px}
+.intro .compare {margin-left:auto;align-self:center}
+@media(max-width:650px){.intro{justify-content:space-between;gap:9px}.intro #summary{border:0;padding:0;order:3;width:100%}}
+.metrics {margin:16px 0;padding:16px 0}
+.fitbox {margin-top:14px;font-size:14px;background:#eaf1fa;border-radius:9px;padding:11px 14px}
+.fitbox summary {font-weight:700;cursor:pointer;list-style:revert;color:#174c82}
+.fitbox .row {margin-top:11px}
+.fitbox label {border:1px solid #c9d5e0;background:white;display:flex;gap:6px;border-radius:7px;padding:6px 9px;align-items:center}
+.fitbox label:focus-within {border-color:var(--action)}
+.fitbox input {width:66px}
+.fitbox output {font-size:13px;color:#145789}
+.fitbox output.short {color:#a14320}
+</style>
+</head>
+<body id="top">
+<svg class="sr" aria-hidden="true">
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<header class="masthead">
+  <div class="wrap row">
+    <div class="brand row">
+      <svg class="logo" aria-hidden="true" viewBox="0 0 60 40">
+        <path d="M4 5h18c12 0 19 6 28 14l7 7q4 5-3 5H4v-6h42L34 15H4z"/>
+        <path fill="#f2bc37" d="M4 18h28l5 4H4zM0 34h51l-4 3H0z"/>
+      </svg>中国铁路列车包
+    </div>
+    <div class="version"><b>MTR 4</b><span>Minecraft 1.21.4</span></div>
+    <div class="grow row">
+      <svg class="network" aria-hidden="true" viewBox="0 0 390 76">
+        <path d="M0 56h115c33 0 34-36 69-36h206M65 86l28-24q7-6 23-6h155q11 0 22-12l53-53"/>
+        <g fill="#073367" stroke="currentColor">
+          <circle cx="53" cy="56" r="4"/><circle cx="114" cy="56" r="6"/><circle cx="210" cy="56" r="4"/>
+          <circle cx="191" cy="20" r="4"/><circle cx="255" cy="20" r="4"/><circle cx="317" cy="20" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <nav class="files row" aria-label="资源包文件">
+      <a href="interior.png" class="row" title="客室内饰预览" aria-label="客室内饰预览" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 5-5 5 5m-2-2 5-5 5 5"/><circle cx="9" cy="8" r="1.6"/></svg>
+        <span>客室内饰</span>
+      </a>
+      <a href="../列车总览.html#install" class="row" title="安装说明" aria-label="安装说明" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg>
+        <span>安装说明</span>
+      </a>
+      <a href="https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/ChinaTrains-All-MTR4-1.21.4.zip" class="row" title="下载合集 ZIP" aria-label="下载合集 ZIP">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span>合集 ZIP</span>
+      </a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro row">
+    <h1>列车图鉴<span class="edition">精细版</span></h1>
+    <p id="summary" hidden><b id="total"></b> 款车型 &nbsp;·&nbsp; <b id="entries"></b> 个车辆条目</p>
+    <a class="compare" href="新旧对比.html" target="_blank" rel="noopener" title="拖动分界线，对照同一机位的新旧模型"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20M9 12H5l2-2m-2 2 2 2m8-2h4l-2-2m2 2-2 2"/></svg>新旧对比</a>
+  </div>
+  <div class="toolbar row" hidden>
+    <div class="row" id="filters" role="group" aria-label="按类别筛选"></div>
+    <div class="row search" role="search">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+      <input class="grow" id="query" type="text" inputmode="search" autocomplete="off" spellcheck="false" aria-label="搜索车型、车厢名或 ID" placeholder="搜索车型、车厢名或 ID" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+      <button id="clear" class="row" aria-label="清空搜索" hidden><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+  </div>
+  <p id="results" class="sr" role="status"></p>
+  <section id="grid" aria-label="车型列表"></section>
+  <div class="empty" id="empty" hidden>
+    <strong>没有匹配的车型</strong>
+    <button id="reset">清空搜索并显示全部车型</button>
+  </div>
+  <div class="empty" id="missing">
+    <strong>未能载入图鉴</strong>
+    请保留同目录下的 gallery 文件夹和其中的 catalog.js，并在浏览器中启用 JavaScript。
+  </div>
+  <footer class="row">
+    <span>点选车型查看编组。三维看车和驾驶练习均可离线使用。</span>
+    <nav aria-label="配套资料">
+      <a href="preview.png" target="_blank" rel="noopener">外观选览</a>
+      <a href="cab.png" target="_blank" rel="noopener">驾驶室选览</a>
+      <a href="interior.png" target="_blank" rel="noopener">客室内饰</a>
+      <a href="../../docs/formations.md" target="_blank" rel="noopener">完整编组表</a>
+      <a href="../assets/textures/SOURCES.md" target="_blank" rel="noopener">材质来源</a>
+      <a href="../列车总览.html" class="text-link">列车总览</a>
+      <a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</main>
+
+<dialog id="details" aria-labelledby="model">
+  <div class="dialog-head row">
+    <div class="train-name row grow"><h2 id="model"></h2></div>
+    <button class="icon" id="prev" title="上一款（←）" aria-label="上一款"><svg aria-hidden="true"><use href="#left"/></svg></button>
+    <span class="index" aria-hidden="true"></span>
+    <button class="icon" id="next" title="下一款（→）" aria-label="下一款"><svg aria-hidden="true"><use href="#right"/></svg></button>
+    <button class="icon" id="close" title="关闭（Esc）" aria-label="关闭" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
+  </div>
+  <div class="detail-grid">
+    <section class="profile" aria-label="列车预览与编组数据">
+      <button class="picture" id="photo" aria-label="放大预览图">
+        <img alt="">
+        <span class="row zoom"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M8 21H3v-5m13 5h5v-5"/></svg></span>
+      </button>
+      <p id="subtitle"></p>
+      <div class="metrics">
+        <div><span>示例编组</span><b id="amount"></b> 辆</div>
+        <div><span>全列长度</span><b id="length"></b> 格</div>
+        <div><span>建议停车轨道</span><b id="siding"></b> 格以上</div>
+      </div>
+      <p id="note"></p>
+      <p class="hint" id="crew" hidden>本编组的机车或动力车可从司机室侧门进入，每节设两个乘员名额。货运车厢不载客。</p>
+      <details class="fitbox">
+        <summary>核算停车轨道长度</summary>
+        <div class="row">
+          <label><input type="number" min="0" step="any" inputmode="decimal" placeholder="长度" aria-label="已有停车轨道长度（格）" id="actual">格</label>
+          <output class="grow" id="fit" for="actual" aria-live="polite"></output>
+        </div>
+      </details>
+      <p class="hint">建议长度按全列车长加 3 格，再向上取整至 5 格的倍数。客运站台也可按此长度预留。</p>
+    </section>
+    <section class="guide" aria-label="编组指南">
+      <div class="row tabs" role="group" aria-label="切换车辆列表">
+        <button id="sequence" aria-pressed="true">编组顺序</button>
+        <button id="available" aria-pressed="false">可选车辆</button>
+      </div>
+      <p id="direction"></p>
+      <ol id="cars" aria-labelledby="direction"></ol>
+    </section>
+  </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="image-title">
+  <div class="row"><strong id="image-title"></strong><button id="shrink" class="icon" aria-label="退出大图" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <img alt="">
+</dialog>
+
+<template id="deck-template">
+  <nav class="deck" aria-label="查看列车">
+    <a target="_blank" rel="noopener" title="转动模型、缩放与开关车门"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>三维看车</a>
+    <a target="_blank" rel="noopener" title="在浏览器中练习驾驶"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.7 18a10.25 10.25 0 1 1 18.6 0zM12 7V5m5 5 1.5-1.5M7 10 5.5 8.5M13 14l3-5"/><circle cx="12" cy="15" r="1.6"/></svg>进驾驶室</a>
+  </nav>
+</template>
+<script src="gallery/catalog.js"></script>
+<script>
+(() => {
+  'use strict';
+  const catalog = window.railCatalog;
+  if (!Array.isArray(catalog) || !catalog.length) return;
+  const $ = selector => document.querySelector(selector);
+  function deck(key, title) {
+    const links=$('#deck-template').content.firstElementChild.cloneNode(true);
+    const url='三维看车.html', hash='#'+encodeURIComponent(key);
+    const targets=[url+hash,url+'?cab=1'+hash];
+    links.querySelectorAll('a').forEach((a,i)=>{
+      a.href=targets[i];
+      a.setAttribute('aria-label',a.textContent+' · '+title);
+    });
+    return links;
+  }
+  const make = (tag, text, cls) => {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s._·/−–—-]/g, '');
+  const paint = model => '#' + model.color.replace(/^#/, '');
+  const query = $('#query'), grid = $('#grid'), details = $('#details'), viewer = $('#viewer');
+  const all = '全部';
+  let group = all, filtered = [], current = 0;
+  const cards = new Map();
+  const fields = new Map();
+
+  $('.toolbar').hidden = $('#summary').hidden = false;
+  $('#missing').hidden = true;
+  $('#total').textContent = catalog.length;
+  $('#entries').textContent = new Set(catalog.flatMap(model => model.cars.map(car => car.id))).size;
+
+  for (const model of catalog) {
+    fields.set(model, normalize([
+      model.key, model.name, model.category, model.subtitle,
+      ...model.cars.flatMap(car => [car.id, car.name, car.description])
+    ].join('|')));
+    const card = make('button', null, 'card');
+    card.style.setProperty('--paint', paint(model));
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.title = '查看' + model.name + '的预览图和编组指南';
+    const picture = make('span', null, 'picture');
+    const img = new Image();
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.onerror = () => picture.classList.add('unavailable');
+    img.src = model.image;
+    picture.append(img);
+    const caption = make('span', null, 'caption row');
+    const label = make('span', null, 'grow');
+    const description = [model.subtitle, model.cars.length + ' 个车辆条目'].filter(Boolean).join(' · ');
+    label.append(make('strong', model.name), make('small', description));
+    caption.append(label);
+    caption.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#right"/></svg>');
+    card.append(picture, caption);
+    card.onclick = () => {
+      showModel(filtered.indexOf(model));
+      details.showModal();
+      details.scrollTop = 0;
+    };
+    const entry=make('article',undefined,'entry');
+    entry.append(card, deck(model.key,model.name));
+    cards.set(model,entry);
+  }
+
+  const groups = [all, ...new Set(catalog.map(model => model.category))];
+  for (const category of groups) {
+    const button = make('button', category);
+    const count = category === all ? catalog.length : catalog.filter(model => model.category === category).length;
+    button.append(make('span', count));
+    button.onclick = () => { group = category; filter(); };
+    $('#filters').append(button);
+  }
+
+  function filter() {
+    const words = query.value.trim().split(/\s+/).map(normalize);
+    filtered = catalog.filter(model =>
+      (group === all || group === model.category) && words.every(word => fields.get(model).includes(word)));
+    Array.from($('#filters').children).forEach((button, i) => {
+      button.setAttribute('aria-pressed', groups[i] === group);
+    });
+    $('#clear').hidden = !query.value;
+    $('kbd').hidden = !!query.value;
+    $('#empty').hidden = filtered.length > 0;
+    $('#results').textContent = '共找到 ' + filtered.length + ' 款车型';
+    grid.replaceChildren(...filtered.map(model => cards.get(model)));
+    window.scrollTo(0, 0);
+  }
+  query.oninput = filter;
+  $('#clear').onclick = () => { query.value = ''; query.focus(); filter(); };
+  $('#reset').onclick = () => { group = all; $('#clear').click(); };
+  filter();
+
+  function showModel(i) {
+    current = (i + filtered.length) % filtered.length;
+    const model = filtered[current];
+    $('#details .deck')?.remove();
+    $('#photo').after(deck(model.key,model.name));
+    details.style.setProperty('--paint', paint(model));
+    $('#model').textContent = model.name;
+    $('#subtitle').textContent = [model.category, model.subtitle].filter(Boolean).join(' · ');
+    $('.index').textContent = (current + 1) + ' / ' + filtered.length;
+    $('#prev').hidden = $('#next').hidden = $('.index').hidden = filtered.length < 2;
+    const length = Number(model.formation.reduce((sum, car) => sum + Number(car.length), 0).toFixed(3));
+    $('#length').textContent = length;
+    $('#amount').textContent = model.formation.length;
+    $('#siding').textContent = Math.ceil((length + 3) / 5) * 5;
+    $('#note').textContent = (model.note || '').replace('驾驶室侧门固定。','司机室侧门可开启。');
+    $('#crew').hidden=!['机车','货车','普速客车'].includes(model.category) && model.key!=='cr200j';
+    updateTrack();
+    const photo = $('#photo');
+    photo.classList.remove('unavailable');
+    photo.disabled = false;
+    $('#photo img').onerror = () => { photo.classList.add('unavailable'); photo.disabled = true; };
+    $('#photo img').src = model.image;
+    showCars(true);
+    details.scrollTop = 0;
+  }
+
+  function updateTrack() {
+    const input=$('#actual'), value=input.valueAsNumber, hint=$('#fit');
+    const target=Number($('#siding').textContent), length=Number($('#length').textContent);
+    hint.classList.toggle('short', value<target || input.validity.badInput);
+    hint.textContent=input.validity.badInput || value<=0 ? '请输入大于零的长度。' :
+        !input.value ? '输入后可切换车型比较。' :
+        value<target ? '距建议值还差 '+Number((target-value).toFixed(3))+' 格。' :
+        '达到建议长度，余量 '+Number((value-length).toFixed(3))+' 格。';
+  }
+  $('#actual').oninput=updateTrack;
+  function showCars(sequence) {
+    const model = filtered[current];
+    const cars = sequence ? model.formation : model.cars;
+    $('#sequence').setAttribute('aria-pressed', sequence);
+    $('#available').setAttribute('aria-pressed', !sequence);
+    $('#direction').textContent = sequence
+      ? '在停车轨道的车辆选择器中，从车头到车尾依次添加。'
+      : '本车型共 ' + cars.length + ' 个条目。下方列出各车辆的名称和 ID。';
+    const list = $('#cars');
+    list.replaceChildren(...cars.map((car, index) => {
+      const item = make('li', null, 'row');
+      if (sequence) item.append(make('span', String(index + 1).padStart(2, '0'), 'step'));
+      const text = make('div', null, 'grow');
+      text.append(make('strong', car.name));
+      if (car.description) text.append(make('small', car.description));
+      if (!sequence) text.append(make('code', car.id));
+      item.append(text, make('span', Number(car.length) + ' 格', 'length'));
+      return item;
+    }));
+    list.scrollTop = 0;
+  }
+  $('#sequence').onclick = () => showCars(true);
+  $('#available').onclick = () => showCars(false);
+  $('#prev').onclick = () => showModel(current - 1);
+  $('#next').onclick = () => showModel(current + 1);
+  $('#close').onclick = () => details.close();
+  $('#photo').onclick = () => {
+    const model = filtered[current];
+    $('#image-title').textContent = model.name;
+    $('#viewer img').src = model.image;
+    viewer.showModal();
+  };
+  $('#shrink').onclick = () => viewer.close();
+  $('#viewer img').onclick = () => viewer.close();
+  for (const modal of [details, viewer]) {
+    modal.onclick = event => {
+      if (event.target !== modal) return;
+      const rect = modal.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+    };
+  }
+  document.addEventListener('keydown', event => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || viewer.open) return;
+    if (details.open && event.target===$('#actual')) return;
+    if (details.open) {
+      if (event.key === 'ArrowRight') showModel(current + 1);
+      if (event.key === 'ArrowLeft') showModel(current - 1);
+    } else if (event.key === '/' && document.activeElement !== query) {
+      event.preventDefault();
+      query.focus();
+      query.select();
+    } else if (event.key === 'Escape' && document.activeElement === query) {
+      if (query.value) $('#clear').click();
+      else query.blur();
+    }
+  });
+})();
+</script>
+</body>
+</html>

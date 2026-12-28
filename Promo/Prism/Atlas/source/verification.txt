@@ -1,0 +1,22 @@
+Atlas-48-Music.mp4
+decoded 1728 minimum luma step 1.537 all frames chapters 11
+station marks checked 48 lowest Y 220.6 flags []
+onsets 48 max absolute offset ms 5 median 1.0
+Atlas-48-Music-check.wav 1.6–20.0 s 0 short valleys []
+-14.7 LUFS -2.2 dBTP
+Atlas-48.mp4
+decoded 97 minimum luma step 6.034 post-title stream matches chapters 11
+onsets 48 max absolute offset ms 5 median 1.0
+Atlas-48-check.wav 1.6–20.0 s 0 short valleys []
+-14.7 LUFS -2.2 dBTP
+Atlas-154-Music.mp4
+decoded 4272 minimum luma step 1.537 all frames chapters 20
+station marks checked 122 lowest Y 220.48 flags []
+onsets 154 max absolute offset ms 5 median 1.0
+Atlas-154-Music-check.wav 1.6–62.4 s 0 short valleys []
+-14.7 LUFS -2.3 dBTP
+Atlas-154.mp4
+decoded 97 minimum luma step 6.034 post-title stream matches chapters 20
+onsets 154 max absolute offset ms 5 median 1.0
+Atlas-154-check.wav 1.6–62.4 s 0 short valleys []
+-14.7 LUFS -2.2 dBTP

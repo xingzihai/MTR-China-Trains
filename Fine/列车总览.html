@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline' 'self' file:; script-src 'self' 'unsafe-inline' file:">
+<title>中国列车追加包 · 精细版车库</title>
+<link rel="icon" href="All/pack.png">
+<script defer src="All/consist.js"></script>
+<style>
+:root{--ink:#142b40;--sea:#006e71;--red:#c8342c;--paper:#f1f4f5;--gray:#566675;font:15px/1.58 "Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}a,button,input{font:inherit;color:inherit}a{text-decoration:none}button{background:transparent;border:none;cursor:pointer}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.22em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e59f25;outline-offset:3px}
+header{background:var(--ink);color:white}.bar,main,footer{max-width:1480px;margin:auto;padding:0 clamp(18px,4.4vw,76px)}.bar,.bar a,.row,nav,.choice,.title{display:flex;align-items:center}.bar{justify-content:space-between;min-height:70px;gap:12px}.brand{font-weight:750;font-size:20px;gap:12px;color:#fff}.brand i{height:17px;width:40px;display:inline-block;border-radius:2px;transform:skew(-23deg);background:linear-gradient(#ffb844 0 22%,transparent 22% 39%,#fff 39% 61%,transparent 61% 78%,#4ad1c1 78% 100%)}nav{gap:22px;font-size:14px}.bar span{color:#a0c3d1;font-size:13px;letter-spacing:.03em;margin-left:8px}
+.hero{margin-top:30px;display:grid;grid-template-columns:34% 66%;border-radius:20px;overflow:hidden;background:white;box-shadow:0 5px 18px #17394c09}
+.hero section{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,2.5vw,42px)}
+#eyebrow{font-size:13px;color:var(--sea);font-weight:650;letter-spacing:.06em}
+h1{margin:8px 0;font-size:clamp(27px,3vw,46px);letter-spacing:-.035em;line-height:1.25}
+#desc{color:var(--gray);font-size:15px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.actions a{font-size:14px;font-weight:600;padding:10px 15px;background:#e0eeed;color:#125758;border-radius:8px}.actions a:first-child{background:#006968;color:#fff}.visual{position:relative;display:grid;min-height:300px;align-items:center;overflow:hidden;background:#d4e1e6}.visual img{width:100%;height:100%;position:absolute;object-fit:cover;inset:0}
+#switch{position:absolute;display:flex;align-items:center;gap:6px;bottom:14px;right:18px;background:#102638df;color:white;padding:4px 7px;border-radius:9px}#switch button{color:inherit;font-size:20px;width:32px;height:31px;line-height:24px;border-radius:5px}#switch button:hover{background:#ffffff33}#current{font:600 13px/1.2 ui-monospace,monospace;letter-spacing:.03em}
+.title{justify-content:space-between;margin:30px 0 16px;gap:12px}.title small{font-weight:500;font-size:14px;color:var(--gray);margin-left:12px}.title h2{font-size:22px}
+#fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.fleet{padding:17px 20px 18px;background:white;border-radius:12px;border-top:4px solid var(--line)}
+.fleet .row{justify-content:space-between;gap:8px}.fleet p{margin:4px 0 16px;font-size:13px;color:var(--gray)}.fleet a{font-weight:650}.pull{font-size:13px;color:var(--line);white-space:nowrap}.fleet .links{display:flex;gap:14px;color:var(--sea);font-size:13px;flex-wrap:wrap}
+#filter{justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}#categories{display:flex;flex-wrap:wrap;gap:5px}#categories button{font-size:14px;padding:8px 14px;font-weight:600;border-radius:8px;color:#36516a}#categories button[aria-pressed=true]{background:var(--ink);color:white}#categories button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+input{color:var(--ink);min-width:240px;padding:9px 12px;border:1px solid #d8dfe5;border-radius:8px;background:white;font-size:14px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px 16px}
+article{background:white;box-shadow:0 4px 10px #16304905;border-radius:13px;overflow:hidden}article>a{display:block;background:#dce6ec;overflow:hidden}article img{display:block;width:100%;aspect-ratio:2.42;object-fit:cover;transition:transform .35s}article>a:hover img{transform:scale(1.045)}article section{padding:14px 18px 16px}article small{font-size:12px;color:#657587;display:flex;align-items:center;gap:7px}article i{width:17px;height:5px;border-radius:4px}h3{font-size:17px;line-height:1.45}article h3{margin:6px 0 5px}article p{font-size:13px;color:var(--gray);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}article .row{margin-top:13px;border-top:1px solid #e6eaef;padding-top:11px;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;color:var(--sea)}
+#more{display:block;padding:11px 32px;background:#e1e7eb;border-radius:9px;margin:25px auto;font-size:14px}#more:hover{background:#d0e0e3}[hidden]{display:none!important}
+footer{padding-top:20px;padding-bottom:36px;color:var(--gray);font-size:13px}
+#hint{color:var(--gray);font-size:13px}#empty{padding:30px 0;text-align:center}
+#categories{min-width:0}#browse{scroll-margin-top:12px}
+@media(max-width:1040px){.hero{grid-template-columns:38% 62%}.visual{min-height:270px}.fleet{padding:14px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fleet .links{gap:8px}.bar span{display:none}.title{flex-wrap:wrap}}
+@media(max-width:815px){#fleet{grid-template-columns:1fr}.fleet{padding:14px 18px}.fleet p{margin-bottom:9px}.fleet .links{gap:20px}.hero{grid-template-columns:1fr}.visual{grid-row:1;aspect-ratio:2.32;min-height:0}.hero section{padding:21px}.actions{margin-top:15px}nav{gap:14px}.bar{min-height:58px}.bar .brand{font-size:17px}nav a{font-size:13px}#filter input{flex:1}}
+@media(max-width:595px){#grid{grid-template-columns:1fr;gap:14px}.hero{border-radius:13px;margin-top:18px}#switch{bottom:6px;right:9px;padding:3px;gap:1px}#current{font-size:11px}#switch button{font-size:16px;width:29px;height:26px}.bar .brand i{width:25px;height:14px}.bar .brand{gap:7px}.bar nav a:first-child{display:none}.title{margin-top:23px}.title h2{font-size:20px}.title small{font-size:13px}.fleet .links{gap:13px}#categories button{padding:7px 9px;font-size:13px}#desc{font-size:14px}.actions a{font-size:13px;padding:9px 13px}#filter{flex-direction:column-reverse;align-items:stretch}}
+@media(max-width:390px){.bar nav{gap:8px}.bar .brand{font-size:15px}.bar .brand i{display:none}.fleet .links{gap:9px}.actions{gap:6px}}
+.unified{margin:24px 0 16px;background:white;border-radius:14px;box-shadow:0 4px 13px #10263805;overflow:hidden}
+.packline{display:flex;align-items:center;gap:18px;padding:18px 22px}
+.packline img{border-radius:11px;flex:none}.packline h2{font-size:21px;line-height:1.4}
+.packline p{font-size:14px;color:var(--gray);margin-top:3px}
+#full-zip{margin-left:auto;background:var(--sea);color:white;font-size:14px;font-weight:650;white-space:nowrap;padding:12px 18px;border-radius:9px;text-align:center}
+#full-zip:hover{background:#065650;text-decoration:none}
+.unified details{border-top:1px solid #deebeb;color:#344e62;font-size:14px;padding:0 22px}
+.unified summary{font-weight:650;color:var(--sea);cursor:pointer;padding:11px 0}
+.unified summary span{color:var(--gray);font-weight:400;margin-left:20px;font-size:13px}
+.unified ol{padding-left:20px;line-height:1.85;margin:0 0 16px}.unified a{color:var(--sea);font-weight:600}
+.unified code{overflow-wrap:anywhere;color:var(--ink)}
+@media(max-width:815px){.packline{display:grid;grid-template-columns:52px 1fr;padding:16px;gap:14px}.packline img{width:52px;height:52px}.packline h2{font-size:18px}.packline p{font-size:13px}#full-zip{grid-column:1/-1;margin:0}.unified details{padding:0 16px}.unified summary span{display:block;margin:4px 0 0}}
+@media(max-width:365px){.packline{grid-template-columns:42px 1fr;gap:10px;padding:14px}.packline img{width:42px;height:42px}.packline h2{font-size:16px}.packline p{font-size:12px;text-wrap:balance}}
+</style>
+<link rel="stylesheet" href="All/consist.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#"><i></i>中国列车 · 精细版<span>MC 1.21.4　/　MTR 4</span></a>
+<nav><a href="#packs">资源包</a><a href="#browse">选车</a><a href="../film/Player.html">放映室</a></nav></div></header>
+<main>
+<div class="hero">
+<section aria-live="polite"><p id="eyebrow"></p><h1></h1><p id="desc"></p><div class="actions"><a id="tour">进入驾驶室 ↗</a><a id="inspect">三维看车</a><button class="consist-open">查看编组</button></div></section>
+<div class="visual"><img id="hero" alt=""><div id="switch"><button id="prev" aria-label="上一款焦点车型">←</button><span id="current"></span><button id="next" aria-label="下一款焦点车型">→</button></div></div>
+</div>
+<section id="packs" class="unified" aria-labelledby="allpacks">
+<div class="packline"><img width="62" height="62" src="All/pack.png" alt="">
+<div><h2 id="allpacks">中国列车追加包 · 合集</h2>
+<p>170 款示例编组　·　626 个车辆条目　·　5 种轨道样式</p></div>
+<a id="full-zip" href="https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/ChinaTrains-All-MTR4-1.21.4.zip">下载合集 ZIP ↓</a></div>
+<details id="install"><summary>安装与选车<span>只需下载这一份合集。请停用有重复车辆的旧版和分包。</span></summary>
+<ol>
+<li>适配 Minecraft Java 1.21.4 和 MTR 4.1.0-beta.2。进入「选项 → 资源包 → 打开资源包文件夹」，把 <code>ChinaTrains-All-MTR4-1.21.4.zip</code> 原样复制进去。</li>
+<li>启用「中国列车追加包 · 免费」并等待资源重载。返回游戏，在 MTR 铁路仪表板中进入车厂，选中停车轨道，编辑车辆。</li>
+<li>在本页按车名或城市选车，点「查看编组」，按列表逐节添加。单轨、磁浮和有轨电车还需<a href="Urban/gear.png">选择相应的轨道样式</a>。<a href="#browse">开始选车 ↓</a></li>
+<li>查看合集里的作者铭牌　<a href="../docs/interior-cr400af.jpg">复兴号客室</a>　<a href="../docs/interior-bj1.jpg">北京地铁客室</a>　<a href="../docs/plate-cr400af.jpg">驾驶台</a>。网页三维预览未叠加合集铭牌。</li>
+</ol></details>
+</section>
+<div class="title"><h2>分系列图鉴</h2><p id="hint">点开图鉴查看各节车厢、驾驶台和模型细节。</p></div>
+<div id="fleet"></div>
+<div id="browse" class="title"><h2>选车<small id="count" aria-live="polite"></small></h2></div>
+<div id="filter" class="row"><div id="categories" role="group" aria-label="筛选列车"></div><input type="search" id="search" aria-label="搜索列车" placeholder="车名、城市、车站或车辆 ID"></div>
+<div id="grid"></div>
+<p id="empty" hidden>没有找到符合条件的列车。试试减少关键词，或选择「全部」。</p>
+<button id="more">显示更多</button>
+</main>
+<footer><a href="https://github.com/xingzihai/MTR-China-Trains" rel="noopener" style="color:var(--sea);font-weight:700">powered by xingzihai　·　GitHub 官方免费仓库 ↗</a>　<a href="All/NOTICE.txt">免费声明与资源授权</a><br>网页使用实际模型离线渲染，驾驶练习为 420 米简化场景。进入游戏需要加载对应资源包。<br>键盘 ↑ 加档，↓ 减档，停车后 ← 开关门。网页练习与游戏操作有差异。</footer>
+<script src="Rail/gallery/catalog.js"></script>
+<script src="Metro/gallery/catalog.js"></script>
+<script src="Urban/gallery/catalog.js"></script>
+<script>
+const $=q=>document.querySelector(q);
+const packs=[
+ ['Rail','铁路与高铁','列车图鉴','高速列车、城际列车、普速客车与货运列车','#a72b31',window.railCatalog],
+ ['Metro','地铁与捷运','地铁图鉴','48 座城市的地铁、捷运、机场快线和市域列车','#00716c',window.metroCatalog],
+ ['Urban','城市轨道交通','城市轨道图鉴','有轨电车、轻轨、中运量捷运、单轨和磁浮','#654184',window.urbanCatalog]
+];
+// Alternate local names are search terms only. Display names and MTR IDs stay as built.
+const aliases=new Map([
+ ['cr400af','红神龙 中国标准动车组'],['cr400bf','金凤凰 中国标准动车组'],
+ ['hkq','港铁观塘线 港铁 MTR'],['smt','上海磁悬浮 磁浮示范线'],
+ ['gzh','海珠电车 广州有轨电车'],['bj1','北京地铁1号线 一号线 八通线'],
+ ['tw700t','台湾高铁 高铁700T THSR'],
+ ['temu1000','台铁太鲁阁号 倾斜式自强号'],
+ ['temu2000','台铁普悠玛号 倾斜式自强号'],
+ ['emu3000','台铁新自强号 自强号3000型'],
+ ['emu800','台铁区间车 微笑号'],
+ ['emu900','台铁区间车'],
+ ['tp301','台北捷运 北捷 台北捷运C301'],
+ ['tp381','台北捷运 北捷 台北捷运C381'],
+ ['khred','高雄捷运 高捷'],
+ ['tyexp','桃园捷运 机场捷运 桃园机场捷运直达车 机捷 直达车 第一航厦'],
+ ['tyloc','桃园捷运 机场捷运 桃园机场捷运普通车 机捷 普通车 林口'],
+ ['tcgreen','台中捷运 中捷'],
+ ['khlrt','高雄轻轨 高雄环状轻轨'],
+ ['dhlrt','新北捷运 新北轻轨 淡海轻轨 行武者'],
+ ['tpbr','台北捷运 北捷 文湖线 中运量'],
+ ['tpyel','新北捷运 新北环状线 环状线 中运量']
+]);
+const entries=[];
+function element(tag,cls,txt){const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a}
+function link(text,target,cls){const a=element('a',cls,text);a.href=target;return a}
+// Search the simplified catalog and the original Traditional Chinese station displays together.
+const simp=new Map(('臺台 灣湾 鐵铁 軌轨 區区 間间 運运 動动 車车 園园 號号 線线 興兴 華华 東东 場场 樓楼 機机 廈厦 員员 橋桥 門门 廣广 際际 麗丽 島岛 綠绿 紅红 環环 狀状 強强 瑪玛 魯鲁 閣阁 輕轻 漁渔 頭头 碼码 義义 貿贸 劍剑 駁驳 蓮莲 龍龙 萬万 雙双 營营 廠厂 轉转 館馆 樂乐 蘭兰 關关 體体 長长 國国 學学 醫医 來来 馬马 縣县 莊庄 復复 風风 達达 廟庙 維维 鎮镇 鄉乡 濱滨 貴贵 類类 飛飞 傾倾 雲云 羅罗 壢坜 縱纵 貫贯 幹干 樹树 產产 業业 紀纪 慶庆 烏乌 岡冈 覽览 籬篱 內内 夢梦 時时 愛爱 術术 凱凯 崙仑 鄧邓 張张 騰腾 艙舱 膠胶 輪轮'.split(' ')).map(pair=>[pair[0],pair[1]]));
+function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[\u3400-\u9fff]/gu,ch=>simp.get(ch)||ch).replace(/[\s.\-·_号/]/gu,'')}
+for(const [id,title,guide,desc,color,cards] of packs){
+ if(!cards)continue;
+ const f=element('section','fleet'),group=element('div','row'),bt=link('图鉴 ↗',id+'/'+guide+'.html','pull');
+ f.style.setProperty('--line',color);
+ group.append(element('h3',null,title+' · '+cards.length+' 款'),bt);
+ f.append(group,element('p',null,desc));
+ const links=element('div','links');
+ for(const [word,doc] of [['外观','preview.png'],['新旧对比','新旧对比.html'],['驾驶室','cab.png'],['客室','interior.png']])links.append(link(word,id+'/'+doc));
+ f.append(links);$('#fleet').append(f);
+ for(const c of cards){
+   const label=c.label||c.name,variant=[c.model,c.number].filter(Boolean).join(' · ');
+   const type=id==='Rail'?c.category:id==='Metro'?(c.train==='捷运'?'捷运':'地铁'):c.train;
+   const car={id,key:c.key,label,variant,type,c,path:id+'/'+c.image,view:id+'/三维看车.html#'+c.key,cab:id+'/三维看车.html?cab=1#'+c.key};
+   const stops=[c.start,...(c.via||[]),c.dest,...(c.stations||[])].filter(Boolean);
+   const extra=[aliases.get(c.key),c.area,c.region,c.train,c.category].filter(Boolean);
+   if(extra.includes('台湾'))extra.push('台湾省 台湾地区 Taiwan');
+   if(type==='捷运')extra.push('地铁',c.city+'捷运'+c.line+'线');
+   if(type==='台铁')extra.push('台湾铁路');
+   car.words=norm([type,c.key,label,variant,c.city,c.line,...stops,...extra,...c.formation.map(v=>v.name+' '+v.id)].join(' '));
+   car.stopNames=new Set(stops.map(s=>norm(s).replace(/站$/u,'')+'站'));
+   entries.push(car);
+ }
+}
+let index=0;
+const featured=entries;
+function show(n){
+ index=(n+featured.length)%featured.length;
+ const a=featured[index];if(!a)return;
+ $('#hero').src=a.path;$('#hero').alt=a.label;
+ $('h1').textContent=a.label;
+ $('#eyebrow').textContent=a.type+'　/　'+a.c.formation.length+' 节编组';
+ $('#desc').textContent=a.variant;
+ $('#tour').href=a.cab;$('#inspect').href=a.view;
+ $('#current').textContent=String(index+1).padStart(2,'0')+' / '+String(featured.length).padStart(2,'0');
+}
+$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
+show(0);
+let group='',results=[],loaded=0;
+const groups=[['','全部'],['Rail','铁路 · 高铁'],['复兴号','复兴号'],['和谐号','和谐号'],['机车','机车'],['普速客车','普速'],['货车','货车'],['Metro','地铁 · 捷运'],['Urban','轻轨 · 电车 · 中运量 · 单轨 · 磁浮']];
+for(const [key,title] of groups){
+ const b=element('button',null,title);
+ b.dataset.key=key;b.onclick=()=>{group=key;refresh()};$('#categories').append(b);
+}
+function refresh(){
+ const terms=$('#search').value.trim().split(/\s+/u).map(norm).filter(Boolean);
+ results=entries.filter(a=>(!group||a.id===group||a.type===group)&&terms.every(t=>a.words.includes(t)||a.stopNames.has(t)));
+ $('#grid').replaceChildren();loaded=0;
+ $('#count').textContent=results.length+' / '+entries.length;
+ for(const b of $('#categories').children)b.setAttribute('aria-pressed',String(b.dataset.key===group));
+ $('#empty').hidden=results.length>0;append();
+}
+function append(){
+ for(const a of results.slice(loaded,loaded+18)){
+  const art=element('article'),pic=link('',a.view),img=element('img');
+  img.loading='lazy';img.alt=a.label;img.src=a.path;pic.append(img);
+  const info=element('section'),line=element('small'),dot=element('i');
+  dot.style.background='#'+a.c.color;
+  line.append(dot,a.type+'　·　'+a.c.formation.length+' 节');
+  const clip=link('看沿线镜头 ↗','../film/Player.html#'+a.key);
+  clip.target='_blank';clip.rel='noopener';clip.style.cssText='margin-left:auto;color:var(--sea);font-weight:700;white-space:nowrap';
+  line.append(clip);
+  const row=element('div','row');
+  row.append(link('三维看车',a.view),element('button','consist-open','查看编组'),link('进驾驶室 ↗',a.cab));
+  info.append(line,element('h3',null,a.label),element('p',null,a.variant),row);
+  art.append(pic,info);$('#grid').append(art);loaded++;
+ }
+ $('#more').hidden=loaded===results.length;
+}
+$('#more').onclick=append;$('#search').oninput=refresh;
+refresh();
+function openInstall(){
+ if(location.hash==='#install'){
+  $('#install').open=true;
+  $('#packs').scrollIntoView({block:'start'});
+ }
+}
+openInstall();
+window.addEventListener('hashchange',openInstall);
+</script>
+</body>
+</html>

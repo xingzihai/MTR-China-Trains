@@ -17,7 +17,9 @@ ZIP='ChinaUrban-Fine-MTR4-1.21.4.zip'
 NS='mtr:cnurban/'
 FOLDER=Path('assets')/'mtr'/'cnurban'
 CATEGORIES=dict(tram='现代有轨电车',heritage='经典有轨电车',saddle='跨座式单轨',sky='悬挂式单轨',maglev='中低速磁浮',fast='高速磁浮')
-SOURCES='southtram hktram easttram straddle sky shmag lowmag northtram vintage dongtram westtram sutram midtram wuhu light island newtram'.split()
+EXTRA=('khlrt','dhlrt','tpbr','tpyel')
+CATEGORIES['medium']='中运量捷运'
+SOURCES='southtram hktram easttram straddle sky shmag lowmag northtram vintage dongtram westtram sutram midtram wuhu light island newtram twtram twmedium'.split()
 FEATURED='gzh cq2 whsky smt hkt cdt cq3 csm bjx dlold wu1 bs1 sjt szlh'.split()
 def dump(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -52,6 +54,7 @@ def routes(only=None):
     if only: assert not set(only)-set(result),set(only)-set(result)
     def order(k):
         u=result[k][0]
+        if k in EXTRA:return (len(FEATURED)+1,EXTRA.index(k))
         return (FEATURED.index(k) if k in FEATURED else len(FEATURED),u.get('demo',False),list(CATEGORIES).index(u['kind']),u['city'])
     return {k:result[k] for k in sorted(result,key=order)}
 
@@ -145,23 +148,30 @@ def build(root,only=None):
         maps=root/'gallery'/'materials'
         maps.mkdir(parents=True,exist_ok=True)
         atlas.response.save(maps/(tex+'.png'),compress_level=4)
+    sheet=0
     for i,(key,(u,mod)) in enumerate(all_routes.items()):
-        if i%7==0:
+        # Keep the original 46 consists on their existing texture pages.
+        if (i%7==0 and key not in EXTRA) or not i or (key in EXTRA and previous not in EXTRA):
             if i:save_atlas()
             atlas=Atlas(4096,2048)
-            tex='fleet'+str(i//7+1)
+            sheet+=1
+            tex='fleet'+str(sheet)
             gears=set()
+        previous=key
         label=name(u)
         print('Building',key,atlas.y+atlas.row,flush=True)
         pattern=u['consist']
         kind=u['kind']
         overhead=any(x in pattern for x in 'CPDR')
         track='tram' if kind=='heritage' else kind
+        category='medium' if key in ('tpbr','tpyel') else kind
+        linked = key!='tpbr'
         card={n:u[n] for n in ('city','line','model','number','start','via','dest','sources')}
-        card.update(key=key,label=label,region=CATEGORIES[kind],kind=kind,train=CATEGORIES[kind],
+        card.update(key=key,label=label,region=CATEGORIES[category],kind=category,train=CATEGORIES[category],
                     image=f'gallery/{key}.jpg',panto=overhead,track=railstyles.STYLES[track][0],trackKey=track,
                     color=u['accent'].upper(),headDoors=u['doorsList'][0],doors=max(u['doorsList']),
                     doorCounts=u['doorsList'],note=u.get('note',''),demo=u.get('demo',False) or key in ('teda','byd'),cars=[],formation=[])
+        if key in EXTRA:card['area']='台湾'
         desk,x=mod.desk(key)
         z=u['lengths'][0]/2-u['nose']+desk
         card['cab']={'eye':[x,2.59,round(z-.68,5)],'desk':round(z,5),
@@ -201,7 +211,7 @@ def build(root,only=None):
                 model(m,stem)
                 built[signature]=(m,stem)
             m,modelname=built[signature]
-            config(m,stem,rev,not single)
+            config(m,stem,rev,linked and not single)
             assert len(m.doors)==4*nd,(stem,nd,len(m.doors))
             assert max(abs(v[2]) for v in m.v)<=L/2+.006,(key,L,max(abs(v[2]) for v in m.v))
             p,q=metro.bogie_offsets(key,car)
@@ -217,9 +227,9 @@ def build(root,only=None):
             tag='cab_2' if rev else 'cab_1' if cab else 'trailer'
             v=dict(id='curban_'+stem,name=carname,description=info,color=u['accent'].upper(),
                 transportMode='TRAIN',length=L,width=2,bogie1Position=p,bogie2Position=q,
-                couplingPadding1=0,couplingPadding2=0,hasGangway1=not cab or rev,hasGangway2=not (rev or single),
+                couplingPadding1=0,couplingPadding2=0,hasGangway1=linked and (not cab or rev),hasGangway2=linked and not (rev or single),
                 hasBarrier1=False,hasBarrier2=False,
-                tags=['family:'+label+' '+u['model'],'iso_3166:'+('HK' if u['city']=='香港' else 'CN'),'type:'+tag,'doors:'+str(nd),'kind:'+kind],
+                tags=['family:'+label+' '+u['model'],'iso_3166:'+('HK' if u['city']=='香港' else 'CN'),'type:'+tag,'doors:'+str(nd),'kind:'+category],
                 models=[resource(modelname,stem,tex),led],bogie1Models=[gearmodel],bogie2Models=[gearmodel])
             v['bveSoundBaseResource']='a_train' if kind in ('saddle','sky','fast','maglev') else 'eidan_9000'
             data[stem]=v

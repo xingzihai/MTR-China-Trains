@@ -61,15 +61,15 @@ def map_art(m,key,u):
         m.atlas.tile(cache,f)
     return m.atlas.tiles[cache]
 
-def warning(m):
-    cache='doorwarn'
+def warning(m,local=False):
+    cache='doorwarn-tw' if local else 'doorwarn'
     if cache not in m.atlas.tiles:
         f=Image.new('RGBA',(206,37),'#f4b52b')
         d=ImageDraw.Draw(f)
         d.polygon([(4,31),(18,5),(32,31)],fill='#25333e')
         d.line((18,14,18,21),fill='white',width=3)
         d.ellipse((17,24,19,26),fill='white')
-        d.text((114,17),'请勿倚靠车门',anchor='mm',font=font(25),fill='#172333')
+        d.text((114,17),'請勿倚靠車門' if local else '请勿倚靠车门',anchor='mm',font=font(25),fill='#172333')
         m.atlas.tile(cache,f)
     return m.atlas.tiles[cache]
 
@@ -80,6 +80,7 @@ def doorway(m,key,u,mod,s,z,width,index):
     top=2.948
     tall=u['kind'] in ('sky','tram') or u.get('tall',False)
     bottom,upper=(1.215 if tall else 1.836),2.773
+    if key in ('tpbr','tpyel'):bottom=1.70
     base=u['door']
     m.box(s*1.06,1,z-h,s*1.526,1,z+h,'ffffff','hit_door_'+stem)
     m.box(s*1.30,.955,z-h-.056,s*1.468,.998,z+h+.056,'939ea5')
@@ -138,7 +139,7 @@ def doorway(m,key,u,mod,s,z,width,index):
         for sign in (-1,1):
             stripe(m,s*sign,lo+.063,hi-.063,upper-.131,upper-.105,'78a1ab6b',sign*1.408,pane)
         # Safety sticker printed on the inner door leaf.
-        m.face(side(-s,center,1.684,.394,.071,-1.349),None,g,uv=warning(m))
+        m.face(side(-s,center,1.684,.394,.071,-1.349),None,g,uv=warning(m,key in ('tpbr','tpyel','khlrt','dhlrt')))
         if tall:
             # Contrasting markings across full-height door glazing.
             stripe(m,s,a+.026,b-.026,1.841,1.882,'f0eac5',1.436,g)

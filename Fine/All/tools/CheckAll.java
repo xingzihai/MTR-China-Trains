@@ -53,13 +53,17 @@ public final class CheckAll {
             var spec = item.getAsJsonObject();
             String id = spec.get("id").getAsString();
             require(specs.put(id, spec)==null, "Duplicate vehicle " + id);
+            String credit = spec.get("description").getAsString();
+            require(credit.contains("powered by xingzihai") &&
+                    credit.contains("https://github.com/xingzihai/MTR-China-Trains"),
+                    "Missing author or repository on " + id);
             // The actual BVE audio engine needs an active game, so check the
             // referenced mod sound.cfg separately before parsing the vehicles.
             var snd = spec.remove("bveSoundBaseResource");
             if (snd!=null && sounds.add(snd.getAsString()))
                 require(!CheckRail.read("mtr:sounds/"+snd.getAsString()+"/sound.cfg").isBlank(), id);
         }
-        require(specs.size()==568, "Expected 568 vehicle entries");
+        require(specs.size()==626, "Expected 626 vehicle entries");
         references(root,cfg);
         System.out.printf("Index contains %d vehicles, %d unique assets and %d built-in sound configurations.%n",
                 specs.size(),checked.size(),sounds.size());
@@ -81,7 +85,7 @@ public final class CheckAll {
             else if (id.startsWith("curban_")) { CheckUrban.verify(car,spec); urban++; }
             else throw new IllegalStateException("Unknown vehicle series " + id);
         }
-        require(specs.isEmpty() && railway==200 && metro==231 && urban==137, "Wrong vehicle split");
+        require(specs.isEmpty() && railway==226 && metro==249 && urban==151, "Wrong vehicle split");
         Set<String> textures = new HashSet<>(CheckRail.textures);
         textures.addAll(CheckMetro.textures);
         textures.addAll(CheckUrban.textures);

@@ -1,0 +1,2 @@
+all 168 frames, 21 samples, max MAE 4.275324074074074 min frame delta 2.7221813725490196
+short 240 frames, 30 samples, max MAE 4.307060185185185 min frame delta 2.5491421568627453

@@ -1,0 +1,3 @@
+-r ../../requirements.txt
+moderngl>=5.10,<6
+glcontext>=2.5,<4

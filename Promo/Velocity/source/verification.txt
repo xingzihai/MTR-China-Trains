@@ -1,0 +1,8 @@
+Velocity-48.mp4 transient offsets (ms) median, min, max 1.0 0 3
+Velocity-48-Music.mp4 transient offsets (ms) median, min, max 1.0 0 3
+decoded 1440 frames. Compared first/last frame of 48 beat slots. Max mean error on 0–255 scale: 4.54
+post-intro video packets 1344 same edit
+Velocity-154.mp4 transient offsets (ms) median, min, max 1.5 0 4
+Velocity-154-Music.mp4 transient offsets (ms) median, min, max 2.0 0 4
+decoded 4032 frames. Compared first/last frame of 154 beat slots. Max mean error on 0–255 scale: 4.86
+post-intro video packets 3936 same edit

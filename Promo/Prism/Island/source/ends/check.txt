@@ -1,0 +1,6 @@
+intro frames 96 decoded unchanged frames 24 maximum mean luma delta outside titles 1.135
+intro-music frames 96 decoded unchanged frames 29 maximum mean luma delta outside titles 1.126
+table frames 384 decoded unchanged frames 192 maximum mean luma delta outside titles 0.996
+dc3451c58d32cc13f3a94eb3d694b43fa0d91f63882203d4fb50bd7e430ade33  intro.mp4
+33a8b3dc01fdfe37633e2a8664c7c685d8307a32773724ba6f34ac39003ace5e  intro-music.mp4
+8e2c93feeba70f1da4a06d4df15d3b1a5523f8175fbdd5197736a12757d8e41f  table.mp4

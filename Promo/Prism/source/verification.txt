@@ -1,0 +1,19 @@
+H.264 BT.709    1920 x 1080    60p    AAC stereo 48 kHz
+Prism-48.mp4  28.8 s   48 consists   11 chapters
+  PTS verified 1728/1728   static pairs below 0.16 luma 0   min delta 1.537
+  RGB shot reference check 216/216   MAE max 3.903 / 255
+  AAC transient peak within 30 ms of each of 48 edits   min / median / max   0 / 1.0 / 4 ms
+Prism-48-Music.mp4  28.8 s   48 consists   11 chapters
+  PTS verified 1728/1728   static pairs below 0.16 luma 0   min delta 1.537
+  RGB shot reference check 216/216   MAE max 3.903 / 255
+  AAC transient peak within 30 ms of each of 48 edits   min / median / max   0 / 1.0 / 4 ms
+  H.264 packets after the opening match exactly.
+Prism-154.mp4  71.2 s   154 consists   20 chapters
+  PTS verified 4272/4272   static pairs below 0.16 luma 0   min delta 1.422
+  RGB shot reference check 534/534   MAE max 4.433 / 255
+  AAC transient peak within 30 ms of each of 154 edits   min / median / max   0 / 1.0 / 3 ms
+Prism-154-Music.mp4  71.2 s   154 consists   20 chapters
+  PTS verified 4272/4272   static pairs below 0.16 luma 0   min delta 1.422
+  RGB shot reference check 534/534   MAE max 4.433 / 255
+  AAC transient peak within 30 ms of each of 154 edits   min / median / max   0 / 1.0 / 3 ms
+  H.264 packets after the opening match exactly.

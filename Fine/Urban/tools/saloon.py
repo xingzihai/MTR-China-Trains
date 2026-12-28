@@ -22,6 +22,8 @@ LEATHER_BLUE='283e56@leather'
 @lru_cache(None)
 def marking(tag):
     """Reusable high-resolution screen prints. Downsample small glyphs for thin strokes."""
+    local=tag.startswith('tw_')
+    if local:tag=tag[3:]
     w,h,bg={
         'reader':(136,64,'102d37'), 'taps':(112,84,'203343'),
         'priority':(224,64,'f5f1e9'),'hkpriority':(224,64,'f5f1e9'),
@@ -37,6 +39,7 @@ def marking(tag):
         d.ellipse(scale((x-r,y-r,x+r,y+r)),fill='#'+ink)
     def label(x,y,size,word,c):
         font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',size*2,index=2)
+        if local:word={'请刷卡':'請刷卡','感应区':'感應區','爱心专座':'優先席','紧急通话':'緊急通話'}.get(word,word)
         d.text(scale((x,y)),word,font=font,anchor='mm',fill='#'+c)
     def box(x,y,X,Y,r,ink):
         d.rounded_rectangle(scale((x,y,X,Y)),r*2,fill='#'+ink)
@@ -102,6 +105,7 @@ def marking(tag):
 
 
 def printmark(m,tag,points):
+    if getattr(m,'local_tw',False):tag='tw_'+tag
     name=('saloon_print',tag)
     if name not in m.atlas.tiles:m.atlas.tile(name,marking(tag))
     m.face(points,None,I,uv=m.atlas.tiles[name])
@@ -206,7 +210,7 @@ def bay(m,s,lo,hi,col,hk):
     printmark(m,'sos',[(s*1.204,y,p+s*t) for t,y in
                        [(-.073,1.77),(-.073,1.544),(.073,1.544),(.073,1.77)]])
     m.label([(s*1.23,y,z+s*t-.111) for t,y in [(-.231,1.71),(-.231,1.594),(.231,1.594),(.231,1.71)]],
-            '輪椅專區' if hk else '轮椅专区','ffffff','226aa0',I)
+            '輪椅專區' if hk or m.local_tw else '轮椅专区','ffffff','226aa0',I)
     # Orient the ground symbol towards passengers entering the bay.
     printmark(m,'wheel',[(s*x,1.009,z+s*t) for x,t in
                          [(1.19,-.263),(.664,-.263),(.664,.263),(1.19,.263)]])
@@ -478,6 +482,7 @@ def furnish(m,key,u,gaps,style='long'):
     if not spans:return
     kind=u['kind']
     hk=key.startswith(('hk','lr'))
+    m.local_tw=key in ('tpbr','tpyel','khlrt','dhlrt')
     classic=kind=='heritage'
     fast=kind=='fast'
     first=style=='business'
@@ -537,10 +542,11 @@ def furnish(m,key,u,gaps,style='long'):
                     screen(m,s,b-.09,bar,accent,True,key)
             else:
                 priority=(ALERT if hk else 'ec7833') if i==longest and s<0 and span>1.24 and key!='whsky' else None
+                if m.local_tw and priority:priority='174175'
                 bench(m,s,a+.113,b-.113,seat,priority,kind=='saddle')
                 for z in (a+.09,b-.09):
                     screen(m,s,z,bar,accent,kind not in ('tram','sky'),key)
-                if kind=='tram' and not hk and u.get('nd',1) and i==longest and s==-1 and span>=1.09:
+                if kind=='tram' and key not in ('tpbr','tpyel') and not hk and u.get('nd',1) and i==longest and s==-1 and span>=1.09:
                     validator(m,s,b-.09,bar)
             if key!='whsky':
                 overhead(m,s,a,b,bar,grip,variant)

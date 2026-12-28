@@ -178,6 +178,7 @@ def _art(name):
 
 def scale(key,u):
     """Terminal scale on the simulated speed dial, not the service speed."""
+    if key.startswith(('temu','emu')):return 200
     if key.startswith(('cr200j','df','hxd','ss')) or u['kind']=='loco':return 200
     if key.startswith(('cr4','crh380','crh3c')):return 400
     return 300
@@ -186,7 +187,7 @@ class Desk:
     def __init__(self,m,key,u,z,x):
         self.m=m
         self.key=key
-        self.legend=key.upper().replace('_POWER','').replace('CRH2ENG','CRH2E').replace('CR400AFZ','CR400AF-Z').replace('CR400BFC','CR400BF-C')
+        self.legend=key.upper().replace('_POWER','').replace('TW700T','700T').replace('CRH2ENG','CRH2E').replace('CR400AFZ','CR400AF-Z').replace('CR400BFC','CR400BF-C')
         if self.legend in ('CR400AFA','CR400AFB','CR400BFA','CR400BFB'):
             self.legend=self.legend[:-1]+'-'+self.legend[-1]
         self.z=z
@@ -196,6 +197,8 @@ class Desk:
         self.crh=key.startswith('crh')
         self.fox=not self.power and not self.crh
         self.panel='3e615a' if self.diesel else '507079' if self.vintage else '485663' if self.power else '495b68' if self.crh else '35485d'
+        if key in ('tw700t','emu800','emu900','emu3000','temu1000','temu2000'):
+            self.panel={'tw700t':'536071','emu800':'4c626b','emu900':'454e55','emu3000':'393b42','temu1000':'536364','temu2000':'493f47'}[key]
         self.rail='865738@wood' if self.vintage else VINYL
         self.cap='b83a33' if self.vintage else '30768e' if self.power else ORANGE
         prefix='diesel' if self.diesel else 'dc' if self.vintage else 'hxd' if self.power else 'cr'

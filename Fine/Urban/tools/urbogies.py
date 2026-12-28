@@ -24,7 +24,7 @@ MACHINED='6e7980@metal'
 TYRE='1c2025@rubber'
 
 # Maximum longitudinal extent either side of each MTR pivot.
-REACH=dict(tram=.53,tram_twin=1.01,heritage=1.075,saddle=1.35,sky=1.10,skyMag=1.10,maglev=1.68,fast=2.35)
+REACH=dict(val=1.09,yellow=1.35,tram=.53,tram_twin=1.01,heritage=1.075,saddle=1.35,sky=1.10,skyMag=1.10,maglev=1.68,fast=2.35)
 
 
 def _stud(m,s,x,y,z,r=.023):
@@ -334,10 +334,61 @@ def _levitate(m,fast):
             _datum(m,s,x+.003,.307,mid-.248)
 
 
+def _medium(m,val):
+    """Independent rubber running/steering wheels or a third-rail steel truck."""
+    # Center strips on the paving take the load of the VAL running tires.
+    # The steel vehicle retains the same flange clearance as a streetcar.
+    m.box(-.552,.615,-.187,.552,.817,.187,CAST)
+    m.rod((0,.735,0),(0,.877,0),.281,STEEL,n=16)
+    if val:
+        m.rod((-1.11,.53,0),(1.11,.53,0),.095,PLATE,n=12)
+        m.box(-.434,.413,-.328,.434,.659,.328,IRON)
+    else:
+        for z in [-.94,.94]:
+            m.rod((-.732,.54128,z),(.732,.54128,z),.072,CAST,n=12)
+            for s in [-1,1]:
+                _wheel(m,s,z,.277,False)
+                m.box(.376*s,.46,z-.116,.591*s,.639,z+.116,BLACK)
+    for s in (-1,1):
+        if val:
+            _tire(m,(.772*s,.53,0),(1.059*s,.53,0),.28,24)
+            for x,rad,c in [(1.061,.204,STEEL),(1.069,.178,IRON),(1.078,.153,EDGE),(1.084,.122,STEEL),(1.111,.084,CAST)]:
+                m.disc((x*s,.53,0),(s,0,0),rad,c,n=20)
+            for j in range(8):
+                _stud(m,s,1.089,.53+.103*sin(pi*j/4),.103*cos(pi*j/4),.012)
+            for t in (-1,1):
+                # Vertical-axis pneumatic guide rollers, welded carriers, buffers.
+                z=.786*t
+                _tire(m,(s*1.077,.459,z),(s*1.077,.64,z),.182,16)
+                m.rod((s*1.077,.436,z),(s*1.077,.726,z),.094,STEEL,n=10)
+                m.box(s*.512,.644,z-.115,s*1.191,.714,z+.115,PLATE)
+                m.rod((s*.693,.602,0),(s*.925,.666,z),.046,CAST,n=6)
+                _helix(m,s,.822,.553,t*.421)
+                m.box(s*.649,.753,.287*t,s*.991,.843,.723*t,PLATE)
+                m.box(s*1.095,.461,z-.086,s*1.145,.483,z+.086,WITNESS)
+            m.box(s*.483,.542,-.997,s*.681,.711,.997,CAST)
+        else:
+            m.box(s*.904,.673,-1.24,s*1.115,.799,1.24,CAST)
+            m.box(s*.951,.791,-.632,s*1.116,.853,.632,BLACK)
+            m.box(s*1.117,.744,-1.235,s*1.126,.785,1.235,HUB)
+            for t in (-1,1):
+                _helix(m,s,1.007,.433,t*.419)
+                m.box(s*.927,.416,t*.245,s*1.123,.459,t*.561,CAST)
+                m.rod((s*.863,.542,t*.813),(s*1.108,.707,t*.401),.029,BRIGHT,n=8)
+                _stud(m,s,1.137,.748,t*1.141)
+                _stud(m,s,1.137,.748,t*.623)
+            m.box(s*.944,.357,-.213,s*1.095,.652,.213,PLATE)
+            m.box(s*1.096,.442,-.091,s*1.247,.498,.091,BLACK)
+            m.box(s*1.208,.439,-.303,s*1.245,.516,.303,OXIDE)
+            m.box(s*1.243,.442,-.285,s*1.252,.486,.285,BRIGHT)
+        _datum(m,s,1.129,.74,0,.105,.018)
+
 def bogie(atlas,kind):
     m=Mesh(atlas)
     if kind in ('tram','tram_twin','heritage'):
         _street(m,kind)
+    elif kind in ('val','yellow'):
+        _medium(m,kind=='val')
     elif kind=='saddle':
         _saddle(m)
     elif kind in ('sky','skyMag'):
@@ -423,7 +474,19 @@ def under(m,key,u,a,b,p,q):
         if kind=='heritage':
             _antique(m,s,a,b,p,q)
             continue
-        if kind in ('tram','tram_twin'):
+        if kind in ('val','yellow'):
+            # Raised service valances, separate compressor and traction cabinets.
+            _lip(m,s,a,b,[(1.419,.911,lower),(1.409,.769,paint),(1.362,.729,STEEL),(1.198,.729,None)])
+            m.box(s*1.12,.716,a,s*1.283,.858,b,CAST)
+            inset=REACH[kind]+.142
+            lo,hi=-q+inset,-p-inset
+            if hi>lo:
+                m.box(s*.162,.361,lo,s*1.063,.811,hi,IRON)
+                _hatches(m,s,lo,hi,.733,.399,1.152,PLATE,1.32,True)
+                m.box(s*1.076,.353,lo,s*1.149,.398,hi,BLACK)
+                for z in [lo+.119,hi-.119]:
+                    m.box(s*1.125,.472,z-.085,s*1.158,.529,z+.085,WITNESS)
+        elif kind in ('tram','tram_twin'):
             # A full valance follows the bottom of the low-floor door sills.
             _lip(m,s,a,b,[(1.419,.911,lower),(1.409,.818,paint),
                           (1.385,.584,STEEL),(1.319,.502,BLACK),(1.245,.502,None)])

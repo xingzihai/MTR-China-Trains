@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方块沿线 · 背景对照 | MTR 中国列车</title>
+<style>
+:root{font:15px/1.45 system-ui,"Noto Sans CJK SC",sans-serif;color:#eff4fd;background:#0b1019;--a:#80f2df;--b:#f1bb78;--grey:#96a7bb;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0 auto;width:min(96%,max(936px,calc(177.77vh - 521px)),1680px);padding:18px 0 26px}
+header,nav,footer,.ctl,.tabs,.scrub,.buttons,.meta{display:flex;align-items:center;gap:10px}nav,footer,.tabs,.ctl{flex-wrap:wrap}
+header,footer,.meta{justify-content:space-between}header{margin-bottom:16px}
+h1{margin:0;font-size:clamp(19px,2vw,26px);letter-spacing:.045em}header span{font-weight:760;letter-spacing:.11em;font-size:12px;color:var(--a)}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;font-weight:540;color:inherit;background:#162132;border:1px solid #314054;border-radius:6px;padding:7px 12px;cursor:pointer;min-height:40px}
+button:hover,select:hover{background:#233347}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav{justify-content:space-between;margin-bottom:11px}.buttons{flex:1;min-width:min(330px,100%);gap:5px}select{width:100%;min-width:0;padding-right:5px;max-width:545px}
+.tabs{gap:6px}.tabs button{font-size:13px;min-height:34px;padding:4px 9px;background:transparent;color:#c2d1e3}
+.tabs button[data-on]{color:var(--a);border-color:var(--a);background:#123538}
+#stage{position:relative;aspect-ratio:16/9;background:#080c13;isolation:isolate;border-radius:5px;overflow:hidden;--edge:50%;cursor:ew-resize;touch-action:none;user-select:none}
+video,.pane{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}video{object-fit:cover}.pane{overflow:hidden}.new{clip-path:inset(0 0 0 var(--edge))}
+#divider{position:absolute;inset:0 auto 0 var(--edge);width:2px;background:#fff9;box-shadow:0 0 9px #0008;transform:translateX(-50%)}
+#divider:after{content:"◂  ▸";position:absolute;left:50%;top:50%;width:40px;height:40px;font:800 18px/37px sans-serif;background:#091423e8;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #d4e4ef;text-align:center}
+#stage label,#status{position:absolute;top:7.8%;left:2.5%;letter-spacing:.05em;font-size:12px;border-radius:3px;padding:4px 10px;background:#071220e0;color:var(--b);pointer-events:none}
+#stage label:last-of-type{left:auto;right:2.5%;color:var(--a)}#status{top:auto;bottom:4%;left:50%;transform:translateX(-50%);color:inherit;max-width:92%}
+.ctl{margin:13px 0;justify-content:space-between}.ctl button{font-size:13px;min-height:36px;padding:5px 10px}
+.scrub{flex:1;min-width:min(100%,335px);font-size:14px}input{flex:1;min-width:40px;accent-color:var(--a);cursor:pointer}
+output{color:var(--a);font:600 14px monospace;font-variant-numeric:tabular-nums;min-width:51px}
+.meta{padding:14px 0 7px;border-top:1px solid #253247;gap:7px;flex-wrap:wrap}
+.meta b{font-size:18px}.meta span,#by,footer{font-size:13px;color:var(--grey)}#tc{color:var(--b);font-size:14px;font-family:monospace}
+footer{margin-top:8px}#by{font-size:12px}
+@media(max-width:660px){body{padding-top:10px}.tabs{gap:4px}.tabs button{font-size:12px;padding:2px 7px;min-height:29px}header span{font-size:10px}.ctl{gap:6px}.scrub{min-width:100%}#stage label{font-size:10px;padding:2px 5px}header a{font-size:13px}select{font-size:14px}nav{gap:8px}.buttons button{padding:4px 8px}.ctl button{padding:3px 7px}#divider:after{font-size:13px;line-height:26px;width:27px;height:27px}footer{font-size:12px}#by{display:none}}
+</style>
+<header><div><span>MTR · 中国列车追加包</span><h1>方块沿线 · 背景对照</h1></div><a href="沿线放映室.html">去放映室看成片 ↗</a></header>
+<nav><div class="buttons"><button id="prev" aria-label="上一款">←</button><select id="shots" aria-label="选择车型"></select><button id="next" aria-label="下一款">→</button></div>
+<div class="tabs" id="tabs"></div></nav>
+<main id="stage" aria-label="拖动左右对照" tabindex="0">
+<div class="pane"><video id="old" src="../Atlas/Atlas-154-Music.mp4" muted playsinline preload="metadata"></video></div>
+<div class="pane new"><video id="fresh" src="Focus-154-Music.mp4" muted playsinline preload="metadata"></video></div>
+<label id="l">上版 · ATLAS</label><label id="r">方块场景 · FOCUS</label>
+<div id="divider"></div><div id="status">正在读取本地画面…</div>
+</main>
+<div class="ctl">
+<div class="scrub"><button id="back" aria-label="前一帧">−1 帧</button><input type="range" id="frame" min="0" max="23" value="11" aria-label="镜头内帧号"><button id="step" aria-label="后一帧">＋1 帧</button><output id="pos"></output></div>
+<div class="tabs"><button id="justold">看上版</button><button id="both">居中对照</button><button id="justnew">看新版</button><button id="zoom">放大左侧细节</button></div></div>
+<div class="meta"><div><b id="location"></b>　<span id="note"></span></div><span id="tc"></span></div>
+<footer><span>左右拖动分界线，双击切换全景。按 ← → 切换列车，按 ↑ ↓ 逐帧。两边都取自实际成片。</span><span id="by">powered by xingzihai</span></footer>
+<script>
+const $=id=>document.getElementById(id),data=/*SHOTS*/,shots=$('shots'),fr=$('frame'),stage=$('stage'),movies=[$('old'),$('fresh')],statusBox=$('status');
+const pad=(v,n=2)=>String(v).padStart(n,'0');
+let idx=85,loading=0,ready=false,enlarged=false,edge=50;
+data.forEach(([name,site],i)=>shots.add(new Option(pad(i+1,3)+'  '+name+' · '+site,i)));
+const tabs=[[2,'中环'],[10,'香山'],[62,'豫园'],[78,'小白楼'],[86,'苏州'],[107,'彭埠桥'],[151,'雪长城']];
+for(const [n,name] of tabs){
+ const b=document.createElement('button');b.textContent=name;b.dataset.n=n-1;b.onclick=()=>select(n-1);$('tabs').appendChild(b);
+}
+function split(x){
+ edge=Math.min(100,Math.max(0,x));
+ stage.style.setProperty('--edge',edge+'%');
+ $('divider').hidden=edge===0||edge===100;$('l').hidden=edge<19;$('r').hidden=edge>81;
+}
+function seek(){
+ let rel=+fr.value,N=96+idx*24+rel;
+ $('pos').textContent=pad(rel+1)+'/24';
+ $('tc').textContent=pad(Math.floor(N/3600))+':'+pad(Math.floor(N/60)%60)+':'+pad(N%60)+'  /  60p';
+ if(!ready)return;
+ const ticket=++loading;
+ for(const v of movies)v.currentTime=(N+.25)/60;
+ function synced(){
+   if(ticket!==loading)return;
+   if(movies.every(v=>!v.seeking&&v.readyState>=2)){
+     statusBox.hidden=true;stage.dataset.frame=N;return;
+   }
+   requestAnimationFrame(synced);
+ }
+ statusBox.hidden=false;statusBox.textContent='对齐画面…';requestAnimationFrame(synced);
+}
+function select(n){
+ idx=(n+data.length)%data.length;shots.selectedIndex=idx;
+ for(const b of $('tabs').children)b.toggleAttribute('data-on',+b.dataset.n===idx);
+ $('location').textContent=data[idx][1];
+ $('note').textContent=idx>=93&&idx<101?'蓝图段保留原版工程线稿。':idx===153?'尾段保留原有磁浮镜头。':data[idx][2];
+ seek();
+}
+function advance(delta){
+ let n=+fr.value+delta;
+ fr.value=(n+24)%24;
+ select(idx+(n<0?-1:n>23?1:0));
+}
+shots.onchange=()=>select(shots.selectedIndex);
+$('prev').onclick=()=>select(idx-1);$('next').onclick=()=>select(idx+1);
+fr.oninput=seek;$('step').onclick=()=>advance(1);$('back').onclick=()=>advance(-1);
+$('both').onclick=()=>split(50);$('justold').onclick=()=>split(100);$('justnew').onclick=()=>split(0);
+$('zoom').onclick=()=>{
+ enlarged=!enlarged;
+ for(const v of movies){v.style.transformOrigin='0% 23%';v.style.transform=enlarged?'scale(2.05)':''}
+ $('zoom').textContent=enlarged?'恢复全景':'放大左侧细节';split(50);
+};
+const drag=e=>{let box=stage.getBoundingClientRect();split(100*(e.clientX-box.left)/box.width)};
+stage.ondblclick=()=>$('zoom').click();
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)};
+document.onkeydown=e=>{
+ if(['SELECT','INPUT'].includes(e.target.tagName))return;
+ const moves={ArrowLeft:()=>select(idx-1),ArrowRight:()=>select(idx+1),ArrowUp:()=>advance(-1),ArrowDown:()=>advance(1)};
+ if(moves[e.key]){e.preventDefault();moves[e.key]()}
+};
+function init(){if(!ready&&movies.every(v=>v.readyState>=1)){ready=true;select(idx)}}
+function fail(){statusBox.hidden=false;statusBox.textContent='请保留旁边的 Atlas 文件夹及两版 154 款无旁白视频。'}
+for(const v of movies){v.addEventListener('loadedmetadata',init);v.addEventListener('error',fail)}
+select(85);$('zoom').click();split(26);init();if(movies.some(v=>v.error))fail();
+</script></html>

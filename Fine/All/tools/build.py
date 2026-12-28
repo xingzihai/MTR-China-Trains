@@ -20,10 +20,15 @@ META = {'pack': {'pack_format': 46, 'description': '中国列车追加包 · 免
 SIGNATURE = ('# '+CREDIT+'\n# '+REPO+'\n# Original artwork: CC BY-NC-SA 4.0 (see NOTICE.txt)\n').encode('ascii')
 SHARED = {'pack.mcmeta', 'pack.png', INDEX}
 SERIES = [
-    ('Rail', 'cnrail', 48, 200, 0),
-    ('Metro', 'cnmetro', 60, 231, 0),
-    ('Urban', 'cnurban', 46, 137, 5),
+    ('Rail', 'cnrail', 54, 226, 0),
+    ('Metro', 'cnmetro', 66, 249, 0),
+    ('Urban', 'cnurban', 50, 151, 5),
 ]
+ADDITIONS = {
+    'Rail': {'tw700t','temu1000','temu2000','emu3000','emu800','emu900'},
+    'Metro': {'tp301','tp381','khred','tyexp','tyloc','tcgreen'},
+    'Urban': {'khlrt','dhlrt','tpbr','tpyel'},
+}
 
 def check(ok, message):
     if not ok:
@@ -36,6 +41,7 @@ def collect(stack):
     result = {'vehicles': [], 'rails': []}
     sources = {}
     ids = set()
+    keys = set()
     for group, sub, count, num_cars, num_rails in SERIES:
         path = FINE/group/f'China{group}-Fine-MTR4-1.21.4.zip'
         src = stack.enter_context(ZipFile(path))
@@ -61,10 +67,21 @@ def collect(stack):
         # A consist may contain the same entry several times. Preserve every position.
         cards = json.loads((path.parent / 'gallery/catalog.js').read_text('utf8').split('=', 1)[1].strip().rstrip(';'))
         check(len(cards) == count, f'Unexpected catalog size in {group}')
+        series_keys = {card['key'] for card in cards}
+        check(len(series_keys) == count and not keys & series_keys, f'Duplicate formation key in {group}')
+        check(ADDITIONS[group] <= series_keys, f'Missing {group} consists: {ADDITIONS[group]-series_keys}')
+        keys.update(series_keys)
         cars = {c['id']: c for c in definition['vehicles']}
         tracks = {r['id'] for r in definition.get('rails', [])}
         check(set(cars) == {v['id'] for c in cards for v in c['formation']}, f'Missing entries in {group}')
         for card in cards:
+            check(card['formation'], f"Empty formation: {card['key']}")
+            if card['key'] in ADDITIONS[group]:
+                order = [cars[v['id']] for v in card['formation']]
+                check(len(order) >= 2 and 'type:cab_1' in order[0]['tags'] and
+                      'type:cab_2' in order[-1]['tags'], f"Incorrect cab directions: {card['key']}")
+                check(all('type:trailer' in v['tags'] for v in order[1:-1]),
+                      f"Unexpected intermediate cab: {card['key']}")
             if tracks:
                 check('curban_'+card['trackKey'] in tracks, f"Missing track for {card['key']}")
             previous = False
@@ -129,12 +146,31 @@ def verify(output, headers, sources, plates):
         print(f'Checked {len(files)} ZIP members, including {len(seen)} referenced assets.')
         print(dict(Counter(Path(n).suffix for n in seen)))
 
+def check_previous(previous, output):
+    """Keep every vehicle definition, track and original model asset from the 154-consist release."""
+    with ZipFile(previous) as a, ZipFile(output) as b:
+        old, new = (json.loads(z.read(INDEX)) for z in (a,b))
+        check(len(old['vehicles']) == 568 and len(old['rails']) == 5,
+              'Expected the previous all-in-one ZIP with 568 entries and 5 rail styles')
+        for group in ('vehicles','rails'):
+            updated = {spec['id']:spec for spec in new[group]}
+            for spec in old[group]:
+                check(updated.get(spec['id']) == spec, "Changed existing definition: "+spec['id'])
+        original = {name for name in a.namelist() if name.startswith('assets/') and name != INDEX}
+        check(original <= set(b.namelist()), 'The new ZIP omits original assets')
+        changed = [name for name in sorted(original) if a.read(name) != b.read(name)]
+        check(not changed, f'Changed existing assets ({len(changed)}): {changed[:10]}')
+        print(f'Compatibility: 568 vehicle definitions, 5 tracks, {len(original)} original assets unchanged.')
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify only, without changing the ZIP.')
     parser.add_argument('--output', type=Path, default=OUTPUT, help='Target ZIP path')
+    parser.add_argument('--previous', type=Path, help='Require unchanged legacy content from the 154-consist ZIP.')
     args = parser.parse_args()
     output = args.output.resolve()
+    if args.previous:
+        check(output != args.previous.resolve(strict=True), 'The previous and new files must be distinct')
     with ExitStack() as stack:
         index, sources = collect(stack)
         headers = members(index)
@@ -144,6 +180,8 @@ def main():
         print(f'Cab artwork applied to {len(plates)} model and texture files')
         if args.check:
             verify(output, headers, sources, plates)
+            if args.previous:
+                check_previous(args.previous, output)
         else:
             check(output.suffix.lower()=='.zip' and all(Path(z.filename).resolve()!=output for z in set(sources.values())), 'Choose a separate ZIP path')
             with NamedTemporaryFile(dir=output.parent, prefix='.ChinaTrains-', suffix='.tmp', delete=False) as f:
@@ -151,6 +189,8 @@ def main():
             try:
                 write(temp, headers, sources, plates)
                 verify(temp, headers, sources, plates)
+                if args.previous:
+                    check_previous(args.previous, temp)
                 temp.chmod(0o644)
                 temp.replace(output)
             finally:
@@ -159,6 +199,13 @@ def main():
     with output.open('rb') as file:
         for chunk in iter(lambda: file.read(1048576), b''):
             digest.update(chunk)
+    checksum = output.with_suffix('.zip.sha256')
+    content = f'{digest.hexdigest()}  {output.name}\n'
+    if args.check:
+        if checksum.is_file():
+            check(checksum.read_text(encoding='utf8') == content, 'ZIP checksum mismatch')
+    else:
+        checksum.write_text(content, encoding='utf8')
     print(f'{output.name}  {output.stat().st_size:,} bytes\nSHA-256  {digest.hexdigest()}')
 
 if __name__ == '__main__':

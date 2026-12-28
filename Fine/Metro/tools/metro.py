@@ -18,6 +18,7 @@ HK={'hkm','hkq'}
 PROFILE=[(W,3.09),(1.417,3.175),(1.38,3.322),(1.281,3.454),(1.116,3.54),(.87,3.582),(.51,3.608),(0,3.616)]
 
 def geometry(key,u,role):
+    if key=='tyexp' and role=='T':u=dict(u,doors=5,headDoors=5,pitch=3.29,doorwidth=1.32)
     cab=role in ('H','T','C','D')
     L=u['head'] if cab else u['mid']
     a=-L/2+.335
@@ -45,6 +46,9 @@ def bandwall(m,u,s,a,b,lo=.91,hi=3.09):
         y=top
 
 def sidewalls(m,key,u,mod,a,b,zs,dw,cab,style):
+    if style=="luggage":
+        from bags import sides
+        return sides(m,key,u,mod,a,b,zs,dw)
     h=dw*.5
     gaps=list(zip([z+h for z in zs[:-1]],[z-h for z in zs[1:]]))
     low=1.88
@@ -111,7 +115,7 @@ def sidewalls(m,key,u,mod,a,b,zs,dw,cab,style):
 
 def cab_wall(m,key,u,z,style):
     """Wide, walk-through bulkhead. The vintage vestibules stay open."""
-    if key=='sh14':return
+    if key in ('sh14','tcgreen'):return
     # Clear opening width 1.29 blocks, sufficient for walking into the cab.
     for side in (-1,1):
         m.box(side*.641,1,z-.046,side*.688,3.111,z+.036,'344657',I)
@@ -153,6 +157,7 @@ def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
     soft=style=='business'
     cover='364d68' if soft else ('739988' if key=='hh1' else '84949c' if key in HK else '9dabb0')
     carpet='45698b' if soft else '59927c' if key=='hh1' else '698494' if key in HK else '78919e' if key in EXPRESS else '8397a1'
+    if key=='tcgreen':cover='85c9b6';carpet='d7e9dc'
     n=math.ceil((b-a)/1.8)
     for i in range(n):
         low,high=a+(b-a)*i/n,a+(b-a)*(i+1)/n
@@ -196,6 +201,7 @@ def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
 def equipment(m,key,u,a,b,pan):
     silver=color_at(u,3.04)
     colors=[silver,silver,'c5cdd1','b9c3c7','a5b0b6','a0aaaf','a5afb4']
+    if key=='tcgreen':colors[:4]=['65c281','019b73','019b73','008c68']
     if key in HK:colors[2:]=['adb3b5','a8afb6','98a0a6','92979e','8a949d']
     for s in (-1,1):
         for ((x,y),(u1,v)),c in zip(zip(PROFILE,PROFILE[1:]),colors):

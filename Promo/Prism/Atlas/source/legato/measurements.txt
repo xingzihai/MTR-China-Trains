@@ -1,0 +1,38 @@
+premix 48 cut onsets in ms (min, median, max) -13 1.0 4 [(np.int64(16400), np.int64(-13))]
+20400 ms contrast 15.23 dB
+24400 ms contrast 8.14 dB
+contact 48 cut onsets in ms (min, median, max) -5 1.0 4 []
+20400 ms contrast 15.23 dB
+24400 ms contrast 8.14 dB
+short-music.wav gain -0.50, LUFS -14.3, dBTP -2.1
+short-music.wav gain -0.90, LUFS -14.7, dBTP -2.2
+short-music.wav 48 cut onsets in ms (min, median, max) -5 1.0 4 []
+20400 ms contrast 15.23 dB
+24400 ms contrast 8.14 dB
+short-voice.wav gain -0.90, LUFS -14.6, dBTP -2.2
+short-voice.wav 48 cut onsets in ms (min, median, max) -5 1.0 4 []
+20400 ms contrast 15.23 dB
+24400 ms contrast 8.14 dB
+premix 154 cut onsets in ms (min, median, max) -5 1.0 27 [(np.int64(52800), np.int64(27)), (np.int64(53600), np.int64(25))]
+62800 ms contrast 15.24 dB
+66800 ms contrast 8.14 dB
+contact 154 cut onsets in ms (min, median, max) -5 1.0 4 []
+62800 ms contrast 15.24 dB
+66800 ms contrast 8.14 dB
+all-music.wav gain -0.50, LUFS -14.1, dBTP -2.0
+all-music.wav gain -1.10, LUFS -14.7, dBTP -2.1
+all-music.wav 154 cut onsets in ms (min, median, max) -5 1.0 4 []
+62800 ms contrast 15.24 dB
+66800 ms contrast 8.14 dB
+all-voice.wav gain -1.10, LUFS -14.7, dBTP -2.1
+all-voice.wav 154 cut onsets in ms (min, median, max) -5 1.0 4 []
+62800 ms contrast 15.24 dB
+66800 ms contrast 8.14 dB
+theme-music.wav 1.6–20.0 s 10 short valleys [(3.1, 12.3), (4.69, 13.3), (6.31, 16.9), (7.91, 14.2), (9.51, 9.9), (13.52, 8.4), (17.11, 10.0), (17.54, 9.8), (18.68, 9.6), (19.1, 8.1)]
+short-music.wav 1.6–20.0 s 0 short valleys []
+voyage-music.wav 1.6–62.4 s 16 short valleys [(3.5, 11.6), (5.06, 8.5), (17.91, 8.9), (19.42, 14.9), (21.14, 11.5), (25.93, 8.4), (29.09, 10.0), (32.23, 8.8), (35.46, 9.8), (38.64, 11.1), (45.85, 9.2), (48.71, 9.7), (53.09, 9.2), (59.85, 11.2), (61.1, 15.4), (61.5, 8.1)]
+all-music.wav 1.6–62.4 s 0 short valleys []
+c1e78197f21aa0a23aacfeb5d8dd58452125b6ca2ad3a2af30691be03d615172  all-voice.wav
+ded595d8e15957b747f5b0568394ba692dcd4c826713625460c776d95b983721  all-music.wav
+f7195f324cb40d067246d86cce68e2be759f15930ce46056d033f9f4290a9295  short-voice.wav
+a1520e39cfbaef64a1b9c2cb587b265fc5cc79fecad911bb2f2130fde1cd86ea  short-music.wav

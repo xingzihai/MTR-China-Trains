@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>精细版 · 中国城市轨道</title>
+<style>
+:root{--ink:#2b2342;--sub:#625d75;--pop:#ffd5aa;--tone:#764d9b;--lav:#eee9f6;font:15px/1.45 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+*{box-sizing:border-box} body,h1,p{margin:0} [hidden]{display:none!important} body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f5f3f8}
+button,select,a{font:inherit;color:inherit;outline-offset:2px;cursor:pointer;touch-action:manipulation}
+button,select{border:none;background:none;font-weight:600}
+button,a,.row,header,.toolbar,nav,.chip{display:flex;align-items:center;gap:8px}
+a{text-decoration:none}button{justify-content:center;padding:10px 14px;border-radius:10px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header{background:var(--ink);color:white;min-height:65px;padding:0 clamp(15px,3vw,62px);gap:20px;justify-content:space-between;z-index:2}
+header a{font-weight:650;color:#e9dff3}header a:hover,header button:hover{color:var(--pop)}
+header .brand{padding-left:18px;border-left:1px solid #716786;font-weight:700;color:var(--pop);letter-spacing:.06em}
+nav{margin-left:auto;gap:3px}nav button{padding:9px;border-radius:8px}nav button:hover{background:#ffffff1a}
+nav label{position:relative;background:#ffffff12;border:1px solid #ffffff20;border-radius:9px}
+nav svg{width:17px}nav label svg{position:absolute;pointer-events:none;right:12px;top:50%;transform:translateY(-50%)}
+select{display:block;appearance:none;background-color:transparent;color:white;padding:9px 32px 9px 13px;max-width:min(40vw,309px);text-overflow:ellipsis;font-size:14px}
+option{background:white;color:var(--ink)}
+main{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 39% 39%,#fff 0%,#f5f2f7 48%,#dbd9e6 100%)}
+canvas{width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#poster{object-fit:contain;position:absolute;width:100%;height:66%;top:17%}
+.caption{position:absolute;pointer-events:none;top:clamp(15px,3vh,45px);left:clamp(18px,3vw,62px);max-width:82%;text-shadow:0 0 12px white}
+#type{display:inline-flex;align-items:center;font-weight:600;font-size:13px;gap:9px;color:var(--sub)}
+#type:before{content:"";display:inline-block;background:var(--line);width:26px;height:6px;border-radius:4px}
+h1{font-weight:800;letter-spacing:.01em;font-size:clamp(22px,2.6vw,43px);line-height:1.3;margin:6px 0}
+#sub{font-size:clamp(13px,1.1vw,18px);color:var(--sub);font-weight:500}
+#tools{position:absolute;right:clamp(13px,3vw,58px);top:50%;transform:translateY(-50%);display:grid;gap:4px;padding:6px;background:#ffffffe0;border:1px solid white;border-radius:15px;box-shadow:0 7px 21px #37264212}
+#tools button{padding:11px}
+main button:hover,footer button:hover{background:#eee8f5}
+#msg{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);border-radius:14px;background:#2a2340de;color:white;padding:12px 24px;max-width:90%}
+#bad{position:absolute;bottom:1em;left:0;width:100%;text-align:center;padding:10px 5%;color:#432646;background:#fcf7efee}
+#help{pointer-events:none;left:50%;transform:translateX(-50%);padding:4px 12px;background:#f7f5f9bf;max-width:98%;white-space:nowrap;border-radius:7px;text-align:center;position:absolute;bottom:2.4%;color:#605872;font-size:13px;letter-spacing:.05em}
+footer{flex:none;z-index:1;background:white;box-shadow:0 -4px 22px #20173009;padding:17px clamp(15px,3vw,62px) calc(17px + env(safe-area-inset-bottom))}
+.toolbar{justify-content:space-between;gap:14px;flex-wrap:wrap}
+#rail{color:var(--sub);font-weight:500;display:flex;gap:10px;align-items:center;font-size:14px}
+#rail svg{color:var(--tone)}
+#actions{gap:8px}
+#actions button,#all{padding:11px 15px;border-radius:10px;color:#554467;background:#f1eef5;font-size:14px;white-space:nowrap}
+#actions button:hover,#all:hover{background:#e7ddf3}
+#actions [aria-pressed=true],#all[aria-pressed=true]{background:#eaddf8;color:#643790}
+#actions #doors{color:white;background:#382a52}
+#actions #doors:hover{background:#62488c}
+#doors svg{color:var(--pop)}
+#cars{display:flex;gap:4px}
+#cars button{padding:0;position:relative;height:29px;background:#e4dfed;color:#5c5375;border-radius:5px;min-width:28px;font-size:12px;letter-spacing:.02em}
+#cars button:first-child{border-top-left-radius:14px}
+#cars button:last-child{border-top-right-radius:14px}
+#cars button:hover{background:#d1c9e2}
+#cars [aria-pressed=true]{background:var(--ink);color:white}
+#cars [aria-pressed=true]:before{position:absolute;content:"";height:3px;border-radius:3px;width:72%;left:14%;bottom:-6px;background:var(--line)}
+#chooseCar{gap:14px}
+@media(max-width:1150px){#rail{display:none}.toolbar{justify-content:space-evenly}}
+@media(max-width:855px){header{min-height:56px;gap:9px;padding:0 12px}.toolbar{flex-direction:column;gap:16px}#actions{justify-content:center}#actions button,#all{padding:9px 11px}#chooseCar{justify-content:center;width:100%}#cars{flex:auto;max-width:410px;min-width:0;gap:3px}#cars button{flex:1;min-width:18px}#tools button{padding:7px}#tools{padding:5px;right:10px}#help{font-size:12px}footer{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media(max-width:610px){header .brand{display:none}header{font-size:14px}select{max-width:54vw;font-size:13px}nav{gap:1px}nav button{padding:8px 5px}#tools{top:auto;transform:none;bottom:8.5%;display:flex;gap:1px}#actions{gap:5px;width:100%}#actions button,#all{padding:10px 9px;font-size:13px;gap:5px}#actions button svg{width:16px}#actions button{flex:1}#chooseCar{gap:9px}#cars button{font-size:11px}footer{padding-left:10px;padding-right:10px}#type{font-size:12px}.caption{max-width:93%}}
+@media(max-width:355px){#actions button svg{display:none}header a{gap:3px}#cars{gap:2px}#cars button{min-width:14px;font-size:10px}#all{padding:9px 5px}#help{font-size:11px}}
+@media(max-height:530px){header{min-height:43px}.caption{top:10px}h1{font-size:17px;margin:0}#type,#sub,#help{display:none}footer{padding:5px 10px}.toolbar{gap:5px;flex-direction:row}#chooseCar,#actions{flex:1}#actions button,#all{padding:8px 7px;font-size:12px}#tools{top:50%;bottom:auto;transform:translateY(-50%);display:flex;flex-direction:column}#tools button{padding:4px}}
+
+#enter{background:var(--pop);color:#30263d;padding:9px 16px;white-space:nowrap;border-radius:9px;font-size:14px}
+#enter:hover{background:#ffe9ce}
+.cab main{background:linear-gradient(#709cc5 0%,#d6e5ef 22%,#e2ebed 70%)}.cab .caption{display:none}
+.cab footer{background:#221f33;color:white;padding:15px clamp(12px,2vw,40px) calc(17px + env(safe-area-inset-bottom))}
+#panel{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.gauge{display:grid;grid-template-columns:96px 100px;align-items:center;gap:1px 16px;font-variant-numeric:tabular-nums}
+.gauge strong{font-size:36px;color:white;letter-spacing:-.02em;line-height:1.09}
+.gauge small{font-size:12px;color:#c4c1d8}
+#shift{font-size:17px;font-weight:650}
+#shift[data-mode=brake]{color:#ffa28d}#shift[data-mode=power]{color:#9bdbff}
+#lamp{font-size:12px;color:#70e8c9}#lamp.open{color:var(--pop)}
+.recipe{flex:auto;max-width:550px;min-width:200px}
+.recipe .row{justify-content:space-between;font-size:13px;color:#e4ddec}
+#metre{white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.run{height:4px;background:#49445f;border-radius:6px;overflow:hidden;margin:9px auto}
+#travel{width:0%;height:100%;background:#8ce7cc}
+#tip{font-size:13px;font-weight:500;color:var(--pop);min-height:19px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#panel button{color:#f6f4ff;background:#3b3752;white-space:nowrap;padding:9px 14px;font-size:13px;border-radius:7px}
+#panel button:hover{background:#514b6e}#panel button:active{box-shadow:inset 0 0 0 2px #efb88c}
+#panel #plus{color:#202d45;background:#a3e5ec}#panel #eb{color:#fff;background:#9c3841}
+#panel #plus:hover{background:#ddfaff}#panel #eb:hover{background:#c14753}
+@media(max-width:1010px){#panel{gap:10px}.gauge{grid-template-columns:76px 76px;gap:3px}.gauge strong{font-size:29px}.gauge #shift{font-size:15px}#panel button{padding:8px 10px}.recipe .row{font-size:12px}#tip{font-size:12px}header .brand{display:none}}
+@media(max-width:779px){#panel{display:grid;grid-template-columns:138px 1fr;gap:11px}.gauge{grid-template-columns:67px 71px}.gauge strong{font-size:26px}.gauge #shift{font-size:14px}.recipe{min-width:0}.pad{grid-column:1/-1}.run{margin:5px 0}#panel button{padding:9px 3px;font-size:12px}#tip{font-size:12px}.cab footer{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}.gauge small{font-size:11px}}
+@media(max-width:580px){header{gap:6px;padding:0 9px}nav button{padding:8px 4px}nav{gap:1px}#enter{padding:9px 11px;font-size:13px}select{max-width:calc(100vw - 237px);padding-left:7px;padding-right:20px}nav label svg{right:4px}.recipe .row span:last-child{display:none}#tip{font-size:11px}#panel{gap:8px}.pad{gap:4px}.cab header{min-height:45px}}
+@media(max-width:365px){header a svg{display:none}#enter{padding:9px 6px}select{max-width:calc(100vw - 188px)}#panel{grid-template-columns:122px 1fr}.gauge{grid-template-columns:58px 66px}.gauge strong{font-size:23px}.gauge #shift{font-size:13px}}
+@media(orientation:landscape) and (max-height:525px){.cab footer{padding:6px 10px}#panel{display:flex}.gauge{grid-template-columns:54px 67px}.gauge strong{font-size:21px}#panel button{padding:6px;font-size:11px}.recipe .row span:last-child{display:none}.recipe{min-width:112px}.pad{gap:4px}.cab header{min-height:38px}#enter,select{padding-top:6px;padding-bottom:6px}#tip{font-size:11px}}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol></svg>
+<header>
+<a href="城市轨道图鉴.html"><svg><use href="#left"/></svg>图鉴</a>
+<div class="brand row"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>三维看车</div>
+<nav aria-label="选择列车">
+<button id="prev" title="上一款" aria-label="上一款"><svg><use href="#left"/></svg></button>
+<label><select id="choice" aria-label="选择列车"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+<button id="next" title="下一款" aria-label="下一款"><svg><use href="#right"/></svg></button>
+</nav>
+<button id="enter" aria-pressed="false" title="离线操作练习">进驾驶室</button>
+</header>
+<main>
+<img hidden id="poster" alt="">
+<canvas id="stage" tabindex="0" aria-label="三维列车。拖动旋转，滚轮缩放，按住 Shift 拖动平移，方向键旋转。"></canvas>
+<div class="caption"><div id="type"></div><h1></h1><p id="sub"></p></div>
+<div id="tools">
+ <button id="in" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+ <button id="out" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+ <button id="reset" title="重置视角" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.7 10a8.5 8.5 0 1 1 .7 6"/></svg></button>
+</div>
+<div id="msg" role="status">正在装载模型…</div><p id="bad" hidden></p>
+<p id="help">拖动旋转 · 滚轮或双指缩放 · 按住 Shift 拖动平移</p>
+</main>
+<footer>
+ <div class="toolbar">
+  <div id="rail"></div>
+  <div id="chooseCar" class="row"><button id="all" aria-pressed="false">全列</button><div id="cars" aria-label="聚焦一节车厢"></div></div>
+  <div id="actions" class="row">
+   <button id="spin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7a9 4.6 0 1 0 10 0M7 3v4l-4-1m9 1v10m-3-7 3-3 3 3"/></svg><span>自动旋转</span></button>
+   <button id="track" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m7 3-4 18m14-18 4 18M6 7h12M5 12h14M4 17h16"/></svg><span>隐藏轨道</span></button>
+   <button id="doors" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M9 12H2l3-3m-3 3 3 3m10-3h7l-3-3m3 3-3 3M4 6V3h16v3M4 18v3h16v-3"/></svg><span>打开车门</span></button>
+  </div>
+ </div>
+<section id="panel" hidden aria-label="420 米虚拟驾驶练习">
+ <div class="gauge"><strong id="km">0.0</strong><span id="shift">零位</span><small>km/h</small><span id="lamp">车门锁闭</span></div>
+ <div class="recipe"><div class="row"><span id="metre">距停车标 420 m</span><span>离线练习</span></div><div class="run"><div id="travel"></div></div><div id="tip"></div></div>
+ <div class="pad">
+  <button data-key="up" id="plus">↑ 加档</button><button data-key="down">↓ 减档</button><button data-key="coast">0 惰行</button><button id="eb" data-key="brake" title="空格键">紧急制动</button>
+  <button data-key="door" id="operate">← 开门</button><button data-key="view" title="Home 键">回正视角</button><button data-key="pause" id="pause" title="P 键">暂停</button><button data-key="reset" title="R 键">重新练习</button>
+ </div>
+</section>
+</footer>
+<script src="gallery/catalog.js"></script>
+<script src="gallery/light.js"></script>
+<script src="gallery/env.js"></script>
+<script src="gallery/route.js"></script>
+<script src="gallery/drive.js"></script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), canvas=$('#stage'), choice=$('#choice');
+const cards=window.urbanCatalog || [];
+const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:false});
+let active,stock,total=0,car=0,yaw,pitch,distance,cx,cy,cz;
+let ready=false,rolling=false,showTrack=true,progress=0,dest=0,frameID=0,tick=0;
+const cap=(v,a,b)=>Math.min(b,Math.max(a,v));
+function signal(node,flag,yes,no){
+ node.setAttribute('aria-pressed',flag);
+ if(yes)node.querySelector('span').textContent=flag?yes:no;
+}
+function fail(reason){
+ ready=false;$('#enter').hidden=true;$('#bad').textContent=reason;$('#bad').hidden=false;
+ $('#msg').hidden=$('#tools').hidden=$('footer').hidden=$('#help').hidden=true;
+ if(active){$('#poster').src=active.image;$('#poster').hidden=false}
+}
+function program(){
+ const p=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
+  gl.attachShader(p,s);gl.deleteShader(s);
+ }
+ gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);
+ return new Proxy({},{get:(o,k)=>o[k]??(o[k]=gl.getUniformLocation(p,k))});
+}
+function geometry(a){
+ const vao=gl.createVertexArray(), buf=gl.createBuffer();
+ gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
+ for(let j=0;j<3;j++){
+  gl.enableVertexAttribArray(j);
+  gl.vertexAttribPointer(j,j===2?2:3,gl.FLOAT,false,32,j*12);
+ }
+ return {vao,buf};
+}
+let u,skyReady,skyTexture;
+const finishes=new Map();
+window.loadFinish=(name,data)=>{const state=finishes.get(name);if(state)state.resolve(data)};
+function finish(name){
+ if(!finishes.has(name)){
+  const src=document.createElement('script'),state={};
+  state.promise=new Promise((resolve,reject)=>{state.resolve=resolve;src.onerror=reject});
+  finishes.set(name,state);
+  src.src='gallery/3d/'+name+'.js';src.onload=()=>src.remove();document.body.append(src);
+ }
+ return finishes.get(name).promise;
+}
+async function picture(src){const img=new Image();img.src=src;await img.decode();return img}
+function upload(img,unit){
+ const tex=gl.createTexture();
+ gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,unit===2?gl.REPEAT:gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ if(unit!==2)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,3);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ return tex;
+}
+function init(){
+ if(!gl || typeof DecompressionStream==='undefined') return;
+ u=program();
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ gl.uniform1i(u.atlas,0);gl.uniform1i(u.details,1);gl.uniform1i(u.skyMap,2);
+ skyReady=picture(window.environment).then(img=>{skyTexture=upload(img,2)});
+}
+function setFocus(index){
+ car=index;
+ yaw=index<0?1.34:.883; pitch=index<0?.17:.21;
+ cx=0;cy=active.key.startsWith('hkt')?2.93:active.kind==='sky'?2.68:1.994;
+ const full=active.formation;
+ let size=index<0?total:full[index].length;
+ cz=index<0?-total/2:-(full.slice(0,index).reduce((a,b)=>a+b.length,0)+size*.5);
+ distance=index<0?Math.max(14,total*1.19+4):Math.max(14,size*1.08+3.44);
+ const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+ distance=Math.max(distance,aspect*(active.key.startsWith('hkt')?9.15:7.34));
+ signal($('#all'),index<0);
+ [...$('#cars').children].forEach((c,i)=>signal(c,i===index));
+ dirty();
+}
+function zoom(delta){if(driving){fov=cap(fov*Math.exp(delta),.43,1.32);dirty();return}distance=cap(distance*Math.exp(delta),2.1,Math.max(100,total*1.8));dirty()}
+function auto(on){rolling=on;signal($('#spin'),on,'停止旋转','自动旋转');dirty()}
+function dirty(){if(ready && !frameID)frameID=requestAnimationFrame(draw)}
+function draw(now){
+ frameID=0;
+ if(!ready)return;
+ const dt=Math.max(0,Math.min(120,now-tick));tick=now;
+ if(driving){stepRun(dt/1000);projectControls()}
+ if(rolling)yaw+=dt*.00032;
+ if(progress!==dest && (!driving||!paused))progress+=Math.sign(dest-progress)*Math.min(Math.abs(dest-progress),dt/1290);
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!h||!w)return;
+ const scale=Math.min(2,window.devicePixelRatio||1,2300/w);
+ if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){
+  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+ }
+ gl.viewport(0,0,canvas.width,canvas.height);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const sy=Math.sin(yaw),cyaw=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ gl.uniform3f(u.eye,sy*cp,sp,cyaw*cp);
+ gl.uniform3f(u.rightV,cyaw,0,-sy);
+ gl.uniform3f(u.upV,-sy*sp,cp,-cyaw*sp);
+ gl.uniform3f(u.focus,cx,cy,cz);
+ gl.uniform1i(u.cab,driving?1:0);
+ if(driving){
+  gl.uniform2f(u.dimension,...optical());
+  surroundings();showSpeed();
+ }else gl.uniform2f(u.dimension,distance,distance*h/w);
+ gl.uniform1f(u.extent,total);
+ const curve=stock.curve, span=progress*(curve.length-1), a=Math.floor(span);
+ function part(n){return curve[a][n]+(curve[Math.min(curve.length-1,a+1)][n]-curve[a][n])*(span-a)}
+ const out=part(0),slide=part(1);
+ if(!driving&&sp>0){
+  gl.uniform1f(u.turn,1);gl.uniform1f(u.spacing,0);
+  gl.uniform3f(u.move,0,0,0);gl.uniform3f(u.extra,0,0,0);gl.uniform1f(u.mode,4);
+  gl.bindVertexArray(stock.floor.vao);gl.drawArrays(gl.TRIANGLES,0,6);
+ }
+ function render(item,glass){
+  if(driving && item.car>0)return;
+  const model=stock.models[item.mesh];
+  gl.bindVertexArray(model.vao);
+  gl.uniform1f(u.turn,item.turn?-1:1);
+  gl.uniform3f(u.move,0,0,item.z);
+  gl.uniform1f(u.spacing,item.step||0);
+  for(const p of model.parts){
+   if((p.stage==='glass'||p.stage==='pane')!==glass)continue;
+   const lamp=p.stage==='cabopen'||p.stage==='cabclosed';
+   if(lamp && (p.stage==='cabopen')!==(progress>0))continue;
+   const bright=p.stage==='headlight'?!item.turn:p.stage==='taillight'?!!item.turn:null;
+   if(bright===false)continue;
+   gl.uniform1f(u.mode,glass?1:p.stage==='light'||lamp||bright?2:0);
+   const f=driving && (item.turn?-p.dx:p.dx)>0?0:1;
+   gl.uniform3f(u.extra,p.dx*out*f,0,p.dz*slide*f);
+   gl.drawArraysInstanced(gl.TRIANGLES,p.start,p.count,item.copies||1);
+  }
+ }
+ if(driving && stock.rails){
+  const r=stock.rails;
+  render({...r,z:-6-(meters%r.step),copies:Math.ceil(179/r.step)},false);
+ }else if(showTrack && stock.rails)render(stock.rails,false);
+ for(const item of stock.body)render(item,false);
+ gl.depthMask(false);
+ for(const item of (cyaw>0?stock.reverse:stock.body))render(item,true);
+ gl.depthMask(true);
+ if(rolling||(!driving||!paused)&&(progress!==dest||driving&&(speed>0||notch>0||expires>now)))dirty();
+}
+function free(){
+ if(!stock)return;
+ for(const item of stock.models.concat(stock.floor,stock.route||[])){
+  gl.deleteBuffer(item.buf);gl.deleteVertexArray(item.vao);
+ }
+ gl.deleteTexture(stock.tex);gl.deleteTexture(stock.normal);stock=null;
+}
+async function decode(data){
+ const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+ const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ return new Float32Array(raw);
+}
+window.showStock=async data=>{
+ if(data.key!==active.key)return;
+ try{
+  const maps=await finish(data.atlas);
+  const [grids,base,material]=await Promise.all([Promise.all(data.items.map(m=>decode(m.geo))),picture(maps.albedo),picture(maps.response),skyReady]);
+  if(data.key!==active.key)return;
+  free();
+  const tex=upload(base,0),normal=upload(material,1);
+  const models=data.items.map((m,i)=>({...geometry(grids[i]),parts:m.parts}));
+  const rail=data.instances.filter(s=>s.rail);
+  const body=data.instances.filter(s=>!s.rail).sort((a,b)=>b.z-a.z);
+  const y=({saddle:-1.29,sky:-2.18,fast:-1.5,maglev:-.37})[active.kind]??0;
+  const points=[[-66,-total-65],[-66,65],[66,65],[66,65],[66,-total-65],[-66,-total-65]];
+  const floor=geometry(new Float32Array(points.flatMap(([x,z])=>[x,y,z,0,1,0,0,0])));
+  stock={models,body,normal,reverse:[...body].reverse(),tex,floor,curve:data.curve||[[0,0],[1,1]],
+         rails:rail.length?{...rail[0],step:rail[1].z-rail[0].z,copies:rail.length}:null};
+  if(driving)buildRoute();
+  ready=true;$('#msg').hidden=true;$('#bad').hidden=true;
+  dirty();
+ }catch(e){console.warn(e);fail('三维数据未能读取，请保留同目录下的 gallery 文件夹，使用新版浏览器打开。')}
+};
+function choose(){
+ active=cards.find(t=>t.key===location.hash.slice(1))||cards[0];
+ if(!active)return fail('请将此页面和 gallery 文件夹保存在一起。');
+ const c=active;
+ $('#poster').src=c.image;
+ choice.value=c.key;ready=false;
+ total=Number(c.formation.reduce((a,t)=>a+t.length,0).toFixed(3));
+ document.title=c.label+' · 三维看车';
+ document.documentElement.style.setProperty('--line','#'+c.color);
+ $('#type').textContent=c.train+'　/　'+String(cards.indexOf(c)+1).padStart(2,'0')+' · '+cards.length;
+ $('h1').textContent=c.label;
+ $('#sub').textContent=c.model+'　·　'+c.formation.length+' 节　·　'+total+' 格';
+ $('#rail').textContent=c.track;
+ $('#cars').replaceChildren(...c.formation.map((v,i)=>{
+  const b=document.createElement('button');
+  b.textContent=String(i+1).padStart(2,'0');b.title=v.name;
+  b.setAttribute('aria-label',v.name);
+  b.style.width=cap(v.length*3,30,60)+'px';
+  b.onclick=()=>setFocus(i);
+  return b;
+ }));
+ if(!u)return fail('当前浏览器不支持 WebGL 2 或解压功能，已切换至离线预览。');
+ $('#msg').hidden=$('#tools').hidden=$('footer').hidden=$('#help').hidden=false;
+ $('#poster').hidden=$('#bad').hidden=true;
+ auto(false);dest=progress=0;signal($('#doors'),false,'关闭车门','打开车门');
+ viewMode(driving);
+ const script=document.createElement('script');
+ script.onerror=()=>{if(active===c)fail('找不到这款列车的三维数据，请保留完整的 gallery 文件夹。')};
+ script.src='gallery/3d/'+c.key+'.js';script.onload=()=>script.remove();document.body.append(script);
+}
+function jump(n){location.hash=cards[(cards.indexOf(active)+cards.length+n)%cards.length].key}
+choice.onchange=()=>{location.hash=choice.value;canvas.focus()};
+$('#enter').onclick=()=>changeView(!driving);
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{handleCommand(b.dataset.key);canvas.focus()});
+window.addEventListener('keydown',keyDown,true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&driving&&speed&&!paused)handleCommand('pause')});
+$('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
+$('#all').onclick=()=>setFocus(-1);
+$('#in').onclick=()=>zoom(-.23);$('#out').onclick=()=>zoom(.23);
+$('#reset').onclick=()=>{auto(false);setFocus(0)};
+$('#doors').onclick=()=>{dest=1-dest;signal($('#doors'),!!dest,'关闭车门','打开车门');dirty()};
+$('#track').onclick=()=>{showTrack=!showTrack;signal($('#track'),showTrack,'隐藏轨道','显示轨道');dirty()};
+$('#spin').onclick=()=>auto(!rolling);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(cap(e.deltaY,-185,185)*.00126)},{passive:false});
+const pointers=new Map();
+function pinch(){
+ const [a,b]=[...pointers.values()];
+ return b?Math.hypot(a.x-b.x,a.y-b.y):0;
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);tapping=pointers.size===1?e:null;lever=tapping&&nearControl(e)==="up"?{y:e.y}:null;auto(false)};
+canvas.onpointermove=e=>{
+ const last=pointers.get(e.pointerId);
+ if(!last){
+  const action=nearControl(e);
+  canvas.style.cursor=action?'pointer':'';
+  canvas.title=({up:'单击加档，按住上下拖动调档',door:'开关车门 ←',brake:'紧急制动 · 空格'})[action]||'';
+  return;
+ }
+ if(lever){
+  const steps=Math.trunc((lever.y-e.y)/14);
+  if(steps){tapping=null;lever.y-=steps*14;for(let i=0;i<Math.min(15,Math.abs(steps));i++)handleCommand(steps>0?'up':'down')}
+  return;
+ }
+ if(tapping&&Math.hypot(e.x-tapping.x,e.y-tapping.y)>6)tapping=null;
+ const before=pinch();pointers.set(e.pointerId,e);
+ if(pointers.size>1){zoom(Math.log(Math.max(1,before)/Math.max(1,pinch())));return}
+ const dx=e.x-last.x,dy=e.y-last.y;
+ if(driving){
+  yaw=cap(yaw+dx*.0036,.7,5.58);
+  pitch=cap(pitch+dy*.0036,-1.02,1.38);
+ }else if(e.shiftKey||e.buttons===2){
+  const s=distance/canvas.clientWidth;
+  cx+=s*(-dx*Math.cos(yaw)-dy*Math.sin(yaw)*Math.sin(pitch));
+  cz+=s*(dx*Math.sin(yaw)-dy*Math.cos(yaw)*Math.sin(pitch));
+  cy+=s*dy*Math.cos(pitch);
+ }else{yaw-=dx*.008;pitch=cap(pitch+dy*.007,-1.39,1.48)}
+ dirty();
+};
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+canvas.onpointerup=e=>{
+ if(tapping&&driving&&e.button===0){const action=nearControl(e);if(action)handleCommand(action)}
+ tapping=null;lever=null;pointers.delete(e.pointerId);
+};
+canvas.onkeydown=e=>{
+ if(driving)return;
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','0'].includes(e.key))return;
+ e.preventDefault();auto(false);
+ if(e.key==='ArrowLeft')yaw-=.12;
+ if(e.key==='ArrowRight')yaw+=.12;
+ if(e.key==='ArrowUp')pitch=cap(pitch+.1,-1.39,1.48);
+ if(e.key==='ArrowDown')pitch=cap(pitch-.1,-1.39,1.48);
+ if(e.key==='-'||e.key==='='||e.key==='+')zoom(e.key==='-'?.14:-.14);
+ if(e.key==='0')setFocus(0);
+ dirty();
+};
+window.onresize=dirty;
+window.onhashchange=choose;
+for(const t of cards)choice.add(new Option(t.label+' · '+t.model,t.key));
+try{init()}catch(e){console.warn(e)}
+choose();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+short 8 192 60p BT709 H264, min luma motion 2.839 max luma error 1.973
+all 9 216 60p BT709 H264, min luma motion 2.591 max luma error 2.222

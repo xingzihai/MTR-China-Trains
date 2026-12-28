@@ -10,4 +10,20 @@ __pycache__/
 *.tmp
 .DS_Store
 Fine/*/pack/
-Fine/*/gallery/
+Fine/*/gallery/*
+!Fine/*/gallery/drive.js
+!Fine/*/gallery/env.js
+!Fine/*/gallery/light.js
+!Fine/*/gallery/route.js
+
+# Media, build products and local recording sessions
+*.mp4
+*.wav
+*.dat
+*.buf
+*.so
+*.rgba
+Promo/source/takes/
+*.webm
+*.ckpt
+*.pth

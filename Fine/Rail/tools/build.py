@@ -278,11 +278,40 @@ def build(chunk=None):
             wagons.build(m,part)
             load='空车' if part.endswith('empty') else {'c70':'装煤','nx70':'双箱','x70':'中欧班列'}.get(key)
             add(key,part,name+(' · '+load if load else ''),'货运展示车辆，无客门',m,length,(-bg,bg),'wagon',kind='freight',sound=None)
+    # Keep all original atlases and model indices unchanged. Two new sheets
+    # have space both for the cab graphics and for the All pack's credit plates.
+    if chunk in (None,6):
+        import twrail
+        for i,(key,u) in enumerate(twrail.stock().items()):
+            if i in (0,4):
+                save()
+                tex='speed6' if i==0 else 'speed7'
+                atlas=Atlas(4096,4096 if i==0 else 2048)
+            print('Generating',key,atlas.y,flush=True)
+            order=[key+'_'+emu.ROLES[r][0] for r in u.pattern]
+            card(key,twrail.title(key,u),twrail.family(key),u.style,u.paint,order,twrail.note(key,u))
+            for r in dict.fromkeys(u.pattern):
+                m=Mesh(atlas)
+                length=twrail.build(m,key,u,r)
+                if r in 'HT':
+                    cab=stations.unit(m,key,u,length,False)
+                    if r=='H':stations_by_key[order[0]]=cab
+                numbers=[f'{i+1:02}' for i,c in enumerate(u.pattern) if c==r]
+                slot='/'.join(numbers) if len(numbers)<4 else '通用'
+                name=u.label+' '+slot+' · '+twrail.role(key,r)
+                desc=twrail.title(key,u)+'  /  '+', '.join(numbers)+' 车'
+                pos=twrail.positions(key,u,r)
+                add(key,order[u.pattern.index(r)],name,desc,m,length,pos,'intercity' if key in twrail.LOCAL else 'emu',r!='H',r!='T',r=='T',
+                    'cab_1' if r=='H' else 'cab_2' if r=='T' else 'trailer','passenger','iet_electric')
+            assert atlas.y<=atlas.height-120,'Reserve atlas strip for author credit'
     for c in cards.values():
         order=c['formation']
         c['cab']=stations_by_key[order[0]]
         c.update(kind='emu' if c['category'] in ('复兴号','和谐号') else 'loco',label=c['name'],
                  model=c['subtitle'],train=c['category'],track='标准轨 · 国铁',city='中国铁路')
+        if c['category'] in ('台湾高铁','台铁'):
+            c.update(kind='emu',track='MTR 铁路 · '+('标准轨' if c['key']=='tw700t' else '台铁窄轨原型'),city='台湾',region='台湾',
+                     stations=twrail.STOPS[c['key']].split(),line=twrail.LINES[c['key']])
         assert set(i['id'][3:] for i in c['cars'])<=set(order)
         assert not vehicles[order[0]]['hasGangway1'] and not vehicles[order[-1]]['hasGangway2']
         for a,b in zip(order,order[1:]):
@@ -291,7 +320,7 @@ def build(chunk=None):
     save()
     n=len(cards)
     print(n,'types',len(vehicles),'entries',len(atlas.colors),'colors',len(atlas.tiles),'tiles',atlas.y+atlas.row,'px')
-    dump(PACK/'pack.mcmeta',dict(pack=dict(pack_format=46,description=f'中国铁路精细版  ·  {n} 款列车  /  复兴号、和谐号、客货列车\nMinecraft 1.21.4   |   MTR 4')))
+    dump(PACK/'pack.mcmeta',dict(pack=dict(pack_format=46,description=f'中国铁路精细版  ·  {n} 款列车  /  高铁、台铁、客货列车\nMinecraft 1.21.4   |   MTR 4')))
     dump(MTR/'mtr_custom_resources.json',dict(vehicles=list(vehicles.values())))
     textures(atlas)
     gallery=ROOT/'gallery'

@@ -1,0 +1,6 @@
+WAV master / 48 kHz 24-bit stereo · EBU R128 · onset times in ms
+short-beat.wav   1152000 samples | -15.3 LUFS | -2.0 dBTP |  48 beats | min/med/max 0/1.0/4 ms
+short-mambo.wav  1152000 samples | -15.2 LUFS | -2.0 dBTP |  48 beats | min/med/max 0/1.0/4 ms
+all-beat.wav     3225600 samples | -15.4 LUFS | -1.8 dBTP | 154 beats | min/med/max 0/1.0/5 ms
+all-mambo.wav    3225600 samples | -15.4 LUFS | -1.8 dBTP | 154 beats | min/med/max 0/1.0/5 ms
+The VO and music-only versions match sample-for-sample from 1.500 s onward.

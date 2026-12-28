@@ -6,7 +6,7 @@ Copyright (c) 2026 xingzihai, to the extent rights are held.
 Different parts of this distribution have different licences.
 
 1. Software
-   Original program code, including Python, Java and shell tools, is
+   Original program code, including Python, Java, C++, shaders, JavaScript and shell tools, is
    licensed under the GNU Affero General Public License, version 3 only
    (SPDX: AGPL-3.0-only). The program is provided without any warranty,
    including the implied warranties of merchantability or fitness for
@@ -17,19 +17,25 @@ Different parts of this distribution have different licences.
 2. Creative assets
    The original artistic works in the train pack, including train and
    track artwork, models, liveries, icon, original texture artwork and
-   previews, and original project documentation are licensed under
+   previews, original project documentation and original film visuals,
+   artwork, audio and releases (to the extent rights are held) are
+   licensed under
    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
    (SPDX: CC-BY-NC-SA-4.0). See Fine/All/LICENSES/CC-BY-NC-SA-4.0.txt.
    The free download notice and attribution are in Fine/All/NOTICE.txt.
    This grant is for the creative works and does not relicense the software.
 
 3. Exceptions
-   The source texture sets in Fine/assets/textures retain CC0-1.0.
-   See Fine/assets/textures/SOURCES.md and Fine/All/LICENSES/CC0-1.0.txt.
+   The source texture sets in Fine/assets/textures and the environment
+   panorama in env.jpg and gallery/env.js retain CC0-1.0.
+   See Fine/assets/textures/SOURCES.md, Fine/assets/textures/ENV.md
+   and Fine/All/LICENSES/CC0-1.0.txt.
    Nothing here grants rights in third-party trademarks, logos or other
    third-party works. Licence texts retain their own terms.
-   External games, mods, fonts, libraries and sound recordings are not
-   distributed with this source tree.
+   External games, mods, fonts, libraries and third-party voice models
+   and recordings are not part of these grants. Original project audio
+   includes Sound-generated material. See film/audio.md. No exclusive
+   rights in generated content are asserted by this notice.
 
 These are separate grants for distinct materials. This repository as a
 whole is not distributed under a single open-source licence.

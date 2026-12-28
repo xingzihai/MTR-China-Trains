@@ -1,0 +1,61 @@
+article .consist-open{padding:0;color:var(--sea)}
+article .consist-open:hover{text-decoration:underline;text-underline-offset:.22em}
+.actions .consist-open{font-size:14px;font-weight:600;padding:10px 15px;background:#e0eeed;color:#125758;border-radius:8px}
+.actions .consist-open:hover{background:#d1e7e6}
+html:has(#formation[open]){overflow:hidden}
+#formation{color:var(--ink);border:none;border-top:5px solid var(--livery);border-radius:16px;padding:0;width:min(630px,95vw);max-width:none;max-height:min(820px,92vh);max-height:min(820px,92dvh);box-shadow:0 15px 80px #06142847}
+#formation[open]{display:flex;flex-direction:column}
+#formation::backdrop{background:#0a233b99}
+.formation-top{padding:20px 26px 15px;border-bottom:1px solid #dde5e8}
+.formation-heading,.formation-bottom{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#formation-type{color:var(--sea);font-weight:650}
+#formation-title{font-size:23px;line-height:1.32;margin-top:4px}
+#formation-close{font:24px/1 sans-serif;background:#f1f4f5;width:35px;height:35px;border-radius:50%;flex:none}
+#formation-close:hover{background:#e0e8ec}
+#formation-size{font-weight:650;margin:10px 0 6px}
+.formation-top p,#formation-status{font-size:13px;color:var(--gray)}
+#formation-cars{list-style:none;overflow:auto;overscroll-behavior:contain;margin:0;padding:2px 26px;scrollbar-color:#c3ced5 white;flex:1 1 auto}
+#formation-cars:focus-visible{outline:2px solid var(--sea);outline-offset:-2px}
+#formation-cars li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;font-variant-numeric:tabular-nums}
+#formation-cars li+li{border-top:1px solid #e6ecef}
+#formation-cars span:first-child{background:#e9eff3;color:#354f64;border-radius:6px;font-size:13px;text-align:center;line-height:30px;font-weight:650}
+#formation-cars span:last-child{color:var(--gray);font-size:13px}
+#formation-cars button{display:block;text-align:left;overflow-wrap:anywhere;max-width:100%;padding:2px 0}
+#formation-cars button:hover{color:var(--sea);text-decoration:underline;text-underline-offset:.18em}
+.formation-name{font-weight:600;line-height:1.35}
+.formation-id{color:var(--gray);font:13px/1.3 ui-monospace,monospace;user-select:all}
+.formation-bottom{padding:13px 26px;background:#f5f8f9;border-top:1px solid #dde5e8}
+#formation-copy{background:var(--sea);border-radius:8px;color:white;font-size:14px;padding:9px 15px;font-weight:650;flex:none}
+#formation-copy:hover{background:#00555a}
+.formation-clipboard{position:fixed;width:1px;height:1px;left:0;top:0;opacity:0}
+.formation-manual{margin:0 15px 15px;min-height:50px}
+@media(max-width:595px){
+  .actions .consist-open{font-size:13px;padding:9px 13px}
+  .formation-top{padding:14px 15px 11px}
+  #formation-title{font-size:20px}
+  #formation-size{font-size:13px}
+  #formation-cars{padding:0 15px}
+  #formation-cars li{grid-template-columns:27px minmax(0,1fr) auto;gap:8px;font-size:14px}
+  #formation-cars span:last-child,.formation-id,.formation-top p,#formation-status{font-size:12px}
+  .formation-bottom{padding:12px 15px;gap:7px}
+  #formation-copy{font-size:13px;padding:9px 10px}
+}
+@media(max-width:1270px) and (min-width:816px),(max-width:390px){
+  .actions a,.actions .consist-open{font-size:13px;padding:9px 7px}
+}
+@media(max-width:970px) and (min-width:816px){
+  .hero .actions{gap:5px}
+  .actions a,.actions .consist-open{font-size:12px;padding:9px 5px}
+}
+@media(max-width:365px){
+  .actions a,.actions .consist-open{font-size:12px;padding:9px 6px}
+  article .row{font-size:13px;gap:5px}
+  #formation-size{font-size:12px}
+}
+@media(max-height:465px){
+  .formation-top{padding:7px 16px}
+  #formation-title{display:inline;font-size:16px;margin-left:12px}
+  .formation-top p{display:none}
+  #formation-size{font-size:13px;margin:1px 0}
+  .formation-bottom{padding:6px 16px}
+}

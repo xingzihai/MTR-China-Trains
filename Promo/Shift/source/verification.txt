@@ -1,0 +1,19 @@
+H.264 BT.709    1920 x 1080    60p    AAC stereo 48 kHz
+Shift-48.mp4  24.0 s   48 consists   10 chapters
+  PTS verified 1440/1440   static pairs below 0.16 luma 0   min delta 1.381
+  RGB shot reference check 180/180   MAE max 4.650 / 255
+  AAC transient peak within 30 ms of each of 48 edits   min / median / max   0 / 1.0 / 4 ms
+Shift-48-Music.mp4  24.0 s   48 consists   10 chapters
+  PTS verified 1440/1440   static pairs below 0.16 luma 0   min delta 1.381
+  RGB shot reference check 180/180   MAE max 4.650 / 255
+  AAC transient peak within 30 ms of each of 48 edits   min / median / max   0 / 1.0 / 4 ms
+  H.264 packets after the opening match exactly.
+Shift-154.mp4  67.2 s   154 consists   19 chapters
+  PTS verified 4032/4032   static pairs below 0.16 luma 0   min delta 1.331
+  RGB shot reference check 504/504   MAE max 6.480 / 255
+  AAC transient peak within 30 ms of each of 154 edits   min / median / max   0 / 1.0 / 5 ms
+Shift-154-Music.mp4  67.2 s   154 consists   19 chapters
+  PTS verified 4032/4032   static pairs below 0.16 luma 0   min delta 1.331
+  RGB shot reference check 504/504   MAE max 6.480 / 255
+  AAC transient peak within 30 ms of each of 154 edits   min / median / max   0 / 1.0 / 5 ms
+  H.264 packets after the opening match exactly.

@@ -22,6 +22,11 @@ def rack_position(raw, sign, desired):
 
 def placements(vehicle, raw, card):
     key = vehicle['id'].removeprefix('cn_')
+    # All six use coaches.end_wall. Only the four express sets have a
+    # continuous rack. Leave the hand straps of the commuter sets clear.
+    family = key.partition('_')[0]
+    express = family in ('tw700t','temu1000','temu2000','emu3000')
+    commuter = family in ('emu800','emu900')
     tags = vehicle['tags']
     if 'kind:freight' in tags:
         return []
@@ -49,7 +54,7 @@ def placements(vehicle, raw, card):
         # sleeper.vestibules: inset control cupboard and linen cupboard
         # face one another. The middle body alone changes with car length.
         corner, depth, width = .986, .332+.004, .51
-    elif not key.startswith(('cr','25b','qz25t','yz25g')):
+    elif not (express or commuter or key.startswith(('cr','25b','qz25t','yz25g'))):
         # classic._fit_out: use the inner cream-coloured cupboard doors.
         corner, depth, width = .934, .604+.004, .53
     else:
@@ -60,10 +65,10 @@ def placements(vehicle, raw, card):
 
     # A second location within the saloon on the continuous rack fascia.
     # Pod sleepers have no luggage shelf. CRH6A is clear of door grab poles.
-    if (key.startswith(('cr','yz25g')) and '_sleep' not in key
+    if ((express or key.startswith(('cr','yz25g'))) and '_sleep' not in key
             and not key.startswith('crh2eng')):
         plates.extend([(.834, 2.89, rack_position(raw,1,-4.30), 'x-', .53),
-                       (-.834, 2.89, rack_position(raw,-1,-.96 if not key.startswith('crh6a') else -2.3), 'x+', .53)])
+                       (-.834, 2.89, rack_position(raw,-1,-2.3 if express or key.startswith('crh6a') else -.96), 'x+', .53)])
     elif key.startswith(('rz25','yz25','yw25','rw25')):
         plates.append((.881, 2.897, -3.35, 'x-', .59))
     return plates

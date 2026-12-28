@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轨变 · 审片笔记</title>
+<style>
+*{box-sizing:border-box} html{color-scheme:dark;--c:#75efe3;--muted:#a3b3c2;--line:#29374b;background:#090f18;color:#edf5ff;font:16px/1.65 "Noto Sans CJK SC","Microsoft Yahei",sans-serif}
+body{width:min(1550px,94%);margin:auto;padding-bottom:40px}header,footer,.tools,.options,.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header,footer,.top{justify-content:space-between}header{border-bottom:1px solid var(--line);margin-bottom:28px;padding:23px 0}
+h1,h2,p{margin:0} h1{font-size:26px;letter-spacing:.02em}h1 i{color:var(--c);font-size:18px} h1:before{content:"";display:inline-block;width:9px;margin:0 29px 0 6px;background:#ff734d;height:23px;transform:skew(-20deg);box-shadow:11px 0 #fff,22px 0 var(--c)}
+small,footer,.tools{font-size:14px;color:var(--muted)}a{color:var(--c);text-decoration:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,26%);gap:26px}
+nav{display:grid;gap:10px;align-content:start}
+button{cursor:pointer;color:inherit;font:inherit;background:#111c2b;border:1px solid var(--line);border-radius:6px;padding:7px 15px}button:hover{background:#20334b;border-color:#56809e}button[aria-pressed=true]{background:#143031;border-color:var(--c);color:var(--c)}
+nav button{padding:15px;text-align:left;position:relative;display:grid;gap:4px}nav button b{font-size:17px}nav button span{font:13px/1.5 monospace;color:var(--muted)}nav button em{font:13px/1.5 monospace;color:var(--c);margin-right:9px}nav button strong{font-size:12px;letter-spacing:.06em;color:#ff9366;font-weight:500}
+video{background:#020409;width:100%;display:block;aspect-ratio:16/9;border-radius:9px}
+.tools{margin:12px 0 24px}.tools button{padding:5px 11px}.tools time{font:14px monospace;color:#fff;margin-left:auto}.options{gap:6px}
+article{border-top:1px solid var(--line);padding:19px 0 3px}h2{font-size:22px} p{color:#cfdae6;margin-top:11px}#change{color:#f0f8fd}#change b{color:var(--c);margin-right:8px}footer{margin-top:23px;border-top:1px solid var(--line);padding-top:14px}button:focus-visible,a:focus-visible{outline:2px solid #ff9762}
+@media(max-width:850px){header{margin-bottom:15px;padding:12px 0}header small{font-size:12px}main{display:flex;flex-direction:column;gap:16px}nav{grid-template-columns:1fr 1fr;gap:6px}nav button{padding:9px}nav button b{font-size:14px}nav button span{font-size:12px}.tools{margin:9px 0}.tools time{margin-left:0;font-size:12px}.tools button{font-size:13px;padding:4px 9px}h2{font-size:19px}article{font-size:14px}.top{gap:4px}footer{font-size:12px}}
+</style>
+<header><h1>轨变　<i>SHIFT</i>　审片笔记</h1><small>原片定位　/　60 fps　·　点击场景看关键帧，播放可循环该段</small></header>
+<main><section>
+<video playsinline preload="auto" muted id="v" style="cursor:pointer"></video>
+<div class="tools"><button id="loop">循环播放</button><button id="ref">关键帧</button><button id="prev">前一帧</button><button id="next">后一帧</button><button id="slow" aria-pressed="false">¼ 速</button><button id="audio" aria-pressed="false">打开声音</button><time id="stamp"></time></div>
+<article><div class="top"><h2 id="title"></h2><div class="options" id="options"></div></div><p id="note"></p><p id="change"></p></article>
+</section><nav id="list" aria-label="审片条目"></nav></main>
+<footer><span>这里只播放现有成片，改动建议尚未应用。默认静音，可点「打开声音」试听。</span><a href="轨变放映室.html">回到完整放映室 ↗</a></footer>
+<script>
+const cards=[["节奏","雨夜到蓝图，24 拍同角度","让过桥成为一次机位变化","全版 32.4–42.0 秒，车窗会车结束后，雨夜、桥梁、蓝图各占八拍。背景变了，车头一直留在相近的位置。缩到手机大小，雨丝几乎消失，观众更容易感觉这段在重复。","保留雨夜第一组八拍。35.6 秒让桥塔擦过镜头，切到贴水低机位，先看车灯的倒影再抬到车头。38.8 秒让倒影里的亮线接住扫描带。全段时长和鼓点不动。",[[154,32.4,42,36.6]]],["涂装","扫描线盖住了车漆","给每辆车留出看原色的时间","精剪 8.4–9.2 秒，上海 11 号线和 SS4G 两拍均为蓝图。全版 39.6–41.2 秒也连续覆盖四辆车。定格在 40.12 秒，字幕写着 DF4B「西瓜绿」，车身却只见蓝色轮廓。","把整车线稿缩成一条移动扫描带。每拍有 24 帧，试着留 12–16 帧看车头原色，带子扫到车门时露出结构细节。",[[154,38.8,42,40.1167],[48,8,9.6,8.95]]],["指向","左右两辆都是 CRH380D","让视线一直跟着换车的那条轨道","精剪 17.6–18.0 秒、全版 58.8–59.2 秒，两侧恰好同为 CRH380D。左车更靠前，车型名也在它下方，但每拍切换的是画面右侧的列车。看前后两拍会更明显。","把同款并行保留为反超前的铺垫。主角入画时，在它脚下留一条细琥珀色轨光，邻车略微压暗。镜头转到侧面时顺势收掉轨光。",[[48,16.8,19.6,17.65],[154,58,61.2,58.9333]]],["信息","开门画面叠着 80 km/h","让车速只对应正在跑的车","左侧一拍一车，右侧固定展示成都 3 号线。速度数字正好落在开门画面上，容易误读。27.47 秒以后标为「客室」的画面，能看清的主要是熊猫吊环。","等到 26.8 秒成都 3 号线入画再展开分屏。把速度移回左窗，右侧明确写「成都 3 号线 · 停站开门」。下一镜拉宽给座椅和扶手，或把特写改标「熊猫吊环」。",[[154,26,29.2,27.05]]],["保留","固定站台与过车风压","让音乐在车头掠过时退下去","打开声音。跟拍突然切到固定站台，黄线留在原位，车头瞬间冲出画面。音乐在气浪最响时短暂压低，上海磁浮入拍时再回来。","穿楼翻梁、过站抽声和片尾拉升已经能靠动作讲清变化。保留这些间隙，并让前面的改动在原有节拍内完成。",[[48,19.6,22,20.15],[154,62,64.4,62.55]]]];
+const by=id=>document.getElementById(id), v=by('v');
+let current=0,sel=0,active,rate=1,source=0,generation=0;
+const name=n=>n==48?'精剪':'全版';
+function pill(box,word,run,lit){
+ let btn=document.createElement('button');btn.textContent=word;btn.onclick=run;btn.setAttribute('aria-pressed',lit);by(box).append(btn);return btn;
+}
+function openCard(i,j=0){
+ current=i;sel=j;let [tag,short,title,note,edit,cuts]=cards[i];active=cuts[j];
+ const [ver,a,b,point]=active;const id=++generation;v.pause();by('title').textContent=title;by('note').textContent=note;
+ by('change').innerHTML='<b>'+ (tag=='保留'?'保留':'试剪')+'</b>'+edit;
+ by('options').replaceChildren();cuts.forEach(([num,x,y],k)=>pill('options',name(num)+' '+x.toFixed(1)+'–'+y.toFixed(1)+' 秒',()=>openCard(i,k),k===j));
+ [...by('list').children].forEach((btn,k)=>btn.setAttribute('aria-pressed',i===k));
+ const cue=()=>{if(id!==generation)return;v.currentTime=point;v.playbackRate=rate;};
+ if(source!=ver){source=ver;v.onloadedmetadata=cue;v.src='Shift-'+ver+'.mp4';v.load()}else if(v.readyState>0)cue();else v.onloadedmetadata=cue;
+}
+cards.forEach(([tag,short,title,note,edit,cuts],i)=>{
+ const btn=pill('list','',()=>openCard(i),i==0);
+ btn.innerHTML='<div><em>0'+(i+1)+'</em><strong>'+tag+'</strong></div><b>'+short+'</b><span>'+cuts.map(([n,a])=>name(n)+' '+a.toFixed(1)+'s').join('　')+'</span>'
+});
+function step(n){v.pause();v.currentTime=Math.min(active[2]-1/60,Math.max(active[1],(Math.round(v.currentTime*60)+n)/60))}
+by('loop').onclick=()=>{if(!v.paused)return v.pause();v.currentTime=active[1];v.play()};
+v.onclick=()=>{if(v.paused)v.play();else v.pause()};
+by('audio').onclick=()=>{v.muted=!v.muted;by('audio').textContent=v.muted?'打开声音':'静音';by('audio').setAttribute('aria-pressed',!v.muted)};
+by('ref').onclick=()=>{v.pause();v.currentTime=active[3]};
+by('prev').onclick=()=>step(-1);by('next').onclick=()=>step(1);
+by('slow').onclick=()=>{rate=rate===1 ? 0.25 : 1;v.playbackRate=rate;by('slow').setAttribute('aria-pressed',rate<1)};
+v.onpause=()=>by('loop').textContent='循环播放';v.onplay=()=>by('loop').textContent='暂停';
+v.onended=()=>{v.currentTime=active[1];v.play()};
+function refresh(){if(!v.paused&&!v.seeking&&(v.currentTime>=active[2]-.001||v.currentTime<active[1]-.02))v.currentTime=active[1];let t=v.currentTime;let s=t.toFixed(2)+' s　F '+Math.round(t*60);if(by('stamp').textContent!=s)by('stamp').textContent=s;requestAnimationFrame(refresh)}
+openCard(0);refresh();
+</script></html>

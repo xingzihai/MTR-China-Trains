@@ -1,0 +1,3 @@
+Scene only · 144 frames · 2.4 s · 60 fps H.264 · BT.709 1920 × 1080 · 1/60000
+Minimum luma delta 4.762/255, maximum sampled RGB MAE 5.137/255 over 18 frames
+SHA-256 e2d61414b4fdb2551d844678c4a3d4187e84adbab11d4cb820882aec3ffe1a13

@@ -1,0 +1,40 @@
+Prism-48.mp4 1728 PTS / 11 chapters
+Onsets in ms [1 2 3 3 1 2 1 2 3 1 1 2 1 3 2 2 1 2 1 2 1 1 4 3 1 3 1 0 1 3 1 2 1 1 1 3 2
+ 3 1 2 2 1 1 1 1 0 1 2]
+100 ms RMS dBFS before / after 430 -15.118075 -12.390861
+integrated LUFS, true peak dBTP [-14.7, -1.9]
+Prism-48-Theme.mp4 1728 PTS / 11 chapters
+Onsets in ms [1 1 1 2 1 1 1 1 1 1 1 2 2 2 1 4 2 1 1 1 1 1 1 1 2 1 2 1 1 1 2 1 2 1 1 2 2
+ 1 1 1 2 1 2 1 1 2 1 2]
+100 ms RMS dBFS before / after 430 -32.069786 -10.912775
+integrated LUFS, true peak dBTP [-14.8, -1.7]
+H.264 bitstream identical for A/B.
+Prism-48-Impact.mp4 verified presentation frames 1728 minimum mean luma change 1.537
+Prism-48-Impact.mp4 1728 PTS / 11 chapters
+Onsets in ms [1 1 1 2 1 1 1 1 1 1 1 2 2 2 1 4 2 1 1 1 1 1 1 1 2 1 2 1 1 1 2 1 2 1 1 2 2
+ 1 1 1 2 1 2 1 1 2 1 2]
+100 ms RMS dBFS before / after 430 -32.069786 -10.912775
+integrated LUFS, true peak dBTP [-14.8, -1.7]
+AAC bitstream identical for B/C.
+Prism-154-Impact.mp4 verified presentation frames 4272 minimum mean luma change 1.520
+Prism-154-Impact.mp4 4272 PTS / 20 chapters
+Onsets in ms [1 1 1 2 2 2 4 1 1 1 1 2 1 2 1 2 2 1 1 1 1 1 1 1 1 2 1 1 2 2 2 1 2 1 2 1 1
+ 1 2 1 2 1 1 2 1 1 2 1 1 1 1 1 1 1 1 2 2 2 1 2 2 1 2 1 1 2 1 1 2 1 1 2 1 1
+ 1 1 1 1 2 1 1 1 1 1 2 2 2 1 1 1 1 1 1 2 1 1 1 1 0 1 1 2 1 1 2 2 2 1 1 2 2
+ 1 3 1 2 1 1 1 2 1 2 1 1 1 1 1 1 1 4 2 1 2 1 1 1 1 2 1 1 0 1 5 1 1 1 1 2 1
+ 2 1 1 2 1 0]
+100 ms RMS dBFS before / after 430 -32.37307 -11.229192
+integrated LUFS, true peak dBTP [-14.8, -1.0]
+Prism-48-Impact-Music.mp4 1728 timestamps correct. First 96 frames decoded, remaining H.264 packets match voice cut.
+Onsets in ms [1 1 1 2 1 2 1 1 1 1 1 2 2 2 1 4 2 1 1 1 1 1 1 1 2 1 2 1 1 1 2 1 2 1 1 2 2
+ 1 1 1 2 1 2 1 1 2 1 2]
+100 ms RMS dBFS before / after 430 -32.013565 -10.858202
+LUFS / dBTP [-14.7, -1.7]
+Prism-154-Impact-Music.mp4 4272 timestamps correct. First 96 frames decoded, remaining H.264 packets match voice cut.
+Onsets in ms [1 1 1 2 2 2 4 1 1 1 1 2 1 2 1 2 2 1 1 1 1 1 1 1 1 2 1 1 2 2 2 1 2 1 2 1 1
+ 1 2 1 2 1 1 2 1 1 2 1 1 1 1 1 1 1 1 2 2 2 1 2 2 1 2 1 1 2 1 1 2 1 1 2 1 1
+ 1 1 1 1 2 1 1 2 1 1 2 2 2 1 1 1 3 1 1 2 1 1 1 1 0 1 1 2 1 1 2 2 2 1 1 2 2
+ 1 3 1 2 1 1 1 2 1 2 1 1 1 1 1 1 1 1 2 1 2 1 1 1 1 2 1 1 0 1 5 1 1 1 1 2 1
+ 2 1 1 2 1 0]
+100 ms RMS dBFS before / after 430 -32.292442 -11.182556
+LUFS / dBTP [-14.8, -1.0]

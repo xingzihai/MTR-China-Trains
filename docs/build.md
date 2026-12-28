@@ -2,7 +2,7 @@
 
 [返回项目首页](../README.md)
 
-本仓库提供三个系列的模型生成器、材质原素材、追加包生成器及校验工具。源码树不带 Minecraft、MTR 模组、字体文件或编译产物。图鉴网页、离线渲染器和可选驾驶台扩展属于原制作工作区，生成追加包不依赖它们。
+本仓库提供三个系列的模型生成器、材质原素材、追加包生成器及校验工具。源码树不带 Minecraft、MTR 模组、字体文件或编译产物。生成游戏包不依赖图鉴、视频工具或可选的驾驶台扩展。公开的[视频制作工程](../film/README.md)可使用此处构建出的模型。
 
 ## 构建成品
 
@@ -22,8 +22,11 @@ python -B build.py
 ```bash
 python -B Fine/All/tools/build.py
 python -B Fine/All/tools/build.py --check
+python -B Fine/All/tools/check_additions.py
 python -B formations.py
 ```
+
+`check_additions.py` 使用三个分包及其编组清单，比对新增 16 款的成品网格、署名贴图和驾驶视线。要和 154 款旧版核对，可为 `build.py --check` 追加 `--previous /path/to/old.zip`。
 
 `Fine/All/tools/icon.svg` 是资源包图标的矢量源文件，已包含生成好的 PNG。如需换图，可另装 CairoSVG 后执行 `python -m cairosvg Fine/All/tools/icon.svg -o Fine/All/pack.png`，再重新打包。使用本项目的署名和仓库地址时，请避免造成修改版由原作者发布的误解。
 

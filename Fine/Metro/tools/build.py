@@ -22,12 +22,13 @@ REGIONS={
  '西南':'重庆 成都 昆明 贵阳',
  '华中':'武汉 长沙 郑州 洛阳',
  '东北':'哈尔滨 长春 沈阳 大连',
- '西北':'西安 兰州 乌鲁木齐'
+ '西北':'西安 兰州 乌鲁木齐',
+ '台湾':'台北 高雄 桃园 台中'
 }
 REGION={c:r for r,items in REGIONS.items() for c in items.split()}
 ORDER='北京 上海 广州 深圳 香港 成都 重庆 杭州 武汉 南京 西安 天津 苏州 郑州 长沙 沈阳 青岛'.split()
 CITIES=ORDER+[c for c in REGION if c not in ORDER]
-SOURCES='beijing jinghua shanghai pudong guangzhou shenzhen hongkong chengdu chongqing hangzhou wuhan jiangsu jinji shandong dongbei ice xibei zhongyuan fujian huazhong xinan lingnan zhejiang jiangbei grassland famous jinhua'.split()
+SOURCES='beijing jinghua shanghai pudong guangzhou shenzhen hongkong chengdu chongqing hangzhou wuhan jiangsu jinji shandong dongbei ice xibei zhongyuan fujian huazhong xinan lingnan zhejiang jiangbei grassland famous jinhua twclassic tyairport taichung'.split()
 
 def dump(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -61,9 +62,14 @@ def routes(only=None):
 
 def name(u):
     line=u['line']
+    if u['city']=='桃园':return '桃园 机场线'+('直达车' if u['consist']=='HMMMT' else '普通车')
     return u['city']+' '+line+('号线' if line.isdigit() else '線' if u['city']=='香港' else '线')
 
 def style(key,n):
+    if key=='tyexp':
+        if n==5:return 'luggage'
+        if n==2:return 'accessible'
+        return 'cross'
     if key=='sz11' and n>=7:return 'business'
     if key=='gz5' and n==3:return 'depot'
     if (key=='bj19' and n in (4,5)) or key in metro.EXPRESS:return 'cross'
@@ -157,7 +163,7 @@ def build(root,only=None,offset=0):
     for i,(key,(u,mod)) in enumerate(all_routes.items()):
         if i%6==0:
             if i:save_atlas()
-            atlas=Atlas(4096,2048)
+            atlas=Atlas(4096,3072 if REGION[u['city']]=='台湾' else 2048)
             tex='citymap'+str(i//6+1+offset)
             gears=set()
         label=name(u)
@@ -174,6 +180,7 @@ def build(root,only=None,offset=0):
         card={n:u[n] for n in ('city','line','model','train','number','doors','start','via','dest','sources')}
         card.update(key=key,label=label,region=REGION[u['city']],image=f'gallery/{key}.jpg',panto=overhead,
                     color=u['accent'].upper(),headDoors=u.get('headDoors',u['doors']),note=u.get('note',''),cars=[],formation=[])
+        if key=='tyexp':card['tailDoors']=5
         if key=='bj19':card['note']+='　04、05 车采用横排座椅。'
         card.update(kind='metro',track='标准轨 · '+('接触网' if overhead else '第三轨'),cab=metro.workstation(key,u,mod))
         cards.append(card)
@@ -185,7 +192,7 @@ def build(root,only=None,offset=0):
             rev=role in 'TD'
             pan=role in 'PCD'
             rolekey={'H':'head','C':'head','P':'pan','M':'mid','T':'tail','D':'tail'}[role]
-            stem=key+'_'+rolekey+('_vip' if st=='business' else '_fold' if st=='depot' else '_row' if key=='bj19' and st=='cross' else '')
+            stem=key+'_'+rolekey+('_vip' if st=='business' else '_fold' if st=='depot' else '_access' if st=='accessible' else '_row' if key=='bj19' and st=='cross' else '')
             assert stem not in data
             signature=(cab,pan,st)
             if signature not in built:
@@ -201,11 +208,14 @@ def build(root,only=None,offset=0):
             if rev:p,q=-q,-p
             numbers='/'.join(f'{n:02d}' for n,r in enumerate(roles,1) if r==(role,st))
             desc='尾车' if rev else '头车' if cab else '带弓中间车' if pan else '中间车'
+            if st=='luggage':desc='行李尾车'
+            elif st=='accessible':desc='无障碍'+desc
             if st=='business':desc='商务'+desc
             elif st=='depot':desc='降弓中间车'
             elif st=='cross' and key=='bj19':desc='横排座'+desc
             carname=label+' '+numbers+' · '+desc
             info=u['model']+'，每侧 '+str(len(zs))+' 对客门'
+            if st=='luggage':info=info.replace('客门','行李装卸门')
             if pan:info+='，带受电弓'
             elif key=='gz5' and (cab or st=='depot'):info+='，库内用弓折叠'
             if cab:info+='，车头朝后' if rev else '，车头朝前'
@@ -228,7 +238,7 @@ def build(root,only=None,offset=0):
     routes_count=len(cards)
     n=len({c['city'] for c in cards})
     print('Cities',n,'routes',routes_count,'vehicles',len(data))
-    dump(pack/'pack.mcmeta',dict(pack=dict(pack_format=46,description=f'中国地铁精细版  ·  {n} 城市 / {routes_count} 条线路\nMinecraft 1.21.4   |   MTR 4')))
+    dump(pack/'pack.mcmeta',dict(pack=dict(pack_format=46,description=f'中国地铁精细版  ·  {n} 城市 / {routes_count} 款编组\nMinecraft 1.21.4   |   MTR 4')))
     dump(base.parent/'mtr_custom_resources.json',dict(vehicles=list(data.values())))
     (root/'gallery').mkdir(exist_ok=True)
     (root/'gallery'/'catalog.js').write_text('window.metroCatalog = '+json.dumps(cards,ensure_ascii=False,indent=2)+';\n',encoding='utf8')

@@ -1,0 +1,23 @@
+all-music.wav 3724800 samples/channel 82029e5386eb792727cb4333fddba100fa7f5bb1c0454e8ac04f7decc474b986
+  previous pre-encode PCM identical before 54.64 and after 61.20 s
+  -14.6 LUFS / -2.1 dBTP
+  PCM frames 170 max err 5 ms / inserted 4 ms / valleys []
+  AAC 320 frames 170 max err 5 ms / inserted 4 ms / valleys []
+
+all-voice.wav 3724800 samples/channel d00654337166f38bad7ea2070cfa6f1b5fa556804ded6a66611d532e7c7583b4
+  previous pre-encode PCM identical before 54.64 and after 61.20 s
+  -14.6 LUFS / -2.1 dBTP
+  PCM frames 170 max err 5 ms / inserted 4 ms / valleys []
+  AAC 320 frames 170 max err 5 ms / inserted 4 ms / valleys []
+
+short-music.wav 1689600 samples/channel 0f144fca4be21c73312c3b69c1f16165e56ea9c16d196cf23100480bd3dadc38
+  previous pre-encode PCM identical before 15.44 and after 22.00 s
+  -14.6 LUFS / -2.2 dBTP
+  PCM frames 64 max err 5 ms / inserted 4 ms / valleys []
+  AAC 320 frames 64 max err 5 ms / inserted 4 ms / valleys []
+
+short-voice.wav 1689600 samples/channel 42b535846f139a2bbc7f27d0e177d0c67c91a7f2f80ae0509895949707dd3cc8
+  previous pre-encode PCM identical before 15.44 and after 22.00 s
+  -14.5 LUFS / -2.2 dBTP
+  PCM frames 64 max err 5 ms / inserted 4 ms / valleys []
+  AAC 320 frames 64 max err 5 ms / inserted 4 ms / valleys []

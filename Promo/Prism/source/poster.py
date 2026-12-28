@@ -1,0 +1,40 @@
+"""Key art built from the actual watercolour, drafting and comic camera angles."""
+from prism import *
+def load_frame(path,num):
+ data=sp.check_output(['ffmpeg','-v','error','-nostdin','-threads','1','-ss',str(num/60),'-i',str(path),'-frames:v','1','-filter_threads','1','-f','rawvideo','-pix_fmt','bgra','-'])
+ pix[:]=np.frombuffer(data,dtype=np.uint8).reshape(pix.shape)
+ return sk.Image.fromarray(np.ascontiguousarray(pix[:,:,[2,1,0,3]]),colorType=sk.ColorType.kRGBA_8888_ColorType)
+def poster():
+ local_scene('short','trace',505,25,96)
+ blueprint=surf.makeImageSnapshot()
+ # Freeze the Skia raster surface before the next pass.
+ blueprint=sk.Image.MakeFromEncoded(blueprint.encodeToData())
+ ink=load_frame(P/'ink/short.mp4',84)
+ comic=load_frame(P/'comic/short.mp4',131)
+ box(0,0,W,H,SHADE)
+ def pane(im,lo,hi,x,y,z):
+  path=sk.Path();path.moveTo(lo+260,0);path.lineTo(hi+260,0);path.lineTo(hi,H);path.lineTo(lo,H);path.close()
+  cv.save();cv.clipPath(path,True)
+  cv.drawImageRect(im,sk.Rect.MakeXYWH(x,y,W*z,H*z),sk.SamplingOptions(sk.CubicResampler.Mitchell()))
+  cv.restore()
+ pane(ink,-500,510,-178,0,.958)
+ pane(blueprint,510,1122,279,-17,1.02)
+ pane(comic,1122,1930,134,-52,1.016)
+ for x,col in [(510,APR),(1122,ICE)]:
+  quad(x-11,0,25,H,260,SHADE)
+  quad(x-4,0,8,H,260,col)
+ shade(0,0,W,203,SHADE,.64,0)
+ shade(0,603,W,477,SHADE,0,1)
+ shade(0,703,W,377,SHADE,0,1)
+ logo(83,91,1.10);txt('追加包',424,90,35,PAPER,1,0,-.11)
+ txt('powered by xingzihai',1840,89,29,PAPER,1,1,-.087,1,0,True)
+ wordmark(82,948,242,1,1.1)
+ quad(674,770,9,182,47,APR)
+ txt('万象',763,934,154,PAPER,1,0,-.185)
+ txt('P  R  I  S  M',108,1026,32,ICE,1,1,-.07)
+ stroke(394,1011,1052,1011,ICE,3,.74)
+ txt('154 款编组',1817,846,65,PAPER,1,0,-.136,1,0,True)
+ txt('一拍一车',1817,940,75,ICE,1,0,-.136,1,0,True)
+ txt('github.com/xingzihai/MTR-China-Trains',1825,1020,28,PAPER,.95,2,0,1)
+ save(root/'万象-封面.jpg',1920)
+if __name__=='__main__':poster()

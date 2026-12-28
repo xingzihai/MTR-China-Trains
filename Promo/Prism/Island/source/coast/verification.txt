@@ -1,0 +1,46 @@
+landscape emu800 3872
+material emu800 ['cn_emu800_head', 'cn_emu800_mid', 'cn_emu800_panto'] faces 39662
+0 emu800 0 5.99
+0 emu800 11 14.22
+0 emu800 23 25.07
+landscape emu900 2197
+material emu900 ['cn_emu900_head', 'cn_emu900_mid', 'cn_emu900_panto'] faces 38184
+1 emu900 0 25.79
+1 emu900 11 34.54
+1 emu900 23 43.79
+landscape temu1000 3876
+material temu1000 ['cn_temu1000_head', 'cn_temu1000_mid', 'cn_temu1000_panto'] faces 40300
+2 temu1000 0 17.02
+2 temu1000 11 20.65
+2 temu1000 23 25.32
+landscape temu2000 4863
+material temu2000 ['cn_temu2000_head', 'cn_temu2000_mid', 'cn_temu2000_panto'] faces 43012
+3 temu2000 0 27.41
+3 temu2000 11 32.16
+3 temu2000 23 36.89
+landscape emu3000 3150
+material emu3000 ['cn_emu3000_head', 'cn_emu3000_panto', 'cn_emu3000_mid'] faces 40316
+4 emu3000 0 37.96
+4 emu3000 11 40.83
+4 emu3000 23 44.64
+landscape tw700t 4867
+material tw700t ['cn_tw700t_head', 'cn_tw700t_mid', 'cn_tw700t_mid'] faces 45026
+5 tw700t 0 46.15
+5 tw700t 11 51.12
+5 tw700t 23 55.9
+6 × 24 frames, 60p, 1080p timebase 1/60000. 18 samples max MAE 4.637 min motion 5.926
+/tmp/isle/coast/scene.mp4 45a49082f37886950b0e9c834c09b8da52ce6b48a83e1cd95bc5542e7febc69e
+716b820cfdadd05b7d5fd6cc861f75910607d45f7bb5cc3be207a25e82b82240  Strait/Fine/Rail/pack/assets/mtr/cnrail/emu3000_head.json
+d182307e7a2ca0f4b16b38207d62ba6bf0f573f1515d63edc9151ea7bad7b5a0  Strait/Fine/Rail/pack/assets/mtr/cnrail/emu3000_head.obj
+215368f325a3f121f0fca29ac711b35336ccb4c79af84aeded84b1dec4c5709a  Strait/Fine/Rail/pack/assets/mtr/cnrail/emu800_head.json
+beecc25d704fce6e35104baabbe01f75a204a9f234540851c255c3b99e78ba9a  Strait/Fine/Rail/pack/assets/mtr/cnrail/emu800_head.obj
+215368f325a3f121f0fca29ac711b35336ccb4c79af84aeded84b1dec4c5709a  Strait/Fine/Rail/pack/assets/mtr/cnrail/emu900_head.json
+6e774e1886aa4a780bb7d64cba5c0e40e5f7c64f6bf323547c07c34167435eba  Strait/Fine/Rail/pack/assets/mtr/cnrail/emu900_head.obj
+716b820cfdadd05b7d5fd6cc861f75910607d45f7bb5cc3be207a25e82b82240  Strait/Fine/Rail/pack/assets/mtr/cnrail/temu1000_head.json
+7781b725e32df56929e7be730e4a8bf2cf42556efaff9cf0e02a6e4e59953dbc  Strait/Fine/Rail/pack/assets/mtr/cnrail/temu1000_head.obj
+716b820cfdadd05b7d5fd6cc861f75910607d45f7bb5cc3be207a25e82b82240  Strait/Fine/Rail/pack/assets/mtr/cnrail/temu2000_head.json
+84ff604a9e731470fafc57a3bc6b6c50f1d58b022476a2997d0030f5a959bf6c  Strait/Fine/Rail/pack/assets/mtr/cnrail/temu2000_head.obj
+de5c150d4485f46956539800d86215f348759f366409c757d24eaa19fc83814f  Strait/Fine/Rail/pack/assets/mtr/cnrail/tw700t_head.json
+93ce6830efeb2430d4b123f60a3158de682492aaadf1e275a14d49cb2a737360  Strait/Fine/Rail/pack/assets/mtr/cnrail/tw700t_head.obj
+3b87f12d4b2f8c5c46328bd4d635ce3ace9820e6d96246c31e008b867ec8434d  Strait/Fine/Rail/pack/assets/mtr/cnrail/speed6.png
+7db11bd4f5f2f30e83c67eb7c917c88c4dd1e5ceaa23105a17d61178944f0af3  Strait/Fine/Rail/pack/assets/mtr/cnrail/speed7.png

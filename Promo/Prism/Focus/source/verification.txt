@@ -1,0 +1,26 @@
+Focus-48-Music.mp4
+AAC frames + timestamps match Atlas-48-Music.mp4 708ccff8017517dd0fff88545503fed1f1a4dfef81599da657a5679d1bb03ab4
+decoded 1728 minimum luma step 1.537 all frames chapters 11
+station marks checked 48 lowest Y 220.6 flags []
+onsets 48 max absolute offset ms 5 median 1.0
+Focus-48-Music-check.wav 1.6–20.0 s 0 short valleys []
+-14.7 LUFS -2.2 dBTP
+Focus-48.mp4
+AAC frames + timestamps match Atlas-48.mp4 4e909e90d7eaae7fb780f705d1ff87dfc452346f6b0e10655e5936d160ec7ecb
+decoded 97 minimum luma step 6.034 post-title stream matches chapters 11
+onsets 48 max absolute offset ms 5 median 1.0
+Focus-48-check.wav 1.6–20.0 s 0 short valleys []
+-14.7 LUFS -2.2 dBTP
+Focus-154-Music.mp4
+AAC frames + timestamps match Atlas-154-Music.mp4 21977b6fe276ce578cee75d596d0fe58f8bfdc60c31b8e4ad2d492985c50182b
+decoded 4272 minimum luma step 1.325 all frames chapters 20
+station marks checked 122 lowest Y 220.48 flags []
+onsets 154 max absolute offset ms 5 median 1.0
+Focus-154-Music-check.wav 1.6–62.4 s 0 short valleys []
+-14.7 LUFS -2.3 dBTP
+Focus-154.mp4
+AAC frames + timestamps match Atlas-154.mp4 8c91202274c0ca6968e6efc98f3cd52c7efde36b791e016756ccd4dc23076b99
+decoded 97 minimum luma step 6.034 post-title stream matches chapters 20
+onsets 154 max absolute offset ms 5 median 1.0
+Focus-154-check.wav 1.6–62.4 s 0 short valleys []
+-14.7 LUFS -2.2 dBTP

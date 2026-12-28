@@ -31,7 +31,7 @@ def _font(n):
     return ImageFont.truetype(TYPE+'Bold.ttc',n,index=2)
 
 @lru_cache(None)
-def _art(name):
+def _art(name,local=False):
     """Shared high-resolution gauge faces, display glass and key legends."""
     w,h={'door':(252,174),'pressure':(201,201),'plate':(426,59),'traction':(72,168),
          'switches':(364,78),'system':(311,194),'emergency':(142,34),
@@ -44,6 +44,7 @@ def _art(name):
     im=Image.new('RGB',(w,h),dark)
     d=ImageDraw.Draw(im)
     def text(x,y,s,n,col=ink):
+        if local:s=s.translate(str.maketrans('级减稳开关门车牵动鸣确认紧纵盖辆统图调应辅','級減穩開關門車牽動鳴確認緊縱蓋輛統圖調應輔'))
         d.text((x,y),s,fill=col,font=_font(n),anchor='mm')
     def box(x,y,X,Y,c,outline=None,width=1,r=0):
         d.rounded_rectangle((x,y,X,Y),r,fill=c,outline=outline,width=width)
@@ -158,7 +159,7 @@ class Desk:
         self.key=key
         self.z=z
         self.kind=u['kind']
-        self.auto=self.kind=='sky' or key in ('wu1','wu2','byd')
+        self.auto=self.kind=='sky' or key in ('wu1','wu2','byd','tpbr','tpyel')
         self.mag=self.kind in ('maglev','fast')
         self.mon=self.kind=='saddle' and not self.auto
         self.narrow=key in ('cq2','cq2n','cq3')
@@ -178,7 +179,7 @@ class Desk:
     def plate(self,name,coords,g=I,normal=(0,1,0)):
         key='workstation-v1/'+name
         atlas=self.m.atlas
-        if key not in atlas.tiles:atlas.tile(key,_art(name))
+        if key not in atlas.tiles:atlas.tile(key,_art(name,self.key in ('tpbr','tpyel','khlrt','dhlrt')))
         self.m.face(coords,None,g,normal,uv=atlas.tiles[key])
     def label(self,name,u,y,d,w,l,g=I):
         self.plate(name,[self.P(u+i*w*.5,y,d+j*l*.5) for i,j in [(-1,1),(-1,-1),(1,-1),(1,1)]],g)

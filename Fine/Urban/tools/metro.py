@@ -17,6 +17,8 @@ HK={'hkt','hkt2','lr1','lr5'}
 PROFILE=[(W,3.09),(1.417,3.175),(1.38,3.322),(1.281,3.454),(1.116,3.54),(.87,3.582),(.51,3.608),(0,3.616)]
 
 def gearclass(key,u):
+    if key=='tpbr':return 'val'
+    if key=='tpyel':return 'yellow'
     if key=='red':return 'skyMag'
     if u['kind']=='tram' and u['L']>=7.12:return 'tram_twin'
     return u['kind']
@@ -138,7 +140,7 @@ def cab_wall(m,key,u,z,style):
         for yy in (1.51,2.72):
             m.rod((side*.713,yy,z-.124),(side*.713,yy,z),.018,'8998a5',I,8)
     m.box(-1.328,2.964,z-.057,1.328,3.162,z+.063,'455563',I)
-    m.label([(.59,3.126,z-.062),(.59,3.003,z-.062),(-.59,3.003,z-.062),(-.59,3.126,z-.062)],'驾驶室    CAB','e2eff2','344350',I)
+    m.label([(.59,3.126,z-.062),(.59,3.003,z-.062),(-.59,3.003,z-.062),(-.59,3.126,z-.062)],'駕駛室    CAB' if key in ('khlrt','dhlrt') else '驾驶室    CAB','e2eff2','344350',I)
 
 def driver(m,key,u,mod,b,facing=1):
     dist,x=mod.desk(key)
@@ -154,7 +156,8 @@ def driver(m,key,u,mod,b,facing=1):
     cockpit.furnish(m,key,u,z,x)
 
 def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
-    floor(m,-.578,a+.211 if u["single"] else a-.335,.578,b-.254 if cab else b+.335,'aisle')
+    closed=key=='tpbr'
+    floor(m,-.578,a+.211 if u["single"] or closed else a-.335,.578,b-.254 if cab or closed else b+.335,'aisle')
     soft=style=='business'
     cover='875638' if u['kind']=='heritage' else '344864' if soft else 'a5b4b8'
     carpet='a7754b' if u['kind']=='heritage' else '446689' if soft else '7292a2' if u['kind'] in ('fast','maglev') else '6f8b95'
@@ -205,7 +208,20 @@ def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
             merge_reversed(m,other)
         return
     for d,z in [(-1,a)]+([] if cab else [(1,b)]):
-        end_wall(m,z,d,True,True,color_at(u,1.11))
+        if closed:
+            # The four VAL saloons have separate end bulkheads and no gangways.
+            m.box(-1.418,.911,z,1.418,3.152,z-.074*d,color_at(u,1.11))
+            m.box(-.717,1,z-.077*d,.717,3.115,z-.091*d,'ced7d8',I)
+            m.box(-.551,1,z-.092*d,.551,3.015,z-.112*d,'536776',I)
+            m.box(-.509,1.051,z-.113*d,.509,2.971,z-.116*d,'e3eced',I)
+            m.box(-.423,1.88,z-.118*d,.423,2.731,z-.127*d,'263849',I)
+            m.box(-.387,1.912,z-.128*d,.387,2.696,z-.134*d,'4b6872',I)
+            m.box(.297,1.708,z-.133*d,.441,1.743,z-.164*d,'596671',I)
+            m.box(-1.405,1.729,z+.005*d,1.405,2.872,z+.019*d,'23374b')
+            m.box(-.448,1.885,z+.025*d,.448,2.728,z+.032*d,'3c5967')
+            m.box(-1.377,1.474,z+.005*d,1.377,1.596,z+.019*d,u['accent'])
+        else:
+            end_wall(m,z,d,True,True,color_at(u,1.11))
         m.box(-1.33,3.118,z-.054,1.33,3.315,z+.054,STEEL)
         for t in (-1,1):
             m.box(t*.716,1.016,z-d*.066,t*1.32,3.115,z-d*.098,'d2d9dc',I)
@@ -215,7 +231,7 @@ def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
                 m.box(t*.916,1.273+k*.047,z-d*.1,t*1.26,1.286+k*.047,z-d*.114,'596870',I)
 
         # Outer concertina behind the rotating, full-width tram articulation.
-        if u['kind']=='tram':
+        if u['kind']=='tram' and not closed:
             for j in range(5):
                 dep=(.063+j*.055)*d
                 rad=1.299 if j%2 else 1.332

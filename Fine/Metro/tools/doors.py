@@ -84,7 +84,7 @@ def doorway(m,key,u,mod,s,z,width,index):
     threshold=1.002
     top=2.948
     tall=key=='hz19'
-    bottom,upper=(1.215 if tall else 1.836),2.773
+    bottom,upper=(2.326 if u.get('luggage') else 1.215 if tall else 1.836),2.547 if u.get('luggage') else 2.773
     base=u['door']
     m.box(s*1.06,1,z-h,s*1.526,1,z+h,'ffffff','hit_door_'+stem)
     m.box(s*1.30,.955,z-h-.056,s*1.468,.998,z+h+.056,'939ea5')
@@ -94,7 +94,10 @@ def doorway(m,key,u,mod,s,z,width,index):
         m.box(s*1.308,1.02,z+t*(h+.037),s*1.33,3.069,z+t*(h+.058),INOX)
     m.box(s*1.302,top,z-h,s*1.42,3.09,z+h,color_at(u,3.04))
     m.box(s*1.267,top,z-h-.12,s*1.313,3.142,z+h+.12,'49545b','interior')
-    m.face(side(-s,z,3.047,width+.098,.171,-1.263),None,'light',uv=map_art(m,key,u))
+    if u.get('luggage'):
+        m.label(side(-s,z,3.047,width+.098,.171,-1.263),'行李裝卸　BAGGAGE','efeff2','653c84','light')
+    else:
+        m.face(side(-s,z,3.047,width+.098,.171,-1.263),None,'light',uv=map_art(m,key,u))
     stripe(m,s,z-.143,z+.143,3.012,3.105,DARK,1.435)
     stripe(m,s,z-.114,z+.114,3.03,3.085,'efb63f',1.437)
     # The two meshes share ONE hit_door. MTR maps each leaf individually.
@@ -144,6 +147,12 @@ def doorway(m,key,u,mod,s,z,width,index):
             stripe(m,s*sign,lo+.063,hi-.063,upper-.131,upper-.105,'78a1ab6b',sign*1.408,pane)
         # Safety sticker printed on the inner door leaf.
         m.face(side(-s,center,1.684,.394,.071,-1.349),None,g,uv=warning(m))
-        if hasattr(mod,'door_art'): mod.door_art(m,key,s,center,h,x+.008,g)
+        if u.get('luggage'):
+            stripe(m,s,lo-.01,hi+.01,2.301,2.57,'7a8493',1.435,g)
+            for j in range(4):
+                stripe(m,s,lo+.01,hi-.01,2.32+j*.06,2.344+j*.06,'343d48',1.438,g)
+            stripe(m,s,a+.033,b-.033,1.258,1.966,'9da4ab',1.437,g)
+            m.label(side(s,center,1.837,.415,.116,1.441),'行李車','ffffff','68418a',g)
+        elif hasattr(mod,'door_art'): mod.door_art(m,key,s,center,h,x+.008,g)
         # Reference triangle corrects the raw OBJ X sign before MTR maps each leaf.
         m.face([(-s*1.06,.998,z+t*h),(-s*1.061,.998,z+t*h),(-s*1.06,.999,z+t*(h-.001))],'373d44','ref_'+name)

@@ -448,7 +448,7 @@ def city_strip(m,s,a,b,key,u,style):
         text(23,26,25 if len(line_name)==1 else 21 if len(line_name)==2 else 13,line_name,ink if sum(bytes.fromhex(u['accent']))>430 else light)
         text(23,47,9,'LINE',ink if sum(bytes.fromhex(u['accent']))>430 else light)
         text(109,18,22,city,ink)
-        text(109,43,14,'請緊握扶手' if hk else ('商务车厢' if key=='sz11' and style=='business' else '请握好扶手'),blue)
+        text(109,43,14,'請緊握扶手' if hk or city in ('台北','台中','桃园','高雄') else ('商务车厢' if key=='sz11' and style=='business' else '请握好扶手'),blue)
         rect(46,57,123,3,accent)
         m.atlas.tile(cache,panel.resize((320,60),Image.Resampling.LANCZOS))
     h=min(.236,width*.1875)
@@ -460,6 +460,9 @@ def city_strip(m,s,a,b,key,u,style):
 
 def furnish(m,key,u,gaps,style='metro'):
     """Populate the space between doors. The same method serves both cab and middle cars."""
+    if style=='luggage':
+        from bags import stow
+        return stow(m,u,gaps)
     hk=key in ('hkq','hkm')
     satin=key in ('hkq','hkm','gz1','gz3','sz1','gz18','fs2','dg2')
     seat='adb8bd' if hk else '78848e' if key=='gz18' else u['seat']
@@ -470,7 +473,7 @@ def furnish(m,key,u,gaps,style='metro'):
     wide=key in ('sh1','sh2','gz1','hkm','bj1','bj2','sz1','dl2')
     grip=ALERT if key=='hkm' else 'ffe443' if hk else ORANGE if wide else accent
     if key=='cd3': grip='8eb940'
-    priority=ALERT if hk else 'ec7833'
+    priority=ALERT if hk else {'tcgreen':'f380a0','tp301':'205684','tp381':'1c5390','khred':'dc6e78','tyloc':'154b95','tyexp':'584e8d'}.get(key,'ec7833')
     soft=style=='business'
     single=style=='cross' and key=='bj19'
     for i,(lo,hi) in enumerate(gaps):
@@ -478,9 +481,13 @@ def furnish(m,key,u,gaps,style='metro'):
         cross=style=='cross' and (single or (i%2==0 if key=='gz18' else i==len(gaps)//2))
         for s in (-1,1):
             if i%2==0 or len(gaps)==2:city_strip(m,s,lo,hi,key,u,style)
-            if soft or cross:
+            if key=='tyexp' and style=='accessible' and i==0 and s==1:
+                bay(m,s,lo,hi,accent,False)
+                overhead(m,s,lo,hi,grip,wide,key)
+                continue
+            if soft or cross or key=='tyexp':
                 span=hi-lo
-                storage=soft and i==0 and s==1 and span>=2.12 and 'CCD5085' not in u.get('model','')
+                storage=key=='tyexp' and s==-1 or soft and i==0 and s==1 and span>=2.12 and 'CCD5085' not in u.get('model','')
                 a=lo
                 if storage:
                     airport_rack(m,s,lo,lo+.875)
@@ -494,7 +501,7 @@ def furnish(m,key,u,gaps,style='metro'):
                     direction=(1 if i<len(gaps)/2 else -1) if soft else (1 if k<cols/2 else -1)
                     pair(m,s,z,direction,u.get('business_seat','35547c') if soft else seat,soft,single)
             else:
-                if key=='hz19' and i==len(gaps)-1 and s==-1 and hi-lo>2.24:
+                if key in ('hz19','tyloc') and i==len(gaps)-1 and s==-1 and hi-lo>2.24:
                     airport_rack(m,s,lo,lo+.952)
                     a=lo+.965
                 else:
@@ -502,7 +509,7 @@ def furnish(m,key,u,gaps,style='metro'):
                 if i==0 and s==1:
                     bay(m,s,a,hi,accent,hk)
                 else:
-                    bench(m,s,a+.12,hi-.12,seat,priority if i==0 else None,satin)
+                    bench(m,s,a+.12,hi-.12,['6cd6c0','5bbcae','73caae','80c66e'][i%4] if key=='tcgreen' else seat,priority if i==0 else None,satin)
                     for edge in (a+.09,hi-.09):
                         screen(m,s,edge,bar,accent,not wide,key)
                 overhead(m,s,a,hi,grip,wide,key)

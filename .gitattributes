@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.jpg binary
 *.png binary
+# A trailing tab represents a valid empty field in the edit and station tables.
+*.tsv whitespace=-blank-at-eol

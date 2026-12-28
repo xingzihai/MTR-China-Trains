@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>地铁列车图鉴 · 中国地铁精细版 · MTR 4</title>
+<style>
+:root {
+  --ink:#112b38; --muted:#506875; --teal:#006b66; --deep:#073447; --line:#d8e1e4;
+  --pale:#e2f4f0; --paper:#f3f6f6; --gutter:clamp(16px,4.25vw,90px);
+  font:16px/1.52 Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+  scroll-padding-block-start:100px;
+}
+* {box-sizing:border-box}
+[hidden] {display:none !important}
+body,h1,h2,h3,p,ol,ul {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+a,button,select,input,summary {font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a,button,summary,select {cursor:pointer}
+a {text-decoration:none}
+button {padding:0;border:0;background:none}
+:focus-visible {outline:3px solid #148ed2;outline-offset:3px}
+input,select {padding:0;border:0;background:transparent;outline:none!important;font-size:16px;min-width:0}
+svg {width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
+.wrap {width:min(100% - var(--gutter)*2,1480px);margin-inline:auto}
+.row {display:flex;align-items:center;gap:10px}
+.flex {flex:1;min-width:0}
+.reader {position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+header {color:white;background:var(--deep);overflow:hidden}
+.top {height:67px;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff29}
+.brand {gap:13px;font-size:19px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.logo {width:37px;height:37px;stroke-width:2;color:#76f0cd}
+.ver {font:600 14px/1.5 Arial,sans-serif;letter-spacing:.04em;color:#bfdae0;padding-left:17px;border-left:1px solid #92c2cc66}
+.ver span {margin-left:12px;font-weight:400}
+.files {gap:25px;font-size:14px;font-weight:700;white-space:nowrap}
+.files a,.files button {padding:10px 0;gap:7px}
+.files a:hover,.files button:hover {color:#8eedce}
+#try {color:#81edd1}
+.files .download {padding:8px 15px;color:#023732;background:#81edd1;border-radius:7px}
+.files .download:hover {color:#03272e;background:#a9ffe3}
+.hero {position:relative;padding:29px 0 31px;isolation:isolate}
+.network {position:absolute;right:calc(-1 * var(--gutter));width:67%;height:100%;top:0;z-index:-1;color:#073447;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 22%)}
+h1 {font-size:clamp(29px,3.1vw,46px);font-weight:700;letter-spacing:.04em;line-height:1.3}
+.summary {margin-top:13px;font-size:15px;color:#c4dfe3;gap:0;white-space:nowrap}
+.summary span {display:flex;gap:7px;align-items:baseline}
+.summary span+span:before {content:"";height:16px;width:1px;align-self:center;margin-inline:21px 14px;background:#92c2cc6b}
+.summary b {font-size:23px;line-height:1.25;color:#86f3d4}
+#filters {position:sticky;top:0;z-index:2;background:var(--paper);padding:22px 0;justify-content:space-between;gap:18px}
+#regions {gap:4px;flex-wrap:wrap}
+#regions button {font-weight:700;color:#435d68;font-size:15px;line-height:1.4;padding:10px 14px;border-radius:7px}
+#regions button:hover {background:#e2ebec}
+#regions button[aria-pressed=true] {color:white;background:var(--teal)}
+.field {height:43px;background:white;border:1px solid #cad7da;color:var(--muted);border-radius:8px;padding:0 12px;gap:9px}
+.field:focus-within {border-color:#008078;box-shadow:0 0 0 3px #00807819}
+.field input,.field select {color:var(--ink);width:100%;height:100%}
+.field input::placeholder {color:#637b85}
+.city {position:relative;width:145px;gap:8px}
+.city select {appearance:none;position:absolute;inset:0;padding:0 28px 0 36px;font-size:15px}
+.city svg:last-of-type {width:17px;height:17px;margin-left:auto}
+.search {width:clamp(240px,22vw,350px)}
+#clear {display:grid;place-items:center;padding:7px;margin-right:-6px}
+#clear:hover {color:var(--ink)}
+kbd {border:1px solid var(--line);padding:1px 8px;font:14px/1.3 Arial;border-radius:4px}
+#result {color:var(--muted);font-size:14px;margin:-5px 0 17px;gap:18px}
+.text-link {color:var(--teal);font-weight:700;white-space:nowrap}
+.text-link:hover {text-decoration:underline;text-underline-offset:.2em}
+#grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,1.65vw,26px)}
+.entry {
+ display:flex;flex-direction:column;text-align:left;min-width:0;border-radius:13px;background:white;
+ overflow:hidden;box-shadow:0 2px 4px #12343e09,0 0 0 1px #0c35451a;
+ transition:box-shadow .16s,transform .16s;
+}
+.entry:hover,.entry:focus-within {box-shadow:0 9px 24px #0c35451a,0 0 0 1px #8cadaf;transform:translateY(-2px)}
+.image {position:relative;display:grid;place-items:center;background:#dbe8e9;color:#44626c;aspect-ratio:2.25;width:100%}
+.image img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.image.missing:before {content:"预览图暂缺";font-size:14px}
+.image.missing img,.image.missing .zoom {display:none}
+.caption {width:100%;display:flex;flex-direction:column;flex:1;padding:16px 19px 17px;gap:10px}
+.route-title {gap:10px;min-width:0;flex-wrap:wrap}
+.route-title strong {font-size:clamp(19px,1.57vw,23px);line-height:1.35;overflow-wrap:anywhere;letter-spacing:.025em}
+.badge {display:inline-block;font-size:14px;padding:3px 11px;border-radius:5px;background:var(--paint);color:var(--on);font-weight:700;white-space:nowrap;text-align:center;min-width:50px;box-shadow:inset 0 0 0 1px #0000000d}
+.to-detail {margin-left:auto;color:#728991;width:21px;height:21px;transition:transform .16s}
+.card:hover .to-detail {color:var(--teal);transform:translateX(3px)}
+.spec {color:var(--muted);font-size:14px;line-height:1.45;display:flex;align-items:baseline;flex-wrap:wrap;row-gap:4px;overflow-wrap:anywhere}
+.spec b {font-weight:600;color:#344f5b}
+.spec span {white-space:nowrap}
+.spec span:before {content:"·";font-weight:700;margin-inline:9px;color:#7a9199}
+.notice {text-align:center;padding:80px 18px;color:var(--muted)}
+.notice strong {display:block;margin-bottom:10px;color:var(--ink);font-size:20px}
+footer {border-top:1px solid var(--line);margin:35px 0;padding-top:19px;justify-content:space-between;color:var(--muted);font-size:14px}
+dialog {padding:0;background:white;border:0;box-shadow:0 22px 94px #031c2733;border-radius:16px;color:var(--ink)}
+dialog::backdrop {background:#04212ebb}
+#details {width:min(94vw,1180px);max-width:100%;max-height:min(92vh,980px);max-height:min(92dvh,980px);overscroll-behavior:contain}
+.dialog-top {position:sticky;top:0;background:white;z-index:2;border-bottom:1px solid var(--line);min-height:72px;padding:12px 21px 12px 28px}
+h2 {gap:11px;font-size:25px;line-height:1.3}
+h2 .badge {font-size:16px;padding:5px 13px}
+.index {font-size:14px;color:var(--muted);white-space:nowrap}
+.icon {display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:7px}
+.icon:hover {background:#e3efef;color:var(--teal)}
+#close {margin-left:4px;background:#eef3f4}
+#close:hover {background:#dce9ea}
+.detail-grid {display:grid;grid-template-columns:1.13fr 1fr}
+.left,.right {min-width:0;padding:24px 28px 27px}
+.left {background:#f6f9f9;border-right:1px solid var(--line)}
+#photo {border-radius:10px;overflow:hidden;cursor:zoom-in}
+.zoom {box-sizing:content-box;position:absolute;bottom:10px;right:10px;color:white;padding:8px;background:#082734b8;border-radius:7px}
+#subtitle {font-size:19px;line-height:1.35;margin-top:19px;gap:9px;flex-wrap:wrap;overflow-wrap:anywhere}
+#stock {color:var(--muted);font-size:14px;font-weight:500}
+#note {font-size:14px;margin-top:7px;color:#39545e;line-height:1.7}
+#stock-info {font-size:14px;margin-top:6px;color:#34515d}
+.section-title {font-size:16px;margin:19px 0 11px;gap:10px}
+.section-title small {font-weight:400;color:var(--muted);font-size:12px}
+#route {display:flex;justify-content:space-between;isolation:isolate;list-style:none;padding:0}
+#route li {position:relative;display:flex;flex-direction:column;align-items:center;flex:1;gap:10px;min-width:0}
+#route li:not(:last-child):after {content:"";position:absolute;left:50%;top:7px;width:100%;height:5px;background:var(--paint);z-index:-1;box-shadow:0 0 0 1px #0b2c3510}
+#route b {width:13px;height:13px;background:white;border:3px solid var(--paint);border-radius:50%;margin:3px 0;box-shadow:0 0 0 1px #133d4b35}
+#route li:first-child b,#route li:last-child b {width:19px;height:19px;margin:0;border-width:5px}
+#route span {font-size:14px;writing-mode:vertical-rl;letter-spacing:.12em;line-height:1.25;text-orientation:upright}
+#route li:first-child span,#route li:last-child span {font-weight:700}
+#links {font-size:13px;color:var(--muted);margin-top:19px;display:flex;gap:10px;flex-wrap:wrap}
+#links a {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.metrics {display:grid;grid-template-columns:.84fr 1fr 1.12fr;align-items:center;gap:0;margin-bottom:17px}
+.metrics>div {display:flex;flex-wrap:wrap;column-gap:5px;font-size:14px;align-items:baseline}
+.metrics>div+div {border-left:1px solid var(--line);padding-left:18px}
+.metrics small {width:100%;font-size:14px;color:var(--muted);margin-bottom:4px}
+.metrics strong {line-height:1.3;font-size:26px}
+.metrics div:last-child {color:var(--teal)}
+.calc {background:#edf6f4;border-radius:8px;color:#143d43;font-size:14px}
+.calc summary {gap:9px;justify-content:space-between;padding:12px 14px;font-weight:600;list-style:none}
+.calc summary::-webkit-details-marker,.steps summary::-webkit-details-marker {display:none}
+.calc summary span {font-size:13px;color:#235f60;font-weight:400}
+details[open]>summary .fold {transform:rotate(180deg)}
+.calc-body {padding:0 14px 13px}
+.calc-body .field {height:37px;width:117px;padding:0 8px;gap:7px}
+.calc-body .field input {font-weight:600}
+.calc-body small {display:block;color:#4b6d70;font-size:13px;margin-top:8px}
+#fit {font-size:14px;line-height:1.45;color:#095d59}
+#fit.short {color:#91431f}
+.tabs {border-bottom:1px solid var(--line);margin-top:15px;gap:23px}
+.tabs button {padding:9px 0;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:700;color:var(--muted)}
+.tabs button[aria-pressed=true] {border-color:var(--teal);color:var(--teal)}
+#hint {font-size:13px;color:var(--muted);margin:11px 0 5px}
+#cars {padding:0;list-style:none;overflow:auto;max-height:clamp(230px,48vh,510px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#becdd1 white}
+.steps {position:relative}
+.steps summary {list-style:none;min-height:57px;padding:12px 7px 12px 0;font-size:15px}
+.steps summary:hover .name {color:var(--teal)}
+.steps:not(:last-child) {border-bottom:1px solid #e3ebed}
+.steps .fold {color:var(--muted)}
+.name {overflow-wrap:anywhere;font-weight:600}
+.step {font-size:13px;line-height:1;display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;color:var(--on);background:var(--paint);font-weight:bold;box-shadow:inset 0 0 0 1px #00000012}
+.length {font-size:14px;white-space:nowrap;color:#3f5d67}
+.more {margin:-3px 0 14px 39px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.more code {display:block;margin-top:5px;color:#14485c;font-size:13px;user-select:all}
+#cars.entry-list .more {margin-left:0}
+#viewer {background:none;max-width:100vw;max-height:100vh;box-shadow:none;color:white;border-radius:0}
+#viewer::backdrop {background:#051821eb}
+#viewer>.row {justify-content:space-between;padding:8px 12px}
+#viewer img {display:block;max-width:100vw;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);margin:auto;object-fit:contain;cursor:zoom-out}
+#media {margin:12px 0 0;flex-wrap:wrap}
+#media button,#samples button,#operate {justify-content:center;padding:8px 13px;border-radius:8px;color:var(--teal);font-size:14px;font-weight:bold;background:var(--pale);gap:6px}
+#media button:hover,#samples button:hover {background:#c4eae1}
+#demo {width:min(748px,96vw);max-width:none;max-height:94dvh}
+#demo .dialog-top {min-height:0;padding:12px 16px;gap:8px;justify-content:space-between}
+#samples {flex-wrap:wrap;gap:5px}
+#samples button {padding:7px 10px;color:var(--muted);background:var(--paper)}
+#samples [aria-pressed=true],#samples [aria-pressed=true]:hover,#operate {background:var(--teal);color:white}
+#film {display:block;width:100%;max-height:60vh;aspect-ratio:5/3;object-fit:contain;background:var(--deep)}
+#demo .controls {margin:15px 20px 10px;gap:18px}
+#slider {accent-color:var(--teal);cursor:pointer;height:28px;touch-action:pan-y}
+#slider:focus-visible {outline:2px solid #148ed2!important}
+#operate {min-width:98px}
+#operate:hover {background:#094e49}
+#caption {font-size:13px;color:var(--muted);margin:0 20px 17px}
+@media(max-width:510px){
+ #demo .dialog-top {padding:9px;gap:2px}
+ #demo .controls {margin:12px 14px;gap:12px}
+ #samples button {padding:6px 7px;font-size:13px}
+ #caption {margin:0 14px 14px}
+}
+@media(min-width:1600px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1210px){
+ #regions {gap:1px} #regions button {padding:10px 10px}
+ #filters {gap:10px} .city {width:131px} .field {padding:0 9px}
+ .left,.right {padding:21px} .metrics>div+div {padding-left:11px}
+ .spec span:before {margin-inline:6px} .caption {padding:14px 16px}
+}
+@media(max-width:1070px){
+ :root {scroll-padding-block-start:140px}
+ #filters {flex-direction:column-reverse;align-items:stretch;padding:15px 0 12px;gap:10px}
+ #regions {gap:6px} #regions button {padding:9px 14px}
+ .search {flex:1;width:auto} .city {width:155px}
+ #grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ver span {display:none} .network {right:-12%;width:67%}
+ #details {max-width:714px} .detail-grid {display:block}
+ .left {border:0;border-bottom:1px solid var(--line)}
+ #cars {max-height:none;overflow:visible}
+ #result {margin-top:0}
+}
+@media(max-width:750px){
+ .top {height:60px} .brand {font-size:17px;gap:10px} .logo {width:32px;height:32px} .ver {padding-left:11px}
+ .files {font-size:13px;gap:15px}
+ .hero {padding:23px 0} .network {right:-24%;width:71%;opacity:.84}
+ .summary {font-size:14px} .summary b {font-size:20px}
+ .summary span+span:before {margin-inline:13px 6px}
+ #regions {justify-content:space-between;gap:0} #regions button {padding:9px 10px}
+ .caption {padding:14px 13px} .spec {font-size:13px}
+ .dialog-top {padding:10px 14px 10px 19px;min-height:60px;gap:6px}
+ h2 {font-size:21px} h2 .badge {font-size:14px;padding:4px 10px}
+}
+@media(max-width:640px){
+ .files span,.ver,kbd {display:none} .files {gap:4px} .files a,.files button,.files .download {padding:8px} .files svg {width:19px;height:19px}
+ .hero {padding:19px 0 22px} .network {right:-36%;width:86%;height:100%;opacity:.83;mask-image:linear-gradient(45deg,transparent 19%,#000 49%)}
+ .summary {font-size:13px;gap:0;margin-top:9px} .summary span {gap:4px} .summary b {font-size:18px}
+ .summary span+span:before {margin-inline:10px 6px;height:14px}
+ #regions button {font-size:14px;padding:9px 8px} .city {width:120px}
+ .field {gap:6px} .search {padding:0 8px} .search input {font-size:15px} .city select {padding:0 24px 0 33px}
+ #grid {grid-template-columns:1fr} .caption {padding:15px 17px} .spec {font-size:14px}
+ #details {width:100%;max-width:none;max-height:100vh;max-height:100dvh;border-radius:0}
+ .left,.right {padding:18px} .index {display:none}
+ .metrics small {font-size:13px} .metrics strong {font-size:22px} .metrics>div {font-size:13px}
+ .calc summary span {display:none} .steps summary {gap:8px}
+ .more {margin-left:37px}
+ #route span {font-size:13px} footer {font-size:13px}
+}
+@media(max-width:480px){
+ #regions button {font-size:clamp(12px,3.45vw,14px);padding:8px 5px}
+ .city {width:110px} .city svg:first-child {display:none} .city select {padding-left:9px}
+ .search input {font-size:14px} .city select {font-size:14px}
+ .network {width:91%;right:-40%;mask-image:linear-gradient(45deg,transparent 30%,#000 58%)}
+ .dialog-top {gap:1px;padding:9px 9px 9px 15px}
+ .metrics {grid-template-columns:.81fr 1.1fr 1.17fr}
+ .metrics>div+div {padding-left:9px}
+ .metrics>div {column-gap:3px}
+ .badge {font-size:13px} .icon {width:35px;height:35px}
+}
+@media(max-width:380px){
+ .summary {font-size:12px} .summary span+span:before {margin-inline:7px 3px}
+ .network {mask-image:linear-gradient(45deg,transparent 38%,#000 70%)}
+ .brand {font-size:16px} #regions button {padding:8px 4px}
+ .metrics small {font-size:12px} .metrics strong {font-size:19px}
+ .metrics>div {font-size:12px}
+ .left,.right {padding:15px}
+ h2 {font-size:18px} h2 .badge {padding:4px 7px} .dialog-top .route-title {gap:5px}
+ .calc summary {padding:11px} .calc-body {padding:0 11px 11px}
+ .length {font-size:13px} .steps summary {font-size:14px}
+ .caption {padding:13px} .spec {font-size:13px}
+ .section-title small {font-size:11px}
+}
+@media(max-height:550px){#filters {position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;transform:none!important}}
+
+/* Each train offers a separate keyboard target for the formation, the 3D
+   model and the cab, with no nested interactive controls. */
+:root {--action:var(--teal);--mist:#e2f4f0;--highlight:#c8ece2;--marker:#86f3d4}
+.entry {min-width:0}
+.entry .card {display:flex;flex-direction:column;flex:1;align-items:stretch;text-align:left}
+.entry .card:focus-visible {outline-offset:-3px}
+.entry .caption {padding-bottom:14px}
+.deck {display:flex;align-items:center;gap:8px}
+.deck a {display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-size:14px;font-weight:600;border-radius:7px;white-space:nowrap;transition:background .15s,color .15s}
+.deck a svg {width:18px;height:18px}
+.entry .deck {padding:0 clamp(13px,1.4vw,20px) 14px;gap:3px}
+.entry .deck a {color:var(--action);font-size:14px}
+.entry .deck a:first-child {margin-right:auto;padding:6px 5px 6px 1px}
+.entry .deck a:last-child {background:var(--mist);padding:6px 14px}
+.entry .deck a:first-child:hover {text-decoration:underline;text-underline-offset:4px}
+.entry .deck a:last-child:hover,#details .deck a:last-child {background:var(--action);color:white}
+#details .deck {margin-top:12px}
+#details .deck a {padding:8px 15px;color:var(--action);background:var(--mist);flex:1}
+#details .deck a:hover {background:var(--highlight)}
+#details .deck a:last-child:hover {filter:brightness(1.15)}
+h1 .edition {color:var(--marker);font-size:.41em;border:1px solid currentColor;border-radius:6px;display:inline-flex;vertical-align:middle;padding:4px 8px;margin:-.29em 0 0 12px;letter-spacing:.08em}
+.compare {display:inline-flex;align-items:center;gap:6px;color:var(--marker);font-weight:bold;font-size:14px;white-space:nowrap}
+.compare:hover {text-decoration:underline;text-underline-offset:4px}
+footer.row {flex-wrap:wrap;gap:12px}
+footer nav {display:flex;flex-wrap:wrap;gap:5px 18px;align-items:center}
+footer nav a {color:var(--action);white-space:nowrap;font-weight:bold}
+footer nav a:hover {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:535px){.deck a,#details .deck a,.entry .deck a,.compare {font-size:13px}h1 .edition{margin-left:9px;padding:4px 6px}}
+@media(max-width:339px){.entry .deck a:last-child{padding-inline:8px}#details .deck a{padding-inline:6px}}
+
+.hero .compare {margin-top:12px}
+.hero {padding-block:21px}
+#subtitle {margin-top:14px}
+@media(max-width:640px){.hero{padding-block:14px}.hero .compare{margin-top:8px}}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="reader">
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="prev-icon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next-icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="fold-icon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</svg>
+<header>
+ <div class="wrap">
+  <div class="top row">
+   <div class="brand row">
+    <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect x="5" y="3" width="26" height="25" rx="6"/><path d="M11 28 6 34M25 28l5 6M8 32h20M14 7h8"/><rect x="9" y="11" width="18" height="8" rx="1.6"/><path d="M18 11v8M10 23h2m12 0h2"/></svg>
+    中国地铁<span class="ver">MTR 4<span>Minecraft 1.21.4</span></span>
+   </div>
+   <nav class="files row" aria-label="资源包文件">
+    <button id="try" class="row" title="试开车门" aria-label="试开车门" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7H4V3h16v4h-4m4 10v4H4v-4M5 10l-3 2.5L5 15m-3-2.5h7m10-2.5 3 2.5-3 2.5m3-2.5h-7"/></svg><span>试开车门</span></button>
+    <a class="row" href="interior.png" target="_blank" rel="noopener" title="客室内饰" aria-label="客室内饰"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 5-5 5 5m-2-2 5-5 5 5"/><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="8" r="1.6"/></svg><span>客室内饰</span></a>
+    <a class="row" href="../列车总览.html#install" target="_blank" rel="noopener" title="安装说明" aria-label="安装说明"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg><span>安装说明</span></a>
+    <a class="row download" href="https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/ChinaTrains-All-MTR4-1.21.4.zip" title="下载合集 ZIP" aria-label="下载合集 ZIP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>合集 ZIP</span></a>
+   </nav>
+  </div>
+  <div class="hero">
+   <svg class="network" aria-hidden="true" viewBox="0 0 820 160" preserveAspectRatio="xMaxYMid slice">
+    <defs>
+     <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" stroke="none" fill="#8bd0ce" opacity=".32"/></pattern>
+     <linearGradient id="veil"><stop offset="0" stop-color="currentColor"/><stop offset=".4" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="820" height="160" fill="url(#dots)" stroke="none"/>
+    <g stroke-width="5">
+     <path stroke="#f5b739" d="M-10 130h218q13 0 22-9l57-57q9-9 22-9h194q13 0 22-9l65-65"/>
+     <path stroke="#ac9eee" d="M215-15 310 80q9 9 22 9h499"/>
+     <path stroke="#56dbc0" d="M50 172 155 67q12-12 29-12h100q10 0 18 8l58 58q9 9 22 9h242q13 0 22-9l78-78q9-9 22-9h88"/>
+     <path stroke="#f78778" d="M184 170v-27q0-13 13-13h183q14 0 24-10l68-68q9-9 22-9h80q13 0 22 9l118 118"/>
+    </g>
+    <g fill="currentColor" stroke-width="3.9">
+     <g stroke="#f5b739"><circle cx="121" cy="130" r="5"/><circle cx="250" cy="101" r="5"/><circle cx="361" cy="55" r="5"/><circle cx="490" cy="55" r="5"/><circle cx="561" cy="10" r="5"/></g>
+     <g stroke="#ac9eee"><circle cx="255" cy="25" r="5"/><circle cx="389" cy="89" r="5"/><circle cx="499" cy="89" r="5"/><circle cx="567" cy="89" r="5"/><circle cx="755" cy="89" r="5"/></g>
+     <g stroke="#56dbc0"><circle cx="99" cy="123" r="5"/><circle cx="206" cy="55" r="5"/><circle cx="398" cy="130" r="5"/><circle cx="472" cy="130" r="5"/><circle cx="564" cy="130" r="5"/><circle cx="705" cy="62" r="5"/><circle cx="771" cy="34" r="5"/></g>
+     <g stroke="#f78778"><circle cx="295" cy="130" r="5"/><circle cx="484" cy="44" r="5"/><circle cx="572" cy="43" r="5"/><circle cx="698" cy="154" r="5"/></g>
+    </g>
+    <g stroke="#d2eeeb" stroke-width="3.5" fill="currentColor">
+     <circle cx="289" cy="58" r="8"/><circle cx="328" cy="89" r="8"/><circle cx="435" cy="89" r="8"/><circle cx="633" cy="89" r="8"/><circle cx="678" cy="89" r="8"/><circle cx="375" cy="130" r="8"/>
+    </g>
+    <rect width="820" height="160" fill="url(#veil)" stroke="none"/>
+   </svg>
+   <h1>地铁列车图鉴<span class="edition">精细版</span></h1>
+   <p class="row summary" id="summary" hidden>
+    <span><b id="cityCount"></b> 座城市</span><span><b id="lineCount"></b> 款编组</span><span><b id="carCount"></b> 个车辆条目</span>
+   </p>
+   <a class="compare" href="新旧对比.html" target="_blank" rel="noopener" title="拖动分界线，对照同一机位的新旧模型"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20M9 12H5l2-2m-2 2 2 2m8-2h4l-2-2m2 2-2 2"/></svg>新旧对比</a>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="row" id="filters" hidden>
+  <div class="row" id="regions" role="group" aria-label="地区筛选"></div>
+  <div class="row">
+   <label class="row field city">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M8 8h2M8 12h2M8 16h2"/></svg>
+    <select id="city" aria-label="城市"></select>
+    <svg aria-hidden="true"><use href="#fold-icon"/></svg>
+   </label>
+   <div class="row field search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+    <input class="flex" id="query" placeholder="搜线路、车型、站名" aria-label="搜索城市、线路、车型、示例站名或车辆 ID" type="text" inputmode="search" autocomplete="off" aria-keyshortcuts="/">
+    <kbd aria-hidden="true">/</kbd>
+    <button id="clear" aria-label="清空搜索" hidden><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div id="result" class="row" hidden><span></span><button id="reset" class="text-link">清除筛选</button></div>
+ <p id="status" role="status" class="reader"></p>
+ <section id="grid" aria-label="列车列表"></section>
+ <div class="notice" id="empty" hidden><strong>没有匹配的列车</strong>请更换关键词或清除筛选。仅收录部分示例站名。</div>
+ <div class="notice" id="missing"><strong>图鉴数据未载入</strong>请将本页与 gallery 文件夹保存在同一目录，并使用支持 JavaScript 的浏览器打开。</div>
+ <footer class="row">
+    <span>点选线路查看编组。三维看车和驾驶练习均可离线使用。</span>
+    <nav aria-label="配套资料">
+      <a href="preview.png" target="_blank" rel="noopener">外观选览</a>
+      <a href="cab.png" target="_blank" rel="noopener">驾驶室选览</a>
+      <a href="interior.png" target="_blank" rel="noopener">客室内饰</a>
+      <a href="../../docs/formations.md" target="_blank" rel="noopener">完整编组表</a>
+      <a href="../assets/textures/SOURCES.md" target="_blank" rel="noopener">材质来源</a>
+      <a href="../列车总览.html" class="text-link">列车总览</a>
+      <a href="#top">回到顶部 ↑</a>
+    </nav>
+  </footer>
+</main>
+<dialog id="details" aria-labelledby="heading">
+ <div class="dialog-top row">
+  <h2 id="heading" class="flex route-title row"></h2>
+  <button class="icon" id="prev" title="上一列（←）" aria-label="上一列"><svg aria-hidden="true"><use href="#prev-icon"/></svg></button>
+  <span class="index"></span>
+  <button class="icon" id="next" title="下一列（→）" aria-label="下一列"><svg aria-hidden="true"><use href="#next-icon"/></svg></button>
+  <button class="icon" id="close" aria-label="关闭（Esc）" autofocus><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+ </div>
+ <div class="detail-grid">
+  <section class="left">
+   <button class="image" id="photo" aria-haspopup="dialog" aria-label="放大列车预览图"><img alt=""><svg class="zoom" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button>
+   <div class="row" id="media" hidden>
+    <button class="row" id="cabin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v7a5 5 0 0 0 5 5h11M7 3v7a3 3 0 0 0 3 3h8M10 16l-2 5m7-5 2 5"/></svg>查看客室</button>
+    <button class="row" id="doors" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7H4V3h16v4h-4m4 10v4H4v-4M5 10l-3 2.5L5 15m-3-2.5h7m10-2.5 3 2.5-3 2.5m3-2.5h-7"/></svg>试开车门</button>
+   </div>
+   <h3 class="row" id="subtitle"><span id="model"></span><span id="stock"></span></h3>
+   <p id="stock-info"></p>
+   <p id="note"></p>
+   <h3 class="section-title row">沿线站点<small>仅示意部分站点和方向</small></h3>
+   <ol id="route"></ol>
+   <div id="links"></div>
+  </section>
+  <section class="right">
+   <div class="metrics">
+    <div><small>示例编组</small><strong id="count"></strong> 辆</div>
+    <div><small>全列长度</small><strong id="length"></strong> 格</div>
+    <div><small>建议停车轨道</small><strong id="siding"></strong> 格以上</div>
+   </div>
+   <details class="calc">
+    <summary class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h1M12 11h1M16 11h.2M8 15h1M12 15h1M16 15h.2M8 18h1M12 18h1M16 18h.2"/></svg><b class="flex">轨道长度核算</b><span>输入已有轨道长度</span><svg class="fold" aria-hidden="true"><use href="#fold-icon"/></svg></summary>
+    <div class="calc-body">
+     <div class="row">
+      <label class="field row"><input class="flex" id="actual" aria-label="已有停车轨道长度（格）" placeholder="长度" type="number" min="0" step="any" inputmode="decimal">格</label>
+      <output class="flex" id="fit" for="actual" aria-live="polite"></output>
+     </div>
+     <small>建议值按全列长度多留 3 格，再向上取整至 5 格的倍数。请根据弯道和站台情况另留净空。</small>
+    </div>
+   </details>
+   <div class="row tabs" role="group" aria-label="编组视图">
+    <button id="sequence" aria-pressed="true">编组顺序</button>
+    <button id="inventory" aria-pressed="false">可选车辆</button>
+   </div>
+   <p id="hint"></p>
+   <ol id="cars"></ol>
+  </section>
+ </div>
+</dialog>
+<dialog id="viewer" aria-labelledby="image-title">
+ <div class="row"><strong id="image-title"></strong><button id="shrink" class="icon" aria-label="收起大图"><svg aria-hidden="true"><use href="#close-icon"/></svg></button></div>
+ <img alt="">
+</dialog>
+<dialog id="demo" aria-label="试开车门">
+ <div class="row dialog-top">
+  <div class="row" id="samples" role="group" aria-label="演示车型"></div>
+  <button id="endDemo" class="icon" aria-label="关闭车门演示"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+ </div>
+ <img id="film" alt="">
+ <div class="row controls">
+  <button id="operate">打开车门</button>
+  <input class="flex" id="slider" type="range" min="0" max="24" step="1" value="0" aria-label="车门开合进度">
+ </div>
+ <p id="caption">拖动滑杆可逐帧查看。画面根据包内模型和 MTR 的开门行程离线渲染。</p>
+</dialog>
+<template id="deck-template">
+  <nav class="deck" aria-label="查看列车">
+    <a target="_blank" rel="noopener" title="转动模型、缩放与开关车门"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>三维看车</a>
+    <a target="_blank" rel="noopener" title="在浏览器中练习驾驶"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.7 18a10.25 10.25 0 1 1 18.6 0zM12 7V5m5 5 1.5-1.5M7 10 5.5 8.5M13 14l3-5"/><circle cx="12" cy="15" r="1.6"/></svg>进驾驶室</a>
+  </nav>
+</template>
+<script src="gallery/catalog.js"></script>
+<script>
+(() => {
+  'use strict';
+  const fleet = window.metroCatalog;
+  if (!Array.isArray(fleet) || !fleet.length) return;
+  const $ = selector => document.querySelector(selector);
+  function deck(key, title) {
+    const links=$('#deck-template').content.firstElementChild.cloneNode(true);
+    const url='三维看车.html', hash='#'+encodeURIComponent(key);
+    const targets=[url+hash,url+'?cab=1'+hash];
+    links.querySelectorAll('a').forEach((a,i)=>{
+      a.href=targets[i];
+      a.setAttribute('aria-label',a.textContent+' · '+title);
+    });
+    return links;
+  }
+  const make = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const icon = (name, cls) => {
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg');
+    const use=document.createElementNS(ns,'use');
+    use.setAttribute('href','#'+name+'-icon');
+    svg.setAttribute('class',cls);
+    svg.setAttribute('aria-hidden','true');
+    svg.append(use);
+    return svg;
+  };
+  const unique = entries => [...new Set(entries)];
+  const rounded = v => Number(Number(v).toFixed(3));
+  const lineName = train => {
+    if (train.city==='桃园') return train.key==='tyexp'?'机场线直达车':'机场线普通车';
+    const line = String(train.line);
+    if (/线$|線$/.test(line)) return line;
+    if (train.city==='香港' && /[灣觀]/.test(line)) return line+'線';
+    const fromLabel = String(train.label || '').replace(train.city,'').trim();
+    if (fromLabel && /线$|線$/.test(fromLabel) && fromLabel.length < 9 && !/地铁|轨道交通/.test(fromLabel)) return fromLabel;
+    return line + (/^\d+$/.test(line) ? '号线' : '线');
+  };
+  const type = t => ['高运量','捷运'].includes(t.train) ? t.train : t.train ? String(t.train).replace(/\s*型(车)?$/,'')+' 型' : '';
+  const name = t => t.city+' '+lineName(t);
+  const stops = t => [t.start,...(t.via || []),t.dest].filter(Boolean);
+  const aliases={"觀": "观", "灣": "湾", "黃": "黄", "龍": "龙", "調": "调", "嶺": "岭", "鐘": "钟", "環": "环", "鐵": "铁", "號": "号", "線": "线", "臺": "台", "園": "园", "綠": "绿", "紅": "红", "運": "运", "義": "义", "機": "机", "場": "场", "達": "达", "車": "车", "貿": "贸", "廈": "厦", "產": "产", "業": "业", "東": "东", "總": "总", "區": "区", "醫": "医", "長": "长", "慶": "庆", "興": "兴", "烏": "乌", "岡": "冈", "橋": "桥", "門": "门", "國": "国", "際": "际", "樂": "乐", "館": "馆", "體": "体", "莊": "庄"};
+  const normalize = text => String(text).normalize('NFKC').toLowerCase().replace(/[觀灣黃龍調嶺鐘環鐵號線臺園綠紅運義機場達車貿廈產業東總區醫長慶興烏岡橋門國際樂館體莊]/g,c=>aliases[c]).replace(/地铁|轨道交通|[\s.·_/–—−-]/g,'');
+  const searchText = t => normalize([
+    t.key,name(t),t.label,t.region,area(t),t.model,type(t),t.number,t.note,
+    t.train==='捷运' ? [t.region+'捷运',t.city+'捷运'+t.model,t.city+'捷运'+lineName(t),t.city==='桃园'?'桃园机场捷运'+(t.key==='tyexp'?'直达车':'普通车'):''].join('|') : '',
+    t.city === '香港' ? '港铁 港鐵 香港地铁' : '',
+    t.formation.length+'辆',t.formation.length+String(t.train),t.doors+'对门',
+    ...stops(t),...t.cars.flatMap(c=>[c.name,c.id,c.description])
+  ].join('|'));
+  function paint(node,t) {
+    const hex = String(t.color).replace(/^#/,'');
+    const color = /^[\da-f]{6}$/i.test(hex) ? hex : '006b66';
+    const [r,g,b] = color.match(/../g).map(h => {
+      const c = parseInt(h,16)/255;
+      return c<=.04045 ? c/12.92 : ((c+.055)/1.055)**2.4;
+    });
+    node.style.setProperty('--paint','#'+color);
+    node.style.setProperty('--on',.2126*r+.7152*g+.0722*b>.18 ? '#061c21' : '#fff');
+  }
+  function heading(container,t) {
+    container.replaceChildren(make('strong',t.city),make('span',lineName(t),'badge'));
+  }
+
+  const grid=$('#grid'), input=$('#query'), city=$('#city'), modal=$('#details'), viewer=$('#viewer');
+  const cabins={cd3:'熊猫吊环',sz11:'商务车厢',hkq:'椭圆扶手',sh14:'列车前窗',sh2:'门区线路图',hz19:'三层行李架',bj19:'横排单座',gz1:'爱心专座'};
+  const demo=$('#demo'), film=$('#film'), slider=$('#slider'), operate=$('#operate');
+  const samples=new Map();
+  let frames=[], animation, goal=0;
+  function frame(n){
+    slider.value=n;
+    film.src=frames[n].src;
+    slider.setAttribute('aria-valuetext', n===0?'已关闭':n===24?'已打开':'开门行程 '+Math.round(n*100/24)+'%');
+  }
+  function direction(n){
+    goal=n;
+    operate.textContent=n===24?'关闭车门':'打开车门';
+  }
+  function showDoors(key){
+    cancelAnimationFrame(animation);
+    for (const [k,b] of samples) b.setAttribute('aria-pressed',k===key);
+    film.alt=samples.get(key).textContent+' 双扇客门';
+    frames=Array.from({length:25},(_,i)=>{
+      const pic=new Image();
+      pic.src='gallery/doors/'+key+'_'+String(i).padStart(2,'0')+'.jpg';
+      return pic;
+    });
+    direction(0);frame(0);
+    if (!demo.open) demo.showModal();
+  }
+  for (const key of ['cd3','ly1','bj1']){
+    const t=fleet.find(t=>t.key===key);
+    if(!t)continue;
+    const b=make('button',name(t).replace(' ',''));
+    b.onclick=()=>showDoors(key);
+    $('#samples').append(b);
+    samples.set(key,b);
+  }
+  $('#try').hidden=!samples.size;
+  $('#try').onclick=()=>showDoors(samples.keys().next().value);
+  $('#doors').onclick=()=>showDoors(filtered[at].key);
+  $('#endDemo').onclick=()=>demo.close();
+  demo.addEventListener('close',()=>cancelAnimationFrame(animation));
+  slider.oninput=()=>{
+    cancelAnimationFrame(animation);
+    frame(Number(slider.value));
+    direction(Number(slider.value)>=12?24:0);
+  };
+  operate.onclick=()=>{
+    cancelAnimationFrame(animation);
+    const start=performance.now(), from=Number(slider.value);
+    direction(goal===24?0:24);
+    const duration=1250*Math.abs(goal-from)/24;
+    function play(now){
+      const t=duration>0?Math.min(1,Math.max(0,now-start)/duration):1;
+      frame(Math.round(from+(goal-from)*t));
+      if (t<1) animation=requestAnimationFrame(play);
+    }
+    animation=requestAnimationFrame(play);
+  };
+  const small=matchMedia('(max-width:365px)');
+  function showSearchLabel() {input.placeholder=small.matches?'搜车型、站名':'搜索线路、车型、站名'}
+  showSearchLabel();
+  small.addEventListener('change',showSearchLabel);
+  const area=t=>t.region==='台湾'?'华东':t.region;
+  const cards=new Map(), fields=new Map(), regions=unique(fleet.map(area));
+  const regionOrder=['华北','东北','华东','华中','华南','西南','西北'];
+  const cities = r => unique(fleet.filter(t=>!r || area(t)===r).map(t=>t.city)).sort((a,b)=>a.localeCompare(b,'zh-Hans-CN'));
+  let region='', filtered=[], at=0, length=0, target=0;
+  $('#missing').hidden=true;
+  $('#filters').hidden=$('#summary').hidden=false;
+  $('#cityCount').textContent=cities().length;
+  $('#lineCount').textContent=fleet.length;
+  $('#carCount').textContent=unique(fleet.flatMap(t=>t.cars.map(c=>c.id))).length;
+  for (const t of fleet) {
+    const card=make('button',undefined,'card');
+    card.setAttribute('aria-haspopup','dialog');
+    card.title='查看'+name(t)+'的列车与编组';
+    paint(card,t);
+    const frame=make('span',undefined,'image'), image=new Image();
+    image.alt='';
+    image.loading='lazy';
+    image.decoding='async';
+    image.onerror=()=>frame.classList.add('missing');
+    image.src=t.image;
+    frame.append(image);
+    const caption=make('span',undefined,'caption'), title=make('span',undefined,'row route-title');
+    heading(title,t);
+    title.append(icon('next','to-detail'));
+    const spec=make('span',undefined,'spec');
+    spec.append(make('b',t.model));
+    for (const fact of [type(t),t.formation.length+' 辆',(t.tailDoors?'客门 3 / 行李门 5':t.headDoors!==t.doors?'每侧 '+t.headDoors+' / '+t.doors+' 对门':'每侧 '+t.doors+' 对门')].filter(Boolean)) spec.append(make('span',fact));
+    caption.append(title,spec);
+    card.append(frame,caption);
+    card.onclick=()=>{
+      display(filtered.indexOf(t));
+      modal.showModal();
+      modal.scrollTop=0;
+    };
+    const entry=make('article',undefined,'entry');
+    entry.append(card, deck(t.key,name(t)));
+    cards.set(t,entry);
+    fields.set(t,searchText(t));
+  }
+  const regionButtons = new Map();
+  for (const r of ['', ...regions.sort((a,b)=>regionOrder.indexOf(a)-regionOrder.indexOf(b))]) {
+    const button=make('button',r||'全部');
+    button.onclick=()=>{ region=r; updateCities(); filter(true); };
+    regionButtons.set(r,button);
+    $('#regions').append(button);
+  }
+  function updateCities() {
+    city.replaceChildren(new Option('全部城市',''),...cities(region).map(c=>new Option(c,c)));
+    for (const [r,button] of regionButtons) button.setAttribute('aria-pressed',r===region);
+  }
+  function filter(resetView) {
+    const parts=input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    filtered=fleet.filter(t=>(!region || region===area(t)) && (!city.value || t.city===city.value) &&
+      parts.every(part=>fields.get(t).includes(part)));
+    grid.replaceChildren(...filtered.map(t=>cards.get(t)));
+    $('#clear').hidden=!input.value;
+    $('kbd').hidden=!!input.value;
+    $('#empty').hidden=filtered.length>0;
+    $('#result').hidden=!(input.value || region || city.value);
+    $('#status').textContent=$('#result span').textContent='找到 '+filtered.length+' 款列车';
+    if (resetView && window.scrollY>=$('header').offsetHeight) window.scrollTo(0,$('header').offsetHeight);
+  }
+  input.oninput=()=>filter(true);
+  city.onchange=()=>filter(true);
+  $('#clear').onclick=()=>{input.value='';filter(true);input.focus()};
+  $('#reset').onclick=()=>{input.value='';region='';updateCities();filter(true);input.focus()};
+  updateCities();filter(false);
+
+  function display(i) {
+    at=(i+filtered.length)%filtered.length;
+    const t=filtered[at];
+    $('#details .deck')?.remove();
+    $('#photo').after(deck(t.key,name(t)));
+    paint(modal,t);
+    heading($('#heading'),t);
+    $('.index').textContent=(at+1)+' / '+filtered.length;
+    $('#prev').hidden=$('#next').hidden=$('.index').hidden=filtered.length<2;
+    const photo=$('#photo'), image=$('#photo img');
+    photo.classList.remove('missing');
+    photo.disabled=false;
+    image.alt=name(t)+' '+t.model;
+    image.onerror=()=>{photo.classList.add('missing');photo.disabled=true};
+    image.src=t.image;
+    $('#model').textContent=t.model;
+    $('#cabin').hidden=!cabins[t.key];
+    $('#doors').hidden=!samples.has(t.key);
+    $('#media').hidden=$('#cabin').hidden && $('#doors').hidden;
+    $('#stock').textContent=t.number ? '示例车号 '+t.number : '';
+    $('#stock-info').textContent=[type(t),(t.tailDoors?'每侧 3 对客门，行李车 5 对装卸门':t.headDoors!==t.doors?'每侧客门 · 头尾 '+t.headDoors+' 对 / 中间 '+t.doors+' 对':'每节每侧 '+t.doors+' 对客门'),t.cars.length+' 个车辆条目'].filter(Boolean).join('　·　');
+    $('#note').textContent=t.note || '';
+    $('#note').hidden=!t.note;
+    $('#route').replaceChildren(...stops(t).map(stop=>{
+      const el=make('li');
+      el.append(make('b'),make('span',stop));
+      return el;
+    }));
+    const links=$('#links');
+    const sources=unique((t.sources || []).filter(src=>/^https?:\/\//i.test(src)));
+    links.hidden=!sources.length;
+    links.replaceChildren(make('span','车型参考'));
+    sources.forEach((src,n)=>{
+      const a=make('a','资料 '+(n+1)+' ↗');
+      a.href=src;a.title='联网查看 '+src;
+      a.target='_blank';a.rel='noopener noreferrer';
+      links.append(a);
+    });
+    length=rounded(t.formation.reduce((total,c)=>total+Number(c.length),0));
+    target=Math.ceil(rounded(length+3)/5)*5;
+    $('#length').textContent=length;
+    $('#count').textContent=t.formation.length;
+    $('#siding').textContent=target;
+    fit();
+    list(true);
+    modal.scrollTop=0;
+  }
+  function fit() {
+    const input=$('#actual'), fit=$('#fit');
+    const n=Number(input.value), difference=rounded(n-length), shortage=rounded(target-n);
+    fit.classList.toggle('short',input.value!=='' && shortage>0);
+    if (input.validity.badInput || input.value!=='' && (!Number.isFinite(n) || n<=0)) fit.textContent='请输入大于零的长度。';
+    else if (!input.value) fit.textContent='输入后可切换线路比较。';
+    else if (difference<0) fit.textContent='短于全列 '+(-difference)+' 格，距建议值还差 '+shortage+' 格。';
+    else if (shortage>0) fit.textContent='余量 '+difference+' 格，建议再留 '+shortage+' 格。';
+    else fit.textContent='达到建议长度，轨道比全列多 '+difference+' 格。';
+  }
+  $('#actual').oninput=fit;
+  function list(order) {
+    const t=filtered[at], rows=order ? t.formation : t.cars, target=$('#cars');
+    $('#sequence').setAttribute('aria-pressed',order);
+    $('#inventory').setAttribute('aria-pressed',!order);
+    $('#hint').textContent=order ? '从车头到车尾逐辆添加。点选任一车辆查看说明和 ID。' : '列出本车型可选的全部车辆，单击 ID 可选中文字。';
+    target.classList.toggle('entry-list',!order);
+    target.replaceChildren(...rows.map((c,i)=>{
+      const li=make('li',undefined,'steps'), section=make('details'), summary=make('summary',undefined,'row');
+      if(order) summary.append(make('span',String(i+1).padStart(2,'0'),'step'));
+      summary.append(make('span',c.name,'name flex'),make('span',rounded(c.length)+' 格','length'),icon('fold','fold'));
+      const more=make('div',c.description || '','more');
+      more.append(make('code',c.id));
+      section.append(summary,more);
+      section.open=!order;
+      li.append(section);
+      return li;
+    }));
+    target.scrollTop=0;
+  }
+  $('#sequence').onclick=()=>list(true);
+  $('#inventory').onclick=()=>list(false);
+  $('#prev').onclick=()=>display(at-1);
+  $('#next').onclick=()=>display(at+1);
+  $('#close').onclick=()=>modal.close();
+  function enlarge(cabin){
+    const t=filtered[at], img=$('#viewer img');
+    $('#image-title').textContent=name(t)+' · '+(cabin?cabins[t.key]:t.model);
+    img.alt=$('#image-title').textContent;
+    img.src=cabin?'gallery/inside_'+t.key+'.jpg':t.image;
+    viewer.showModal();
+  }
+  $('#photo').onclick=()=>enlarge(false);
+  $('#cabin').onclick=()=>enlarge(true);
+  $('#viewer img').onclick=$('#shrink').onclick=()=>viewer.close();
+  for (const dialog of [modal,viewer,demo]) {
+    dialog.addEventListener('click',e=>{
+      if(e.target!==dialog) return;
+      const rect=dialog.getBoundingClientRect();
+      if(e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) dialog.close();
+    });
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey || e.metaKey || e.altKey || e.isComposing || viewer.open || demo.open) return;
+    if (modal.open && e.target!==$('#actual')) {
+      if(e.key==='ArrowLeft') {e.preventDefault();display(at-1)}
+      if(e.key==='ArrowRight') {e.preventDefault();display(at+1)}
+    } else if (!modal.open && e.key==='/' && e.target!==input) {
+      e.preventDefault();input.focus();input.select();
+    } else if(!modal.open && e.target===input && e.key==='Escape') {
+      input.value='';filter(true);input.blur();
+    }
+  });
+})();
+</script>
+</body>
+</html>
