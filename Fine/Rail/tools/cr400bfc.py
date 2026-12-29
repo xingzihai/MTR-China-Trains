@@ -119,7 +119,38 @@ def _painting(atlas,cab):
                     (.023,.02,.016)[k],('#75bde8','#f5ffff','#fffaff')[k],length)
         for p in (.055,.176,.266,.338,.669,.756,.875,.948):
             _flake(draw,xy,p*length,base(p)+.27,.16,'#6fb4ea',p*4,2)
-    return atlas.tile(key,img.resize((w,h),Image.Resampling.LANCZOS))
+    if not cab:
+        return atlas.tile(key,img.resize((w,h),Image.Resampling.LANCZOS))
+    # Map the side elevation onto the curved hatch before adding the broad
+    # sky and ground response. Height alone cannot parameterise the bottom
+    # of the nose, where multiple points are at the same height.
+    import numpy as np
+    from detail.enamel import wrapped
+    shell,uu,vv=_refined([[(x,y,row[0]) for x,y in _section(row)] for row in STATIONS],
+                         DIST,list(range(17)),{1,2,3,7,8,9,10,13,14,15})
+    def section(x,v):
+        return _surface(shell,uu,vv,x,_band(v))[:2]
+    nx,ny=226,115
+    y=np.array([[section(x,v)[1] for x in np.linspace(0,NOSE,nx)]
+                for v in np.linspace(0,1,ny)],dtype='f4')
+    width,height=1184,332
+    y=np.asarray(Image.fromarray(y).resize((width,height),Image.Resampling.BICUBIC))
+    pos=np.clip((top-y)/(top-bottom)*(img.height-1),0,img.height-1)
+    lo=pos.astype('i4')
+    t=(pos-lo)[:,:,None]
+    data=np.asarray(img.resize((width,img.height),Image.Resampling.LANCZOS),float)[:,:,:3]
+    columns=np.arange(width)
+    rgb=data[lo,columns]*(1.-t)+data[np.minimum(lo+1,img.height-1),columns]*t
+    return atlas.tile(key,wrapped(rgb,NOSE,1,0,section))
+
+def _band(v):
+    # The upper belt holds the miniature snowflake graphics.
+    return 8.-v*5.75 if v<.696 else 8.-.696*5.75-(v-.696)*(8.-.696*5.75)/.304
+
+
+def _coord(j):
+    cut=8.-.696*5.75
+    return (8.-j)/5.75 if j>cut else .696+.304*(1.-j/cut)
 
 def decorate(m,a,b,cab,role):
     """Both continuous waist panels stop just short of the moving door jambs."""
@@ -149,7 +180,7 @@ def _section(row):
     def corner(u,f,v):
         return deck(_mix(q,e,_mix(u,f,taper)),v)
     upper=lo+(hi-lo)*1.96/2.18
-    return [(0,bottom),(.8*w,bottom),(.932*w,_mix(bottom,lo,.137)),
+    pts=[(0,bottom),(.8*w,bottom),(.932*w,_mix(bottom,lo,.137)),
             (.988*w,_mix(bottom,lo,.57)),(w,lo),(w,_mix(lo,hi,.13/2.18)),
             (w*(1-.004*taper),_mix(lo,hi,.89/2.18)),
             (w*(1-.033*taper+.033*last),upper),(q,hi),
@@ -161,6 +192,15 @@ def _section(row):
             deck(cap*.87/1.116,.492/.526),
             deck(cap*.51/1.116,.518/.526),
             (0,roof)]
+    # Turn the skirt inwards around the retractable cover. The original
+    # paint boundary and the upper light recess both stay on station 8.
+    q0=_clamp((t-6.53)/2.08)
+    k=q0*q0*(3-2*q0)
+    for j in range(1,8):
+        r=pi*j/16
+        x,y=pts[j]
+        pts[j]=(_mix(x,q*sin(r),k),_mix(y,hi-(hi-bottom)*cos(r),k))
+    return pts
 
 def desk(key):
     return (3.69,0.)
@@ -175,9 +215,9 @@ def front(m,root,end):
               (2.748,7.444),(2.105,7.243),(1.814,6.985)])]
     uv=_painting(m.atlas,True)
 
-    def pixel(v):
-        return (_mix(uv[0][0],uv[2][0],(v[2]-root)/NOSE),
-                _mix(uv[1][1],uv[0][1],_clamp((v[1]-.65)/2.46)))
+    def pixel(t,v):
+        return (_mix(uv[0][0],uv[2][0],t/NOSE),
+                _mix(uv[0][1],uv[1][1],_clamp(_coord(v))))
 
     for s in (-1,1):
         skin,us,vs=_refined([[(s*x,y,root+row[0]) for x,y in _section(row)] for row in STATIONS],
@@ -188,8 +228,14 @@ def front(m,root,end):
                 j=int(vs[r])
                 ij=[(i,r),(i,r+1),(i+1,r+1),(i+1,r)]
                 if s<0:ij=[ij[0],*reversed(ij[1:])]
-                q=[(us[k],vs[l],*skin[k][l],*pixel(skin[k][l])) for k,l in ij]
-                if j<4:
+                q=[(us[k],vs[l],*skin[k][l],*pixel(us[k],vs[l])) for k,l in ij]
+                if us[i]>=8.31:
+                    # Continue one enamel through the tip. Facet-by-facet
+                    # baked bands otherwise converge in a visible pinwheel.
+                    color=None if j<8 else 'dee5e9' if j<12 or row>19 else (
+                        ACCENT if j==12 or row==19 else '454d5a')
+                elif j<4 and us[i]>=6.61:color=None
+                elif j<4:
                     metal=('465563','63707c','8b989f','a1abb3')[j]
                     paint=('234979','1d549b','13539e','1355a5')[j]
                     color=metal if row+j<12 else paint
@@ -275,8 +321,12 @@ def front(m,root,end):
         for j in range(2,16):
             points=[surface(seam[j+k]+d,j+k,.01) for d,k in ((0,0),(0,1),(.016,1),(.016,0))]
             m.face(points,'345577' if j<8 else '718193',normal=(s,.6,.4))
-        patch([(8.51,15.972,16),(8.96,15.926,16),(9.42,15.791,16),
-               (9.51,15.45,16),(9.546,14.75,16)],'638095',.006,1,.06)
+        if s>0:
+            from detail.loft import split_seal
+            path=[_surface(skin,us,vs,8.51,16)]
+            path.extend(p[-1] for z,p in zip(us,skin) if z>8.51)
+            path.extend(p[0] for z,p in zip(us[::-1],skin[::-1]) if 8.22<z<NOSE)
+            split_seal(m,path,end,'405772',.0044,.004)
         patch([(6.19,3.25,3.345),(7.11,3.317,3.414),(8.22,3.499,3.583)],'5a7597',.007,1,.22)
         # Hinged linkage is stowed at the edge of the single-piece glass.
         if s>0:

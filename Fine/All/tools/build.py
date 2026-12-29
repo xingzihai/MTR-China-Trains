@@ -6,7 +6,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
+import instances
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from plates import overlays
 
@@ -16,7 +17,7 @@ OUTPUT = FINE.parent / 'ChinaTrains-All-MTR4-1.21.4.zip'
 INDEX = 'assets/mtr/mtr_custom_resources.json'
 CREDIT = 'powered by xingzihai'
 REPO = 'https://github.com/xingzihai/MTR-China-Trains'
-META = {'pack': {'pack_format': 46, 'description': '中国列车追加包 · 免费\n'+CREDIT}}
+META = {'pack': {'pack_format': 46, 'description': '中国列车追加包 1.2.0 · 免费\n'+CREDIT}}
 SIGNATURE = ('# '+CREDIT+'\n# '+REPO+'\n# Original artwork: CC BY-NC-SA 4.0 (see NOTICE.txt)\n').encode('ascii')
 SHARED = {'pack.mcmeta', 'pack.png', INDEX}
 SERIES = [
@@ -24,11 +25,6 @@ SERIES = [
     ('Metro', 'cnmetro', 66, 249, 0),
     ('Urban', 'cnurban', 50, 151, 5),
 ]
-ADDITIONS = {
-    'Rail': {'tw700t','temu1000','temu2000','emu3000','emu800','emu900'},
-    'Metro': {'tp301','tp381','khred','tyexp','tyloc','tcgreen'},
-    'Urban': {'khlrt','dhlrt','tpbr','tpyel'},
-}
 
 def check(ok, message):
     if not ok:
@@ -69,19 +65,31 @@ def collect(stack):
         check(len(cards) == count, f'Unexpected catalog size in {group}')
         series_keys = {card['key'] for card in cards}
         check(len(series_keys) == count and not keys & series_keys, f'Duplicate formation key in {group}')
-        check(ADDITIONS[group] <= series_keys, f'Missing {group} consists: {ADDITIONS[group]-series_keys}')
         keys.update(series_keys)
         cars = {c['id']: c for c in definition['vehicles']}
         tracks = {r['id'] for r in definition.get('rails', [])}
         check(set(cars) == {v['id'] for c in cards for v in c['formation']}, f'Missing entries in {group}')
         for card in cards:
             check(card['formation'], f"Empty formation: {card['key']}")
-            if card['key'] in ADDITIONS[group]:
-                order = [cars[v['id']] for v in card['formation']]
-                check(len(order) >= 2 and 'type:cab_1' in order[0]['tags'] and
-                      'type:cab_2' in order[-1]['tags'], f"Incorrect cab directions: {card['key']}")
-                check(all('type:trailer' in v['tags'] for v in order[1:-1]),
-                      f"Unexpected intermediate cab: {card['key']}")
+            order = [cars[v['id']] for v in card['formation']]
+            # Single cars, coupled locomotives, passenger trains and distributed
+            # traction use different arrangements of MTR cab direction flags.
+            roles = [next(t for t in v['tags'] if t.startswith('type:')) for v in order]
+            check(roles[0] in ('type:cab_3','type:cab_1'), f"Missing lead cab: {card['key']}")
+            if roles[0]=='type:cab_3':
+                first_trailer=1
+                last=len(roles)
+            elif len(roles)==1:
+                first_trailer=last=1
+            elif 'kind:locomotive' in order[0]['tags'] and roles[1]=='type:cab_2':
+                first_trailer=2
+                last=len(roles)
+            else:
+                check(roles[-1]=='type:cab_2',f"Missing rear cab: {card['key']}")
+                first_trailer=1
+                last=len(roles)-1
+            check(all(r=='type:trailer' for r in roles[first_trailer:last]),
+                  f"Unexpected intermediate cab: {card['key']}")
             if tracks:
                 check('curban_'+card['trackKey'] in tracks, f"Missing track for {card['key']}")
             previous = False
@@ -104,8 +112,13 @@ def members(index):
     check(REPO.encode() in files['NOTICE.txt'] and CREDIT.encode() in files['NOTICE.txt'], 'Wrong distribution notice')
     return files
 
+def read(name,sources,plates):
+    if name not in plates:return sources[name].read(name)
+    item=plates[name]
+    return item.read_bytes() if isinstance(item,Path) else item
+
 def asset(name, sources, plates):
-    data = plates[name] if name in plates else sources[name].read(name)
+    data = read(name,sources,plates)
     return SIGNATURE+data if name.endswith('.obj') else data
 
 def write(output, headers, sources, plates):
@@ -142,42 +155,40 @@ def verify(output, headers, sources, plates):
                 check(raw == asset(name, sources, plates), f'Asset changed {name}')
                 if name.endswith('.json'):
                     pending.append(json.loads(raw))
+                elif name.endswith('.obj') and b'\nmtllib ' in raw:
+                    check(raw.count(b'\nmtllib ')==1 and b'\nmtllib coats.mtl\n' in raw,
+                          'Wrong material file: '+name)
+                    pending.append(obj.rsplit('/',1)[0]+'/coats.mtl')
+                elif name.endswith('.mtl'):
+                    check(raw==instances.LIBRARY,'Incorrect texture alias '+name)
         check(seen == sources.keys(), f'Unreferenced assets {sources.keys()-seen}')
         print(f'Checked {len(files)} ZIP members, including {len(seen)} referenced assets.')
         print(dict(Counter(Path(n).suffix for n in seen)))
 
 def check_previous(previous, output):
-    """Keep every vehicle definition, track and original model asset from the 154-consist release."""
+    """Validate every existing entry, movement group and hit volume."""
+    from audit import compatibility
     with ZipFile(previous) as a, ZipFile(output) as b:
-        old, new = (json.loads(z.read(INDEX)) for z in (a,b))
-        check(len(old['vehicles']) == 568 and len(old['rails']) == 5,
-              'Expected the previous all-in-one ZIP with 568 entries and 5 rail styles')
-        for group in ('vehicles','rails'):
-            updated = {spec['id']:spec for spec in new[group]}
-            for spec in old[group]:
-                check(updated.get(spec['id']) == spec, "Changed existing definition: "+spec['id'])
-        original = {name for name in a.namelist() if name.startswith('assets/') and name != INDEX}
-        check(original <= set(b.namelist()), 'The new ZIP omits original assets')
-        changed = [name for name in sorted(original) if a.read(name) != b.read(name)]
-        check(not changed, f'Changed existing assets ({len(changed)}): {changed[:10]}')
-        print(f'Compatibility: 568 vehicle definitions, 5 tracks, {len(original)} original assets unchanged.')
+        compatibility(a,b)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Verify only, without changing the ZIP.')
     parser.add_argument('--output', type=Path, default=OUTPUT, help='Target ZIP path')
-    parser.add_argument('--previous', type=Path, help='Require unchanged legacy content from the 154-consist ZIP.')
+    parser.add_argument('--previous', type=Path, help='Compare dimensions, IDs, doorways, running gear and track assets with v1.1.1.')
     args = parser.parse_args()
     output = args.output.resolve()
     if args.previous:
         check(output != args.previous.resolve(strict=True), 'The previous and new files must be distinct')
     with ExitStack() as stack:
         index, sources = collect(stack)
-        headers = members(index)
-        plates = overlays(index, lambda name: sources[name].read(name), CREDIT, REPO)
+        scratch = Path(stack.enter_context(TemporaryDirectory(prefix="mtr-positions-")))
+        plates,protected = overlays(index, lambda name: sources[name].read(name), scratch, CREDIT, REPO)
         check(plates and plates.keys() <= sources.keys() and
               all(n.endswith(('.obj','.png')) for n in plates), 'Unexpected cab overlay')
         print(f'Cab artwork applied to {len(plates)} model and texture files')
+        instances.compact(index,sources,plates,protected,scratch,lambda name: read(name,sources,plates))
+        headers = members(index)
         if args.check:
             verify(output, headers, sources, plates)
             if args.previous:

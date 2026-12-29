@@ -4,55 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
 <title>中国铁路 · 新旧对比</title>
-<style>
-*{box-sizing:border-box}body,h1,p,figure{margin:0}body{font:15px/1.55 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#f4f7fa;color:#142a44}
-header{background:#142a44;color:white;padding:16px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:650}
-header a{color:#fff}a{text-decoration:none;color:#0756ae;font-weight:600}a:hover{text-decoration:underline}header span{color:#fcc581}
-main{max-width:min(1200px,calc(153vh - 300px));min-width:min(820px,100%);padding:0 20px 24px;margin:0 auto}
-section{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:18px 0 14px}
-h1{font-size:clamp(21px,2vw,29px);line-height:1.4;letter-spacing:.012em}
-section p{font-size:14px;color:#566b80;margin-top:3px}section a{white-space:nowrap}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
-button{flex:1;border:0;border-radius:9px;color:#436789;background:#e4eef8;padding:9px 11px;white-space:nowrap;font:inherit;font-weight:600;cursor:pointer}
-button:hover{background:#d2e3f5}button[aria-pressed=true]{background:#1b4975;color:white}
-figure{background:#d6dfe8;overflow:hidden;border-radius:15px;position:relative;isolation:isolate;aspect-ratio:32/19;box-shadow:0 2px 10px #3026440e;--cut:46%}
-figure img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover}
-#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-figure strong{position:absolute;top:16px;background:#102635dc;color:#fff;padding:6px 13px;border-radius:8px;font-size:14px;left:16px}
-figure strong:last-of-type{left:auto;right:16px;background:#ffdea7;color:#1c3042}
-#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #21173999);pointer-events:none}
-#divider b{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);background:#fff;color:#302447;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:24px}
-input{width:100%;height:100%;margin:0;opacity:0;position:absolute;inset:0;cursor:ew-resize;touch-action:none}
-figure:focus-within{outline:3px solid #2369b3;outline-offset:4px}
-aside{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;color:#566b80;font-size:13px}aside button{flex:none;padding:5px 12px;font-size:13px}
-@media(max-width:660px){main{padding:0 11px 20px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}button{font-size:14px;padding:9px 3px}section{display:block}section p{font-size:13px}section a{display:inline-block;margin-top:9px;font-size:14px}figure{border-radius:10px}figure strong{left:8px;top:8px;padding:4px 8px;font-size:12px}figure strong:last-of-type{right:8px}#divider b{width:32px;height:32px;font-size:20px}header{font-size:14px}}
-.options{display:flex;gap:5px;padding:3px;border-radius:10px;background:#e4eef8}
-.options button{border-radius:8px;padding:7px 11px}
-.options button:not([aria-pressed=true]):not(:hover){background:transparent}
-button:focus-visible,a:focus-visible{outline:3px solid #2369b3;outline-offset:3px}
-#tour{display:inline-block;background:#e4eef8;padding:8px 14px;border-radius:9px}
-#tour:hover{background:#d2e3f5;text-decoration:none}
-@media(max-width:780px){
- aside{align-items:stretch;flex-direction:column-reverse;margin-top:10px}
- aside p{font-size:12px}
- .options button{flex:1;padding:7px 3px;font-size:13px}
- h1{font-size:19px}
-}
-@media(max-width:390px){
- button{font-size:13px}
- section{margin:12px 0}
- nav{gap:5px}
- .options{gap:2px}
- .options button{font-size:12px}
-}
-</style>
+<link rel="stylesheet" href="../compare.css">
 </head>
 <body>
 <header><a href="列车图鉴.html">‹　车型图鉴</a><span>中国铁路　/　精细版</span></header>
 <main>
-<nav aria-label="选择细节"></nav>
+<nav aria-label="选择细节">
+ <button data-scene="af" data-name="复兴号 CR400AF" data-tip="沿红色腰线看向车鼻，留意曲面高光、风挡包边和灯罩。" data-tour="三维看车.html?view=nose#cr400af">高铁车鼻</button>
+ <button data-scene="fillet" data-name="复兴号 CR400AF" data-tip="从近处看灯珠、灯槽阴影、雨刮接头和头罩分缝。" data-tour="三维看车.html?view=nose#cr400af">前照灯</button>
+ <button data-scene="hx" data-name="和谐 HXD3D" data-tip="对照双幅风挡、车顶灯组、雨刮臂和车钩周围的管线。" data-tour="三维看车.html?view=nose#hxd3d">电力机车</button>
+ <button data-scene="driver" data-name="复兴号 CR400AF" data-tip="比较主控手柄、表盘刻度和台面，留意终点与下一站。" data-tour="三维看车.html?cab=1#cr400af">高铁驾驶台</button>
+ <button data-scene="engine" data-name="和谐 HXD3D" data-tip="观察压力表、指示灯和主手柄在驾驶台上的位置。" data-tour="三维看车.html?cab=1#hxd3d">机车驾驶台</button>
+ <button data-scene="collector" data-name="复兴号 CR400AF · 升弓车" data-tip="从车顶看弓头滑板、连杆、绝缘支柱和高压走线。" data-tour="三维看车.html?view=roof&amp;vehicle=cn_cr400af_panto#cr400af">受电弓</button>
+ <button data-scene="economy" data-name="复兴号 CR400AF" data-tip="凑近椅背，比较扶手、小桌板的锁扣、网兜和读物。" data-tour="三维看车.html?view=saloon&amp;vehicle=cn_cr400af_mid&amp;walk=39#cr400af">二等座</button>
+ <button data-scene="club" data-name="智能复兴号 CR400AF-Z" data-tip="从过道看头枕、座椅侧翼和包围座席的弧形外壳。" data-tour="三维看车.html?view=saloon&amp;vehicle=cn_cr400afz_head&amp;walk=77#cr400afz">商务座</button>
+ <button data-scene="buffet" data-name="复兴号 CR400BF" data-tip="对照台面、咖啡器材、花瓶和窗边吧凳。" data-tour="三维看车.html?view=saloon&amp;vehicle=cn_cr400bf_cafe&amp;walk=68#cr400bf">餐吧</button>
+ <button data-scene="coach" data-name="25G 型硬座客车" data-tip="看窗下茶桌上的茶杯和暖水瓶，再沿长椅看座垫和靠背。" data-tour="三维看车.html?view=saloon&amp;vehicle=cn_yz25g&amp;walk=69#25g">绿皮硬座</button>
+ <button data-scene="sleeper" data-name="和谐号 CRH2E" data-tip="对照四人包厢的上下铺、阅读灯、枕头和窗下小桌。" data-tour="三维看车.html?view=saloon&amp;vehicle=cn_crh2e_sleep&amp;walk=57#crh2e">动卧包厢</button>
+ <button data-scene="freight" data-name="GQ70 型罐车" data-tip="绕到罐车端部，看筒体的轮廓、爬梯、走台和转向架。" data-tour="三维看车.html?view=body&amp;vehicle=cn_gq70#gq70">罐车</button>
+</nav>
 <section>
  <div aria-live="polite"><h1></h1><p></p></div>
  <a id="tour">三维看车 ↗</a>
@@ -60,62 +32,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #2369b3;outline-offset:3p
 <figure>
  <img id="after" alt="精细版模型">
  <img id="before" alt="上一版模型">
- <strong>上一版</strong><strong>精细版</strong>
+ <strong>v1.1.1</strong><strong>v1.2.0</strong>
  <div id="divider"><b>↔</b></div>
  <input type="range" min="0" max="100" value="46" aria-label="向左拖动显示更多精细版，向右拖动显示更多上一版">
 </figure>
 <aside>
- <p>拖动分界线或聚焦图片后按方向键。两版模型在同一机位与光照下离线渲染。</p>
+ <p>拖动分界线或聚焦图片后按方向键。两版使用同一机位和灯光离线渲染，站名为演示。</p>
  <div class="options" role="group" aria-label="画面对比模式">
-  <button data-value="100">只看上一版</button>
+  <button data-value="100">只看 1.1.1</button>
   <button data-value="50" id="mid">左右对比</button>
-  <button data-value="0">只看精细版</button>
+  <button data-value="0">只看 1.2.0</button>
  </div>
 </aside>
 </main>
-<script>
-const sets=[
- ['af','高铁车鼻','复兴号 CR400AF','沿红色腰线看向车鼻，比较曲面高光、风挡边缘和前照灯。','cr400af'],
- ['hx','机车前脸','和谐 HXD3D','观察双幅风挡、车顶灯组、雨刮臂与乘务门的变化。','hxd3d'],
- ['driver','高铁司机室','复兴号 CR400AF','站在同一驾驶位向前看，比较风挡视野与主控台的布局。','cr400af',1],
- ['engine','机车司机室','和谐 HXD3D','看驾驶位前方的透明玻璃、仪表分区和车门指示灯。','hxd3d',1],
- ['coach','绿皮硬座','25G 型客车','看靠窗小桌、座垫表面、椅背包边和行李架。','25g'],
- ['sleeper','动卧包厢','和谐号 CRH2E','对照四人包厢的床面、枕头、隔墙和窗下小桌。','crh2e']
-];
-const $=s=>document.querySelector(s);
-const range=$('input'), figure=$('figure'), width=()=>figure.getBoundingClientRect().width;
-function compare(v){
- range.value=v;
- figure.style.setProperty('--cut',range.value+'%');
- range.setAttribute('aria-valuetext','精细版占 '+(100-range.value)+'%');
- $('figure strong:first-of-type').hidden=width()*range.value/100<110;
- $('figure strong:last-of-type').hidden=width()*(100-range.value)/100<110;
- $('#divider').style.visibility=range.value>0&&range.value<100?'visible':'hidden';
- document.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===range.value));
-}
-range.oninput=()=>compare(range.value);
-window.addEventListener('resize',()=>compare(range.value));
-for(const btn of document.querySelectorAll('[data-value]')){
- btn.onclick=()=>compare(btn.dataset.value);
-}
-function select(i){
- const [id,tab,train,tip,key,cab]=sets[i];
- $('h1').textContent=train;
- $('section p').textContent=tip;
- $('#tour').textContent=cab?'进驾驶室 ↗':'三维看车 ↗';
- $('#tour').href='三维看车.html'+(cab?'?cab=1':'')+'#'+key;
- $('#before').alt='上一版 · '+train+' · '+tab;
- $('#after').alt='精细版 · '+train+' · '+tab;
- $('#before').src='gallery/compare/'+id+'-old.jpg';
- $('#after').src='gallery/compare/'+id+'-new.jpg';
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- compare(43);
-}
-sets.forEach((item,i)=>{
- const b=document.createElement('button');b.textContent=item[1];
- b.onclick=()=>select(i);$('nav').appendChild(b);
-});
-select(Math.max(0,sets.findIndex(v=>v[0]===location.hash.slice(1))));
-</script>
+<script src="../compare.js"></script>
 </body>
 </html>

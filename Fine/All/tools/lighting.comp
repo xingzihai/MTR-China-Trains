@@ -1,0 +1,255 @@
+#version 430
+// SPDX-License-Identifier: AGPL-3.0-only
+// Tiled compute tracer for real fleet geometry. See preview.cpp for the
+// CPU reference path and the upload format. No shader is loaded by MTR.
+layout(local_size_x=8,local_size_y=8) in;
+struct Node { vec4 lo,hi; };
+struct Facet { vec4 o,b,c,uv,colour; };
+layout(std430,binding=0) readonly buffer Hierarchy { Node nodes[]; };
+layout(std430,binding=1) readonly buffer SurfaceData { Facet facets[]; };
+layout(rgba32f,binding=0) uniform image2D outputImage;
+uniform sampler2D sheet;
+uniform ivec2 size;
+uniform int row,start,steps;
+uniform vec3 eye,forward,rightward,upward,sun,horizon,zenith,direct;
+uniform float lens;
+const float farClip=1e12;
+
+float hash01(uint x) {
+    x^=x>>16; x*=0x7feb352du; x^=x>>15; x*=0x846ca68bu; x^=x>>16;
+    return float(x>>8)*5.96046448e-8;
+}
+float blocks(vec3 p,float scale) {
+    uvec3 v=uvec3(ivec3(floor(p*scale)));
+    return hash01(v.x*0xa2ee6c31u+v.y*0xde6cd453u+v.z*0x8fe34291u);
+}
+uint state;
+float random01(){state+=0x9e3779b9u;return hash01(state);}
+vec3 sphere(){
+    float a=random01()*6.283185307;
+    float y=2.*random01()-1.,r=sqrt(max(0.,1.-y*y));
+    return vec3(r*cos(a),y,r*sin(a));
+}
+vec3 decode(float code,vec3 fallback){
+    if(code<1.)return fallback;
+    int bits=int(code)-1;
+    vec2 xz=vec2(bits>>12,bits&4095)/2047.5-1.;
+    float y=1.-abs(xz.x)-abs(xz.y);
+    xz-=sign(xz)*max(0.,-y);
+    return normalize(vec3(xz.x,y,xz.y));
+}
+vec3 shadingNormal(Facet f,vec2 uv,vec3 n) {
+    if(f.o.w<10. || f.colour.x<1.)return n;
+    vec3 a=decode(f.colour.x,n),b=decode(f.colour.y,n),c=decode(f.colour.z,n);
+    vec3 m=a+(b-a)*uv.x+(c-a)*uv.y;
+    return dot(m,m)>1.e-14 ? normalize(m) : n;
+}
+vec2 texelPosition(Facet f,vec2 uv) {
+    vec2 xy=vec2(f.b.w,f.c.w)+uv.x*f.uv.xy+uv.y*f.uv.zw;
+    return vec2(xy.x,1.-xy.y);
+}
+float opacity(Facet f,vec2 uv) {
+    if(f.o.w<10.)return 1.;
+    ivec2 res=textureSize(sheet,0);
+    ivec2 xy=clamp(ivec2(texelPosition(f,uv)*vec2(res)),ivec2(0),res-1);
+    return texelFetch(sheet,xy,0).a;
+}
+struct Hit {float t;int id;vec2 uv;};
+Hit trace(vec3 orig,vec3 dir,float lower,float upper,bool shadow){
+    Hit hit=Hit(upper,-1,vec2(0.));
+    vec3 inv=1./(dir+1e-27);
+    int pending[54];
+    int depth=1;
+    pending[0]=0;
+    while(depth>0){
+        Node node=nodes[pending[--depth]];
+        vec3 lo=(node.lo.xyz-orig)*inv, hi=(node.hi.xyz-orig)*inv;
+        vec3 u=min(lo,hi),v=max(lo,hi);
+        if(max(lower,max(u.x,max(u.y,u.z)))>min(hit.t,min(v.x,min(v.y,v.z))))continue;
+        int first=int(node.lo.w),count=int(node.hi.w);
+        if(count<0){
+            int d=int(dir[-count-1]<0.);
+            pending[depth++]=first+1-d;
+            pending[depth++]=first+d;
+            continue;
+        }
+        for(int j=first;j<first+count;j++){
+            Facet f=facets[j];
+            vec3 q=cross(dir,f.c.xyz);
+            float det=dot(f.b.xyz,q);
+            if(abs(det)<1e-10)continue;
+            vec3 a=orig-f.o.xyz;
+            float U=dot(a,q)/det;
+            if(U<0.||U>1.)continue;
+            vec3 b=cross(a,f.b.xyz);
+            float V=dot(dir,b)/det;
+            if(V<0.||U+V>1.)continue;
+            float t=dot(f.c.xyz,b)/det;
+            if(t<=lower||t>=hit.t)continue;
+            vec2 uv=vec2(U,V);
+            if(f.o.w>=10. && opacity(f,uv)<(shadow?.606:.003))continue;
+            hit=Hit(t,j,uv);
+            if(shadow)return hit;
+        }
+    }
+    return hit;
+}
+vec4 surface(Facet f,vec2 uv,vec3 p) {
+    if(f.o.w>=10.)return textureLod(sheet,texelPosition(f,uv),0.)*vec4(255.,255.,255.,1.);
+    vec3 c=f.colour.xyz;
+    if(f.o.w==2.)c*=.70+.43*blocks(p,10.)+.17*blocks(p,21.);
+    if(f.o.w==3.)c*=.90+.13*blocks(p,6.)+.07*blocks(p,2.);
+    if(f.o.w==4.)c*=.82+.25*blocks(p,6.)+.11*blocks(p,2.);
+    return vec4(c,1.);
+}
+vec3 sky(vec3 ray){
+    return mix(horizon,zenith,clamp(pow(max(0.,ray.y)*7.4,.78),0.,1.));
+}
+vec3 incident(vec3 orig,vec3 d){
+    Hit h=trace(orig,d,.0002,110.,false);
+    if(h.id<0)return mix(vec3(81,91,99),sky(d),clamp(.64+d.y*3.8,0.,1.));
+    Facet f=facets[h.id];
+    vec3 p=orig+d*h.t;
+    vec3 n=shadingNormal(f,h.uv,normalize(cross(f.b.xyz,f.c.xyz)));
+    if(dot(n,d)>0.)n=-n;
+    vec4 rgba=surface(f,h.uv,p);
+    if(f.o.w==11.||f.o.w==6.)return rgba.rgb*1.09;
+    if(rgba.a<.96)rgba.rgb=mix(sky(d),rgba.rgb,.68);
+    vec3 fill=mix(vec3(.385,.39,.415),vec3(.629,.669,.742),.5+n.y*.5);
+    if(f.o.w==12.)fill+=vec3(.32,.295,.24);
+    vec3 lit=rgba.rgb*(fill+direct*sqrt(max(0.,dot(n,sun))));
+    return mix(lit,horizon,1.-exp(-max(0.,h.t-10.)*.013));
+}
+float fresnel(float ndv,float f0){
+    float q=clamp(1.-ndv,0.,1.),q2=q*q;
+    return f0+(1.-f0)*q*q2*q2;
+}
+vec3 glossy(vec3 base,vec3 env,float F){
+    // Roundoff at full reflection can put a zero component just below zero.
+    return sqrt(max(vec3(0.),mix(base*base,env*env,clamp(F,0.,1.))));
+}
+
+// First-hit illumination and matched microfacet response. The colour sheet
+// carries the coating and fitted fabrics, not any environment photography.
+vec3 paint(vec3 d,vec3 p,vec3 delta,vec3 n,vec3 plane,vec3 base,int mat,float dist,int layer){
+    bool train=mat>=10&&mat<15,inside=mat==12;
+    vec3 L=normalize(sun+sphere()*.0145);
+    float lambert=max(0.,dot(n,L));
+    if(lambert>0.&&(dot(plane,L)<0.||trace(delta,L,0.,65.,true).id>=0))lambert=0.;
+    float occ=0.;
+    int taps=train&&layer==0?3:1;
+    vec3 scatter=sphere();
+    for(int k=0;k<taps;k++){
+        vec3 dir=normalize(n+scatter);
+        scatter=k%2==0?-scatter:sphere();
+        if(dot(plane,dir)<.0001)dir=reflect(dir,plane);
+        Hit ao=trace(delta,dir,0.,1.65,false);
+        if(ao.id>=0){
+            float contact=1./(1.+ao.t*3.4);
+            occ+=opacity(facets[ao.id],ao.uv)*contact*(1.-ao.t/1.65)/float(taps);
+        }
+    }
+    vec3 ambient=mix(vec3(.235,.267,.319),vec3(.621,.697,.773),.55+n.y*.45);
+    if(train)ambient+=vec3(.042,.036,.030)*max(0.,-n.y);
+    if(inside){
+        float across=abs(abs(p.x)-.88),under=abs(p.y-3.105);
+        float spill=.095/(.89+across*across+under*under*.54);
+        ambient+=vec3(.365,.325,.277)*(.92+.08*n.y)+vec3(1.,.945,.796)*spill;
+    }
+    float shadow=1.-(train?.63:.47)*occ;
+    vec3 lit=base*(ambient*shadow+direct*sqrt(lambert)*(inside?.82:1.)*(1.-.26*occ));
+    if(train||mat==1){
+        float ndv=clamp(-dot(n,d),0.,1.);
+        vec3 reflected=reflect(d,n);
+        float brightness=dot(base,vec3(1./765.));
+        float saturation=(max(base.x,max(base.y,base.z))-min(base.x,min(base.y,base.z)))/255.;
+        bool window=mat==13 || (mat==10 && base.z>base.x*1.26 && base.z<113. &&
+                            base.x<58. && base.y>base.x && p.y>1.59 && p.y<3.24);
+        bool alloy=!window && mat==14 && brightness>.29 && saturation<.115;
+        bool rubber=!window && brightness<.175 && mat==14;
+        float rough=window?.095:alloy?.32:rubber?.68:inside?.55:mat==14?.46:.24;
+        float F0=window?.052:alloy?.36:rubber?.022:inside?.025:.039;
+        float F=fresnel(ndv,F0)*(1.-.72*rough);
+        if(!window && !alloy)F*=.84;
+        vec3 env=mix(vec3(55.,66.,74.),sky(reflected),clamp(.48+reflected.y*2.3,0.,1.));
+        if(layer==0&&(window||alloy||(!inside&&!rubber&&F>.026))){
+            vec3 jitter=sphere()*(rough*rough*.42);
+            if(alloy)jitter*=vec3(.84,.49,1.46);
+            vec3 bounce=normalize(reflected+jitter);
+            if(dot(bounce,plane)>.001)env=incident(delta,bounce);
+        }
+        float spec=0.;
+        if(lambert>0.){
+            vec3 H=normalize(L-d);
+            float nh=max(0.,dot(n,H)),vh=max(0.,dot(-d,H));
+            float a=max(.025,rough*rough),a2=a*a;
+            float denom=1.+(a2-1.)*nh*nh;
+            float D=a2/(3.14159265*denom*denom);
+            float G1=ndv*(1.-a*.5)+a*.5,G2=lambert/(lambert*(1.-a*.5)+a*.5);
+            spec=clamp(D*fresnel(vh,F0)*G2/(4.*G1),0.,2.6);
+        }
+        if(alloy)lit*=.91;
+        if(inside)F*=.29;
+        lit=glossy(lit,env,F*(1.-occ*.85));
+        lit+=vec3(98,91,81)*(sqrt(spec)*(1.-occ*.75));
+    }
+    float air=max(0.,dist-18.)*(train?.0022:.0098);
+    return mix(lit,horizon,1.-exp(-air));
+}
+
+// Forward compositing is algebraically equivalent to the reference
+// recursive transmission, with one reflection at the outer laminate.
+vec3 radiance(vec3 d){
+    vec3 colour=vec3(0.),env=vec3(0.),background=sky(d);
+    float left=1.,nearT=0.,shine=0.;
+    for(int layer=0;layer<=8;layer++){
+        Hit h=trace(eye,d,nearT,farClip,false);
+        if(h.id<0)break;
+        Facet f=facets[h.id];
+        vec3 p=eye+d*h.t,plane=normalize(cross(f.b.xyz,f.c.xyz));
+        vec3 n=shadingNormal(f,h.uv,plane);
+        if(dot(plane,d)>0.)plane=-plane;
+        if(dot(plane,n)<0.)n=-n;
+        if(dot(n,d)>0.)n=normalize(n-d*(dot(n,d)+.0001));
+        vec3 delta=p+plane*.00039;
+        vec4 surf=surface(f,h.uv,p);
+        int mat=int(f.o.w);
+        if(mat==6){background=mix(surf.rgb,horizon,n.y<-.5?.56:.17);break;}
+        if(mat==11){background=surf.rgb*1.123;break;}
+        if(surf.a<.995 && layer<8) {
+            float ndv=clamp(-dot(n,d),0.,1.);
+            float alpha=min(.96,surf.a*(1.+.27*(1.-ndv)));
+            colour+=left*alpha*surf.rgb*.84;
+            left*=1.-alpha;
+            if(layer==0){
+                vec3 bounce=reflect(d,n);
+                env=incident(delta,normalize(bounce+sphere()*.0035));
+                env+=vec3(345,315,242)*pow(max(0.,dot(bounce,sun)),410.);
+                shine=clamp(fresnel(ndv,.044)*.93,.032,.80);
+            }
+            nearT=h.t+.0001;
+            continue;
+        }
+        background=paint(d,p,delta,n,plane,surf.rgb,mat,h.t,layer);
+        break;
+    }
+    return glossy(colour+left*background,env,shine);
+}
+void main() {
+    ivec2 p=ivec2(gl_GlobalInvocationID.xy)+ivec2(0,row);
+    if(any(greaterThanEqual(p,size)))return;
+    uint seed=uint(p.y*size.x+p.x)*0xbfea3519u;
+    state=seed;
+    float dx=random01(),dy=random01();
+    vec4 acc=start==0?vec4(0.):imageLoad(outputImage,p);
+    for(int k=start;k<start+steps;k++) {
+        state=seed+2u*0x9e3779b9u+uint(k)*0xca01f9ddu;
+        vec2 sub=fract(vec2(dx,dy)+float(k)*vec2(.75487767,.56984029));
+        vec2 q=(vec2(p)+sub-.5*vec2(size))*lens;
+        vec3 ray=normalize(forward+rightward*q.x-upward*q.y);
+        vec3 colour=radiance(ray);
+        // Renormalise over finite samples, never substitute a black pixel.
+        if(!any(isnan(colour))&&!any(isinf(colour)))acc+=vec4(colour*colour,1.);
+    }
+    imageStore(outputImage,p,acc);
+}

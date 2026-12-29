@@ -439,6 +439,8 @@ def _access(m,s,b):
     ident=('left_' if s<0 else 'right_')+'0'
     g='door_'+ident
     m.doors[g]=(s*1.68,16.5)
+    from detail import information
+    information.crew(m,g,s,z,w=.78)
     A,B=z-.397,z+.397
     for f,t in [(3.412,A),(B,b)]:
         m.box(1.33*s,1,f,1.42*s,3.09,t,JADE)

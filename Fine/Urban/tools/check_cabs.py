@@ -6,19 +6,23 @@ import json,sys
 import numpy as np
 def point_inside(lo, hi, p):
     return (lo<=p).all() and (hi>=p).all()
-def check(car, raw, config):
+def check(car, raw, config, positions=None):
     name=car['key']
-    text=raw.decode('ascii')
-    pre,*groups=text.split('\ng ')
-    vertices=np.fromstring(pre.split('\nv ',1)[1].split('\nvt ',1)[0].replace('\nv ',' '),sep=' ').reshape((-1,3))
     floors={}; triangles=[]; classes=[]
     parts={n:p for p in config['parts'] for n in p['names']}
     assert parts['glass']['renderStage']=='INTERIOR_TRANSLUCENT'
-    for group in groups:
-        g=group.split('\n',1)[0]
-        raw=group.split('\nf ',1)[1].replace('\nf ',' ').replace('/',' ')
-        f=np.fromstring(raw,sep=' ',dtype='i4').reshape((-1,3,3))[:,:,0]-1
-        tris=vertices[f]
+    if positions is None:
+        text=raw.decode('ascii')
+        pre,*groups=text.split('\ng ')
+        vertices=np.fromstring(pre.split('\nv ',1)[1].split('\nvt ',1)[0].replace('\nv ',' '),
+                               sep=' ').reshape((-1,3))
+        positions={}
+        for group in groups:
+            g=group.split('\n',1)[0]
+            t=group.split('\nf ',1)[1].replace('\nf ',' ').replace('/',' ')
+            f=np.fromstring(t,sep=' ',dtype='i4').reshape((-1,3,3))[:,:,0]-1
+            positions[g]=vertices[f]
+    for g,tris in positions.items():
         if g.startswith('hit_floor_'):
             assert parts[g]['type']=='FLOOR' and parts[g]['positionDefinitions']==['main']
             assert (abs(tris[:,:,1]-1)<1e-6).all()

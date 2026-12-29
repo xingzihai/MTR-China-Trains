@@ -1,6 +1,7 @@
 """CRH380A. The high silver shoulder flows around the lower white cheek
 and down to a separate, rounded automatic-coupler cover."""
 import math
+from detail.loft import rounded, split_seal
 from bisect import bisect_right
 from mesh import add, mul, unit
 from crh380d import _refine, _Skin, _liner
@@ -143,22 +144,20 @@ def front(m,root,end):
                     skin.panel(z0,z1,j,[a[j],a[j+1],b[j+1],b[j]],col)
         # Coupler door, its rubber surround, and the vertical split between leaves.
         ring=grid[-1]
-        seam=[]
-        for dz,u,v,c in [(.014,.995,.996,'243342'),(.04,.985,.983,SILVER),
-                         (.218,.893,.88,SILVER),(.375,.766,.743,SILVER),
-                         (.493,.581,.565,SILVER),(.565,.36,.339,SILVER),
-                         (.593,.166,.155,SILVER),(.6,0,0,SILVER)]:
+        seam=[ring]
+        # Use chord length through the hatch meridian; the face of the door
+        # turns through ninety degrees in the last few centimetres.
+        cap_rows=[(0,1.,1.),(.016,.995,.996),(.04,.985,.983),(.218,.893,.88),
+                  (.375,.766,.743),(.493,.581,.565),(.565,.36,.339),
+                  (.593,.166,.155),(.6,0.,0.)]
+        for dz,u,v in rounded(cap_rows,[1,1,4,4,4,4,3,3])[1:]:
             cap=[(x*u,1.1095+(y-1.1095)*v+.053*dz,root+9.55+dz) for x,y,_ in grid[-1]]
-            bridge(ring,cap,[c]*19)
+            bridge(ring,cap,['344354' if dz<=.016 else SILVER]*19)
             seam.append(cap)
             ring=cap
         if s>0:
-            for k in [0,19]:
-                for a,b in zip(seam,seam[1:]):
-                    def lip(r,x):
-                        return (x,r[k][1]+(.0018 if k else -.0018),min(end,r[k][2]+.0016))
-                    m.face([lip(a,-.004),lip(a,.004),lip(b,.004),lip(b,-.004)],
-                           '647384',normal=(0,1 if k else -1,.5))
+            curve=[r[-1] for r in seam]+[r[0] for r in seam[-2::-1]]
+            split_seal(m,curve,end,'526479',.005)
 
         def on(z,j,lift=.009):
             # Sample on the exact triangle diagonal used in bridge().

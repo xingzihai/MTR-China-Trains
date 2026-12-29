@@ -231,8 +231,9 @@ def facework(m,d,end,top,express):
     color = RED if express else GREEN
     def text(y,z,w,h,t,fg,bg,font='bold',x=0):
         left,right = d*(x-w/2),d*(x+w/2)
-        m.label([(left,y+h,d*z),(left,y,d*z),(right,y,d*z),(right,y+h,d*z)],
-                t,fg,bg,font=font)
+        corners=[(left,y+h,d*z),(left,y,d*z),(right,y,d*z),(right,y+h,d*z)]
+        if h>.1:m.raised(corners,t,fg,font=font)
+        else:m.label(corners,t,fg,bg,font=font)
     # Single circular high beam in a rolled housing.
     m.rod((0,3.946,d*(top-.37)),(0,3.946,d*(top+.091)),.245,ROOF,n=16)
     m.rod((0,3.946,d*(top+.09)),(0,3.946,d*(top+.112)),.226,DARK,n=16)

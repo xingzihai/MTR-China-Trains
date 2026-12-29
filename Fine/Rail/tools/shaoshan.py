@@ -344,8 +344,8 @@ def front(m,d,eight):
         lamp(0,3.766,10.06,.132)
         badge(m,d,2.29,10.487,CREAM,.432)
         w,y,t=.426,1.47,'SS₉ 0119'
-    m.label([(-w*d,y+.182,d*(z+.006)),(-w*d,y,d*(z+.006)),
-             (w*d,y,d*(z+.006)),(w*d,y+.182,d*(z+.006))],t,WHITE,BLUE if eight else RED,font='din')
+    m.raised([(-w*d,y+.182,d*(z+.006)),(-w*d,y,d*(z+.006)),
+             (w*d,y,d*(z+.006)),(w*d,y+.182,d*(z+.006))],t,WHITE,font='din')
     for s in (-1,1):
         yc=1.946 if eight else 2.036
         for width,h,r,c in [(.246,.127,.012,METAL),(.226,.108,.017,BLACK)]:

@@ -1,7 +1,8 @@
 """CRH380CL series production cab. The central hatch and spoiler are separate lofts."""
-from math import ceil, cos, sin, tau
+from math import ceil, cos, sin, tau, atan2
 from crh380b import _curve, _skin, _ribbon, _liner
-from mesh import add, mul, unit
+from mesh import add, mul, unit, sub, cross as vector_cross, dot
+from detail.parts import turned
 
 NOSE = 8.30
 WHITE, BLUE, INK = 'eef1f2', '154597', '16212b'
@@ -69,7 +70,16 @@ def _hatch(m,s,last,end):
     for scale,depth,c in [(1.0,.356,'e6eaec'),(.994,.343,'394552'),(.978,.334,'475564'),
                           (.954,.287,'d4dadd'),(.853,.176,'edf0f2'),(.699,.099,WHITE),
                           (.51,.05,WHITE),(.27,.013,WHITE),(0,0,WHITE)]:
-        q=[(s*x*scale,1.095+dy*scale,end-depth-.003) for x,dy in profile]
+        # The outside shut line is squarish, but the centre of the panel
+        # is continuously crowned. Fade to elliptical inner sections.
+        q=[]
+        for x,dy in profile:
+            t=atan2(dy/.39,x/.757)
+            a=min(1.,max(0.,(1-scale)*1.66))
+            a=a*a*(3.-2.*a)
+            X=x+(.757*cos(t)-x)*a
+            Y=dy+(.39*sin(t)-dy)*a
+            q.append((s*X*scale,1.095+Y*scale,end-depth-.003))
         for j in range(len(q)-1):
             m.face([prev[j],prev[j+1],q[j+1],q[j]],c,normal=(s*.22,(q[j][1]-1.095),1))
         for j in (0,-1):
@@ -223,9 +233,18 @@ def front(m,root,end):
                (15.08,10.11,10.91),(15.97,10.11,11.05),(16.67,10.61,11.26)],
               '9fb3be',.029,detail=1.4)
         for i,j,r in [(14.03,9.95,.110),(16.08,10.72,.073)]:
-            direction=unit((s*.57,.486,.78))
-            p=on(i,j,.069)
-            m.rod(add(p,mul(direction,-.078)),p,r,'445768',n=16)
+            # Orient the cylinder to the compound curvature of each side,
+            # allowing the black skirt to seat into the surrounding pocket.
+            u=sub(on(i+.04,j,0),on(i-.04,j,0))
+            v=sub(on(i,j+.04,0),on(i,j-.04,0))
+            direction=unit(vector_cross(u,v))
+            if dot(direction,(s,1,1))<0:direction=mul(direction,-1)
+            # The optic still points down the railway, not radially out.
+            direction=unit(add(mul(direction,.176),(s*.422,.353,.749)))
+            p=on(i,j,.056)
+            turned(m,p,direction,[(-.077,r*.904,'273642'),(-.023,r*1.094,'202e3b'),
+                   (-.013,r*1.081,'344559'),(-.006,r*1.058,'577285'),
+                   (0,r,'a7b3b8')],group='body',segments=22)
             for radius,depth,c,g in [(.982,.002,'a7acb0@metal','body'),(.88,.005,'e1eef1','body'),
                                     (.736,.011,'738c9c','body'),(.643,.016,'fff3cb' if r>.1 else 'e2fbff','headlight')]:
                 m.disc(add(p,mul(direction,depth)),direction,r*radius,c,g,16)

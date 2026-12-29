@@ -32,6 +32,8 @@ MODELS = {
 }
 
 
+from detail import service
+
 def _roof(m, plateau):
     """Extrude the complete carlines, from eaves over the raised centre."""
     if plateau:
@@ -102,12 +104,7 @@ def _equipment(m, plateau):
                 z=1.41*(i-4.5)
                 m.box(s*1.281,.398,z-.695,s*1.384,.823,z+.695,'606e6b')
                 stripe(m,s,z-.59,z+.59,.431,.453,'424d50',1.387)
-                if i in (0,3,4,8):
-                    for k in range(4):
-                        stripe(m,s,z-.501,z+.501,.508+k*.065,.548+k*.065,'2c393b',1.387)
-                else:
-                    for d in (-1,1):
-                        stripe(m,s,z+d*.465-.08,z+d*.465+.08,.71,.748,'243332',1.387)
+                service.bay(m,s,1.386,z,.629,1.388,.332,i,i in (0,3,4,8),True,i==5)
             for d in (-1,1):
                 m.box(s*.57,.437,d*10.862,s*1.222,.792,d*11.78,'525e60')
         else:
@@ -117,7 +114,7 @@ def _equipment(m, plateau):
                 m.box(s*1.173,.407,z-w*.465,s*1.21,.731,z+w*.465,'555d59')
                 for d in (-1,1):
                     m.box(s*1.204,.374,z+d*w*.332,s*1.24,.778,z+d*w*.332+.049,'2b3332')
-                stripe(m,s,z-.135,z+.135,.665,.702,'1c2525',1.214)
+                service.bay(m,s,1.212,z,.568,w*.593,.309,2,False,True,z==-.54)
             for a,b in ((-4.48,-2.12),(1.1,3.1)):
                 m.rod((s*.761,.565,a),(s*.761,.565,b),.186,'404a49',n=10)
                 for k in (a+.21,b-.21):
@@ -321,6 +318,8 @@ def _cabin(m,centres,p,sleeper):
     m.box(-.931,1.841,-10.137,-.925,2.197,-10.116,'83bccc',I)
     for n in range(5):
         m.box(-.933,1.859+.11*n,-10.148,-.921,1.868+.11*n,-10.125,METAL,I)
+    from detail.galley import cup
+    cup(m,-.837,1.705,-10.223,True,handle=False)
     m.label(side(1,-10.25,1.427,.293,.149,-.77),'开水','fff7df',trim,I)
 
 
@@ -331,9 +330,13 @@ def _oxygen(m,x,y,z):
 
 
 def _benches(m,centres,pitch,p):
-    for z in centres:
+    import seatbase
+    from detail import galley
+    for j,z in enumerate(centres):
         for s in (-1,1):
+            if (j+s)%3==0:galley.tea_set(m,s,z-.05,.959,1.753,j%2==0)
             shade=BLUE_SEAT if p else JADE
+            seatbase.brace(m,s,z,.686,1.692,1.225)
             m.box(s*.686,1.692,z-.246,s*1.323,1.742,z+.246,WOOD,I)
             m.box(s*.7,1.742,z-.235,s*1.322,1.752,z+.235,TWEED if p else LINEN,I)
             m.box(s*1.225,1,z-.052,s*1.318,1.692,z+.052,'7a827a',I)
@@ -344,7 +347,7 @@ def _benches(m,centres,pitch,p):
                 rear=z+d*(pitch/2-.014)
                 def box(l,y,u,r,Y,v,col):
                     m.box(s*l,y,rear-d*u,s*r,Y,rear-d*v,col,I)
-                box(edge+.062,1,.081,1.211,1.36,.459,'515f60')
+                seatbase.fixed(m,s,rear-.26*d,edge,1.35,oxygen=bool(p))
                 # The vinyl bench returns underneath with a rounded front lip.
                 top=2.116 if p else 1.928
                 profiled(m,s*edge,s*1.308,rear,-d,[(.016,1.35,shade),(.436,1.35,shade),
@@ -408,6 +411,8 @@ def _sleepers(m,centres,pitch,p):
                 bunk(-1.289,0,.002,.36,.095,w-.007,LINEN)
                 u=sidewall-d*w*.5
                 _cotton(m,-.742,.332,y+.095,u,w*.5-.018,cloth)
+                from detail import linen
+                linen.module(m,-.755,y+.315,sidewall+.009*d,d,True)
                 pillow(m,-1.102,u,y+.094,.355,w-.094)
                 # Reading light and two-tone surround, one per upper/lower berth.
                 if p:

@@ -125,7 +125,7 @@ def frame(vehicles,card,renderer,width=1170,samples=8,preset=None):
     sc=preview.Scenery(side)
     lighting=setup(card,rng,sc)
     eye,target,fov=camera(card,side,rng)
-    cars,atlas=preview.train(vehicles,[car['id'] for car in card['formation']])
+    cars,atlas=preview.train(vehicles,[car['id'] for car in card['formation']],card)
     cars,merged=railstyles.render_track(card['kind'],cars,atlas)
     atlas.close()
     preview.obj.cache_clear()
@@ -160,7 +160,7 @@ def main():
     cli.add_argument('--sheet-only',action='store_true')
     cli.add_argument('--renderer',type=Path,help='Optional existing preview_render executable')
     args=cli.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','6')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     cards=json.loads((ROOT/'gallery/catalog.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
     if args.only:
         missing=set(args.only)-{c['key'] for c in cards}

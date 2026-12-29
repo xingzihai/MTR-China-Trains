@@ -179,6 +179,23 @@ def _hood(m,z,cc):
     else:
         _sign(m,0,(low+high)/2,z+.069,.60,.254,'201','fff7d8','202927','din','light')
 
+def _wiper(m,z,x,h,tip,low,direction):
+    """A sprung arm with a separate shoe, parked close to the glazing edge."""
+    from detail.parts import turned,bend
+    def p(u,v,d):return (direction*u,v,z+d)
+    turned(m,p(x,h,.001),(0,0,1),[(0,.037,IRON),(.026,.038,IRON),
+           (.031,.032,BRASS),(.051,.022,RIM),(.06,.015,BRASS)],'body',13)
+    # A small link connects the sprung blade to the offset motor shaft.
+    bend(m,[p(x,h,.048),p(x+(tip-x)*.42,h-(h-low)*.27,.057),
+            p(x+(tip-x)*.87,low+.113,.061),p(tip,low,.048)],.011,IRON,'body',7)
+    a,b=p(tip-.061,low+.218,.028),p(tip+.053,low-.19,.026)
+    m.rod(a,b,.013,'191e1e',n=7)
+    bend(m,[p(tip-.051,low+.179,.035),p(tip-.014,low+.069,.049),
+            p(tip+.013,low-.047,.048),p(tip+.039,low-.141,.034)],.008,RIM,'body',6)
+    m.rod(p(tip,low,.019),p(tip,low,.066),.018,IRON,n=9)
+    m.disc(p(tip,low,.068),(0,0,1),.009,BRASS,n=6)
+
+
 def _guard(m,z,cc):
     """Sweep bars and a bowed, braced steel bumper."""
     for s in (-1,1):
@@ -288,9 +305,7 @@ def front(m,key,b,tip):
         for s in (-1,1):
             _lens(m,s*.574,1.315,z,.137,'headlight')
             _lens(m,s*.895,1.301,z-.101,.072,'taillight')
-            m.disc((s*.17,2.637,z+.055),(0,0,1),.025,BRASS,n=10)
-            m.rod((s*.17,2.637,z+.034),(s*.567,1.896,z+.042),.015,IRON,n=6)
-            m.rod((s*.45,2.24,z+.045),(s*.594,1.969,z+.044),.022,RIM,n=6)
+            _wiper(m,z,.468,2.691,.549,2.133,s)
         # Acknowledgement grille and bolted, enamel number medallion.
         for i in range(4):
             y=1.073+.026*i
@@ -307,10 +322,7 @@ def front(m,key,b,tip):
                 x=s*(.71+j*.11)
                 m.disc((x,1.706,z-.192*(abs(x)-.482)+.006),(0,0,1),.014,'9ca482',n=6)
         _sign(m,0,1.665,z+.008,.566,.148,'3001','fff8da',GREEN,'din')
-        m.rod((.016,2.85,z),(.016,2.85,z+.064),.034,IRON,n=10)
-        m.disc((.016,2.85,z+.066),(0,0,1),.018,BRASS,n=8)
-        m.rod((.016,2.85,z+.059),(-.291,2.014,z+.047),.014,IRON,n=5)
-        m.rod((-.172,2.402,z+.064),(-.355,1.891,z+.066),.021,RIM,n=5)
+        _wiper(m,z,.026,2.85,.413,2.184,-1)
         m.box(.541,1.908,z-.169,1.108,2.086,z+.011,WOOD)
         for x in (.562,1.084):
             m.rod((x,1.91,z-.04),(x,1.787,z-.061),.011,BRASS,n=5)

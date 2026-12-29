@@ -415,8 +415,8 @@ def front(m, d, end, twin):
     def plate(coords, offset, c):
         m.face([(x,y,d*(z+offset)) for x,y in coords],c,normal=normal)
     def label(x,y,w,h,text,bg,font='serif'):
-        m.label([(d*i,j,d*(z+.003)) for i,j in
-                ((x-w,y+h),(x-w,y),(x+w,y),(x+w,y+h))],text,RED,bg,font=font)
+        m.raised([(d*i,j,d*(z+.003)) for i,j in
+                ((x-w,y+h),(x-w,y),(x+w,y),(x+w,y+h))],text,RED,font=font)
     def lamp(x,y,t,r,red=False):
         lens(m,x,y,d,z+t,r,red,tail if red else forward)
     if twin:

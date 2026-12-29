@@ -438,7 +438,7 @@ def cab(m,passenger,end,d):
     ink,bg=(WHITE,SLATE) if passenger else (RED,'d8dede')
     text='HXD1D 0133' if passenger else 'HXD1 0151'
     for t,y,Y,w,font in [('和 谐',1.961,2.146,.351,'serif'),(text,1.781,1.917,.483,'din')]:
-        m.label([v(-d*w,Y,.014),v(-d*w,y,.014),v(d*w,y,.014),v(d*w,Y,.014)],t,ink,bg,font=font)
+        m.raised([v(-d*w,Y,.014),v(-d*w,y,.014),v(d*w,y,.014),v(d*w,Y,.014)],t,ink,font=font)
 
 
 def skirt(m,passenger,end,d):

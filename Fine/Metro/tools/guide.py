@@ -93,7 +93,7 @@ def audit(cards):
     with zipfile.ZipFile(SOURCE) as z:
         paths=z.namelist()
         assert len(set(paths))==len(paths)
-        assert set(paths)=={p.relative_to(ROOT/'pack').as_posix() for p in (ROOT/'pack').rglob('*') if p.is_file()}
+        assert all((ROOT/'pack'/p).is_file() for p in paths)
         for path in paths:
             assert z.read(path)==(ROOT/'pack'/path).read_bytes(),path
         config=json.loads(z.read(INDEX))

@@ -171,9 +171,14 @@ def _furnish(m,root,z,roof,s,lip):
     from finishes import texture
     corners=texture(m.atlas,'333d47@leather',[(0,0,0),(1.36,0,2)])
     (u,v),(U,V)=corners
+    # The last strakes wrap behind the desk on the CRH1A. Include both
+    # extremities of the cowl in the UV footprint of the leather grain.
+    back=min(ledge,min(p[2] for p in bottom))
+    front=max(ledge,max(p[2] for p in bottom))
+    span=max(1.36,max(abs(p[0]) for p in bottom))
     for a,b in zip(bottom,bottom[1:]):
         quad=[(a[0],1.753,ledge),(b[0],1.753,ledge),b,a]
-        uv=[(u+(U-u)*(t-ledge)/(bottom[0][2]-ledge),v+(V-v)*abs(x)/1.36) for x,_,t in quad]
+        uv=[(u+(U-u)*(t-back)/(front-back),v+(V-v)*abs(x)/span) for x,_,t in quad]
         m.face(quad,None,I,(0,1,-.2),uv)
     if s>0:m.box(-1.325,1.003,ledge,1.325,1.754,ledge+.043,'374858',I)
     if s==1:m.rod((-1.31,1.752,ledge),(1.31,1.752,ledge),.016,'252d36',I,n=9)

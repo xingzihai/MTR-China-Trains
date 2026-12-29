@@ -485,8 +485,8 @@ class Cab:
             for dx in (-.141,.141):
                 m.disc(((cx+dx)*s,.874,end-.326),(0,0,1),.016,'272e32',n=8)
             # Lateral hose with a lock valve under the buffer.
-            m.rod((s*.38,.718,end-.552),(s*.238,.397,end-.364),.024,'15222c',n=6)
-            m.rod((s*.238,.397,end-.364),(s*.152,.386,end-.244),.026,TIRE,n=6)
+            from detail.running import hose
+            hose(m,[(s*.38,.718,end-.552),(s*.238,.397,end-.364),(s*.152,.386,end-.244)],.024,'15222c')
             m.rod((s*.152,.386,end-.244),(s*.142,.412,end-.212),.033,'bc4926',n=6)
         m.box(-1.24,.606,end-1.734,1.24,.828,end-.8,'3b464e')
         m.box(-.42,.483,end-.867,.42,.88,end-.671,TIRE)

@@ -130,11 +130,29 @@ class CheckMTR {
                     var holder=loader.get(parts,ps);
                     Map<PartCondition,ObjectArrayList<ModelDisplayPart>> displays=field(holder,BuiltVehicleModelHolder.class,"displays");
                     var faces=displays.get(PartCondition.NORMAL);
-                    check(faces.size()==2 && faces.get(0).flipped!=faces.get(1).flipped &&
+                    boolean small=name.endsWith("/platform_sign_s.bbmodel");
+                    boolean side=small || name.endsWith("/platform_sign.bbmodel");
+                    boolean compact=name.endsWith("/cab_compact.bbmodel");
+                    boolean destination=compact || name.endsWith("/cab_terminal.bbmodel");
+                    boolean front=name.contains("_front_");
+                    String mountFile=m.get("positionDefinitionsResource").getAsString();
+                    var mount=JsonParser.parseString(read(mountFile)).getAsJsonObject()
+                            .getAsJsonArray("positionDefinitions").get(0).getAsJsonObject();
+                    boolean coloured=name.endsWith("/led.bbmodel") && props.getAsJsonArray("parts").size()==2;
+                    int count=mount.getAsJsonArray("positions").size()+mount.getAsJsonArray("positionsFlipped").size();
+                    check(faces.size()==count*(side || destination || coloured?2:1) && count>0 && count<=2 &&
+                          (count!=2 || side || destination || coloured || faces.get(0).flipped!=faces.get(1).flipped) &&
                           holder.floors.isEmpty() && holder.doorways.isEmpty(),name);
+                    var uniqueDisplays=new HashSet<String>();
                     for (var d:faces) {
                         var def=field(d, ModelDisplayPart.class, "modelPropertiesPart");
-                        check(field(def,ModelPropertiesPartSchema.class,"displayType")==DisplayType.NEXT_STATION,name);
+                        DisplayType kind=field(def,ModelPropertiesPartSchema.class,"displayType");
+                        check(uniqueDisplays.add(kind.toString()+d.flipped),"Duplicate display "+name);
+                        check(kind==(front ? DisplayType.valueOf(props.getAsJsonArray("parts").get(0)
+                               .getAsJsonObject().get("displayType").getAsString()) :
+                               coloured && d.width==2 ? DisplayType.ROUTE_COLOR_ROUNDED :
+                               side && d.width==(small?5:6) ? DisplayType.ROUTE_NUMBER :
+                               (side || (destination && kind!=DisplayType.NEXT_STATION))?DisplayType.DESTINATION:DisplayType.NEXT_STATION),name);
                         var stack=new class_4587();
                         stack.method_22904(d.x,d.y,d.z);
                         Drawing.rotateYDegrees(stack,d.flipped?180:0);
@@ -147,7 +165,39 @@ class CheckMTR {
                         matrix.transformPosition(d.width/16f,0,0,tr);
                         matrix.transformPosition(0,d.height/16f,0,bl);
                         float sign=d.flipped?-1:1;
-                        check(tl.distance(-.4375f*sign,3.09375f,.065625f*sign)<.0001 &&
+                        if (front) {
+                            CheckAll.fascia(name,read(name),mount,d,tl,tr,bl);
+                        } else if (side) {
+                            var pos=mount.getAsJsonArray(d.flipped?"positionsFlipped":"positions").get(0).getAsJsonObject();
+                            float cx=sign*(pos.get("x").getAsFloat()/16+.003125f);
+                            float cy=-pos.get("y").getAsFloat()/16;
+                            float cz=-pos.get("z").getAsFloat()/16;
+                            boolean route=kind==DisplayType.ROUTE_NUMBER;
+                            float left=cz+sign*(small?(route?.5625f:.1875f):(route?.71875f:.28125f));
+                            float right=cz+sign*(small?(route?.25f:-.5625f):(route?.34375f:-.71875f));
+                            check(tl.distance(cx,cy+.09375f,left)<.0001 &&
+                                  tr.distance(cx,cy+.09375f,right)<.0001 &&
+                                  bl.distance(cx,cy-.09375f,left)<.0001 &&
+                                  cx*sign>1.39 && cx*sign<1.511 && Math.abs(cy-2.953)<.0001,
+                                  "Platform display orientation "+mountFile+" "+tl+" "+tr+" "+bl);
+                        } else if (destination) {
+                            var pos=mount.getAsJsonArray(d.flipped?"positionsFlipped":"positions").get(0).getAsJsonObject();
+                            float cx=sign*pos.get("x").getAsFloat()/16;
+                            float cy=-pos.get("y").getAsFloat()/16;
+                            float cz=-pos.get("z").getAsFloat()/16+.003125f*sign;
+                            if(kind==DisplayType.NEXT_STATION)cy+=compact?.078125f:.140625f;
+                            float fw=compact?.1875f:.25f, fh=compact?.03125f:.0625f;
+                            check(tl.distance(cx-fw*sign,cy+fh,cz)<.0001 &&
+                                  tr.distance(cx+fw*sign,cy+fh,cz)<.0001 &&
+                                  bl.distance(cx-fw*sign,cy-fh,cz)<.0001 &&
+                                  Math.abs(cx)<.85 && cy>1.91 && cy<2.31 && cz*sign<-.7,
+                                  "Cab screen orientation "+mountFile+" "+tl+" "+tr+" "+bl+" "+cx+" "+cy+" "+cz);
+                        } else if (kind==DisplayType.ROUTE_COLOR_ROUNDED) {
+                            check(tl.distance(.4609375f*sign,3.078125f,.065625f*sign)<.0001 &&
+                                  tr.distance(.5859375f*sign,3.078125f,.065625f*sign)<.0001 &&
+                                  bl.distance(.4609375f*sign,2.953125f,.065625f*sign)<.0001,
+                                  "Route marker orientation "+tl+" "+tr+" "+bl);
+                        } else check(tl.distance(-.4375f*sign,3.09375f,.065625f*sign)<.0001 &&
                               tr.distance(.4375f*sign,3.09375f,.065625f*sign)<.0001 &&
                               bl.distance(-.4375f*sign,2.90625f,.065625f*sign)<.0001,"Station display orientation");
                     }
@@ -169,6 +219,10 @@ class CheckMTR {
                 mp.iterateParts(p -> p.writeCache(groups, new ConcurrentHashMap<>(), positions, body,
                         doors, new Object2ObjectOpenHashMap<>(), floors, entries, mp.getModelYOffset()));
                 check(!body.isEmpty(), name + " has no visible parts");
+                CheckAll.repeated(name,m.get("textureResource").getAsString(),props,
+                                  read(m.get("positionDefinitionsResource").getAsString()),groups,
+                                  body,key.equals("models") && i==0 &&
+                                  spec.getAsJsonArray("tags").toString().contains("type:cab_"));
                 if(key.equals("models") && i==0) checkLamps(props,body,cab,name);
                 for (var g : groups.values()) {
                     var verts = vertices(g);
@@ -183,7 +237,11 @@ class CheckMTR {
         }
         System.out.printf("%-20s  %.2fm  %6d source triangles incl. bogies  %d floors  %d doors%n",
                 car.getId(), car.getLength(), triangles, floors.size(), doors.size());
-        check(spec.getAsJsonArray("models").size()==2,car.getId());
+        int requiredModels=spec.getAsJsonArray("tags").toString().contains("type:cab_")?3:2;
+        if (spec.getAsJsonArray("models").toString().contains("/platform_sign"))requiredModels++;
+        for(var q:spec.getAsJsonArray("models"))
+            if(q.getAsJsonObject().get("modelResource").getAsString().contains("_front_"))requiredModels++;
+        check(spec.getAsJsonArray("models").size()==requiredModels,car.getId());
         check(!floors.isEmpty() && doors.size()==2*entries.size() && !entries.isEmpty(), "Floor or doorway count mismatch");
         for (var f : floors) {
             check(Math.abs(f.field_1325-1.0)<.001, "Unexpected floor elevation " + f);

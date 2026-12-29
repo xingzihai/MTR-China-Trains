@@ -16,10 +16,12 @@ def loco(m,key,z,x,paint,double):
         # A second outward-facing desk, mirrored across the machinery room.
         t=Mesh(m.atlas)
         cockpit.furnish(t,key,u,z,x)
+        m.terminals.extend((-a,b,-c,-d) for a,b,c,d in t.terminals)
         v={i:m._id(m.v,(-a,b,-c)) for (a,b,c),i in t.v.items()}
         n={i:m._id(m.vn,(-a,b,-c)) for (a,b,c),i in t.vn.items()}
         uv={i:m._id(m.vt,p) for p,i in t.vt.items()}
         for g,faces in t.groups.items():
+            g={'cabforward':'cabreverse','cabreverse':'cabforward'}.get(g,g)
             m.groups[g].extend(tuple((v[i],uv[j],n[k]) for i,j,k in f) for f in faces)
     return spec
 
@@ -52,4 +54,8 @@ def unit(m,key,unit,length,power):
         m.box(s*.71,1.338,b-.021,s*1.295,1.403,b-.017,unit.paint,I)
     m.box(-1.322,2.973,b-.045,1.322,3.127,b+.026,'354659',I)
     m.label([(.595,3.114,b-.048),(.595,2.986,b-.048),(-.595,2.986,b-.048),(-.595,3.114,b-.048)],'司机室   •   CAB','fff5d7','354659',I)
+    from detail import driving
+    m.profile['cabDepth']=dz
+    driving.skirt(m,b,z+.185,1.138)
+    driving.hood(m,b,z,key)
     return instrument(m,key,u,z,x)

@@ -360,7 +360,8 @@ def coupling(m,key,end):
         m.box(.341*s,y-.009,end-.06,.369*s,y+.044,end-.057,'eab947')
         curve=[(s*x,h,end-z) for x,h,z in [(.442,.701,.56),(.535,.463,.506),
               (.46,.321,.345),(.322,.282,.282),(.254,.337,.201),(.261,.55,.206)]]
-        for a,b in zip(curve,curve[1:]):m.rod(a,b,.024,TYRE,n=7)
+        from detail.running import hose
+        hose(m,curve,.024,TYRE)
         m.rod(curve[0],(s*.442,.732,end-.562),.034,'a7acb0@metal',n=8)
         for x in (.235,.312):
             m.disc((s*x,y+.155,end-.042),(0,0,1),.013,INK,n=6)

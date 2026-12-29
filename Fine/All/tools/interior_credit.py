@@ -55,7 +55,7 @@ def mount(raw, uv, surfaces):
     verts, tail=raw.split(b'\nvt ',1)
     coords, tail=tail.split(b'\nvn ',1)
     normals, groups=tail.split(b'\ng ',1)
-    start=groups.index(b'\ng interior\n')
+    start=0 if groups.startswith(b'interior\n') else groups.index(b'\ng interior\n')
     end=groups.find(b'\ng ',start+1)
     if end<0:end=len(groups.rstrip())
     vi=verts.count(b'\nv ')+1

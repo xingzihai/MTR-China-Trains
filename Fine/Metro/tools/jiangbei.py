@@ -318,8 +318,8 @@ class Cab:
             for j in range(4):
                 m.box(s*.478,.747+j*.042,z-.474,s*1.157,.771+j*.042,z-.293,BLACK if j%2 else SKIRT)
             for y in (.63,.68): m.disc((s*.146,y,z-.005),(0,0,1),.018,STL,n=6)
-            m.rod((s*.31,.655,z-.27),(s*.375,.343,z-.268),.033,BLACK,n=6)
-            m.rod((s*.375,.343,z-.268),(s*.602,.417,z-.647),.033,BLACK,n=6)
+            from detail.running import hose
+            hose(m,[(s*.31,.655,z-.27),(s*.375,.343,z-.268),(s*.602,.417,z-.647)],.033,BLACK)
             m.box(s*.397,.425,z-.819,s*1.261,.736,z-.563,'353f49')
             m.box(s*.42,.446,z-.604,s*1.24,.483,z-.541,STL)
             for j in range(3):

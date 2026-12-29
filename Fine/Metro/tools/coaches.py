@@ -37,24 +37,10 @@ def softcorners(z,y,w,h,r):
             pts.append((z+sx*(w/2-r)+r*math.cos(a),y+sy*(h/2-r)+r*math.sin(a)))
     return pts
 
-def window(m,s,z,y,w,h,cr,frame=None,tint=None):
-    # Thin double-sided panes with a bevelled, recessed surround.
-    def ring(points,x): return [(s*x,j,i) for i,j in points]
-    outer=ring(softcorners(z,y,w,h,0),W)
-    cut=ring(softcorners(z,y,w,h,.106 if cr else .052),W)
-    lip=ring(softcorners(z,y,w-.08,h-.08,.082 if cr else .036),W-.016)
-    inner=ring(softcorners(z,y,w-.08,h-.08,.082 if cr else .036),W-.094)
-    lining=ring(softcorners(z,y,w,h,0),W-.094)
-    for a,b,c,g,d in [(outer,cut,frame or (BAND if cr else GREEN),'body',s),(cut,lip,'0d161d' if cr else 'a7aaa3','body',s),
-                      (lining,inner,'abaca7' if cr else '878880','interior',-s)]:
-        for i in range(len(lip)): m.face([a[i-1],a[i],b[i],b[i-1]],c,g,(d,0,0))
-    for i in range(len(lip)):
-        pts=[lip[i-1],lip[i],inner[i],inner[i-1]]
-        m.face(pts,'363e42','interior',(0,y-pts[0][1],z-pts[0][2]))
-    m.face(lip,tint or ('193848b8' if cr else '42717b87'),'glass',(s,0,0))
-    m.face(inner,'95b5be21','glass',(-s,0,0))
-    # Laminated edge and a thin ceramic screen-print border.
-    stripe(m,s,z-w/2+.151,z+w/2-.151,y+h/2-.076,y+h/2-.057,'52677755',W-.013,'glass')
+def window(m,s,z,y,w,h,cr,frame=None,tint=None,skin=None):
+    from detail import glazing
+    glazing.window(m,s,z,y,w,h,cr,frame or (BAND if cr else GREEN),
+                   tint or ('193848b8' if cr else '42717b87'),skin=skin)
     if not cr:
         m.box(s*(W-.085),y+.144,z-w/2,s*(W+.006),y+.186,z+w/2,'727e80')
         m.box(s*(W-.08),y-h/2-.018,z-w/2,s*(W+.024),y-h/2+.025,z+w/2,'9ca5a0')

@@ -1,6 +1,7 @@
 """Bodies, cabs, roof equipment and circulating spaces of the city fleet."""
 from math import sqrt
 import math
+from detail import roof as crown
 from mesh import Mesh,unit
 from coaches import W,wall,window,stripe,floor,side,end_wall,rounded
 from doors import doorway,intervals,color_at,DARK,GASKET,INOX,LINER,LIGHT,BEIGE,INK
@@ -16,6 +17,8 @@ I='interior'
 FLUOR='fff9e5'
 HK={'hkm','hkq'}
 PROFILE=[(W,3.09),(1.417,3.175),(1.38,3.322),(1.281,3.454),(1.116,3.54),(.87,3.582),(.51,3.608),(0,3.616)]
+
+from detail import service
 
 def geometry(key,u,role):
     if key=='tyexp' and role=='T':u=dict(u,doors=5,headDoors=5,pitch=3.29,doorwidth=1.32)
@@ -78,7 +81,8 @@ def sidewalls(m,key,u,mod,a,b,zs,dw,cab,style):
             for j in range(n):
                 z=center+(j-(n-1)*.5)*(width+split)
                 bandwall(m,u,s,prev,z-width/2,low,high)
-                window(m,s,z,y,width,high-low,True,rim,'2442548a' if modern else '27485978')
+                window(m,s,z,y,width,high-low,True,rim,'2442548a' if modern else '27485978',
+                       skin=(color_at(u,low+.038),color_at(u,high-.038)))
                 prev=z+width/2
                 if not modern or key=='hz1':
                     for sign in (-1,1):
@@ -149,6 +153,9 @@ def mount(m,key,u,mod,b):
     for side in (-1,1):
         m.box(side*.655,3.117,b,side*1.09,3.141,b+.11,'fff4d5','light')
         m.rod((.96*side,1.03,b+.136),(.96*side,1.60,b+.136),.022,'a7acb0@metal',I,9)
+    from detail import driving
+    m.profile['cabDepth']=dz
+    driving.skirt(m,b,z+.176,1.22)
     cockpit.furnish(m,key,u,z,x)
 
 def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
@@ -184,8 +191,8 @@ def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
             m.box(s*1.302,2.801,lo+.042,s*1.331,3.141,hi-.042,'dadfdf',I)
             if key in HK:
                 m.label(side(-s,center,2.98,1.25,.165,-1.293),'請勿靠近車門','2d455c','f3f6f6',I)
-    for z in zs:
-        m.box(-.514,3.128,z-.013,.514,3.143,z+.013,'afbabc',I)
+    from detail import cabin as fixtures
+    fixtures.ceiling(m,a,b,False,m.profile['series']=='heritage',soft)
     saloon.furnish(m,key,u,[(l+.071,r-.071) for l,r in gaps],style)
     if cab: cab_wall(m,key,u,b,style)
     for d,z in [(-1,a)]+([] if cab else [(1,b)]):
@@ -204,29 +211,25 @@ def equipment(m,key,u,a,b,pan):
     if key=='tcgreen':colors[:4]=['65c281','019b73','019b73','008c68']
     if key in HK:colors[2:]=['adb3b5','a8afb6','98a0a6','92979e','8a949d']
     for s in (-1,1):
-        for ((x,y),(u1,v)),c in zip(zip(PROFILE,PROFILE[1:]),colors):
-            m.face([(x*s,y,a),(u1*s,v,a),(u1*s,v,b),(x*s,y,b)],c,'body',(s,1,0))
-        for z,t in ((a,-1),(b,1)):
-            m.face([(x*s,y,z) for x,y in PROFILE]+[(0,3.09,z)],colors[1],'body',(0,0,t))
+        crown.skin(m,s,a,b,PROFILE,colors)
+        crown.conduit(m,s,a,b,True)
         for j in range(3 if key in HK else 2):
             x=.263*j+.346
             m.box(x*s,3.562,a+.07,(x+.031)*s,3.624-j*.02,b-.07,ALLOY)
     for z in [a+2.367,b-2.367]:
         m.box(-.899,3.539,z-1.912,.899,3.735,z+1.912,'939ea6')
         m.box(-.886,3.735,z-1.897,.886,3.81,z+1.897,'c1cacf')
+        service.cover(m,z,3.81,1.772,3.794)
         for pos in (-1,1):
-            m.rod((0,3.807,z+pos*1.027),(0,3.834,z+pos*1.027),.572,'354450',n=14)
-            for i in range(-4,5):
-                half=sqrt(.555**2-(i*.12)**2)
-                m.box(-half,3.834,z+pos*1.027+i*.12-.025,half,3.847,z+pos*1.027+i*.12+.025,ALLOY)
-            for j in range(4):
-                m.box(.901*pos,3.609+j*.042,z-1.326,.909*pos,3.631+j*.042,z+1.326,'485661')
+            service.fan(m,z+pos*1.027,3.81,.572)
+            for t in (-1,1):
+                service.louvre(m,pos,.902,z+t*.69,3.668,1.28,.118,4)
     if pan:
         z=a+5.96
+        from detail import collector
+        collector.bed(m,z,3.625,2.563,False)
         panto(m,z,3.625,1,key!='gz5')
-        for s in [-1,1]:
-            m.rod((.705*s,3.592,z+1.31),(.705*s,3.84,z+1.31),.087,'96412a',n=7)
-            m.rod((.705*s,3.855,z+1.31),(.69*s,3.855,z+.87),.026,'9e624c',n=5)
+        collector.feeder(m,z,3.625,-1,True)
     if b-a>17:
         m.box(-.348,3.596,b-5.44,.348,3.802,b-4.82,'626f77')
         m.box(-.366,3.806,b-5.46,.366,3.834,b-4.8,'a6b0b5')
@@ -243,22 +246,28 @@ def under(m,key,u,a,b,cab):
             m.box(s*1.19,.475,lo-.13,s*1.387,.732,hi+.13,STEEL)
             for j in range(7):
                 z=lo+(hi-lo)*j/7
-                stripe(m,s,z+.012,z+(hi-lo)/7-.011,.52,.716,'bec4c9' if j!=2 else '626e77',1.391)
+                stop=z+(hi-lo)/7
+                stripe(m,s,z+.012,stop-.011,.52,.716,'bec4c9' if j!=2 else '626e77',1.391)
+                service.bay(m,s,1.393,(z+stop)/2,.618,stop-z-.026,.196,j,j in (1,4),True,j==3)
         for i in range(4):
             z=lo+(hi-lo)*i/4
             span=(hi-lo)/4
             m.box(.045*s,.39,z+.049,1.165*s,.789,z+span-.057,'414953')
             m.box(1.164*s,.408,z+.094,1.19*s,.72,z+span-.111,'66707a')
-            m.box(1.19*s,.608,z+.193,1.21*s,.648,z+.323,INOX)
-            if i%2:
-                for v in range(4):
-                    m.box(1.193*s,.448+v*.06,z+.465,1.212*s,.474+v*.06,z+span-.24,'333a44')
+            if key not in EXPRESS and key!='bj19':
+                for j in range(2):
+                    service.bay(m,s,1.191,z+span*(j+.5)/2,.564,
+                                span/2-.202,.314,i*2+j,(i+j)%3==2,True,i==1 and not j)
+            if i%2==0:
+                m.box(.571*s,.342,z+.183,1.113*s,.393,z+span-.181,'313b45')
         m.rod((.977*s,.471,lo+.3),(.977*s,.471,hi-.19),.154,'5e6671')
     if key=='gz5':
         m.box(-.38,.267,lo+.5,.38,.399,hi-.5,'343c49')
         m.box(-.324,.248,lo+.55,.324,.271,hi-.55,STEEL)
 
 def make(atlas,key,u,mod,role,style):
+    atlas.profile=dict(key=key,role=role,number=u['number'],accent=u['accent'],
+                       series='metro',style=style,city=u['city'],line=u['line'])
     m=Mesh(atlas)
     L,a,b,dw,zs=geometry(key,u,role)
     cab=role in 'HTCD'
@@ -272,10 +281,14 @@ def make(atlas,key,u,mod,role,style):
         mount(m,key,u,mod,b)
     else:
         coupler(m,L,1)
-    m.box(-.455,2.885,-.061,.455,3.143,.061,'10191d',I)
-    m.box(-.458,2.874,-.04,.458,2.887,.04,'717c82',I)
+    from detail import information
+    information.display(m)
+    m.profile['endpos']=L/2
+    m.profile['dest']=u['dest']
     # Adapt the width to the MTR platform gauge, normalising normals after scaling.
     scale=(1.464 if u['mid']>21 or u['train'].startswith('A') else 1.397)/W
+    m.profile['half']=W*scale
+    m.terminals=[(x*scale,y,z,d) for x,y,z,d in m.terminals]
     m.v={(round(x*scale,7),y,z):i for (x,y,z),i in m.v.items()}
     m.vn={unit((x/scale,y,z)):i for (x,y,z),i in m.vn.items()}
     assert set(m.vn.values())==set(range(1,len(m.vn)+1))

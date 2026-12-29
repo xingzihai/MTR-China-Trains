@@ -122,4 +122,4 @@ def cab(m,d):
     for y,Y,w in [(2.158,2.18,.094),(2.18,2.286,.026),(2.286,2.313,.055)]:
         face([(-w,y),(w,y),(w,Y),(-w,Y)],.024,BRIGHT)
     for t,y,Y,w,font in [('和 谐',1.878,2.055,.35,'serif'),('HXD1C 6217',1.681,1.828,.491,'din')]:
-        m.label([v(-d*w,Y,.014),v(-d*w,y,.014),v(d*w,y,.014),v(d*w,Y,.014)],t,RED,WHITE,font=font)
+        m.raised([v(-d*w,Y,.014),v(-d*w,y,.014),v(d*w,y,.014),v(d*w,Y,.014)],t,RED,font=font)

@@ -398,7 +398,7 @@ def headlights(m,d):
             m.disc((s*x,y,d*10.968),normal,.008,TRIM,n=6)
     for y,Y,w,t,f in [(1.975,2.243,.396,'和谐','serif'),(1.703,1.91,.597,'HXD3D 0189','din')]:
         z=d*10.9515
-        m.label([(-w*d,Y,z),(-w*d,y,z),(w*d,y,z),(w*d,Y,z)],t,'fff4e3',RED,font=f)
+        m.raised([(-w*d,Y,z),(-w*d,y,z),(w*d,y,z),(w*d,Y,z)],t,'fff4e3',font=f)
 
 
 def pilot(m,d):
@@ -420,9 +420,8 @@ def pilot(m,d):
         for x in (.38,1.121):
             m.rod((s*x,1.087,d*10.874),(s*x,1.087,d*10.983),.096,MACH,n=10)
             m.disc((s*x,1.087,d*10.987),(0,0,d),.069,CHERRY if x<1 else STEEL,n=8)
-        m.rod((s*1.12,1.087,d*10.982),(s*.987,.788,d*11.039),.038,RUBBER,n=6)
-        m.rod((s*.987,.788,d*11.039),(s*.91,.448,d*11.039),.038,RUBBER,n=6)
-        m.rod((s*.91,.448,d*11.039),(s*.777,.41,d*10.974),.039,RUBBER,n=6)
+        from detail.running import hose
+        hose(m,[(s*1.12,1.087,d*10.982),(s*.987,.788,d*11.039),(s*.91,.448,d*11.039),(s*.777,.41,d*10.974)],.038,RUBBER)
         m.box(s*.731,.422,d*10.936,s*.806,.507,d*10.99,STEEL)
         m.box(s*.217,1.374,d*10.91,s*.988,1.403,d*10.977,'a8b1b7')
         m.box(s*.975,1.265,d*10.922,s*1.013,1.403,d*10.974,STEEL)

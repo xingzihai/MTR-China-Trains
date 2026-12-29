@@ -443,8 +443,8 @@ class Cab:
             for y in (.505,.784):
                 for j in range(3):
                     m.disc((s*(.021+j*.038),y,z-.109 if y>.6 else z-.124),(0,0,1),.011,'89929b',n=6)
-            m.rod((.206*s,.552,z-.272),(.273*s,.389,z-.527),.023,SOOT,n=6)
-            m.rod((.273*s,.389,z-.527),(.297*s,.561,z-.84),.023,SOOT,n=6)
+            from detail.running import hose
+            hose(m,[(.206*s,.552,z-.272),(.273*s,.389,z-.527),(.297*s,.561,z-.84)],.023,SOOT)
             for j in range(4):
                 y=.531+j*.072
                 a,b=1.214,.658

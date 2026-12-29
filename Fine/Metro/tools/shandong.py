@@ -113,8 +113,8 @@ def apron(m,key,root,end):
             y=.878+.059*k
             m.box(s*.771,y,end-.266,s*1.118,y+.032,end-.198,'697b89')
         m.box(.372*s,.613,end-1.377,.618*s,.844,end-.556,DARK)
-        m.rod((.431*s,.857,end-.677),(.206*s,.516,end-.268),.024,RUBBER,n=6)
-        m.rod((.206*s,.516,end-.268),(.094*s,.584,end-.166),.024,RUBBER,n=6)
+        from detail.running import hose
+        hose(m,[(.431*s,.857,end-.677),(.206*s,.516,end-.268),(.094*s,.584,end-.166)],.024,RUBBER)
     m.rod((0,.719,end-1.39),(0,.719,end-.192),.106,DARK)
     m.rod((0,.719,end-.52),(0,.719,end-.387),.127,_ALLOY,n=14)
     for side in STEPS:

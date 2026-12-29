@@ -537,8 +537,8 @@ def pilot(m,P,end,fast):
                 y=1.072+.043*j
                 patch(m,P,s,[(y,.62,.797),(y+.012,.622,.799)],STEEL,.017)
         # Air hoses and attachment clamps.
-        m.rod((s*.29,.715,end-.635),(s*.259,.389,end-.375),.029,SEAL,n=7)
-        m.rod((s*.259,.389,end-.375),(s*.193,.356,end-.232),.029,SILL,n=7)
+        from detail.running import hose
+        hose(m,[(s*.29,.715,end-.635),(s*.259,.389,end-.375),(s*.193,.356,end-.232)],.029,SEAL)
         m.rod((s*.19,.354,end-.231),(s*.17,.349,end-.18),.039,STEEL,n=7)
     m.box(-.139,.576,end-1.47,.139,.721,end-.136,SEAL)
     m.box(-.183,.56,end-.316,.183,.77,end-.076,SILL)

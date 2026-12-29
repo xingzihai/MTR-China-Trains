@@ -1,6 +1,7 @@
 """Bodies, cabs, roof equipment and circulating spaces of the city fleet."""
 from math import sqrt
 import math
+from detail import roof as crown
 from mesh import Mesh,unit
 from coaches import W,wall,window,stripe,floor,side,end_wall,rounded
 from doors import doorway,intervals,color_at,DARK,GASKET,INOX,LINER,LIGHT,BEIGE,INK
@@ -15,6 +16,8 @@ I='interior'
 FLUOR='fff9e5'
 HK={'hkt','hkt2','lr1','lr5'}
 PROFILE=[(W,3.09),(1.417,3.175),(1.38,3.322),(1.281,3.454),(1.116,3.54),(.87,3.582),(.51,3.608),(0,3.616)]
+
+from detail import service
 
 def gearclass(key,u):
     if key=='tpbr':return 'val'
@@ -72,7 +75,8 @@ def sidewalls(m,key,u,mod,a,b,zs,dw):
             for j in range(n):
                 z=center+(j-(n-1)*.5)*(panel+split)
                 bandwall(m,u,s,prev,z-panel/2,low,high)
-                window(m,s,z,(low+high)/2,panel,high-low,True,rim,tint)
+                window(m,s,z,(low+high)/2,panel,high-low,True,rim,tint,
+                       skin=(color_at(u,low+.038),color_at(u,high-.038)))
                 prev=z+panel/2
                 if vintage or key in ('cq2','cq3','lr1'):
                     for d in (-1,1):
@@ -97,7 +101,8 @@ def sidewalls(m,key,u,mod,a,b,zs,dw):
 
 def merge_reversed(m,t):
     """Second driving end on a single car. Its red lamps face the running direction at reverse."""
-    swap={'hit_floor_cab':'hit_floor_rear','headlight':'taillight','taillight':'headlight'}
+    m.terminals.extend((-a,b,-c,-d) for a,b,c,d in t.terminals)
+    swap={'cabforward':'cabreverse','cabreverse':'cabforward','hit_floor_cab':'hit_floor_rear','headlight':'taillight','taillight':'headlight'}
     def xyz(pos):
         x,y,z=pos
         return -x,y,-z
@@ -153,6 +158,9 @@ def driver(m,key,u,mod,b,facing=1):
         m.box(-1.18,3.139,b,1.18,3.163,b+min(.12,dist*.19),'d3dcdf',I)
         for s in (-1,1):
             m.box(s*.723,3.123,b,s*.934,3.149,b+.107,'f9f0d8','light')
+    from detail import driving
+    m.profile['cabDepth']=dist
+    driving.skirt(m,b,z+.185,1.226,old)
     cockpit.furnish(m,key,u,z,x)
 
 def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
@@ -197,8 +205,8 @@ def fit(m,key,u,a,b,zs,dw,gaps,cab,style):
             m.box(s*1.302,2.93,lo+.042,s*1.331,3.141,hi-.042,'dadfdf',I)
             if key in HK and hi-lo>1.4:
                 m.label(side(-s,center,2.98,1.25,.165,-1.293),'請勿靠近車門','2d455c','f3f6f6',I)
-    for z in zs:
-        m.box(-.514,3.128,z-.013,.514,3.143,z+.013,'afbabc',I)
+    from detail import cabin as fixtures
+    fixtures.ceiling(m,a,b,False,m.profile['series']=='heritage',soft)
     saloon.furnish(m,key,u,[(l+.071,r-.071) for l,r in gaps],style)
     if cab: cab_wall(m,key,u,b,style)
     if u['single']:
@@ -251,15 +259,13 @@ def equipment(m,key,u,mod,a,b,zs,dw):
     if vintage:colors=[silver]+['757977']*6
     if kind in ('fast','sky'):colors=[silver]*3+['d8dbde','dce2e5','e4e6ea','e6e9ea']
     for s in (-1,1):
-        for ((x,y),(X,Y)),c in zip(zip(PROFILE,PROFILE[1:]),colors):
-            m.face([(s*x,y,a),(s*X,Y,a),(s*X,Y,b),(s*x,y,b)],c,'body',(s,1,0))
-        for z,t in ((a,-1),(b,1)):
-            m.face([(x*s,y,z) for x,y in PROFILE]+[(0,3.09,z)],colors[1],'body',(0,0,t))
+        crown.skin(m,s,a,b,PROFILE,colors)
         if kind=='tram':
-            m.box(1.285*s,3.261,a,1.405*s,3.704,b,silver)
-            m.box(1.261*s,3.703,a,1.414*s,3.73,b,'727b84')
-            for j in range(4):
-                stripe(m,s,a+.19,min(a+1.212,b-.15),3.379+j*.057,3.405+j*.057,'475460',1.409)
+            crown.apron(m,s,a,b,silver,u['cab'],u['single'])
+        if kind in ('tram','saddle','maglev'):
+            crown.conduit(m,s,a,b)
+        if kind in ('sky','fast','saddle','maglev'):
+            crown.joints(m,s,a,b,PROFILE,True)
         if kind in ('sky','fast'):
             m.box(.973*s,3.469,a,1.024*s,3.55,b,'c6cdd0')
     if kind in ('sky','fast'):return
@@ -276,7 +282,10 @@ def equipment(m,key,u,mod,a,b,zs,dw):
                         m.rod((s*.478,y,mid+t*.205),v,.04,'352f2b',n=6)
                     m.rod(v,(-.475*s,4.525,mid+t*1.145),.034,'6f635c',n=6)
                 m.box(-.839,5.292,mid+s*.236,.839,5.38,mid+s*.177,'584941')
-        else:panto(m,mid,3.63,1,u['pan'])
+        else:
+            from detail import collector
+            if length>=2.78:collector.bed(m,mid,3.63,2.572,False)
+            panto(m,mid,3.63,1,u['pan'])
     if vintage:
         for z in [a+.548,b-.548]:
             m.box(-.46,3.58,z-.31,.46,3.687,z+.31,'484749')
@@ -288,17 +297,17 @@ def equipment(m,key,u,mod,a,b,zs,dw):
         span=min(1.813,length/2-.124)
         m.box(-.89,3.559,z-span,.89,3.757,z+span,'929da5')
         m.box(-.879,3.757,z-span+.03,.879,3.804,z+span-.03,'c0c9ce')
+        service.cover(m,z,3.804,1.758,2*span-.06)
         for sign in (-1,1):
             center=z+sign*.466*span
             r=min(.552,span*.393)
-            m.rod((0,3.794,center),(0,3.827,center),r,'35424d',n=14)
-            for i in range(-4,5):
-                half=sqrt(r*r-(i*r*.21)**2)
-                m.box(-half,3.827,center+i*.21*r-.02,half,3.843,center+i*.21*r+.02,ALLOY)
-            for j in range(3):
-                m.box(sign*.891,3.628+j*.044,z-span+.15,sign*.902,3.645+j*.044,z+span-.15,'414a53')
+            service.fan(m,center,3.804,r)
+            service.louvre(m,sign,.891,z,3.669,span*2-.29,.107,3)
+
 
 def make(atlas,key,u,mod):
+    atlas.profile=dict(key=key,role=u['role'],number=u['number'],accent=u['accent'],
+                       series=u['kind'],style=u['style'],city=u['city'],line=u['line'])
     m=Mesh(atlas)
     L=u['L']
     cab=u['cab']
@@ -321,6 +330,8 @@ def make(atlas,key,u,mod):
     elif u['kind'] not in ('saddle','maglev','fast'):
         coupler(m,L,-1)
         if not cab:coupler(m,L,1)
-    m.box(-.455,2.885,-.061,.455,3.143,.061,'10191d',I)
-    m.box(-.458,2.874,-.04,.458,2.887,.04,'717c82',I)
+    from detail import information
+    information.display(m)
+    m.profile['endpos']=L/2
+    m.profile['dest']=u['dest']
     return m

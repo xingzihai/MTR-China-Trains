@@ -157,6 +157,9 @@ def _shell(m,root,uv):
         values=[-36,-14,1,7.5,14,19.,24,30,66,84,lo,(lo+hi)*.5,hi,
                 150,160,172,185,193,201,(201+v)*.5,v,v+(279-v)*.38,v+(279-v)*.72,279]
         return [(z,f) for f in values]
+    edges=zs
+    zs=[a+(b-a)*i/count for a,b in zip(edges,edges[1:])
+        for count in [1+int((b-a)/(.07 if a>8.6 else .138))] for i in range(count)]+[edges[-1]]
     rows=list(map(stations,zs))
     for s in (-1,1):
         def liner(z,v):
@@ -195,10 +198,7 @@ def _shell(m,root,uv):
                             m.face(pts,c,mode,inward)
                 else:
                     pts=list(map(P,st))
-                    if k<=1:
-                        c=('515e69','7e8b96')[k] if z0<7 else 'b9c3ca'
-                        m.face(pts,WHITE if z0>=8.82 else c)
-                    else:m.face(pts,None,uv=[uv(z,v) for z,v in st])
+                    m.face(pts,None,uv=[uv(z,v) for z,v in st])
                     if z0<7.75 and k>=7:
                         col=('525e69' if k<9 else 'aab4be' if k<13 else 'c6cfd2') if z0<4.236 else (
                              '36434d' if k<=8 else '505e6b' if k<13 else '33424d')
@@ -375,7 +375,26 @@ def livery(atlas):
     for z in (3.99,6.16):
         rect(z,34,z+.027,39,.5,'677078')
         rect(z-.015,34,z+.042,35,.3,'353b44')
-    return atlas.tile(key,im.resize((W,H),Image.Resampling.LANCZOS))
+    # Map the underside into the same atlas tile, so the colours either
+    # side of the inspection band meet on the fairing instead of splitting
+    # into a bright side and a grey polygon at the coupling cover.
+    import numpy as np
+    from detail.enamel import wrapped
+    w,h=1152,420
+    ink=np.asarray(im.resize((w,h),Image.Resampling.LANCZOS),dtype=float)[:,:,:3]
+    v=np.linspace(0.,-36.,54)[:,None,None]
+    z=np.linspace(0.,NOSE,w)[None,:,None]
+    fade=np.clip((z-6.96)/1.88,0.,1.)
+    fade=fade*fade*(3.-2.*fade)
+    neutral=np.array([75.,87.,98.])
+    body=np.array(list(bytes.fromhex(WHITE)))
+    paint=neutral*(1.-fade)+body*fade
+    extra=ink[-1:] + np.clip(-v/29.,0.,1.)*(paint-ink[-1:])
+    def point(d,v):
+        xx,yy=_section(d)
+        vv=[-36,-14]+V[2:]
+        return _curve(v,vv,xx),_curve(v,vv,yy)
+    return atlas.tile(key,wrapped(np.concatenate((ink,extra)),NOSE,-36.,279.,point))
 
 
 def front(m,root,end,serial='CR400BF-5001'):
@@ -400,7 +419,7 @@ def front(m,root,end,serial='CR400BF-5001'):
     (_,top),(left,bottom),(right,_),_ = livery(m.atlas)
 
     def uv(z,v):
-        return left+(right-left)*z/NOSE, bottom+(top-bottom)*v/279
+        return left+(right-left)*z/NOSE, bottom+(top-bottom)*(v+36)/315
 
     on=_shell(m,root,uv)
     for s in (-1,1):

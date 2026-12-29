@@ -5,6 +5,7 @@ from base64 import b64decode
 from io import BytesIO
 from math import ceil, isfinite
 from pathlib import Path
+import os
 import json
 import zipfile
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -107,6 +108,9 @@ def check_materials(texture):
         for channel,path in [('albedo',texture),('response',ROOT/'gallery'/'materials'/texture.name)]:
             prefix,data=maps[channel].split(',',1)
             assert prefix=='data:image/png;base64'
+            if channel=='albedo' and os.getenv('MTR_PREVIEW_PACK'):
+                with zipfile.ZipFile(os.environ['MTR_PREVIEW_PACK']) as signed:
+                    path=BytesIO(signed.read(texture.relative_to(ROOT/'pack').as_posix()))
             with Image.open(path) as src, Image.open(BytesIO(b64decode(data,validate=True))) as web:
                 assert src.mode==web.mode==('RGBA' if channel=='albedo' else 'RGB')
                 assert (max(src.width,rail.width),src.height+rail.height)==web.size
@@ -154,7 +158,10 @@ def check_cab(card,scene):
         assert abs(point[0])<1.42 and 1<point[1]<3.16 and abs(point[2])<card['formation'][0]['length']/2
     assert all(pos[2]>eye[2] for pos in controls.values())
     front=scene['items'][scene['instances'][0]['mesh']]['parts']
-    assert {'cabopen','cabclosed','door','pane','glass'}<={p['stage'] for p in front}
+    assert {'light','door','pane','glass'}<={p['stage'] for p in front}
+    conditions={p.get('condition') for p in front if p['stage']=='light'}
+    assert {1,2,4,8,16}<=conditions,(card['key'],conditions)
+    assert len(scene['signs'])==4 and scene['clearance']==.05/16
     for item in scene['items']:
         def motions(stage):
             return Counter((p['dx'],p['dz']) for p in item['parts'] if p['stage']==stage)
@@ -164,7 +171,9 @@ def audit(cards):
     with zipfile.ZipFile(SOURCE) as z:
         paths=z.namelist()
         assert len(set(paths))==len(paths)
-        assert set(paths)=={p.relative_to(ROOT/'pack').as_posix() for p in (ROOT/'pack').rglob('*') if p.is_file()}
+        # The release contains only this build's whitelist. An earlier local
+        # model may have produced unused files beside the current loose files.
+        assert all((ROOT/'pack'/p).is_file() for p in paths)
         for path in paths:
             assert z.read(path)==(ROOT/'pack'/path).read_bytes(),path
         config=json.loads(z.read(INDEX))
@@ -210,7 +219,10 @@ def audit(cards):
         assert scene['key']==c['key'] and len(scene['curve'])==25
         assert {asset(cars[v['id']]['models'][0]['textureResource']).stem for v in seq}=={scene['atlas']}
         check_cab(c,scene)
-        assert sum(not i['rail'] for i in scene['instances'])==3*len(seq)
+        for k,item in enumerate(seq):
+            count=Counter(scene['items'][i['mesh']]['parts'][0]['stage']=='led'
+                          for i in scene['instances'] if i['car']==k and not i['rail'])
+            assert count[False]==3 and count[True]==int(len(cars[item['id']]['models'])>1)
         assert sum(i['rail'] for i in scene['instances'])>=2*sum(car['length'] for car in seq)
     files=[ROOT/c['image'] for c in cards]
     files.extend(ROOT/'gallery'/f'inside_{k}.jpg' for k in INSIDE)

@@ -75,6 +75,8 @@ for _key,_serial in LONG.items():
 UNITS={k:UNITS[k] for k in list(UNITS)[:4]+list(LONG)+list(UNITS)[4:-len(LONG)]}
 WHITE='edf2f3'
 
+from detail import service
+
 def positions(key,role):
     # Preserve stored bogie positions used in the first pack's fleet.
     if key=='cr400af' and role in 'HT':
@@ -98,6 +100,10 @@ def at(bands,y):
     return next(c for hi,c in bands if hi>=y)
 
 def bays(m,s,a,b,panes,bands,tint):
+    from detail import cabin as fixtures
+    from amenities import side_lights
+    panes=side_lights(m,s,panes)
+    fixtures.pillars(m,s,panes)
     lo,hi=1.902,2.773
     y=.91
     for top,color in bands:
@@ -118,11 +124,10 @@ def collector(m,role,key):
     raised=role in 'PQU'
     d=1 if raised or key in ('crh6a','crh2a','crh2g') else -1
     z=5.32*d
+    from detail import collector as fitting
+    fitting.bed(m,z,3.618)
     panto(m,z,3.618,d,raised)
-    for x in (-.46,.46):
-        for station in (3.04,3.64):
-            m.rod((x,3.606,station*d),(x,3.824,station*d),.067,'914637')
-        m.rod((x,3.84,3.04*d),(x,3.84,4.63*d),.027,'574a40')
+    fitting.feeder(m,z,3.618,d)
     if key in ('crh2a','crh380a','crh2e','crh2g','crh2eng'):
         # Narrow noise barriers beside the collector well.
         for s in [-1,1]:
@@ -143,11 +148,9 @@ def skyline(m,key,a,b,bands):
         for d in (-1,1):
             z=(a+3.28 if d<0 else b-2.55)
             m.box(-.799,3.594,z-1.512,.799,3.731,z+1.512,'657381')
+            service.cover(m,z,3.731,1.598,3.024)
             for k in [-1,1]:
-                m.rod((0,3.729,z+k*.697),(0,3.763,z+k*.697),.54,'3b4850',n=16)
-                for j in range(-4,5):
-                    l=(.53**2-(j*.11)**2)**.5
-                    m.box(-l,3.763,z+k*.697+j*.11-.016,l,3.782,z+k*.697+j*.11+.016,'8998a1')
+                service.fan(m,z+k*.697,3.731,.54)
     elif key in ('crh3c','crh380b','crh380cl','crh380d'):
         for s in (-1,1):
             for x in (1.202,1.265):
@@ -162,42 +165,12 @@ def lounge(m,lo,hi,direction,business=False):
             if business and x==-.408 and i==0: continue
             z=lo+.72+((hi-lo-1.44)/5 if business else 1.39)*i
             if z+.57>hi: continue
-            def part(w,y,Y,u,v,c):
-                m.box(x-w,y,z+u*direction,x+w,Y,z+v*direction,c,'interior')
-            part(.254,1.052,1.392,-.54,.47,WOOD)
-            hide='863847@leather'
-            _section(m,1,z,direction,x-.242,x+.242,
-                     [(1.376,-.418),(1.417,-.483),(1.484,-.48),(1.513,-.434),
-                      (1.503,.306),(1.376,.294)],hide)
-            _section(m,1,z,direction,x-.255,x+.255,
-                     [(1.34,.238),(2.186,.291),(2.265,.334),(2.274,.394),(2.245,.459),
-                      (2.172,.474),(1.342,.474)],'e5d5bd',{4:CHROME,5:WOOD,6:WOOD})
-            _section(m,1,z,direction,x-.213,x+.213,
-                     [(1.43,.091),(1.627,.113),(2.143,.176),(2.208,.193),
-                      (2.224,.245),(2.17,.319),(1.456,.311)],hide)
-            part(.132,2.029,2.201,.133,.237,CLOTH)
-            for t in [-1,1]:
-                m.box(x+t*.218,1.31,z-.39,x+t*.252,1.713,z+.31,'e0cda7','interior')
-                m.box(x+t*.184,1.701,z-.39,x+t*.249,1.753,z+.31,WOOD,'interior')
-                m.box(x+t*.194,1.751,z-.263*direction,x+t*.239,1.758,z-.046*direction,'252e38','interior')
-                for d in range(3):
-                    m.box(x+t*.203,1.756,z+(-.233+d*.072)*direction,x+t*.227,1.762,z+(-.206+d*.072)*direction,'f2b653' if d==0 else '70c2ca','light')
-                a,b=sorted([x+t*.209,x+t*.249])
-                _section(m,1,z,direction,a,b,
-                         [(1.73,.036),(2.124,.139),(2.219,.212),(2.25,.348),(1.711,.412)],'d9c9b2')
-            part(.157,1.773,1.969,.476,.489,'252c30')
-            part(.128,1.79,1.952,.49,.492,'224265')
-            m.label([(x+direction*l,h,z+direction*.494) for l,h in [(-.113,1.907),(-.113,1.856),(.113,1.856),(.113,1.907)]],
-                    '中国铁路','fff4e5','224265','light')
-            part(.102,1.818,1.826,.493,.496,'d69d37')
-            part(.124,1.604,1.629,.48,.499,INOX)
-            if business:
-                part(.202,1.103,1.279,-.637,-.492,WOOD)
-                part(.22,1.279,1.364,-.661,-.48,hide)
+            from detail import club
+            club.pod(m,x,z,direction,business)
     if business:
         for s in (-1,1):
             m.box(s*1.222,1.077,lo+.1,s*1.314,1.474,hi-.11,WOOD,'interior')
-            m.box(s*1.23,2.704,lo+.03,s*1.262,2.73,hi-.03,'f0cf91','light')
+            m.box(s*1.168,2.818,lo+.03,s*1.195,2.84,hi-.03,'f0cf91','light')
         m.box(-.93,1.01,lo+.11,-.324,1.939,lo+1.14,WOOD,'interior')
         m.box(-.948,1.933,lo+.092,-.315,1.968,lo+1.16,'e8d9bc','interior')
         for y in (1.286,1.526,1.766):
@@ -214,12 +187,10 @@ def intercity(m,segments):
                     d=1 if z>(lo+hi)/2 else -1
                     m.box(s*x-.14,1,z-.185,s*x+.14,1.363,z+.185,'7c888e','interior')
                     blue='2573a3@fabric'
-                    _section(m,s,z,d,x-.225,x+.225,[(1.352,-.19),(1.395,-.24),(1.466,-.232),
-                                                       (1.494,-.202),(1.479,.232),(1.354,.217)],blue)
-                    _section(m,s,z,d,x-.226,x+.226,[(1.429,.12),(1.923,.157),(2.032,.183),
-                            (2.074,.224),(2.062,.306),(1.936,.313),(1.411,.246)],blue,
-                            {2:'76a5c8',3:'76a5c8',4:'76a5c8',5:'76a5c8'})
-                    m.box(s*(x-.222),1.593,z-.16,s*(x-.176),1.645,z+.19,'576b81','interior')
+                    from detail import upholstery
+                    upholstery.cushion(m,s*x,z,d,.444,blue,False,.467)
+                    upholstery.backrest(m,s*x,z,d,.446,blue,False,True,2.076,False)
+                    upholstery.armrest(m,s*(x-.2),z,d,'576b81')
                     if x<.9:_places(m,s,z,i+1,'AC' if s>0 else 'DF')
             m.rod((s*.569,2.806,lo),(s*.569,2.806,hi),.023,INOX,'interior')
             for j in range(n):
@@ -302,13 +273,12 @@ def build(m,key,role):
     for s in [-1,1]:
         for j,z in enumerate(doorz):
             passenger_door(m,s,z,True,('left_' if s<0 else 'right_')+str(j),1 if j==0 else -1,
-                           [(3.09,base)] if key in ('crh5a','crh2a','crh2e','crh2g','crh2eng') else bands)
+                           [(3.09,base)] if key in ('crh5a','crh2a','crh2e','crh2g','crh2eng') else bands,
+                           clear=z-a if not j else b-z)
             d=1 if j==0 else -1
             x=W+.014
             m.disc((s*x,1.52,z+d*.617),(s,0,0),.049,'354653')
             m.disc((s*(x+.004),1.52,z+d*.617),(s,0,0),.032,'7de3ac')
-            stripe(m,s,z-.107,z+.107,3.109,3.18,'34404b',x)
-            stripe(m,s,z-.078,z+.078,3.126,3.167,'ffbc3e',x+.003)
             if j==0 and not city:
                 text=('01' if role=='H' else f'{len(u.pattern)-(key=="cr200j"):02d}') if cab else ('CR' if fx else 'CRH')
                 m.label(side(s,z-.819,2.385,.348,.235),text,'fff2d0' if dark else '153560',belt,font='din')

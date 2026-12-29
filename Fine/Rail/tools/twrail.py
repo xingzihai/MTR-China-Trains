@@ -37,6 +37,9 @@ def leaf(m,s,z,j,d,band):
     name=('l' if s<0 else 'r')+str(j)+('a' if d<0 else 'b')
     g='door_'+name;pane='pane_'+name
     m.doors[g]=(s*1.68,-d*11.7)
+    from detail import information
+    if d==1:information.door_frame(m,s,z,1.344,rail=True)
+    information.leaf(m,g,s,z,.674,d)
     c=z+d*.337
     def box(y,Y,a,b,col,x=1.427):
         m.box(s*1.362,y,c+a,s*x,Y,c+b,col,g)
@@ -67,11 +70,8 @@ def local_interior(m,u,l,r,key,section):
         count=max(1,int(length/.445))
         for s in [-1,1]:
             m.box(s*.844,1.176,l+.171,s*1.317,1.402,r-.171,'5b646b',I)
-            for i in range(count):
-                z=l+.17+(i+.5)*length/count
-                color=('b87378' if i==0 and section==2 else u.seat)+'@fabric'
-                for x,y,X,Y in [(.817,1.381,1.304,1.482),(1.215,1.465,1.307,1.945)]:
-                    m.box(s*x,y,z-length/count*.48,s*X,Y,z+length/count*.48,color,I)
+            from detail import upholstery
+            upholstery.pressed(m,s,l+.17,r-.17,count,u.seat,'b87378' if section==2 else None,False,True)
             for z in (l+.16,r-.16):
                 m.box(s*.80,1.377,z-.021,s*1.312,2.067,z+.021,'95a1a9',I)
                 m.rod((s*.804,1.519,z),(s*.804,3.112,z),.022,CHROME,I)
@@ -126,20 +126,19 @@ def build(m,key,u,r):
                 m.box(s*1.28,3.031,z-.66,s*1.32,3.132,z+.66,'273339',I)
                 m.label(side(-s,z,3.083,1.104,.083,-1.268),'下一站   南港' if key=='emu900' else '下一站   桃園','f6bd53','192f39','light')
                 m.box(-1.29,1.006,z-.676,1.29,1.014,z+.676,'d2a239@rubber',I)
-            else:passenger_door(m,s,z,True,('left_' if s<0 else 'right_')+str(j),1 if j==0 else -1,bands)
+            else:passenger_door(m,s,z,True,('left_' if s<0 else 'right_')+str(j),1 if j==0 else -1,bands,clear=z-a if not j else b-z)
             stripe(m,s,z-.089,z+.089,3.11,3.166,'324548',1.423)
             stripe(m,s,z-.067,z+.067,3.124,3.152,'febf40',1.429)
             m.disc((s*1.431,1.518,z+(.817 if local else .58)),(s,0,0),.036,'81b357')
         label='商務車廂' if speed and r=='I' else '騰雲座艙' if r=='I' else u.label
         zl,zr=mid;zs=(zl+zr)*.5
         m.label(side(s,zs,1.167,1.02,.149,1.434),label,'25394e',emu.at(bands,1.167))
-        if not local:
-            dest={'tw700t':'高鐵   左營','temu1000':'太魯閣  花蓮','temu2000':'普悠瑪  臺東','emu3000':'自強   臺東'}[key]
-            m.label(side(s,zl+1.021,2.976,1.447,.16,1.432),dest,'ffda84','121d24','light')
-            if cab and not speed and not hasattr(mod,'decorate'):
-                m.label(side(s,b-.93,2.36,1.17,.288,1.431),'台灣高鐵' if speed else '臺鐵','d06528' if speed else '405362',emu.at(bands,2.36))
-        else:
-            m.label(side(s,zs,2.965,1.498,.156,1.433),'區間車    基隆' if key=='emu900' else '區間車   新竹','a1f275' if key=='emu900' else 'ffcd73','132127','light')
+        # The side display now comes from platform.install so a map can
+        # change its terminus without leaving a second fixed destination.
+        if not local and cab and not hasattr(mod,'decorate'):
+            m.label(side(s,b-.93,2.36,1.17,.288,1.431),'台灣高鐵' if speed else '臺鐵','d06528' if speed else '405362',emu.at(bands,2.36))
+    if local and cab:
+        m.profile['dest']='基隆' if key=='emu900' else '新竹'
     cabin(m,a,b,True,False,'7e6951' if r=='I' else '58606a',racks=not local)
     if local:
         for j,(l,h) in enumerate(spans):local_interior(m,u,l+.05,h-.05,key,j)

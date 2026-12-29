@@ -54,7 +54,7 @@ in vec2 texCoord;
 in vec4 tint;
 uniform vec3 eye,focus;
 uniform vec2 dimension;
-uniform sampler2D atlas,details,skyMap;
+uniform sampler2D atlas,details,skyMap,signage;
 uniform float mode,extent;
 uniform bool cab;
 uniform vec4 desk;
@@ -126,6 +126,12 @@ void main(){
   float dl=.65+.15*N.y+.325*sat(dot(N,L));
   color=vec4(mix(tint.rgb*mix(dl,1.13,tint.a),haze,mist),1.);
   return;
+ }
+ if(mode==7.){
+   vec4 led=texture(signage,texCoord,-.55);
+   if(led.a<.18)discard;
+   color=vec4(led.rgb,led.a);
+   return;
  }
  vec4 base=texture(atlas,texCoord,-.55);
  if(mode==2.){

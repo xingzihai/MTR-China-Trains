@@ -20,7 +20,7 @@ LEATHER_BLUE='283e56@leather'
 def marking(tag):
     """Reusable high-resolution screen prints. Downsample small glyphs for thin strokes."""
     w,h,bg={
-        'priority':(224,64,'f5f1e9'),'hkpriority':(224,64,'f5f1e9'),
+        'priority':(224,64,'f5f1e9'),'accessible':(224,64,'f5f1e9'),'hkpriority':(224,64,'f5f1e9'),
         'wheel':(106,106,'1b6398'), 'sos':(104,160,'dbdfe0'),'hksos':(104,160,'dbdfe0'),
         'tray':(158,64,'bac2c5'),'grille':(136,40,'7f8a94')
     }[tag]
@@ -42,9 +42,9 @@ def marking(tag):
         d.arc(scale((14,39,69,94)),336,647,fill='#'+ivory,width=12)
         line((39,31,44,57,69,57,81,80,91,75),ivory,7)
         line((42,43,64,43),ivory,6)
-    if tag in ('priority','hkpriority'):
+    if tag in ('priority','hkpriority','accessible'):
         hk=tag=='hkpriority'
-        ink='c83346' if hk else 'd45621'
+        ink='c83346' if hk else '174175' if tag=='accessible' else 'd45621'
         box(3,3,97,61,6,ink)
         for x in (25,52,77):
             dot(x,14,5,ivory)
@@ -54,7 +54,7 @@ def marking(tag):
         dot(56,30,6,ivory)
         dot(86,26,4,ivory)
         line((76,30,84,36,86,30),ivory,3)
-        label(159,21,26,'關愛座' if hk else '爱心专座',ink)
+        label(159,21,26,'關愛座' if hk else '優先席' if tag=='accessible' else '爱心专座',ink)
         label(159,46,14,'PRIORITY SEAT','444d59')
     if tag in ('sos','hksos'):
         box(0,0,w,50,3,'b6332d')
@@ -147,14 +147,8 @@ def strap(m,s,z,color,wide,tilt,panda_car=False):
     def point(p,t):
         u,h=p
         return x+u*tilt+t,2.52+h,z+u-t*tilt
-    for j,q in enumerate(outer):
-        p=outer[j-1]
-        a,b=inner[j-1],inner[j]
-        for t in (-.012,.012):
-            m.face([point(r,t) for r in (p,q,b,a)],color,I,(t,0,-t*tilt))
-        for c,d in ((p,q),(b,a)):
-            m.face([point(c,-.012),point(d,-.012),point(d,.012),point(c,.012)],color,
-                   I,((d[1]-c[1])*tilt,c[0]-d[0],d[1]-c[1]))
+    from detail import handrail
+    handrail.grip(m,point,outer,inner,color,.012)
 
 
 def overhead(m,s,lo,hi,paint,wide,key,handles=True):
@@ -175,28 +169,9 @@ def overhead(m,s,lo,hi,paint,wide,key,handles=True):
 
 
 def screen(m,s,z,bar,paint,high,key):
-    # Divider panel with ceramic frit, upper sloping edge and grab stanchion.
-    h=2.555 if high else 2.244
-    outline=[(.695,1.414),(1.312,1.414),(1.312,h),(.85,h),(.695,h-.157)]
-    for d in (-1,1):
-        m.face([(s*x,y,z+d*.004) for x,y in outline],
-               '93b4c461','glass',(0,0,d))
-        for y,t,color in [(1.463,.104,PLINTH),(1.577,.038,paint),(1.996,.022,PALE)]:
-            m.face([(s*x,k,z+d*.008) for x,k in
-                    [(.697,y),(1.31,y),(1.31,y+t),(.697,y+t)]],color,I,(0,0,d))
-    for a,b in ((outline[2],outline[3]),(outline[3],outline[4])):
-        tube(m,(s*a[0],a[1],z),(s*b[0],b[1],z),.014,CHROME,4)
+    from detail.stanchion import partition
+    partition(m,s,z,bar,paint,high,tube)
     x=s*.673
-    tube(m,(x,1.,z),(x,2.622,z),.025,bar,9)
-    tube(m,(x,2.61,z),(.595*s,2.79,z),.025,bar)
-    tube(m,(x,1.,z),(x,1.04,z),.057,JOINT,6)
-    tube(m,(x,1.407,z),(x,1.477,z),.033,STEEL)
-    for d in (-1,1):
-        # Ceramic flecks under the glass safety stripe.
-        for j in range(5):
-            u=.754+j*.112
-            m.face([(s*k,y,z+d*.009) for k,y in [(u,1.953),(u+.044,1.953),
-                    (u+.044,1.967),(u,1.967)]],PALE,I,(0,0,d))
     if key=='hkq':
         curve=[(.673,1.579),(.565,1.643),(.491,1.832),(.473,2.06),
                (.491,2.291),(.565,2.463),(.673,2.532)]
@@ -208,40 +183,11 @@ def screen(m,s,z,bar,paint,high,key):
 
 
 def bench(m,s,a,b,seat,priority,steel):
-    # Pressed seat pans share the seam between adjacent passengers. Each
-    # centre drops below its edge and pushes back into the lumbar support.
+    from detail import upholstery
     count=max(3,min(6,round((b-a)/.448)))
     pitch=(b-a)/count
-    edge=[(.785,1.358),(.754,1.427),(.767,1.457),(.799,1.473),(.970,1.463),
-          (1.139,1.457),(1.185,1.471),(1.205,1.502),(1.239,1.684),(1.254,1.801),(1.273,1.833),(1.309,1.843)]
-    centre=[(.785,1.358),(.754,1.415),(.767,1.438),(.799,1.453),(.971,1.428),
-            (1.162,1.427),(1.205,1.443),(1.227,1.503),(1.242,1.673),(1.266,1.788),(1.279,1.826),(1.309,1.843)]
-    def ring(z,profile):
-        return [(s*x,y,z) for x,y in profile]
-    for j in range(count):
-        z=a+j*pitch
-        color=priority if j<2 and priority else seat
-        e=ring(z,edge)
-        c=ring(z+.50*pitch,centre)
-        f=ring(z+pitch,edge)
-        for r,t in [(e,c),(c,f)]:
-            for k in range(len(r)-1):
-                shade=color
-                if k==0: shade=PLINTH if steel else JOINT
-                elif k==10: shade=BRUSH if steel else color
-                elif k>=2 and color not in (ALERT,'ec7833'):
-                    shade=color+('@metal' if steel else '@leather')
-                m.face([r[k],r[k+1],t[k+1],t[k]],shade,I,(-s,1,0))
-        # A slim mould line distinguishes otherwise identical seat colours.
-        if j:
-            m.face([(s*x,y,z+dz) for x,y,dz in
-                   [(.813,1.474,-.003),(1.126,1.46,-.003),
-                    (1.126,1.46,.003),(.813,1.474,.003)]],JOINT,I,(0,1,0))
-    # Close the seat ends without covering the recessed lower ventilation slots.
-    for z,d in [(a,-1),(b,1)]:
-        m.face(ring(z,edge[:8]+[(1.302,1.368)]),PLINTH,I,(0,0,d))
-        m.face(ring(z,edge[7:]+[(1.302,1.368)]),PLINTH,I,(0,0,d))
-    m.box(s*.841,1.142,a,s*1.312,1.372,b,BRUSH,I)
+    upholstery.pressed(m,s,a,b,count,seat,priority,steel)
+    m.box(s*.841,1.142,a+.011,s*1.312,1.369,b-.011,BRUSH,I)
     m.box(s*1.077,1.002,a+.13,s*1.315,1.141,b-.13,DARKSTEEL,I)
     for j in range(count):
         mid=a+(j+.5)*pitch
@@ -250,8 +196,8 @@ def bench(m,s,a,b,seat,priority,steel):
                    [(-w,1.317),(-w,1.196),(w,1.196),(w,1.317)]])
     if priority and count>=2:
         mid=a+pitch
-        printmark(m,'hkpriority' if priority==ALERT else 'priority',
-            [(s*(1.217+(y-1.635)*.154),y,mid+s*t) for t,y in [(-.202,1.739),
+        printmark(m,'hkpriority' if priority==ALERT else 'accessible' if m.local_trad else 'priority',
+            [(s*(1.19+(y-1.635)*.154),y,mid+s*t) for t,y in [(-.202,1.739),
              (-.202,1.623),(.202,1.623),(.202,1.739)]])
 
 
@@ -295,62 +241,9 @@ def airport_rack(m,s,a,b):
 
 
 def pair(m,s,z,d,seat,soft,single=False):
-    """Seat shell curves and folded backrest trays. Local +t faces the next row."""
-    n=1 if single else 2
-    color=seat+('@leather' if soft else '@fabric')
-    low=.738 if single else .461
-    width=(1.302-low)/n
-    middle=low+n*width/2
-    def box(x,y,t,X,Y,T,c):
-        m.box(s*x,y,z+t*d,s*X,Y,z+T*d,c,I)
-    def strip(x,X,p,q,color,normal):
-        a,b=p
-        c,e=q
-        m.face([(s*x,a,z+d*b),(s*X,a,z+d*b),(s*X,c,z+d*e),(s*x,c,z+d*e)],color,I,normal)
-    box(middle-.058,1.002,-.101,middle+.058,1.341,.112,JOINT)
-    box(middle-.133,1.009,-.17,middle+.133,1.043,.151,STEEL)
-    box(low+.032,1.317,-.117,1.26,1.372,.157,JOINT)
-    top=2.174 if soft else 2.005
-    profile=[(1.364,-.149),(1.364,.211),(1.437,.253),(1.467,.223),
-             (1.443,-.058),(1.501,-.093),(top-.068,-.186),(top,-.229),
-             (top,-.271),(top-.06,-.294),(1.44,-.197)]
-    # Profile is wound around the seat: one orthogonal extrusion and two caps.
-    for i in range(n):
-        x=low+i*width+.011
-        X=x+width-.022
-        for j,q in enumerate(profile):
-            p=profile[j-1]
-            tone=PLINTH if j in (0,1,9,10) and not soft else color
-            strip(x,X,p,q,tone,(0,p[1]-q[1],d*(q[0]-p[0])))
-        for tx,sg in ((x,-s),(X,s)):
-            for section in ([0,1,2,3,4,5,10],[5,6,7,8,9,10]):
-                m.face([(s*tx,profile[j][0],z+d*profile[j][1]) for j in section],color,I,(sg,0,0))
-        for a in (x+.031,X-.035):
-            strip(a,a+.004,(1.506,-.089),(top-.093,-.176),
-                  'cdab84' if soft else '8ca6b7',(0,0,d))
-        if soft:
-            trim='f3ddb3'
-            piping='c7945a'
-            box(x+.024,top-.179,-.302,X-.024,top+.01,-.133,trim+'@fabric')
-            for j in range(3):
-                a=x+.069+j*(X-x-.138)/2
-                strip(a-.003,a+.003,(top-.148,-.131),(top-.034,-.131),piping,(0,0,d))
-            # Hinged tray and quarter-turn latch, mounted to the back of the shell.
-            box(x+.039,1.58,-.273,X-.039,1.861,-.185,JOINT)
-            box(x+.047,1.588,-.278,X-.047,1.853,-.272,'bbc2c4')
-            c=(x+X)/2
-            box(c-.029,1.826,-.286,c+.029,1.869,-.262,'596773')
-            printmark(m,'tray',[(s*c-d*t,y,z-d*.281) for t,y in
-                     [(-.094,1.768),(-.094,1.692),(.094,1.692),(.094,1.768)]])
-            strip(x+.027,X-.027,(1.625,-.122),(1.646,-.125),piping,(0,0,d))
-        else:
-            box(x+.043,top-.031,-.251,X-.043,top+.028,-.181,CHROME)
-    for j in range(n+1):
-        p=low+j*width
-        box(p-.014,1.442,-.149,p+.014,1.66,-.109,JOINT)
-        box(p-.02,1.64,-.133,p+.02,1.683,.138,NAVY if soft else STEEL)
-
-
+    from detail.upholstery import transverse
+    transverse(m,s,z,d,seat,soft,single,2.174 if soft else 2.005)
+    low=.744 if single else .465
     if not soft:
         x=(low+.045)*s
         tube(m,(x,1.945,z-.22*d),(x,2.09,z-.22*d),.017,STEEL,5)
@@ -464,6 +357,7 @@ def furnish(m,key,u,gaps,style='metro'):
         from bags import stow
         return stow(m,u,gaps)
     hk=key in ('hkq','hkm')
+    m.local_trad=key in ('tp301','tp381','tcgreen','khred','tyloc','tyexp')
     satin=key in ('hkq','hkm','gz1','gz3','sz1','gz18','fs2','dg2')
     seat='adb8bd' if hk else '78848e' if key=='gz18' else u['seat']
     accent=u['accent']
@@ -482,7 +376,7 @@ def furnish(m,key,u,gaps,style='metro'):
         for s in (-1,1):
             if i%2==0 or len(gaps)==2:city_strip(m,s,lo,hi,key,u,style)
             if key=='tyexp' and style=='accessible' and i==0 and s==1:
-                bay(m,s,lo,hi,accent,False)
+                bay(m,s,lo,hi,accent,m.local_trad)
                 overhead(m,s,lo,hi,grip,wide,key)
                 continue
             if soft or cross or key=='tyexp':
@@ -507,7 +401,7 @@ def furnish(m,key,u,gaps,style='metro'):
                 else:
                     a=lo
                 if i==0 and s==1:
-                    bay(m,s,a,hi,accent,hk)
+                    bay(m,s,a,hi,accent,hk or m.local_trad)
                 else:
                     bench(m,s,a+.12,hi-.12,['6cd6c0','5bbcae','73caae','80c66e'][i%4] if key=='tcgreen' else seat,priority if i==0 else None,satin)
                     for edge in (a+.09,hi-.09):

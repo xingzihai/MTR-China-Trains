@@ -231,8 +231,8 @@ class Cab:
             m.disc((s*.114,.651,e-.037),(0,0,1),.077,'0d1521',n=8)
             for v in (.551,.752):
                 m.disc((s*.205,v,e-.036),(0,0,1),.016,WHITE,n=6)
-            m.rod((s*.475,.634,e-.723),(s*.298,.398,e-.452),.036,BLACK,n=6)
-            m.rod((s*.298,.398,e-.452),(s*.139,.476,e-.231),.036,BLACK,n=6)
+            from detail.running import hose
+            hose(m,[(s*.475,.634,e-.723),(s*.298,.398,e-.452),(s*.139,.476,e-.231)],.036,BLACK)
         m.rod((-.108,.65,e-.035),(-.108,.65,e-.012),.059,GREY,n=8)
         m.box(.192,.576,e-.185,.247,.69,e-.104,'efa323')
     def plinth(self,s,color,h,bottom,vent=False):

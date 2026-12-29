@@ -59,3 +59,5 @@ html:has(#formation[open]){overflow:hidden}
   #formation-size{font-size:13px;margin:1px 0}
   .formation-bottom{padding:6px 16px}
 }
+
+#formation-pack{display:inline-block;color:#006961;text-decoration:underline;text-underline-offset:3px;font-weight:650}

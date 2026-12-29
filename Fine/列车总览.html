@@ -45,6 +45,10 @@ footer{padding-top:20px;padding-bottom:36px;color:var(--gray);font-size:13px}
 .unified code{overflow-wrap:anywhere;color:var(--ink)}
 @media(max-width:815px){.packline{display:grid;grid-template-columns:52px 1fr;padding:16px;gap:14px}.packline img{width:52px;height:52px}.packline h2{font-size:18px}.packline p{font-size:13px}#full-zip{grid-column:1/-1;margin:0}.unified details{padding:0 16px}.unified summary span{display:block;margin:4px 0 0}}
 @media(max-width:365px){.packline{grid-template-columns:42px 1fr;gap:10px;padding:14px}.packline img{width:42px;height:42px}.packline h2{font-size:16px}.packline p{font-size:12px;text-wrap:balance}}
+.pack-buttons{display:flex;gap:9px;align-items:stretch;margin-left:auto;flex-shrink:0}
+#custom-zip{background:#e4f4ee;white-space:nowrap;padding:12px 18px;color:var(--sea);font-size:14px;font-weight:650;border-radius:9px;text-align:center}
+#custom-zip:hover{background:#d7ede2;text-decoration:none}
+@media(max-width:850px){.pack-buttons{grid-column:1/-1;margin:0}.pack-buttons a{flex:auto;padding-left:8px!important;padding-right:8px!important}}
 </style>
 <link rel="stylesheet" href="All/consist.css">
 </head>
@@ -58,15 +62,15 @@ footer{padding-top:20px;padding-bottom:36px;color:var(--gray);font-size:13px}
 </div>
 <section id="packs" class="unified" aria-labelledby="allpacks">
 <div class="packline"><img width="62" height="62" src="All/pack.png" alt="">
-<div><h2 id="allpacks">中国列车追加包 · 合集</h2>
+<div><h2 id="allpacks">中国列车追加包 · 1.2.0</h2>
 <p>170 款示例编组　·　626 个车辆条目　·　5 种轨道样式</p></div>
-<a id="full-zip" href="https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/ChinaTrains-All-MTR4-1.21.4.zip">下载合集 ZIP ↓</a></div>
-<details id="install"><summary>安装与选车<span>只需下载这一份合集。请停用有重复车辆的旧版和分包。</span></summary>
+<div class="pack-buttons"><a id="custom-zip" href="../MTR-China-Trains-Select.html">自选打包</a><a id="full-zip" href="https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.0/ChinaTrains-All-MTR4-1.21.4.zip">下载合集 ZIP ↓</a></div></div>
+<details id="install"><summary>安装与选车<span>完整包与自选包选用其一。请停用包含重复车辆的旧包。</span></summary>
 <ol>
-<li>适配 Minecraft Java 1.21.4 和 MTR 4.1.0-beta.2。进入「选项 → 资源包 → 打开资源包文件夹」，把 <code>ChinaTrains-All-MTR4-1.21.4.zip</code> 原样复制进去。</li>
-<li>启用「中国列车追加包 · 免费」并等待资源重载。返回游戏，在 MTR 铁路仪表板中进入车厂，选中停车轨道，编辑车辆。</li>
+<li>适配 Minecraft Java 1.21.4 和 MTR 4.1.0-beta.2。进入「选项 → 资源包 → 打开资源包文件夹」，把 <code>ChinaTrains-All-MTR4-1.21.4.zip</code> 原样复制进去。想减少加载量，可先用「自选打包」从完整包导出常用车型，再只复制导出的 ZIP。</li>
+<li>启用「中国列车追加包 1.2.0 · 免费」或生成的自选包，等待资源重载。返回游戏，在 MTR 铁路仪表板中进入车厂，选中停车轨道，编辑车辆。</li>
 <li>在本页按车名或城市选车，点「查看编组」，按列表逐节添加。单轨、磁浮和有轨电车还需<a href="Urban/gear.png">选择相应的轨道样式</a>。<a href="#browse">开始选车 ↓</a></li>
-<li>查看合集里的作者铭牌　<a href="../docs/interior-cr400af.jpg">复兴号客室</a>　<a href="../docs/interior-bj1.jpg">北京地铁客室</a>　<a href="../docs/plate-cr400af.jpg">驾驶台</a>。网页三维预览未叠加合集铭牌。</li>
+<li>查看合集里的作者铭牌　<a href="../docs/interior-cr400af.jpg">复兴号客室</a>　<a href="../docs/interior-bj1.jpg">北京地铁客室</a>　<a href="../docs/plate-cr400af.jpg">驾驶台</a>。三维模型直接读取合集中带署名的车辆，场景、灯光和驾驶练习为离线演示。</li>
 </ol></details>
 </section>
 <div class="title"><h2>分系列图鉴</h2><p id="hint">点开图鉴查看各节车厢、驾驶台和模型细节。</p></div>

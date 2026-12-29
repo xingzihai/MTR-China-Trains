@@ -31,6 +31,8 @@ DARK_OAK='77503d@wood'
 TEAL='508180@fabric'
 
 
+from detail import service
+
 def profiled(m,left,right,z,d,shape):
     """A cushion extruded across a seat bank, shaped in the vertical plane.
     Each profile point has the finish of the facet that starts there.
@@ -47,32 +49,9 @@ def profiled(m,left,right,z,d,shape):
         m.face([p[j-1],p[j],q[j],q[j-1]],shape[j-1][2],I,n)
 
 
-def pillow(m,x,z,y,w,h,loft=.096):
-    """Bowed, tucked ends with a slightly raised central crown."""
-    points=[(-.5,-.395),(-.44,-.5),(.44,-.5),(.5,-.395),
-            (.5,.395),(.44,.5),(-.44,.5),(-.5,.395)]
-    rim=[(x+i*w,y,z+j*h) for i,j in points]
-    top=[(x+i*w*.835,y+loft*(.76 if abs(i)==.5 else .86),z+j*h*.82) for i,j in points]
-    for k in range(8):
-        m.face([rim[k-1],rim[k],top[k],top[k-1]],LINEN,I,(0,1,0))
-        m.face([top[k-1],top[k],(x,y+loft,z)],LINEN,I,(0,1,0))
-
-
-def _cotton(m,x1,x2,bottom,z,w,ink):
-    """Duvet with a low crown, turned edge and a folded contrasting border."""
-    u,v=z-w,z+w
-    layer=bottom+.061
-    high=layer+.017
-    a=x1+(x2-x1)*.143
-    m.face([(x1,layer,u),(a,high,u),(a,high,v),(x1,layer,v)],LINEN,I,(0,1,0))
-    m.face([(a,high,u),(x2,layer,u),(x2,layer,v),(a,high,v)],ink,I,(0,1,0))
-    for x,s in [(x1,-1),(x2,1)]:
-        m.face([(x,bottom,u),(x,bottom,v),(x,layer,v),(x,layer,u)],ink,I,(s,0,0))
-    for t,s in [(u,-1),(v,1)]:
-        m.face([(x1,bottom,t),(x2,bottom,t),(x2,layer,t),(a,high,t),(x1,layer,t)],ink,I,(0,0,s))
-    # Delicate woven band across the turn-down.
-    m.face([(a-.041,high-.002,u),(a-.029,high-.001,u),
-            (a-.029,high-.001,v),(a-.041,high-.002,v)],ink,I,(0,1,0))
+from detail.linen import pillow,blanket as _cotton
+from detail import galley,linen
+import seatbase
 
 
 def _carpet(m,x,X,length,material):
@@ -312,10 +291,7 @@ def _shell(m,f,role,front,back):
             for j in range(-5,6):
                 z=j*1.247
                 stripe(m,s,z-.61,z+.61,.396,.882,'a7b0b5',1.393)
-                stripe(m,s,z-.507,z-.385,.761,.794,STEEL,1.398)
-                if abs(j) in [1,4]:
-                    for k in range(5):
-                        stripe(m,s,z-.32,z+.32,.462+.053*k,.482+.053*k,'4c5962',1.398)
+                service.bay(m,s,1.395,z,.639,1.216,.479,j+5,abs(j) in (1,4),True,j==0)
             m.box(s*1.276,.881,-END,s*1.419,.922,END,'89969f')
         _streamlined_roof(m)
     else:
@@ -345,6 +321,7 @@ def _streamlined_roof(m):
         z=8.14*s
         m.box(-.979,3.608,z-1.77,.979,3.92,z+1.77,'8a969e')
         m.box(-.982,3.92,z-1.74,.982,3.967,z+1.74,'bec6cb')
+        service.cover(m,z,3.967,1.964,3.48)
         for d in [-1,1]:
             for x in [-.987,.987]:
                 for j in range(4):
@@ -360,12 +337,7 @@ def _streamlined_roof(m):
             m.face([(-.971,3.714,b),(.971,3.714,b),(.971,3.617,b),(-.971,3.617,b)],
                    'a8b3ba','body',(0,0,d))
             v=z+d*.759
-            m.disc((0,3.971,v),(0,1,0),.596,'283338',n=20)
-            for j in range(-6,7):
-                r=sqrt(.596**2-(j*.086)**2)
-                m.face([(-r,3.978,v+j*.086),(r,3.978,v+j*.086),
-                        (r,3.978,v+j*.086+.024),(-r,3.978,v+j*.086+.024)],METAL,'body',(0,1,0))
-            m.disc((0,3.982,v),(0,1,0),.127,'aab2b6')
+            service.fan(m,v,3.967,.596)
 
 
 def _fit_out(m,f,role,front,back):
@@ -460,6 +432,7 @@ def _berths(m,f,soft):
                 _cotton(m,-.586,.224,h+.141,u,w-.027,blanket)
                 # Recessed reading lamp and torch-toned bezel on the head wall.
                 t=u+d*(w-.014)
+                linen.module(m,-.776,h+.441,z+d*(half-.029),d,True)
                 m.face([(-1.193,h+.393,t),(-1.193,h+.477,t),(-.951,h+.477,t),(-.951,h+.393,t)],
                        '645947',I,(0,0,-d))
                 m.face([(-1.167,h+.413,t-.003*d),(-1.167,h+.453,t-.003*d),
@@ -477,6 +450,7 @@ def _berths(m,f,soft):
                     _rail(m,[(.331,h,u-.11),(.331,h+.038,u-.11),(.331,h+.038,u+.11),(.331,h,u+.11)])
             m.box(1.224,1.19,z+d*.34,1.312,1.614,z+d*.623,blanket,I)
         m.box(-1.305,1.698,z-.269,-.857,1.76,z+.269,WOOD,I)
+        if i%2==0:galley.tea_set(m,-1,z-.063,1.074,1.761,soft)
         m.box(1.073,1.714,z-.226,1.324,1.766,z+.226,WOOD,I)
         m.box(1.25,1.372,z-.052,1.313,1.724,z+.052,STEEL,I)
 
@@ -493,7 +467,7 @@ def _seating(m,f,role):
                 u=z+d*a
                 wide=not (soft or diner) and s>0 and not ((i==0 and d==-1) or (i==11 and d==1))
                 x=.309 if wide else .416
-                m.box(s*(x+.11),1.01,u-.147,s*1.218,1.363,u+.147,'5b5855',I)
+                seatbase.fixed(m,s,u,x,1.349)
                 t=2.146 if soft else 1.988
                 profiled(m,s*x,s*1.286,u,d,[(-.229,1.398,fabric),(-.216,1.447,fabric),
                     (-.19,1.477,fabric),(-.141,1.490,fabric),(.194,1.478,fabric),
@@ -510,6 +484,7 @@ def _seating(m,f,role):
                     m.face([(s*(a+dx),h,u+d*t) for dx,h,t in ((-.005,1.558,.098),(.005,1.558,.098),
                         (.005,1.887,.112),(-.005,1.887,.112))],'243d44' if not soft else '65302c',I,(0,0,-d))
 
+                linen.hardware(m,s,d,u,x,t,fabric,2+wide,.249)
                 if soft:
                     for p in [x,.855]:
                         profiled(m,s*(p+.034),s*(p+.394),u,d,[(.107,1.989,LINEN),(.101,2.096,LINEN),(.117,2.15,LINEN),(.149,2.188,LINEN),(.26,2.174,LINEN),(.254,1.989,LINEN)])
@@ -517,10 +492,14 @@ def _seating(m,f,role):
                 else:
                     m.box(s*(x-.004),1.898,u+d*.115,s*1.290,1.996,u+d*.258,LINEN,I)
             a=.403 if diner else .696
+            seatbase.brace(m,s,z,a,1.699,1.159)
             m.box(s*1.159,1.005,z-.065,s*1.286,1.712,z+.065,STEEL,I)
             m.box(s*a,1.699,z-.271,s*1.314,1.751,z+.271,WOOD,I)
             m.box(s*(a+.009),1.751,z-.263,s*1.309,1.766,z+.263,LINEN,I)
+            if not diner and (s+i)%3==0:
+                galley.tea_set(m,s,z-.065,.933,1.767,i%2==0)
             if diner:
+                if i==1 and s>0:galley.sprig(m,s*.83,1.776,z,-s)
                 m.box(s*.412,1.766,z-.081,s*1.307,1.774,z+.081,CHERRY,I)
                 for d in [-1,1]:
                     for x in [.627,1.04]:
@@ -548,10 +527,18 @@ def _kitchen(m,f):
         z=-9.15+j*1.063
         m.box(-.481,1.103,z-.461,-.453,1.806,z+.461,'aeb9b5',I)
         m.box(-.452,1.709,z-.143,-.427,1.741,z+.143,STEEL,I)
+        m.face(galley.side(1,z,1.45,.887,.659,-.449),None,I,uv=galley.tile(m,'pantry',galley._pantry,False))
+        if j in (1,4):
+            for k in (-1,1):galley.cup(m,-.69,1.95,z+k*.18,True)
         if j in [2,3]:
             m.rod((-.925,1.946,z),(-.925,2.178,z),.224,STEEL,I,10)
             m.rod((-.925,2.177,z),(-.925,2.216,z),.241,METAL,I,10)
             m.rod((-.925,2.215,z),(-.925,2.267,z),.047,DARK,I,8)
+            for k in (-1,1):
+                galley.bend(m,[(-.925+a,2.131,z+k*b) for a,b in
+                         ((-.1,.195),(-.089,.281),(-.062,.3),(.063,.3),(.094,.283),(.1,.195))],.014,'465155',n=7)
+    galley.sprig(m,.974,2.014,-4.566,-1)
+    m.face(galley.side(-1,-4.721,2.858,.804,.363,.718),None,I,uv=galley.tile(m,'menu',galley._menu,True,False))
     m.box(.811,1.002,-9.58,1.312,1.975,edge-.122,WOOD,I)
     m.box(.789,1.957,-9.581,1.317,2.012,edge-.125,'e7d1b1',I)
     m.box(.728,2.644,-9.58,1.315,3.132,edge-.082,DARK_OAK,I)

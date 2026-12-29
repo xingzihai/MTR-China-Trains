@@ -72,6 +72,8 @@ def _entrance(m,key,z,s,d,paint):
     idx=('left_' if s<0 else 'right_')+str(int(d<0))
     g='door_'+idx
     glass='pane_'+idx
+    from detail import information
+    information.crew(m,g,s,zz,d)
     # Plug away from the body, then retract toward the engine room.
     m.doors[g]=(s*1.68,d*16.5)
     def box(x,a,h,X,b,H,c,group=g):
@@ -184,6 +186,8 @@ def _room(m,key,z,x,door,d):
                 b=2.078+.217*j
                 box(s*a,b,rear+.06,s*(a+.054),b+.178,rear+.077,'bac3bf')
                 box(s*(a+.008),b+.038,rear+.077,s*(a+.046),b+.102,rear+.092,'aa402e' if i==0 else DARK)
+    from bulkhead import fittings
+    fittings(m,key,rear,d)
 
 def mount(m,key,z,x,doorZ,paint,double):
     """Cut the complete existing shell, then add the independent crew rooms."""

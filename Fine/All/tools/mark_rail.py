@@ -63,12 +63,13 @@ def placements(vehicle, raw, card):
     plates = [(s*corner, 2.40, d*(end-depth), 'z+' if d<0 else 'z-', width)
               for d in ends for s in ((1,-1) if len(ends)==1 else (-d,))]
 
+    # The sign clears the lower 17 mm round handrail by 2.7 mm.
     # A second location within the saloon on the continuous rack fascia.
     # Pod sleepers have no luggage shelf. CRH6A is clear of door grab poles.
     if ((express or key.startswith(('cr','yz25g'))) and '_sleep' not in key
             and not key.startswith('crh2eng')):
-        plates.extend([(.834, 2.89, rack_position(raw,1,-4.30), 'x-', .53),
-                       (-.834, 2.89, rack_position(raw,-1,-2.3 if express or key.startswith('crh6a') else -.96), 'x+', .53)])
+        plates.extend([(.834, 2.913, rack_position(raw,1,-4.30), 'x-', .53),
+                       (-.834, 2.913, rack_position(raw,-1,-2.3 if express or key.startswith('crh6a') else -.96), 'x+', .53)])
     elif key.startswith(('rz25','yz25','yw25','rw25')):
         plates.append((.881, 2.897, -3.35, 'x-', .59))
     return plates

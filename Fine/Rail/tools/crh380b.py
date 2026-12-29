@@ -219,24 +219,26 @@ _WIND=_curve([
  (3.012,11.99,14.49),(3.11,12.,15.46),(3.135,12.015,16.14),
  (3.15,12.02,17),(3.34,12.29,17),(3.57,13.4,17),(3.78,14.8,17),
  (3.835,16.01,17),(3.862,17,17)])
-_PROFILE_B=_curve([(d**.5,*params) for d,*params in reversed(SECTIONS)])
+_PROFILE_B=_curve([((d-.012)**.5,*params) for d,*params in reversed(SECTIONS)])
 
 def _loft(m,end):
     steps=sorted(set([d for d,*rest in SECTIONS]+[
          7.53,7.50,7.47,6.60,6.562,6.53,6.16,6.10,4.77,4.735,4.69,4.59,4.56,4.53,4.19,
          3.862,3.835,3.78,3.57,3.28,3.15,3.135,3.11,3.08,2.956,2.875,2.78,2.63,2.21,
          1.90,1.81,1.78,1.74,1.706,1.68,1.39,1.059,.78,.56,.375,.226,
-         .123,.055,.022,.013]),reverse=True)
+         .123,.055,.022,.013,.0123]),reverse=True)
     old=None
     triangles=[]
     for d in steps:
-        base=section(d,*_PROFILE_B(d**.5))
+        base=section(d,*_PROFILE_B((d-.012)**.5))
         # Fair both the shoulder and the lip independently of the radii
         # on the coupling cover. Do not round away the flat carriage seam.
         cross=_curve([(i,x,y) for i,(x,y,_) in enumerate(base)])
         side=_SIDE(d)
         indexes,bands=_ribbon(5,side,_WIND(d),17.)
-        inner=[0,1,2,3,4]
+        # The underside turns through a right angle in the last half metre.
+        # Keep the same edge samples for decal projection and the visible skin.
+        inner=[j/3 for j in range(15)]
         row=[(*cross(j),d) for j in inner+indexes]
         if old:
             for j in range(len(row)-1):
@@ -245,11 +247,12 @@ def _loft(m,end):
             for s in (-1,1):
                 pa=[(s*x,y,end-k) for x,y,k in old]
                 pb=[(s*x,y,end-k) for x,y,k in row]
-                lower=['576472','83909a','acb8c1','c6cfd4','e0e6e8'] if d>=1.58 else ['adb7bd','c5cfd4','d1dade','dce4e6','e7edee']
-                for j,c in enumerate(lower):
+                lower=['576472','83909a','acb8c1','c6cfd4','e0e6e8']
+                for j,k in enumerate(inner):
+                    c=lower[int(k)] if d>=1.58 else WHITE
                     pts=[pa[j],pa[j+1],pb[j+1],pb[j]]
                     m.face(pts if s>0 else [pts[k] for k in (0,3,2,1)],c)
-                _skin(m,pa[5:],pb[5:],bands,WHITE,'0e1d36',MASK,d>=2.78,d>=1.68)
+                _skin(m,pa[len(inner):],pb[len(inner):],bands,WHITE,'0e1d36',MASK,d>=2.78,d>=1.68)
         old=row
     return triangles
 
@@ -345,17 +348,18 @@ def front(m,root,end):
         hatch=[(0,.657),(.16,.657),(.32,.661),(.48,.682),(.64,.748),
                (.751,.824),(.812,.91),(.843,1.017),(.837,1.127),(.795,1.23),
                (.702,1.316),(.583,1.351),(.424,1.37),(.216,1.379),(0,1.38)]
-        lip=[]
-        for x,y in hatch:
-            edge=[face(s*x,y,.014),face(s*x*.984,y+(1.015-y)*.038,.014)]
-            if lip: m.face(lip+edge[::-1],'8899a4',normal=(s,0,1))
-            lip=edge
+        from detail.loft import rounded
+        from detail.parts import bend
+        outline=rounded(hatch,[4]*(len(hatch)-1),flat=(1,))
+        bend(m,[face(s*x,y,.0065) for x,y in outline],.0056,'758492',g='body',n=6)
     lamp(0,2.159,.123,'263745',.066)
     lamp(0,2.159,.114,'4c6271',.072)
     lamp(0,2.159,.103,'a7acb0@metal',.079)
     lamp(0,2.159,.094,'d7e1e2',.082)
     lamp(0,2.159,.079,'fff3cd',.092,'headlight')
-    paint(face,[(y,-.006,.006) for y in (.674,.75,.82,.915,1.,1.075,1.172,1.26,1.37)],'97a4ad',.011,1)
+    # Sample the actual tangent through the crown of the centre gasket.
+    lip=[.661+i*.0092 for i in range(79)]
+    paint(face,[(a,-.005,.005) for a in lip],'75818a',.008,1)
     for x,letter in zip((-.48,0,.48),'和谐号'):
         m.label([face(x+u,y,.021) for u,y in
                  [(-.096,2.006),(-.096,1.853),(.096,1.853),(.096,2.006)]],

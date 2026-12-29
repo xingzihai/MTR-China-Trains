@@ -6,6 +6,8 @@ of the lateral scale of the saloon. MTR rotates these bogies at the pivots.
 from math import ceil, sin, cos, pi
 from mesh import Mesh
 from coaches import side
+from detail.running import coil
+from detail.parts import bend,turned
 
 RUBBER='1c2025'
 HUB='6e7980'
@@ -27,6 +29,8 @@ TYRE='1c2025@rubber'
 REACH=dict(val=1.09,yellow=1.35,tram=.53,tram_twin=1.01,heritage=1.075,saddle=1.35,sky=1.10,skyMag=1.10,maglev=1.68,fast=2.35)
 
 
+from detail import service
+
 def _stud(m,s,x,y,z,r=.023):
     m.disc((x*s,y,z),(s,0,0),r,EDGE,n=6)
 
@@ -37,31 +41,24 @@ def _tire(m,p,q,r,n=16):
     they keep the tangent point exactly on the beam, even on small rollers.
     """
     axis=tuple(b-a for a,b in zip(p,q))
-    bevel=min(.14,r*.087/max(map(abs,axis)))
-    rings=[]
-    for f,ratio in ((0,.88),(bevel,1.),(1-bevel,1.),(1,.88)):
-        c=tuple(a+f*d for a,d in zip(p,axis))
-        rings.append(m._ring(c,axis,r*ratio,n))
-    m.face(rings[0][::-1],RUBBER)
-    m.face(rings[-1],RUBBER)
-    for l,rim,paint in zip(rings,rings[1:],('292d32',TYRE,'2b3034')):
-        for i in range(n):
-            m.face([l[i-1],l[i],rim[i],rim[i-1]],paint)
+    # Two drainage channels in the tread. In every case the lands still
+    # project to exactly the prescribed bearing radius.
+    length=max(map(abs,axis))
+    outline=((0,.823,RUBBER),(.044,.946,'353940'),(.106,1.,'242b31'),
+             (.299,1.,TYRE),(.315,.972,'171c1f'),(.351,.972,'171b1f'),(.366,1.,'34383c'),
+             (.632,1.,TYRE),(.647,.972,'171c1f'),(.681,.972,'181c21'),(.697,1.,'35383d'),
+             (.896,1.,TYRE),(.956,.946,'23292d'),(1.,.823,RUBBER))
+    turned(m,p,axis,[(a*length,v*r,c) for a,v,c in outline],
+           'body',max(n,24 if r>.2 else 16))
+
 
 def _helix(m,s,x,y,z):
-    # Short steel compression spring, with a dark inner seat and a continuous
-    # wound ribbon rather than a stack of disconnected, flat discs.
-    n=32
-    m.rod((s*x,y,z),(s*x,y+.222,z),.061,BLACK,n=6)
-    prev=None
-    for k in range(n+1):
-        a=2*pi*3*k/n
-        c=y+.015+.191*k/n
-        rim=[(s*x+.098*cos(a),c+d,z+.098*sin(a)) for d in (-.017,.017)]
-        if prev:
-            mid=a-3*pi/n
-            m.face([prev[0],rim[0],rim[1],prev[1]],'858d91',normal=(cos(mid),0,sin(mid)))
-        prev=rim
+    coil(m,x*s,y,z,.093,.222,.014)
+
+
+def _flex(m,s,path,ink='3e352b',radius=.012):
+    bend(m,[(s*x,y,z) for x,y,z in path],radius,ink,'body',6)
+
 
 def _datum(m,s,x,y,z,length=.047,height=.014):
     """Gold torque witness across a joint or its inspection fastener."""
@@ -71,9 +68,10 @@ def _datum(m,s,x,y,z,length=.047,height=.014):
 def _wheel(m,s,z,r,old):
     # Tread on the grooved rail, inner flange in the slot, exposed outer hub.
     h=.26428+r
-    # Mesh.rod rounds 17 up to 20 sides, retaining an exact bottom vertex.
-    m.rod((s*.709,h,z),(s*.819,h,z),r,BRIGHT,n=17)
-    m.rod((s*.684,h,z),(s*.714,h,z),r+.024,STEEL,n=17)
+    # Integer multiples of four retain the bottom tangent of the rail.
+    turned(m,(s*.684,h,z),(s,0,0),
+           [(0,r+.009,IRON),(.009,r+.024,HUB),(.022,r+.024,'77848a'),(.034,r,EDGE),
+            (.124,r,BRIGHT),(.135,r-.012,'919fa4'),(.135,r-.027,STEEL)],'body',32)
     m.disc((s*.821,h,z),(s,0,0),r-.028,CAST,n=16)
     m.rod((s*.822,h,z),(s*.862,h,z),r*.53,HUB,n=12)
     m.rod((s*.862,h,z),(s*1.133,h,z),r*.28,BLACK)
@@ -89,6 +87,12 @@ def _wheel(m,s,z,r,old):
             m.box(s*.919,h-.136,z+e*.112,s*1.126,h+.184,z+e*.164,BLACK)
             _stud(m,s,1.151,h-.031,z+.061*e,.018)
         _datum(m,s,1.172,h+.072,z,.113,.017)
+        m.box(s*1.078,h-.041,z-.051,s*1.164,h+.021,z+.051,'594835')
+        m.disc((1.165*s,h-.008,z),(s,0,0),.024,'cc9e53',n=8)
+        m.disc((1.167*s,h-.008,z),(s,0,0),.017,'a27241',n=6)
+        _flex(m,s,[(1.133,h+.084,z-.084),(1.167,h+.11,z-.09),
+                   (1.186,h+.115,z),(1.166,h+.11,z+.09),(1.131,h+.083,z+.09)],
+              'ad9e80',.008)
         t=1 if z>0 else -1
         m.box(s*.706,h-.124,z+t*(r+.01),s*.848,h+.11,z+t*(r+.089),IRON)
         m.rod((s*.78,h+.064,z+t*(r+.046)),(s*.965,.749,z+t*.205),.032,STEEL,n=6)
@@ -100,6 +104,11 @@ def _wheel(m,s,z,r,old):
         for j in range(6):
             _stud(m,s,1.164,h+.054*sin(pi*j/3),z+.054*cos(pi*j/3),.012)
         _datum(m,s,1.167,h,z+.08,.055,.012)
+        k=1 if z<=0 else -1
+        _flex(m,s,[(1.158,h,z),(1.19,h,z),(1.199,h+.012,z-.029*k),
+                   (1.174,h+.098,z-.087*k),(1.131,h+.157,z-.096*k),
+                   (1.083,h+.183,z-.101*k)],'21252b',.009)
+        m.rod((1.162*s,h,z),(1.186*s,h,z),.02,'9b6e44',n=7)
 
 
 def _street(m,kind):
@@ -174,7 +183,7 @@ def _saddle(m):
     for z in (-.669,.669):
         m.rod((-.848,.532,z),(.848,.532,z),.085,STEEL)
         for s in (-1,1):
-            m.rod((s*.034,.532,z),(s*.367,.532,z),.282,TYRE,n=17)
+            _tire(m,(s*.034,.532,z),(s*.367,.532,z),.282)
             m.disc((s*.371,.532,z),(s,0,0),.179,STEEL,n=12)
             m.rod((s*.371,.532,z),(s*.509,.532,z),.131,HUB,n=8)
             m.box(s*.538,.415,z-.164,s*.918,.629,z+.164,BLACK)
@@ -220,6 +229,16 @@ def _saddle(m):
             # Copper shunt and insulated terminal on the outer shoe holder.
             m.disc((s*.801,y,.461*t),(s,0,0),.061,'bd8655',n=8)
             _stud(m,s,.803,y,.461*t,.034)
+            _flex(m,s,[(.788,y,.444*t),(.829,y-.044,.411*t),(.865,y-.06,.388*t),
+                       (.915,y-.067,.226*t),(.931,y-.019,.128*t),(.894,y+.07,.051*t)],
+                  '7c553c',.014)
+        # Protective shroud and stabilizer attachment to the lateral web.
+        m.rod((.718*s,-.789,0),(.718*s,-.814,0),.155,STEEL)
+        m.rod((.718*s,-.815,0),(.718*s,-.84,0),.137,BLACK)
+        for t in (-1,1):
+            _flex(m,s,[(.747,.246,1.004*t),(.819,.243,.839*t),(.938,.159,.701*t),
+                       (.973,.168,.609*t),(.988,.29,.46*t),(.939,.394,.452*t)],
+                  '26272a',.019)
 
 
 def _sky(m,permanent=False):
@@ -255,7 +274,7 @@ def _sky(m,permanent=False):
                 _datum(m,s,.736,4.392,z+.046)
             m.box(.164*s,4.636,z-.12,.674*s,4.74,z+.12,STEEL)
             m.rod((.626*s,4.692,z),(.626*s,4.945,z),.062,HUB)
-            m.rod((.626*s,4.772,z),(.626*s,4.904,z),.184,TYRE,n=12)
+            _tire(m,(.626*s,4.772,z),(.626*s,4.904,z),.184,n=16)
         m.box(-.173,3.829,z-.127,.173,4.354,z+.127,PLATE)
         m.box(-.245,3.788,z-.187,.245,3.96,z+.187,CAST)
         for s in (-1,1):
@@ -265,6 +284,12 @@ def _sky(m,permanent=False):
             for d in (-1,1):
                 _stud(m,s,.247,3.927,z+d*.132,.019)
             m.rod((s*.244,3.842,z),(s*.638,3.631,z-.228*t),.043,STEEL)
+            _flex(m,s,[(.232,3.927,z-.09*t),(.327,3.935,z-.099*t),
+                       (.372,3.893,z-.141*t),(.387,3.796,z-.239*t),
+                       (.431,3.735,z-.278*t),(.498,3.71,z-.288*t),(.543,3.63,z-.275*t)],
+                  '313437',.016)
+            m.rod((.298*s,3.816,z-.031*t),(.485*s,3.719,z-.14*t),.052,'747c7f',n=9)
+            m.rod((s*.142,4.005,z-.125),(.142*s,4.005,z+.125),.014,EDGE)
     m.box(-.309,3.723,-1.01,.309,3.802,1.01,BLACK)
     for s in (-1,1):
         m.box(s*.245,3.637,-1.084,s*.423,3.759,1.084,PLATE)
@@ -332,6 +357,22 @@ def _levitate(m,fast):
             for t in (-1,1):
                 _stud(m,s,x,.307,mid+.27*t,.015)
             _datum(m,s,x+.003,.307,mid-.248)
+            # Lift-module loom. Loop shallow enough to stay outside the
+            # air gap and clear of the unit alongside it on tight curves.
+            _flex(m,s,[(x-.036,y-.03,mid+.146),(x+.021,y-.039,mid+.159),
+                       (x+.024,y-.084,mid+.204),(x+.022,y-.159,mid+.176),
+                       (x+.011,y-.176,mid+.123),(x-.047,y-.177,mid+.103)],
+                  '312f2b',.0095)
+            m.rod(((x-.023)*s,y,mid-.153),((x+.009)*s,y,mid-.153),.022,OXIDE)
+            _stud(m,s,x+.012,y,mid-.153,.014)
+            for k in range(6):
+                c=mid+.025*(k-2.5)
+                m.face(side(s,c,y,.011,.06,x+.004),'2f3940')
+            # Laminated back iron, behind the guidance surface.
+            depth=.741 if fast else .62
+            for k in (-1,1):
+                m.box((depth+.021)*s,.055 if fast else .234,mid+.23*k,
+                      (depth-.002)*s,.082 if fast else .367,mid+.23*k+.043,'596268')
 
 
 def _medium(m,val):
@@ -385,6 +426,7 @@ def _medium(m,val):
 
 def bogie(atlas,kind):
     m=Mesh(atlas)
+    m.profile={}
     if kind in ('tram','tram_twin','heritage'):
         _street(m,kind)
     elif kind in ('val','yellow'):
@@ -422,18 +464,8 @@ def _hatches(m,s,lo,hi,top,base,x,paint,step,vents):
         z=lo+span*(j+.5)
         m.box((x-.014)*s,base+.014,z-span/2+.012,x*s,top-.01,z+span/2-.012,paint)
         m.face(side(s,z,base+.022,span-.026,.012,x+.002),HUB)
-        if vents and j%4==1 and span>.77:
-            for k in range(4):
-                v=y+(.27-.18*k)*height
-                m.face(side(s,z,v,.68*span,.104*height,x+.004),BLACK)
-                m.face(side(s,z,v-.041*height,.677*span,.025*height,x+.006),EDGE)
-            for t in (-1,1):
-                _stud(m,s,x+.004,y,z+t*.413*span,.018)
-        else:
-            for t in (-1,1):
-                c=z+t*(span*.5-.098)
-                m.face(side(s,c,top-.063,.093,.048,x+.004),BLACK)
-                m.face(side(s,c,top-.069,.065,.02,x+.006),EDGE)
+        service.bay(m,s,x+.001,z,y,span-.03,height-.031,j,
+                    vents and j%4==1 and span>.77,True,j==n//2)
 
 
 def _antique(m,s,a,b,p,q):
@@ -461,8 +493,8 @@ def _antique(m,s,a,b,p,q):
             _stud(m,s,1.018,.598,z)
     else:
         m.box(.298,.414,lo,.906,.833,hi,BLACK)
-        for k in range(5):
-            m.box(.913,.46+k*.067,lo+.085,.976,.492+k*.067,hi-.085,HUB)
+        for k in (-1,1):
+            service.louvre(m,1,.911,mid+k*(hi-lo)*.238,.614,(hi-lo)*.448,.318,5)
 
 
 def under(m,key,u,a,b,p,q):

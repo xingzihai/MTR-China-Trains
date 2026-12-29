@@ -265,64 +265,10 @@ class Desk:
                 b(s*(a-.068)+.016*i-.032,base+.002,.059,.008,.006,.123,GASKET)
         self.label('plate',0,base+.002,-.205,.412,.061)
     def monitor(self,name,u,w,h,center=None,rot=0):
-        # A sloping, canted hood. Local u is driver-right, H is up the panel.
-        y=self.base+.146 if center is None else center
-        A=radians(53)
-        ca,sa=cos(A),sin(A)
-        cr,sr=cos(rot),sin(rot)
-        def pt(U,V,D):
-            z=.119+ca*V-sa*D
-            return self.P(u+cr*U+sr*(z-.119),y+sa*V+ca*D,.119-sr*U+cr*(z-.119))
-        N=(sr*sa/self.k,ca,-cr*sa)
-        a=w/2
-        b=h/2
-        # Groove, satin seam, raised bezel and narrow black gasket.
-        prev=None
-        for dr,depth,c in [(0,-.048,GASKET),(.003,-.009,'293540'),(.008,0,self.trim),(.012,.005,COVER),(.025,.005,'1a2430'),(.029,.002,GASKET)]:
-            ring=[pt((a-dr)*i,(b-dr)*j,depth) for i,j in [(-1,1),(-1,-1),(1,-1),(1,1)]]
-            if prev is None:self.m.face(ring,COVER,I,tuple(-x for x in N))
-            else:
-                for j in range(4):
-                    U,V=(1 if j==3 else -1 if j==1 else 0),(1 if j==0 else -1 if j==2 else 0)
-                    nom=tuple(N[k]+(pt(U,V,0)[k]-pt(0,0,0)[k])*1.22 for k in range(3))
-                    self.m.face([prev[j-1],ring[j-1],ring[j],prev[j]],c,I,nom)
-            prev=ring
-        self.box(u,(y+self.base-.014)*.5,.181,w*.52,y-self.base+.014,.061,'212b35')
-        if name=='pressure':
-            self.m.face(prev,GASKET,I,N)
-            # The gauge remains round even on a narrow cab desk.
-            # Use the same local frame for the scale and its stepped rim.
-            r=min(a*self.k,b)-.018
-            def ring(r,D):
-                return [pt(r*cos(j*pi/16)/self.k,r*sin(j*pi/16),D) for j in range(32)]
-            edge=ring(r,.003)
-            for rr,D,c in [(r,.009,'434950'),(r-.004,.014,'9fadb2'),(r-.009,.014,'272f38'),(r-.011,.012,'131921')]:
-                newer=ring(rr,D)
-                for j in range(len(edge)):
-                    delta=tuple(edge[j][i]-pt(0,0,.003)[i] for i in range(3))
-                    self.m.face([edge[j-1],edge[j],newer[j],newer[j-1]],c,I,tuple(N[i]+delta[i]*3 for i in range(3)))
-                edge=newer
-            img=_art(name,self.hk)
-            key='metro-cab/'+name+('/hk' if self.hk else '')
-            uv=self.m.atlas.tile(key,img)
-            tex=[]
-            for j in range(32):
-                ang=j*pi/16
-                tex.append((uv[0][0]+(uv[2][0]-uv[0][0])*(.5+.5*cos(ang)),uv[2][1]+(uv[0][1]-uv[2][1])*(.5+.5*sin(ang))))
-            self.m.face(edge,None,I,N,uv=tex)
-        else:self.plate(name,prev,'light',N)
-        # Engraved corner bolts and one white power LED.
-        for s in (-1,1):
-            for t in (-1,1):
-                self.m.disc(pt(s*(a-.017),t*(b-.016),.006),N,.0039,'b8c7cd',I,6)
-        if name=='door':
-            for mode,color,px in [('cabopen','ffb02f',186),('cabclosed','64ffb5',66)]:
-                X,Y=(px/252-.5)*(w-.058),(.5-69/174)*(h-.058)
-                width=(w-.058)*.251
-                self.m.face([pt(X+i*width/2,Y+j*.009,.0055) for i,j in [(-1,1),(-1,-1),(1,-1),(1,1)]],color,mode,N)
-        if self.express and name!='speed200':
-            for j in range(6):
-                self.m.face([pt((j-2.5)*.029+i*.011,-b+.014+t*.004,.006) for i,t in [(-1,1),(-1,-1),(1,-1),(1,1)]],'707f89',I,N)
+        from detail.instruments import display
+        gauge=None
+        if name=='pressure':gauge=self.m.atlas.tile('metro-cab/'+name+('/hk' if self.hk else ''),_art(name,self.hk))
+        display(self,name,u,w,h,center,rot,gauge)
     def controller(self,u):
         b=self.box
         base=self.base
@@ -470,4 +416,7 @@ def controls(key,u,center,x):
             'door':desk.P(.348,desk.base+.147,.119)}
 
 def furnish(m,key,u,center,x):
-    Desk(m,key,u,center,x).build()
+    from detail import driving
+    desk=Desk(m,key,u,center,x)
+    desk.build()
+    driving.complete(desk,u,x)

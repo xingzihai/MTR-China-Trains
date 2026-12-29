@@ -6,6 +6,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 
 from running import coupler
+import cargo_fit
 
 # Over couplers, pivot offset. CRRC prototype data. Lateral dimensions
 # and heights compressed to fit the same loading gauge as the coaches.
@@ -153,6 +154,8 @@ def chassis(m, key):
             m.box(s*1.324,.454,z+d*.196,s*1.365,1.047,z+d*.231,IRON)
         for y in (.446, .722):
             m.box(s*1.246,y,z-.237,s*1.407,y+.039,z+.237,STEEL)
+    for t in BOTH:
+        cargo_fit.plate(m,lambda u,v,h:(.684*t+t*u,1.059+v,t*(e+h)),'air' if t<0 else 'service')
     if not tank:
         m.rod((-.793,.772,-1.94),(-.793,.772,-.49),.202,'47494a',n=12)
         for z in (-1.72,-.71):
@@ -164,6 +167,7 @@ def chassis(m, key):
         m.rod((-.647,.94,-e),(-.647,.94,e),.033,'7a6753',n=5)
     brake_lines(m,e,tank)
     handbrake(m,e+.105,-.937,1.414 if flat else 1.65)
+    cargo_fit.chassis(m,e,flat,tank)
     return e
 
 
@@ -234,6 +238,7 @@ def open_wagon(m, e, empty):
                     m.disc((s*1.409,1.218,zz),(s,0,0),.026,'b6ad95',n=6)
                 m.box(s*1.32,2.088,z-.618,s*1.36,2.14,z+.618,ribs)
                 m.box(s*1.353,1.138,z-.196,s*1.389,1.171,z+.191,'76767a')
+                cargo_fit.latches(m,s,z)
                 # Hinge arms, locking pawl and vertical reinforcing flange.
                 m.box(s*1.385,1.747,z-.024,s*1.405,1.895,z+.024,STEEL)
                 m.box(s*1.389,1.878,z-.117,s*1.414,1.905,z+.038,SHINE)
@@ -311,7 +316,7 @@ def covered_wagon(m,e):
         m.box(s*1.304,1.158,-e,s*1.355,1.257,e,rib)
         for y in (1.315,1.714,2.113,2.512,2.911,3.31,3.709):
             m.box(-1.25,y,s*(e-.07),1.25,y+.107,s*e,rib)
-        mark(m,s,e-.061,3.565,0,1.383,.18,'P70   390 4617',wall,end=True)
+        mark(m,s,e-.012,3.565,0,1.383,.18,'P70   390 4617',wall,end=True)
         for d in BOTH:
             for i in range(6):
                 z=d*(1.61+i*(e-1.68)/5)
@@ -407,7 +412,7 @@ def container(m, z, d, long, color, trim, name, number):
             m.box(s*1.106,y0+.012,zz-.06,s*1.213,y1-.009,zz+.06,trim)
             for y in (y0,y1-.093):
                 m.box(s*1.093,y-.002,zz-.065,s*1.218,y+.095,zz+.065,STEEL)
-                m.box(s*1.217,y+.023,zz-.032,s*1.221,y+.069,zz+.032,INK)
+                cargo_fit.corner(m,s,k,zz,y)
                 m.box(s*1.21,y+.015,zz-k*.169,s*1.216,y+.064,zz-k*.076,YELLOW)
         mark(m,s,1.198,3.455,z-s*(e-.59),.912,.129,number,color)
         mark(m,s,1.198,3.276,z-s*(e-.36),.39,.099,'42G1' if long else '22G1',color)
@@ -418,8 +423,7 @@ def container(m, z, d, long, color, trim, name, number):
                     ((1.131,-.019),(1.149,-.034),(1.163,-.034),(1.18,-.016),
                      (1.18,.018),(1.166,.034),(1.149,.034),(1.131,.019))],
                    INK,normal=(0,1,0))
-            for height in (1.327,3.727):
-                m.disc((s*1.156,height,z+d0*(h+.009)),(0,0,d0),.029,INK,n=7)
+
         # Door gaskets, recessed panels, hinges, cams and locking bars.
         p=z+d*(h-.066)
         m.box(s*.008,1.359,p-d*.017,s*1.09,3.708,p,INK)
@@ -442,6 +446,7 @@ def container(m, z, d, long, color, trim, name, number):
                     m.disc((x+.025*t,y+.046,p+d*.088),(0,0,d),.011,'c4c5be',n=5)
             m.box(x,1.934,p+.057*d,x+.204*s,1.973,p+.088*d,BRIGHT)
             m.box(x+.131*s,1.898,p+.075*d,x+.175*s,2.002,p+.096*d,STEEL)
+            if abs(x)<.3:cargo_fit.container_lock(m,x+.151*s,1.862,p+.096*d,d)
             m.rod((x+.151*s,1.894,p+.096*d),(x+.145*s,1.84,p+.096*d),.009,YELLOW,n=5)
     mark(m,d,h-.03+d*z,3.314,.535*d,.515,.13,number,trim,end=True)
     mark(m,d,h-.03+d*z,2.786,-.535*d,.456,.194,'MAX GROSS|30 480 KG',trim,end=True)
@@ -538,17 +543,19 @@ def tanker(m,e):
         def radius(z):
             return 1.322-max(0,abs(z)-1.5)*.034/3.474
         rings=[(z,radius(z)) for z in (0,1.5,2.772,3.336,4.974)]
-        for j in range(1,15):
-            t=math.pi*j/28
+        for j in range(1,21):
+            t=math.pi*j/40
             rings.append((4.974+.57*math.sin(t),1.288*math.cos(t)))
         # Center the red belt on the horizontal great circle.
         for j in range(80):
             a,b=(j-1)*math.pi/40,j*math.pi/40
             col = stripe if j%40 in (0,1) else silver
             for (z,r),(zz,R) in zip(rings,rings[1:]):
-                tex=None if col==stripe else [point_uv(z,a),point_uv(z,b),point_uv(zz,b),point_uv(zz,a)]
-                m.face([point(z*s,r,a),point(z*s,r,b),point(zz*s,R,b),point(zz*s,R,a)],
-                       col,normal=(math.cos(a),math.sin(a),s),uv=tex)
+                pts=[point(z*s,r,a),point(z*s,r,b),point(zz*s,R,b),point(zz*s,R,a)]
+                if z>=4.974:tex=cargo_fit.dome(m,s,pts)
+                elif col==stripe:tex=None
+                else:tex=[point_uv(z,a),point_uv(z,b),point_uv(zz,b),point_uv(zz,a)]
+                m.face(pts,col,normal=(math.cos(a),math.sin(a),s),uv=tex)
             # Raised weld collars follow the same taper and the red belt.
             for z in (1.49,3.335,4.924):
                 r=radius(z)
@@ -608,6 +615,7 @@ def tanker(m,e):
         m.rod((s*.118,4.237,.328),(s*.118,4.169,.422),.028,IRON,n=8)
         m.box(s*.301,3.897,-1.201,s*.354,3.935,1.197,STEEL)
         m.box(s*.735,3.891,-1.231,s*.792,3.929,1.228,YELLOW)
+    cargo_fit.manhole(m)
     m.rod((-.14,4.311,0),(.14,4.311,0),.018,SHINE,n=7)
     m.rod((-.189,4.236,.328),(.189,4.236,.328),.037,STEEL,n=9)
     for i in range(8):

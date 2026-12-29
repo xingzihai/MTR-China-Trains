@@ -1,6 +1,7 @@
 """Production CR300BF. The blue shell and the centre mask share a single loft."""
 from math import cos, sin, pi
 from mesh import add, mul, sub
+from detail.parts import bend
 from cr300af import _Canopy, _fit_cab, _resample
 
 NOSE = 8.10
@@ -46,6 +47,15 @@ def section(data):
     p = [(0,base),(.70*w,base),(.888*w,base+(grey-base)*.19),
          (.965*w, base+(grey-base)*.57), ((1-.025*k)*w,grey),
          ((1-.007*k)*w,grey+.51*(shoulder-grey)), (w,shoulder)]
+    if t>6.35:
+        # Blend the planar sill into the elliptical coupling hatch. Neither
+        # the windscreen station table nor the upper hood is displaced.
+        t0=min(1.,(t-6.35)/1.34)
+        f=t0*t0*(3-2*t0)
+        for j in range(1,6):
+            r=pi*j/12
+            x,y=p[j]
+            p[j]=x+(w*sin(r)-x)*f,y+(shoulder-(shoulder-base)*cos(r)-y)*f
     if t <= .8:
         p += [(1.417,3.175),(1.38,3.322),(1.281,3.454),(1.116,3.54)]
     else:
@@ -184,6 +194,9 @@ def front(m,root,end):
     assert abs(end-root-NOSE)<.0001
     _fit_cab(m,root,desk(None)[0],5.893,.626)
     curves=[section(d) for d in _resample(SHAPE)]
+    # Preserve exact material and decal break points on the upper bonnet.
+    from detail.loft import rounded,split_seal
+    curves=[rounded(row[:7],[3,2,2,2,2,2])[:-1]+row[6:] for row in curves]
     # The pilot looks through a single broad bowed windscreen. Carry its
     # lower rim down the long blue fairing to the actual line of sight.
     screen=[(2.464,0),(2.464,.61),(2.54,.794),(2.757,.873),(3.5,.905),
@@ -195,6 +208,7 @@ def front(m,root,end):
               (4.03,2.884)]]
     port=[(.823+.167*cos(j*pi/14),2.505+.167*sin(j*pi/14)+.142*d)
           for d in (1,-1) for j in range(0 if d>0 else 14,15 if d>0 else 29)]
+    bands=[j for j,k in enumerate((3,2,2,2,2,2)) for _ in range(k)]+list(range(6,16))
     for s in (-1,1):
         cab=_Canopy(m,root,s,screen,quarter,port)
         def world(p):
@@ -202,10 +216,15 @@ def front(m,root,end):
             return (s*x,y,root+t)
         body,hood=[],[]
         for i,(p,q) in enumerate(zip(curves,curves[1:])):
-            for j in range(len(p)-1):
-                surf=[p[j],p[j+1],q[j+1],q[j]]
+            if p[0][0]==6.95:
+                # Follow the surface with a constant-diameter rubber seal,
+                # including where the joint turns under the fairing.
+                bend(m,[(s*x*1.0018,y+.002*(y-1.18),root+z+.002)
+                         for z,x,y in p],.0047,'53667a',g='body',n=6)
+            for n,j in enumerate(bands):
+                surf=[p[n],p[n+1],q[n+1],q[n]]
                 c=SKY
-                if j<4 and p[0][0]<7.20:
+                if j<4 and p[0][0]<6.95:
                     c=('394551','515d66','697883','788792')[j]
                 elif j==11 and p[0][0]<7.96:
                     c='dc9f50'
@@ -213,29 +232,14 @@ def front(m,root,end):
                     c='111b24' if p[0][0]>.8 else '495761'
                 order=(0,1,2,3) if s>0 else (0,3,2,1)
                 cab.panel([world(surf[jj]) for jj in order],c,shell=True)
-                # Circumferential panel joint around the two coupler doors.
-                if p[0][0] == 6.95:
-                    outer=[]
-                    for idx in order:
-                        a=surf[idx]
-                        if idx>=2:
-                            b=surf[3-idx]
-                            a=add(b,mul(sub(a,b),.069))
-                        t,x,y=a
-                        outer.append((s*(x*1.005),y+.007*(y-1.1),root+t))
-                    m.face(outer,'354552' if j<12 else '495967')
                 if 3<=j<=11:
                     body.append(surf)
                 if j>=11:
                     hood.append(surf)
-            if p[0][0]>=6.95:
-                # Thin longitudinal parting line on the tip of the nose.
-                for edge in (0,-1):
-                    line=[]
-                    for ring,x in ((p,0),(p,.007),(q,.007),(q,0)):
-                        t,_,y=ring[edge]
-                        line.append((s*x,y+(.005 if edge<0 else -.005),root+t))
-                    m.face(line,'354552',normal=(0,1 if edge<0 else -1,1))
+        if s>0:
+            tip=[p for p in curves if p[0][0]>=6.95]
+            path=[world(p[-1]) for p in tip]+[world(p[0]) for p in reversed(tip)]
+            split_seal(m,path,end,'3b5369',.0051,.0036)
         m.face([world(v) for v in curves[-1]],SKY,normal=(0,0,1))
         _sides(m,s,root,Surface(m,root,s,body,False,cab))
         _hood(m,s,root,Surface(m,root,s,hood,True,cab))

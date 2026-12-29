@@ -1,42 +1,92 @@
-# 从源码生成追加包
+# 从源码构建 v1.2.0
 
-[返回项目首页](../README.md)
+[项目首页](../README.md)　·　[交付校验](validation.md)　·　[编组清单](formations.md)
 
-本仓库提供三个系列的模型生成器、材质原素材、追加包生成器及校验工具。源码树不带 Minecraft、MTR 模组、字体文件或编译产物。生成游戏包不依赖图鉴、视频工具或可选的驾驶台扩展。公开的[视频制作工程](../film/README.md)可使用此处构建出的模型。
+只生成游戏追加包，完成第一节即可。自选包和离线图鉴都使用这次构建的完整 ZIP 及各系列的中间文件。以下命令在仓库根目录执行。
 
-## 构建成品
+## 生成游戏包
 
-参考环境为 Linux、Python 3.12、NumPy、Pillow。安装系统字体 Noto CJK、Noto Serif Tibetan、DejaVu Sans 和 DejaVu Sans Condensed，藏文排版使用支持 RAQM 的 Pillow。在 Debian 或 Ubuntu 上可使用 fonts-noto-cjk、fonts-noto-core、fonts-dejavu-core、fonts-dejavu-extra。请在仓库根目录运行。
+参考环境为 Ubuntu 24.04、Python 3.12 和 g++ 13。构建脚本会在临时目录编译 C++17 工具，烘焙曲面时使用 OpenMP。Debian 或 Ubuntu 可安装以下依赖。车身文字使用系统字体，藏文排版还需要 Pillow 支持 RAQM。
 
 ```bash
+sudo apt install python3-venv g++ fonts-noto-cjk fonts-noto-core fonts-dejavu-core fonts-dejavu-extra
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python -c "from PIL import features; print('RAQM', features.check('raqm'))"
+export OMP_NUM_THREADS=2 OMP_THREAD_LIMIT=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python -B build.py
+sha256sum -c ChinaTrains-All-MTR4-1.21.4.zip.sha256
 ```
 
-程序依次生成 Rail、Metro 和 Urban 的中间包，最后将三个索引合并、添加署名铭牌和许可文本，并写入根目录的 `ChinaTrains-All-MTR4-1.21.4.zip` 与同名的 `.sha256` 校验文件。分包、展开文件和图集在 `Fine/<系列>/` 下。重建会更新相应产物。字体版本、图像库和压缩库可能使自行生成的 ZIP 与发布文件的校验值不同。
+`requirements.txt` 包含 NumPy、Pillow、fontTools 和 mapbox-earcut。生成游戏包无需安装 Minecraft、MTR 或图形驱动。构建会依次在 `Fine/Rail`、`Fine/Metro` 和 `Fine/Urban` 生成分包、车型目录和材质，再合并索引、添加署名、复用重复部件，写入根目录的 **ChinaTrains-All-MTR4-1.21.4.zip**。将这个 ZIP 原样放进游戏资源包目录。字体版本、图像库或压缩库不同，重建结果的校验值可能与发布文件不同。
 
-如已完成三个系列的生成，可用下列命令单独重建合集，检查其内容，再导出编组清单。
+如果只改了合并工具，可保留三份完整分包和对应目录，单独运行 `python -B Fine/All/tools/build.py`。车型清单发生变化时，用 `python -B formations.py` 更新 `docs/formations.md`。图标源文件为 `Fine/All/tools/icon.svg`，仓库已含 PNG，改图时可另装 CairoSVG 后运行 `python -m cairosvg Fine/All/tools/icon.svg -o Fine/All/pack.png`，再重新合并。
+
+## 自选编组
+
+先列出编组代号，再选择需要的车型。脚本会带上对应车厢、共用贴图、特殊轨道及许可文件。输出 ZIP 已存在时请换一个文件名。
 
 ```bash
-python -B Fine/All/tools/build.py
+python -B Fine/All/tools/select_pack.py
+python -B Fine/All/tools/select_pack.py cr400af hxd3d bj1 cq3 --output my-trains.zip
+python -B Fine/All/tools/select_pack.py --page MTR-China-Trains-Select.html
+```
+
+最后一行单独生成浏览器选车工具。用现代浏览器打开 HTML，选择生成该页面时所用的完整 ZIP。页面会在本机分块校验文件，重新构建后需同步更新 HTML。游戏中只启用完整包或一份自选包，避免相同车辆 ID 重复加载。
+
+## 模型与兼容性检查
+
+保留第一节的中间文件，在同一个 Python 环境中运行。检查使用 Python 断言，请勿加 `-O`。
+
+```bash
 python -B Fine/All/tools/build.py --check
-python -B Fine/All/tools/check_additions.py
-python -B formations.py
+python -B Fine/All/tools/check_fleet.py
+python -B Fine/All/tools/audit.py --report fleet.csv
 ```
 
-`check_additions.py` 使用三个分包及其编组清单，比对新增 16 款的成品网格、署名贴图和驾驶视线。要和 154 款旧版核对，可为 `build.py --check` 追加 `--previous /path/to/old.zip`。
+- `--check` 重新计算合并内容，检查 ZIP 成员、资源引用及已有校验文件。
+- `check_fleet.py` 展开 MTR 的重复部件，与分包比对几何、法线及贴图位置，检查 170 款编组的铭牌和驾驶视线。旧入口 `check_additions.py` 也执行这项全车队检查。
+- `audit.py` 检查三角面、显示屏朝向和遮挡，按模型导出统计。需要核对旧车存档所用的 ID、车长、碰撞范围、门区和轨道时，可在这条命令后追加 `--previous "$previous"`，旧包路径见下文。
 
-`Fine/All/tools/icon.svg` 是资源包图标的矢量源文件，已包含生成好的 PNG。如需换图，可另装 CairoSVG 后执行 `python -m cairosvg Fine/All/tools/icon.svg -o Fine/All/pack.png`，再重新打包。使用本项目的署名和仓库地址时，请避免造成修改版由原作者发布的误解。
+### 用 MTR 原生解析器复查
 
-## 使用 MTR 离线检查
-
-另需 JDK 21+ 和已启动过的 Fabric 1.21.4 实例，其中装有 MTR 4.1.0-beta.2。脚本按实例名读取对应的 JSON、Fabric 映射客户端和游戏依赖。将路径换为本机该版本实例目录。
+另需 JDK 21 和启动过的 Fabric 1.21.4 实例，实例中应有 `mods/MTR-fabric-4.1.0-beta.2+1.21.4.jar`。把示例路径换成包含同名版本 JSON、`.fabric` 和 `mods` 的实例目录。第二条检查命令仅适用于上文生成的自选包。
 
 ```bash
-export MTR_PROFILE="/path/to/.minecraft/versions/your-instance"
+export MTR_PROFILE="$HOME/.minecraft/versions/your-instance"
+export MTR_CHECK_HEAP=5g MTR_CHECK_CPUS=2
 bash Fine/All/tools/check_mtr.sh ChinaTrains-All-MTR4-1.21.4.zip
+bash Fine/All/tools/check_mtr.sh my-trains.zip --subset
 ```
 
-该工具使用临时编译目录，加载一次合并索引，检查车辆、轨道、门区、地板和贴图。音效仅检查 MTR 内置配置路径。检查通过不代表已验证游戏内性能、联机同步或每种光影的兼容性。
+这两个变量设置检查进程的 Java 堆上限和可用处理器数，不会修改游戏设置。脚本在临时目录编译检查工具，一次加载整个索引，验证车辆、轨道、车灯、门区、地板和贴图。音效只核对内置配置路径。帧率、联机同步和光影效果仍需在游戏中验证。
+
+## 可选的离线图鉴
+
+完整图鉴含同机位新旧对照。请下载 [v1.1.1 原版游戏 ZIP](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/ChinaTrains-All-MTR4-1.21.4.zip)，单独存放，避免与新包同名覆盖。下例假设旧包放在 `$HOME/Downloads/v1.1.1/`。程序会核对旧包的 SHA-256。
+
+在有 Intel 核显的 Linux 桌面上，安装支持 EGL 和 OpenGL 4.3 计算着色器的显卡驱动，并确保当前用户能访问渲染设备。以下示例把整组进程限制在三个逻辑核内并调低优先级，沿用第一节的线程限制。先运行 `taskset -pc $$` 查看可用核心，按本机情况替换 `0-2`。
+
+```bash
+previous="$HOME/Downloads/v1.1.1/ChinaTrains-All-MTR4-1.21.4.zip"
+python -m pip install moderngl glcontext
+export EGL_PLATFORM=surfaceless MTR_RAY_BATCH=49152 MTR_GPU_REST=0.21
+nice -n 16 taskset -c 0-2 python -B gallery.py --backend gpu --previous "$previous" --resume
+```
+
+检查日志中的 `OpenGL compute` 设备名，确认使用预期的 GPU。`--backend gpu` 遇到软件渲染器会停止。CPU 仍负责准备场景和构建加速结构。调小 `MTR_RAY_BATCH` 或调大 `MTR_GPU_REST` 可以给桌面合成留出更多空隙。`--resume` 复用校验通过的外观图批次，其他步骤会重跑。
+
+默认输出 `MTR-China-Trains-Gallery.zip` 和 `MTR-China-Trains-Select.html`。完整解压图鉴后用支持 WebGL 2 的浏览器打开 `Fine/列车总览.html`。仅更新三维模型数据和自选工具时可运行 `python -B gallery.py --steps web selector`，无需旧包或 EGL。安装 Node.js 后还可用 `node tests/practice.mjs` 检查网页练习的制动、停车与车门联锁。
+
+## 复查发布图与自选包
+
+完成所有外观图后，执行 `python -B Fine/All/tools/contact_sheets.py` 生成三个系列的完整外观长图。运行完图鉴的 `compare` 步骤后，使用 `python -B Fine/All/tools/showcase.py --comparisons Fine` 可以重新生成首页对照图和铭牌特写。保留图鉴与游戏包在默认路径时，以下命令可在本机 Chromium 中分别导出单编组和混合自选包，逐项核对资源，再用上文的 MTR 实例检查车门和轨道。输出目录必须是新目录。
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python -B tests/selector.py --keep sample-packs
+bash Fine/All/tools/check_mtr.sh sample-packs/single.zip --subset
+bash Fine/All/tools/check_mtr.sh sample-packs/mixed.zip --subset
+```

@@ -485,7 +485,7 @@ def frame(vehicles,card,renderer,width=1170,samples=8,preset=None):
     (sx,sy,sz),horizon,zenith,tint=LIGHT[sky]
     lighting=((side*sx,sy,sz),horizon,zenith,tint)
     consist=[car['id'] for car in card['formation'][:3]]
-    cars,atlas=preview.train(vehicles,consist)
+    cars,atlas=preview.train(vehicles,consist,card)
     preview.obj.cache_clear()
     if station:
         cars,atlas=sign(cars,atlas,card,pos)
@@ -521,7 +521,7 @@ def main():
     cli.add_argument('--sheet-only',action='store_true')
     cli.add_argument('--renderer',type=Path,help='Optional existing preview_render executable')
     args=cli.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','6')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     cards=json.loads((ROOT/'gallery/catalog.js').read_text('utf8').split('=',1)[1].strip().rstrip(';'))
     if args.only:
         missing=set(args.only)-{c['key'] for c in cards}

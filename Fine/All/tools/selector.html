@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>自选编组 · MTR 中国列车追加包</title>
+<style>
+*{box-sizing:border-box}body,h1,h2,p{margin:0}
+:root{color-scheme:light;--dark:#102e40;--teal:#006961;--sub:#546678;--fine:#dbe4e7;color:var(--dark);background:#f1f5f5;font:15px/1.6 'Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+header{background:var(--dark);color:#fff}
+.bar,main,.foot{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,56px)}
+.bar{height:59px;display:flex;align-items:center;gap:13px;font-weight:720;letter-spacing:.04em}
+.bar span{margin-left:auto;font-size:13px;color:#b7dfda;letter-spacing:0}
+.intro{margin:25px 0 19px}
+h1{font-size:clamp(26px,3vw,37px);letter-spacing:-.03em;line-height:1.32;margin-bottom:5px}
+p{color:var(--sub)}a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+main{padding-bottom:22px}.layout{display:grid;grid-template-columns:1fr minmax(296px,30%);gap:24px;align-items:start}
+.search{background:#fff;border:1px solid var(--fine);border-radius:14px;min-width:0;overflow:hidden}
+button,input{font:inherit;color:inherit}
+input[type=search]{padding:11px 15px;width:100%;border:1px solid #a5b7c0;border-radius:7px;background:#f9fbfc}
+button{background:#e9f0f2;border:none;border-radius:7px;cursor:pointer;padding:7px 13px;font-size:14px;font-weight:600}
+button:hover{background:#d8e7e7}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #157fc8;outline-offset:2px}
+.tools{padding:18px 18px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+nav button[aria-pressed=true],.primary{color:white;background:var(--teal)}
+.primary{font-size:16px;padding:12px;width:100%}
+.primary:hover:not(:disabled){background:#01534c}
+.row{display:flex;align-items:center;gap:10px}
+.row span{margin-right:auto;color:var(--sub);font-variant-numeric:tabular-nums;font-size:13px}
+.action{color:var(--teal);background:transparent;padding:6px 1px;font-size:13px}.action:hover{background:transparent;text-decoration:underline}
+#table{height:clamp(290px,calc(100vh - 405px),660px);overflow:auto;border-top:1px solid var(--fine);overscroll-behavior:contain;scrollbar-gutter:stable}
+.item{display:grid;grid-template-columns:22px 5px minmax(0,1fr) auto;align-items:center;gap:13px;cursor:pointer;padding:10px 17px;border-bottom:1px solid #e9eff1}
+.item[hidden]{display:none}
+.item:hover,.item.chosen{background:#edf8f5}
+.item i{height:36px;border-radius:5px;border:1px solid #0001}
+.item strong,.item small{display:block;overflow-wrap:anywhere}
+.item strong{font-size:15px}.item small{color:var(--sub);font-size:13px}
+.item em{font-size:13px;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.item input{width:18px;height:18px;accent-color:var(--teal);margin:0;cursor:pointer}
+#empty{padding:24px;text-align:center}
+aside{background:white;border:1px solid var(--fine);border-radius:14px;padding:19px}
+h2{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#total{font-size:30px;line-height:1.4;font-weight:750;font-variant-numeric:tabular-nums}
+#stats{display:block;font-size:13px}
+#picked{display:flex;gap:6px;flex-wrap:wrap;max-height:103px;overflow:auto;margin:13px 0 16px}
+#picked button{font-size:12px;padding:4px 7px;background:#e4f4ed;color:#195b4e;border-radius:4px}
+aside p,.foot{font-size:13px;line-height:1.65}
+#choose{margin:10px 0 6px;width:100%;padding:10px}
+#file{display:none}.filearea{padding:14px 0 17px;border-top:1px solid var(--fine)}
+#status{overflow-wrap:anywhere;font-size:13px;min-height:23px;color:var(--teal)}
+#status.error{color:#a12f19}.last{margin-top:10px}
+#download{display:block;padding:9px 0;font-weight:640}#download[hidden]{display:none}
+.foot{padding-bottom:20px;color:var(--sub)}
+code{font:13px monospace;overflow-wrap:anywhere}
+@media(max-width:830px){.layout{grid-template-columns:1fr;gap:14px}#table{height:44vh;min-height:225px}.bar{height:53px}.intro{margin:18px 0 14px}.intro p{font-size:14px}nav button{font-size:13px;padding:7px 9px}.tools{padding:12px 12px 0}.row{gap:6px}.item{gap:8px;padding:9px 12px}.bar span{font-size:12px}.item small{font-size:12px}aside{padding:16px}}
+@media(max-width:510px){.bar span{display:none}.bar{gap:9px;font-size:14px}.item em small{display:none}.row .action{font-size:12px}.row span{font-size:12px}.item strong{font-size:14px}.item em{font-size:12px}.actions{padding:0}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="bar"><svg viewBox="0 0 46 32" width="42" height="31" aria-hidden="true"><path d="M0 26 13 6h8L8 26" fill="#fa7153"/><path d="M13 26 26 6h8L21 26" fill="#fff"/><path d="M26 26 39 6h7L34 26" fill="#7ee4d4"/></svg>MTR　中国列车追加包　1.2.0<span>powered by xingzihai</span></div></header>
+<main>
+<section class="intro"><h1>自选编组</h1>
+<p>选好想开的车，从完整包生成一个小包。机车、车厢、贴图和所需轨道会自动配齐。所有处理均在本机完成。</p></section>
+<div class="layout">
+<section class="search" aria-label="车型目录">
+<div class="tools">
+<input id="query" type="search" aria-label="搜索城市、线路、型号或代号" placeholder="搜索城市、线路或型号，例如 CR400AF、上海、3 号线">
+<nav aria-label="系列筛选"><button data-group="" aria-pressed="true">全部 170</button><button data-group="Rail">国铁与高铁 54</button><button data-group="Metro">地铁 66</button><button data-group="Urban">电车、单轨与磁浮 50</button></nav>
+<div class="row"><span id="matches"></span><button class="action" id="add">选中筛选结果</button><button class="action" id="remove">移除筛选结果</button></div>
+</div>
+<div id="table"><p id="empty" hidden>没有匹配项，请试试车名、城市或编组代号。</p></div>
+</section>
+<aside>
+<h2>已选编组<button class="action" id="clear">清空</button></h2>
+<div id="total" aria-live="polite">0 款</div><p id="stats"></p>
+<div id="picked" aria-label="点击移除编组"></div>
+<div class="filearea"><h2>读取完整包</h2>
+<p>请使用 <a href="https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.0/ChinaTrains-All-MTR4-1.21.4.zip">1.2.0 完整 ZIP</a>，无需解压。</p>
+<input type="file" id="file" accept=".zip"><button id="choose">选择本地 ZIP</button>
+<div id="status" role="status"></div></div>
+<button id="make" class="primary" disabled>保存自选包</button>
+<a id="download" hidden>再次下载</a>
+<p class="last">把生成的 ZIP 放入 <code>resourcepacks</code>，停用原合集及含相同车辆的包。共享贴图会一并保留，文件大小与车型数不成正比。</p>
+</aside>
+</div></main>
+<footer class="foot">powered by xingzihai　·　<a href="https://github.com/xingzihai/MTR-China-Trains">项目仓库</a>　·　免费使用，原作美术请按包内许可分享。<br>完整包 SHA-256　<code id="hash"></code></footer>
+<script type="application/json" id="data"><!-- MANIFEST --></script>
+<script>/* SELECTOR */</script>
+</body>
+</html>

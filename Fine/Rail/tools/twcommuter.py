@@ -3,6 +3,7 @@ from math import sin,cos,pi,sqrt
 from coaches import W,I,side,window,wall,stripe,INOX,CHROME
 from crh1a import _pchip
 from mesh import unit,add,mul
+from detail.parts import bend
 
 def shell(m,root,end,green,serial):
     # Y, half beam, centre setback, cheek setback. At the transition to the
@@ -15,6 +16,10 @@ def shell(m,root,end,green,serial):
     if not green:
         levels=[(y,w,n+.035*max(0,y-2),a-.15) for y,w,n,a in levels]
     heights=sorted(set([a[0] for a in levels]+[.53,.65,.83,1.008,1.105,1.208,1.38,1.455,1.538,1.65,1.72,1.755,1.83,1.86,1.95,2.07,2.14,2.19,2.27,2.38,2.48,2.56,2.62,2.69,2.78,2.93,3.,3.02,3.065,3.25,3.34,3.42]))
+    # Skin and glazing share exactly the same sill curve. Extra stations
+    # resolve the small elliptical corners without stepping into the A pillar.
+    heights=sorted(set(heights+[2.074,2.085,2.106,2.163,2.858,
+                                2.896,2.941,2.972,2.997,3.013,3.018]))
     profiles={round(row[0],4):row[1:] for row in _pchip(levels,heights)}
     # Parameter is the sine of an elliptical half-angle. Small offsets in the
     # height coordinate let the fascia band and glass sill curl around the cheeks.
@@ -27,8 +32,16 @@ def shell(m,root,end,green,serial):
         lift=(.40 if green else .47)*u**2.78*arc
         aft=depth(u,y)+lift*.119
         return (s*u*w,y+lift,end-aft+d)
+    def skin(s,u,h,d=0.):
+        if 1.95<h<3.09 and u<.866:
+            a=min(3.02,max(2.07,h))
+            r=max(0,1-min(a-2.07,3.02-a)/.151)
+            half=.783-.17*(a-2.54)**2-.119*(1-sqrt(max(0,1-r*r)))
+            strength=min(1,(h-1.95)/.12,(3.09-h)/.07)
+            u+=(half-.792)*strength*min(u/.792,(.866-u)/.074)
+        return pt(s,u,h,d)
     def patch(s,u,v,y,Y,c,d=.0,g='body'):
-        p=[pt(s,t,h,d) for t,h in [(u,y),(v,y),(v,Y),(u,Y)]]
+        p=[skin(s,t,h,d) for t,h in [(u,y),(v,y),(v,Y),(u,Y)]]
         m.face(p,c,g,(s*.54,.4 if y>1.28 else -.38,1))
     U=[0,.04,.104,.18,.22,.27,.35,.427,.49,.556,.63,.679,.729,.761,.792,.817,.844,.866,.884,.913,.939,.955,.971,.983,.991,.996,.999,1.]
     silver='cbd1d4' if green else 'bec9d0'
@@ -42,8 +55,7 @@ def shell(m,root,end,green,serial):
                 return (.9 if green else .866)-max(0,h-2.45)*.122-max(0,1.72-h)*.29
             for j,(u,v) in enumerate(zip(U,U[1:])):
                 mask=(.90 if green else .866)-max(0, y-2.45)*.122-max(0,1.72-y)*.29
-                glass=.792-abs(y-2.56)*.104-max(0,abs(y-2.56)-.35)*.71
-                if 2.07<=y<3.02 and v<=glass+.01:
+                if 2.07<=y<3.02 and v<=.792:
                     patch(s,u,v,y,Y,'1c3c529a' if green else '263e5297',0,'glass')
                     patch(s,u,v,y,Y,'97bad12a',-.012,'glass')
                     continue
@@ -53,19 +65,22 @@ def shell(m,root,end,green,serial):
                 elif y<(1.30 if green else 1.38):c=accent
                 elif v<=mask and y<(3.42 if green else 3.34):
                     c=dark
-                    if 1.95<=y<3.09 and u<glass+.085:c='091723'
+                    if 1.95<=y<3.09 and u<.844:c='091723'
                 elif y>=3.454:c='8795a4'
                 if y>=(1.30 if green else 1.38) and y<(3.42 if green else 3.34) and u<max(mask,belt_edge(Y)) and v>min(mask,belt_edge(Y)):
                     f=max(u,min(v,mask));t=max(u,min(v,belt_edge(Y)))
-                    m.face([pt(s,u,y),pt(s,f,y),pt(s,t,Y),pt(s,u,Y)],dark,normal=(s,.15,1))
-                    m.face([pt(s,f,y),pt(s,v,y),pt(s,v,Y),pt(s,t,Y)],silver,normal=(s,.15,1))
+                    m.face([skin(s,u,y),skin(s,f,y),skin(s,t,Y),skin(s,u,Y)],dark,normal=(s,.15,1))
+                    m.face([skin(s,f,y),skin(s,v,y),skin(s,v,Y),skin(s,t,Y)],silver,normal=(s,.15,1))
                 else:patch(s,u,v,y,Y,c)
             # True side window between the pillars, tapering with the brow.
             a0=pt(s,1,y);a1=pt(s,1,Y)
             x1=s*W
             if 2.14<=y<2.93:
-                q0=(x1,y,root+.37);q1=(x1,Y,root+.37)
-                q2=(x1,y,a0[2]-.135);q3=(x1,Y,a1[2]-.135)
+                def corner(h):
+                    f=max(0,1-min(h-2.14,2.93-h)/.081)
+                    return .084*(1-sqrt(max(0,1-f*f)))
+                q0=(x1,y,root+.37+corner(y));q1=(x1,Y,root+.37+corner(Y))
+                q2=(x1,y,a0[2]-.135-corner(y));q3=(x1,Y,a1[2]-.135-corner(Y))
                 m.face([(x1,y,root),q0,q1,(x1,Y,root)],dark,'body',(s,0,0))
                 m.face([q0,q2,q3,q1],'1f395494','glass',(s,0,0))
                 m.face([q2,a0,a1,q3],dark,'body',(s,0,0))
@@ -73,6 +88,12 @@ def shell(m,root,end,green,serial):
                 outer=silver if y>=.91 else '607383'
                 if y<.91: w,w2=W,W
                 m.face([(s*w,y,root),a0,a1,(s*w2,Y,root)],outer,normal=(s,.24,0))
+        # Pressed trim outside, elastomer lip on the cab side of the glass.
+        for shift,radius,c,g in ((.005,.014,'25323d','body'),(-.014,.013,'202933',I)):
+            path=([skin(s,u,2.07,shift) for u in U if u<.792]+
+                  [skin(s,.792,h,shift) for h in heights if 2.07<=h<=3.02]+
+                  [skin(s,u,3.02,shift) for u in reversed(U) if u<.792])
+            bend(m,path,radius,c,g,7)
         # Side steps, access doors, handrails, stripe returns.
         for y,Y,c in ([(1.495,1.734,accent),(1.734,1.78,'3f6343')] if green else [(1.37,1.65,'174e94'),(1.65,1.785,accent),(1.785,1.83,'174e94'),(2.93,3.045,dark)]):
             far=(end-.98 if green else end-.91) if y<2.5 else end-1.31

@@ -27,3 +27,13 @@ Promo/source/takes/
 *.webm
 *.ckpt
 *.pth
+
+# Generated from the signed pack by gallery.py
+Fine/*/cab.png
+Fine/*/interior.png
+Fine/*/gear.png
+Fine/*/preview.png
+Fine/*/编组表.md
+/MTR-China-Trains-Select.html
+/sample-packs/
+/fleet.csv

@@ -74,11 +74,10 @@ def undernose(m,end,auto):
         block(.296*s,.548,.102,.375*s,.694,.143,'efac35')
         block(.217*s,.781,.111,.323*s,.83,.224,'9eaab1')
         m.disc((.11*s,.658,end-.018),(0,0,1),.037,'202b32')
-        last=(s*.33,.565,end-.242)
-        for x,h,d in [(.43,.411,.332),(.603,.39,.445),(.711,.502,.575),(.712,.719,.64)]:
-            nxt=(s*x,h,end-d)
-            m.rod(last,nxt,.024,'1a2028',n=6)
-            last=nxt
+        from detail.running import hose
+        points=[(s*x,h,end-d) for x,h,d in [(.33,.565,.242),(.43,.411,.332),
+                (.603,.39,.445),(.711,.502,.575),(.712,.719,.64)]]
+        hose(m,points,.024,'1a2028')
         # The corner guards leave clearance for the wheelsets.
         z=.326 if auto else .337
         bottom=.422 if auto else .372

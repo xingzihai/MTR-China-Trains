@@ -4,36 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
 <title>城市轨道 · 新旧对比</title>
-<style>
-*{box-sizing:border-box}body,h1,p,figure{margin:0}body{font:15px/1.55 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#f4f2f6;color:#2b2342}
-header{background:#2b2342;color:white;padding:16px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:650}
-header a{color:#fff}a{text-decoration:none;color:#653991;font-weight:600}a:hover{text-decoration:underline}header span{color:#ffd5aa}
-main{max-width:min(1200px,calc(153vh - 300px));min-width:min(820px,100%);padding:0 20px 24px;margin:0 auto}
-section{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:18px 0 14px}
-h1{font-size:clamp(21px,2vw,29px);line-height:1.4;letter-spacing:.012em}
-section p{font-size:14px;color:#66607b;margin-top:3px}section a{white-space:nowrap}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
-button{flex:1;border:0;border-radius:9px;color:#635476;background:#e9e5ef;padding:9px 11px;white-space:nowrap;font:inherit;font-weight:600;cursor:pointer}
-button:hover{background:#e1d6ee}button[aria-pressed=true]{background:#3a2a57;color:white}
-figure{background:#e2deeb;overflow:hidden;border-radius:15px;position:relative;isolation:isolate;aspect-ratio:1280/760;box-shadow:0 2px 10px #3026440e;--cut:46%}
-figure img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover}
-#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-figure strong{position:absolute;top:16px;background:#241e37db;color:#fff;padding:6px 13px;border-radius:8px;font-size:14px;left:16px}
-figure strong:last-of-type{left:auto;right:16px;background:#ffdfb9;color:#30223c}
-#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #21173999);pointer-events:none}
-#divider b{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);background:#fff;color:#302447;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:24px}
-input{width:100%;height:100%;margin:0;opacity:0;position:absolute;inset:0;cursor:ew-resize;touch-action:none}
-figure:focus-within{outline:3px solid #8868a4;outline-offset:4px}
-aside{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;color:#66607b;font-size:13px}aside button{flex:none;padding:5px 12px;font-size:13px}
-@media(max-width:660px){main{padding:0 11px 20px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}button{font-size:14px;padding:9px 3px}section{display:block}section p{font-size:13px}section a{display:inline-block;margin-top:9px;font-size:14px}figure{border-radius:10px}figure strong{left:8px;top:8px;padding:4px 8px;font-size:12px}figure strong:last-of-type{right:8px}#divider b{width:32px;height:32px;font-size:20px}header{font-size:14px}}
-</style>
+<link rel="stylesheet" href="../compare.css">
 </head>
 <body>
 <header><a href="城市轨道图鉴.html">‹　车型图鉴</a><span>城市轨道　/　精细版</span></header>
 <main>
-<nav aria-label="选择细节"></nav>
+<nav aria-label="选择细节">
+ <button data-scene="mag" data-name="上海磁浮示范线 · TR08" data-tip="沿车鼻看高光走向、弧形风挡、雨刮和头灯边缘。" data-tour="三维看车.html?view=nose#smt">上海磁浮</button>
+ <button data-scene="tram" data-name="广州海珠有轨电车 · 红木棉" data-tip="对照前窗密封条、灯罩和弧形侧窗。" data-tour="三维看车.html?view=nose#gzh">广州电车</button>
+ <button data-scene="west" data-name="长沙磁浮快线" data-tip="从前侧看灯腔、面板分缝和车身下缘的悬浮架。" data-tour="三维看车.html?view=nose#csm">长沙磁浮</button>
+ <button data-scene="cab" data-name="广州海珠有轨电车 · 红木棉" data-tip="看主控手柄、行车显示屏、开门指示和急停按钮。" data-tour="三维看车.html?cab=1#gzh">现代驾驶台</button>
+ <button data-scene="wood" data-name="香港 120 号电车" data-tip="留意木质台面、黄铜刻度环、旋转控制器和中央压力表。" data-tour="三维看车.html?cab=1#hkt">复古驾驶台</button>
+ <button data-scene="rail" data-name="重庆 3 号线 · QKZ11" data-tip="从梁侧看导向轮、稳定轮、支架和轨道梁的相对位置。" data-tour="三维看车.html?view=gear#cq3">单轨走行部</button>
+ <button data-scene="seat" data-name="上海磁浮示范线 · 贵宾车厢" data-tip="观察酒红色面料的纹理、头枕、包边和椅背。" data-tour="三维看车.html?view=saloon&amp;vehicle=curban_smt_mid_vip&amp;walk=77#smt">贵宾座席</button>
+ <button data-scene="heritage" data-name="大连 201 路 · DL3000" data-tip="沿木质地板看向司机室，对照长椅、吊环和木质门框。" data-tour="三维看车.html?view=saloon&amp;vehicle=curban_dlold_single&amp;walk=83#dlold">大连老电车</button>
+ <button data-scene="sky" data-name="光谷空轨 · 光谷光子号" data-tip="看透明观景地板、云纹顶灯与朝向车窗的观景凳。" data-tour="三维看车.html?view=saloon&amp;vehicle=curban_whsky_head&amp;walk=75#whsky">武汉空轨</button>
+ <button data-scene="street" data-name="广州海珠有轨电车 · 客室" data-tip="沿通道观察验票机、独立座椅的斜撑和车门踏板。" data-tour="三维看车.html?view=saloon&amp;vehicle=curban_gzh_head&amp;walk=79#gzh">低地板客室</button>
+ <button data-scene="carriage" data-name="重庆 3 号线 · 客室" data-tip="观察金属长椅的曲面反光、玻璃隔板和蓝色手环。" data-tour="三维看车.html?view=saloon&amp;vehicle=curban_cq3_head&amp;walk=77#cq3">重庆长椅</button>
+ <button data-scene="ring" data-name="高雄环状轻轨 · CAF Urbos 3" data-tip="看曲面大风挡、绿色前围、双圆灯和侧面车门。" data-tour="三维看车.html?view=nose#khlrt">高雄轻轨</button>
+</nav>
 <section>
  <div aria-live="polite"><h1></h1><p></p></div>
  <a id="tour">三维看车 ↗</a>
@@ -41,45 +32,19 @@ aside{display:flex;align-items:center;justify-content:space-between;margin-top:1
 <figure>
  <img id="after" alt="精细版模型">
  <img id="before" alt="上一版模型">
- <strong>上一版</strong><strong>精细版</strong>
+ <strong>v1.1.1</strong><strong>v1.2.0</strong>
  <div id="divider"><b>↔</b></div>
  <input type="range" min="0" max="100" value="46" aria-label="向左拖动显示更多精细版，向右拖动显示更多上一版">
 </figure>
-<aside><p>拖动分界线，或按方向键比较。两版模型使用同一机位和光照离线渲染。</p><button id="mid">居中</button></aside>
+<aside>
+ <p>拖动分界线或聚焦图片后按方向键。两版使用同一机位和灯光离线渲染，站名为演示。</p>
+ <div class="options" role="group" aria-label="画面对比模式">
+  <button data-value="100">只看 1.1.1</button>
+  <button data-value="50" id="mid">左右对比</button>
+  <button data-value="0">只看 1.2.0</button>
+ </div>
+</aside>
 </main>
-<script>
-const sets=[
- ['mag','磁浮车鼻','上海磁浮示范线','看白色车鼻的高光走向、弧形风挡、雨刮和灯组的边缘。','smt'],
- ['tram','电车风挡','广州海珠有轨电车','比较驾驶位的可见度、前窗密封条、灯罩和侧窗过渡。','gzh'],
- ['cab','现代驾驶台','广州海珠有轨电车','从同一驾驶位看前路和操作台，留意主控手柄、开门指示和急停按钮。','gzh',1],
- ['wood','复古驾驶台','香港 120 号电车','留意木质台面、黄铜刻度环、旋转控制器和中央压力表。','hkt',1],
- ['seat','贵宾座席','上海磁浮示范线','比较座椅的表面纹理、包边、扶手和车内光照。','smt'],
- ['rail','单轨走行部','重庆轨道交通 3 号线','对照橡胶轮、导向轮、避震机构及其与轨道梁的相对位置。','cq3']
-];
-const $=s=>document.querySelector(s);
-const range=$('input'), figure=$('figure');
-function compare(v){
- range.value=v;figure.style.setProperty('--cut',range.value+'%');
- range.setAttribute('aria-valuetext','精细版占 '+(100-range.value)+'%');
-}
-range.oninput=()=>compare(range.value);
-$('#mid').onclick=()=>compare(50);
-function select(i){
- const [id,tab,train,tip,key,cab]=sets[i];
- $('h1').textContent=train+' · '+tab;
- $('section p').textContent=tip;
- $('#tour').textContent=cab?'进驾驶室 ↗':'查看整车 ↗';
- $('#tour').href='三维看车.html'+(cab?'?cab=1':'')+'#'+key;
- $('#before').src='gallery/compare/'+id+'-old.jpg';
- $('#after').src='gallery/compare/'+id+'-new.jpg';
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- compare(43);
-}
-sets.forEach((item,i)=>{
- const b=document.createElement('button');b.textContent=item[1];
- b.onclick=()=>select(i);$('nav').appendChild(b);
-});
-select(0);
-</script>
+<script src="../compare.js"></script>
 </body>
 </html>

@@ -83,7 +83,7 @@ def render(vehicles,card,renderer,width,samples,view):
     # Rotate the actual lead vehicle to meet them, preserving UVs + normals.
     eye=(-x+dx,y+dy,lead['length']/2-z+dz)
     target=(eye[0],eye[1]-slope,eye[2]-1)
-    cars,atlas=preview.train(vehicles,[lead['id']])
+    cars,atlas=preview.train(vehicles,[lead['id']],card)
     preview.half_turn(cars)
     sc=preview.Scenery(1)
     light=vista(sc,card,random.Random('urban:'+key))
@@ -165,7 +165,7 @@ def main():
     cli.add_argument('--no-photos',action='store_true')
     args=cli.parse_args()
     if args.cache: args.cache.mkdir(parents=True,exist_ok=True)
-    os.environ.setdefault('OMP_NUM_THREADS','4')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     vehicles,cards=interiors.load()
     with TemporaryDirectory() as tmp:
         renderer=args.renderer or Path(tmp)/'renderer'

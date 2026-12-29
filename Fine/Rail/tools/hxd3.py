@@ -61,8 +61,8 @@ def nose(m,d,end):
     def face(points,t,c):
         m.face([pt(x,y,t) for x,y in points],c,normal=n)
     def label(x,y,w,h,text,font='serif'):
-        m.label([pt(p,q,.006) for p,q in [(x-w,y+h),(x-w,y),(x+w,y),(x+w,y+h)]],
-                text,RED,WHITE,font=font)
+        m.raised([pt(p,q,.006) for p,q in [(x-w,y+h),(x-w,y),(x+w,y),(x+w,y+h)]],
+                text,RED,font=font)
     def lamp(x,y,t,r,marker=False):
         lens(m,x*d,y,d,z+t,r,marker,tail if marker else fwd)
     # Headlights under the centre visor, paired marker sockets and louvers.

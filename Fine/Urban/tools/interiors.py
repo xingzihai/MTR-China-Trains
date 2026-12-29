@@ -30,7 +30,7 @@ def render(vehicles,card,renderer,w,h,samples,view):
     ident='curban_'+key+'_'+car
     order=[e['id'] for e in card['formation']]
     idx=order.index(ident)
-    cars,atlas=preview.train(vehicles,order)
+    cars,atlas=preview.train(vehicles,order,card)
     origin=sum(vehicles[k]['length'] for k in order[:idx])+vehicles[ident]['length']/2
     cars[:,2:15:5]+=origin
     sc=preview.Scenery(1)
@@ -114,7 +114,7 @@ def main():
     parser.add_argument('--renderer',type=Path)
     parser.add_argument('--no-photos',action='store_true')
     args=parser.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','5')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     vehicles,cards=load()
     with TemporaryDirectory() as tmp:
         renderer=args.renderer or Path(tmp)/'renderer'

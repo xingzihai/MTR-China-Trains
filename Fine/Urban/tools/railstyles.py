@@ -237,3 +237,30 @@ def write(base):
         files.append(model)
     atlas.image.save(base/texture,optimize=True)
     return specs,files
+
+def render_track(kind,tris,atlas,start=-140,stop=16):
+    """Append actual track to an offline scene. Leaves the original atlas untouched."""
+    import numpy as np
+    import preview
+    if kind in ('heritage','medium'):
+        kind='tram'
+    rail=preview.obj(preview.resource(NS+'rail_'+kind+'.obj')).copy()
+    with Image.open(preview.resource(NS+'rail_atlas.png')) as tex:
+        width=max(atlas.width,tex.width)
+        height=atlas.height+tex.height
+        merged=Image.new('RGBA',(width,height))
+        merged.paste(atlas,(0,0))
+        merged.paste(tex,(0,atlas.height))
+        cars=tris.copy()
+        cars[:,3:15:5]*=atlas.width/width
+        cars[:,4:15:5]=1-(1-cars[:,4:15:5])*atlas.height/height
+        rail[:,3:15:5]*=tex.width/width
+        rail[:,4:15:5]*=tex.height/height
+    steps=np.arange(start,stop,.5,dtype=np.float32)
+    # Separate shared planes by tiny roll angles, like MTR's rail renderer.
+    track=np.tile(rail,(len(steps),1,1))
+    roll=np.sin(steps[:,None,None]*4.22)*.00053
+    x,y=track[:,:,0:15:5],track[:,:,1:15:5]
+    x[:],y[:]=x-roll*y,y+roll*x
+    track[:,:,2:15:5]+=steps[:,None,None]
+    return np.concatenate((cars,track.reshape(-1,19))),merged

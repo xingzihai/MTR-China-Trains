@@ -1,7 +1,7 @@
 """Loft the CR400AF cab over longitudinal profile sections, including its livery."""
 from bisect import bisect_right
 from functools import lru_cache
-from math import sqrt, cos, sin, pi
+from math import sqrt, cos, sin, pi, ceil
 from mesh import add,sub,unit,mul,cross
 from coaches import SIL,RED,BAND
 
@@ -122,6 +122,24 @@ def _loft(d):
         row[6]=(row[5][0]+f*(row[6][0]-row[5][0]),y+f*(row[6][1]-y))
     return _spline([(i,*p) for i,p in enumerate(row)])
 
+@lru_cache(None)
+def _belly():
+    import numpy as np
+    from detail.enamel import wrapped
+    z=np.linspace(0,TIP,896)[None,:,None]
+    t=np.linspace(4.,0.,104)[:,None,None]
+    def rgb(c):return np.array(list(bytes.fromhex(c)),dtype=float)
+    def ease(x):
+        u=np.clip(x,0.,1.)
+        return u*u*(3.-2.*u)
+    paint=rgb('4b5661')
+    for level,colour in ((1,'6f7e89'),(2,'96a2ac'),(3,'b3bdc5')):
+        paint=paint+(rgb(colour)-paint)*ease((t-level)*28+.5)
+    transition=ease((z-6.39)/1.52)
+    paint=paint*(1.-transition)+rgb(SIL)*transition
+    return wrapped(paint,TIP,0,4,lambda d,v:_loft(d)(v))
+
+
 def front(m,root,end):
     assert abs(end-root-TIP) < .02
     dlist={z for z,*_ in STATIONS+_BLACK+_GLASS+_SIDE+_BELT}
@@ -133,6 +151,14 @@ def front(m,root,end):
             if samples[-1] not in anchors:samples.pop()
         samples.append(d)
     samples=sorted(set(samples+[.245,5.577,6.128,6.701,7.175,7.486,7.781,8.05,8.237,8.309,8.329]))
+    # Linear chord error shows up most readily at grazing incidence along
+    # the rub rail, the two corners of the screen, and the lower chine.
+    stations=samples
+    samples=[stations[0]]
+    for a,b in zip(stations,stations[1:]):
+        n=ceil((b-a)/(.092 if a>6.6 else .152))
+        samples.extend(a+(b-a)*i/n for i in range(1,n))
+        samples.append(b)
     def pt(d,t,lift=0):
         x,y=_loft(d)(t)
         if not lift:return (s*x,y,root+d)
@@ -145,10 +171,15 @@ def front(m,root,end):
         x1,y1=_loft(z1)(t)
         n=unit(cross((xb-xa,yb-ya,0),(x1-x0,y1-y0,z1-z0)))
         return (s*(x+n[0]*lift),y+n[1]*lift,root+d+n[2]*lift)
-    def lined(tri,c,layer,d):
+    uv=m.atlas.tile(('skirt','af'),_belly())
+    def lined(tri,c,layer,d,coords):
+        tc=None
+        if layer<4:
+            tc=[(uv[0][0]+(uv[2][0]-uv[0][0])*x/TIP,
+                 uv[2][1]+(uv[0][1]-uv[2][1])*v/4) for x,v in coords]
         exterior='glass' if layer in (8,12) else 'body'
         if s<0:tri.reverse()
-        m.face(tri,c,exterior)
+        m.face(tri,c,exterior,uv=tc[::-1] if tc and s<0 else tc)
         if d<4.96 and layer>=4:
             # The same seams and layer transitions as the exterior. Model
             # inner and outer faces separately for engines that cull backs.
@@ -165,26 +196,29 @@ def front(m,root,end):
         i=j=0
         while i+1<len(x) or j+1<len(y):
             if j+1==len(y) or i+1<len(x) and a[i+1]<=b[j+1]:
+                coords=[(d,a[i]),(d,a[i+1]),(e,b[j])]
                 tri=[x[i],x[i+1],y[j]];i+=1
             else:
+                coords=[(d,a[i]),(e,b[j+1]),(e,b[j])]
                 tri=[x[i],y[j+1],y[j]];j+=1
-            lined(tri,c,l,d)
+            lined(tri,c,l,d,coords)
     guides=[1.5,2.5,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5]
+    guides=sorted(set(guides+[1.25,1.75,2.25,2.75,3.25,3.5,3.75,4.5,5.5,7.25,
+                        7.75,8.25,9.25,9.75,10.25,11.25,12.25,13.75,14.75]))
     for s in (-1,1):
         for d,e in zip(samples,samples[1:]):
             zone=_zone(d);nextzone=_zone(e)
-            base='6f7e89' if d<6.7 else '939da5'
-            colors=['4b5661',base,'96a2ac','b3bdc5',SIL,RED,SIL,BAND,'20405b68',BAND,
-                    SIL,'101a24','23415b66' if d>2.4 else '20354e97']
-            # A uniform silver moulding rounds over the coupler. Blend out
-            # the darker underskirt before its edges converge at the tip.
-            if d>6.43:
-                fade=_ease((d-6.43)/1.445)
-                for k in range(4):
-                    colors[k]=bytes(round(a+(b-a)*fade) for a,b in zip(bytes.fromhex(colors[k]),bytes.fromhex(SIL))).hex()
+            colors=[None]*4+[SIL,RED,SIL,BAND,'20405b68',BAND,
+                             SIL,'101a24','23415b66' if d>2.4 else '20354e97']
             for k,c in enumerate(colors):
                 strip(d,e,*zone[k:k+2],*nextzone[k:k+2],c,k)
         _trim(m,pt,s,root)
+    # Two bonnet leaves meet on a narrow vertical seal. Trace the same
+    # exact centreline at the top and bottom, including the last millimetre.
+    from detail.loft import split_seal
+    contour=[(0.,_loft(d)(15)[1],root+d) for d in [7.674]+[v for v in samples if v>7.674]]
+    contour.extend((0.,_loft(d)(0)[1],root+d) for d in reversed(samples) if 7.825<d<TIP)
+    split_seal(m,contour,end-.0001,'687582',.005,.0047)
     _insides(m,root)
     _logo(m,root)
 
@@ -214,12 +248,27 @@ def _trim(m,pt,s,z):
     # The thin silver reveal of the side window and the lower recess.
     patch([(1.084,7.081,7.099),(1.42,7.065,7.089),(2.067,7.076,7.095),(2.448,7.157,7.173)],
           '718592',.011,across=1)
+    # A fine return around the windscreen, rubber lip, ceramic mask and
+    # warmed seal. Keep the metal side strip thin at the A-pillar.
+    patch([(d,t+.031,t+.066) for d,t,h in _SIDE[1:-1]],'23313d',.016,across=1,slices=4)
+    patch([(d,h-.089,h-.058) for d,t,h in _SIDE[1:-1]],'394854',.014,across=1,slices=4)
+    patch([(d,t+.006,t+.052) for d,t in _GLASS[1:-1]],'243849',.016,across=1,slices=4)
+    patch([(d,t-.057,t-.038) for d,t in _GLASS[1:-1]],'46525d',.016,across=1,slices=4)
     # Lower service hatch below the quarter light.
     patch([(.255,4.491,4.509),(1.336,4.482,4.5),(2.116,4.454,4.479)],
           '66737e',.004,across=1)
-    for d in (.252,2.11):
-        patch([(d,4.49,4.491),(d+.005,4.48,5.0),(d+.01,5.,5.001)],
-              '748491',.004,slices=1,across=1)
+    patch([(.257,4.989,5.002),(1.336,4.989,5.002),(2.114,4.992,5.003)],
+          '8996a0',.006,slices=4,across=1)
+    for d in (.254,2.104):
+        patch([(d,4.485,4.999),(d+.009,4.485,4.999)],
+              '748491',.006,slices=1,across=3)
+        u=d+(.082 if d<1. else -.073)
+        patch([(u-.04,4.885,4.958),(u+.04,4.885,4.958)],
+              '394957',.008,slices=1,across=1)
+        patch([(u-.017,4.899,4.932),(u+.027,4.899,4.932)],
+              'b9c2c8',.012,slices=1,across=1)
+        for t in (4.544,4.808):
+            m.disc(pt(u,t,.011),(s,0,0),.008,'647580',n=6)
     # Main glass is a single continuous span. Twin pantograph wipers rest
     # near the sill, below the driver's standing sightline.
     hinge=(4.808,12.431)
@@ -235,7 +284,12 @@ def _trim(m,pt,s,z):
     chase(wiper[1:-1],'19232d',.008,.054)
     m.rod(pt(4.529,12.791,.064),pt(4.565,14.004,.039),.009,'354352',n=5)
     m.rod(pt(4.529,12.791,.064),pt(4.444,11.71,.039),.009,'354352',n=5)
-    # Lossless turned lamp surrounds. The inner blades are aimed forward
+    # Washer feed beside the arm and spring tensioner on the hinge.
+    chase([(4.84,12.63),(4.81,12.62),(4.73,12.616),(4.573,12.754)],'2e3742',.006,.062)
+    m.disc(pt(4.808,12.431,.072),(s*.53,.84,.39),.021,'89949d',n=10)
+    for d,v in ((4.555,12.92),(4.464,12.09),(4.54,13.45)):
+        m.rod(pt(d,v,.032),pt(d,v,.054),.011,'202c35',n=7)
+    # Turned lamp surrounds. The inner blades are aimed forward
     # and follow the side profile at different offsets from the painted shell.
     lens=[(5.289,8.623,8.623),(5.535,8.127,9.063),(5.926,7.741,9.551),
           (6.417,7.42,9.946),(6.9,7.212,10.069),(7.193,7.13,10.03),
@@ -261,16 +315,32 @@ def _trim(m,pt,s,z):
         n,sill=9.236,8.562
         row=[(d,sill+.12,n+.007),(d+.048,sill,n+.143),(e-.073,sill-.05,n+.107),
              (e,sill+.104,n-.082)]
-        patch(row,'bbc2c6',.028,slices=2,across=3)
-        patch([(u+.008 if i==0 else u-.008 if i==3 else u,l+.065,h-.084)
-               for i,(u,l,h) in enumerate(row)],'fff4c8',.034,'headlight')
+        patch(row,'8393a2',.027,slices=3,across=3)
+        patch([(u,l+.028,h-.042) for u,l,h in row],'151e2c',.03,slices=3)
+        # Split the high beam into discrete LED reflectors with dark returns.
+        arc=_spline(row)
+        count=3 if d<6.5 else 2
+        for j in range(count):
+            a=d+.013+j*(e-d-.014)/count
+            b=d-.001+(j+1)*(e-d-.014)/count
+            def element(u,shrink):
+                t,r=arc(u)
+                return u,t+shrink+.068,r-shrink-.082
+            q=[element(a,.063),element(a+.014,0),element(b-.014,0),element(b,.063)]
+            patch(q,'aebdc2',.033,slices=1,across=2)
+            patch([(u,t+.034,r-.034) for u,t,r in q],'fff4c8',.037,'headlight',
+                  slices=1,across=2)
     # End cover seam. Split at the projecting red waist moulding.
     for t,u in [(3.05,4.),(4.,5.),(5.,6.),(6.,7.),(7.,7.5),(7.5,8.),(8.,8.5),
                 (8.5,9.),(9.,9.5),(9.5,10.),(10.,10.5),(10.5,11.),(11.,11.5),
                 (11.5,12.),(12.,12.5),(12.5,13.),(13.,13.5),(13.5,14.),(14.,14.5),(14.5,15.)]:
         def seam(j):return 7.635+.037*_ease((j-6.)/5.)
-        m.face([pt(seam(i)+a,i,.009) for i,a in [(t,0),(u,0),(u,.012),(t,.012)]],
-               '73808b','body',(s,.3,.5))
+        for j in range(3):
+            a=t+(u-t)*j/3
+            b=t+(u-t)*(j+1)/3
+            for r,delta,col in ((0.,.014,'5a6874'),(.014,.005,'c6cdd2')):
+                m.face([pt(seam(i)+x+r,i,.009) for i,x in ((a,0),(b,0),(b,delta),(a,delta))],
+                       col,'body',(s,.3,.5))
     patch([(4.581,3.909,3.931),(5.19,3.685,3.739),(6.19,3.584,3.66),
            (7.35,3.46,3.546),(7.71,3.386,3.468),(7.961,3.35,3.416)],
           '606e7c',.008,slices=4,across=1)

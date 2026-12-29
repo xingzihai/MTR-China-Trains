@@ -160,8 +160,8 @@ def coupler(m,end):
         for y in (.584,.734):
             m.disc((s*.185,y,end-.082),(0,0,1),.012,'383c41',n=6)
         pts=[(.324,.858,-1.311),(.381,.542,-1.016),(.306,.457,-.61),(.229,.501,-.4),(.179,.593,-.258)]
-        for (x,y,z),(X,Y,Z) in zip(pts,pts[1:]):
-            m.rod((s*x,y,end+z),(s*X,Y,end+Z),.025,BLACK,n=5)
+        from detail.running import hose
+        hose(m,[(s*x,y,end+z) for x,y,z in pts],.025,BLACK)
         m.box(s*.239,.634,end-.272,s*.264,.713,end-.23,'dbb65d')
 
 def cheeks(m,key,root,end):

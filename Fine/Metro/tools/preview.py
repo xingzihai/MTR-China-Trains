@@ -50,7 +50,7 @@ def obj(path):
     chunks=[]
     for raw in groups:
         group,faces=raw.split("\n",1)
-        if group.startswith(("hit_", "tail", "ref_", "cabopen")):continue
+        if group.startswith(("hit_", "tail", "ref_", "entrylit", "cabopen")):continue
         if group in ("headlight", "light", "cabclosed"):kind=11
         elif group=="interior":kind=12
         elif group=="glass" or group.startswith("pane_"):kind=13
@@ -81,25 +81,12 @@ def half_turn(tris):
     a[:]=np.where(a>0,16777216.-a+1.,0.)
 
 
-def train(vehicles, consist):
-    pieces, textures = [], set()
-    front = 0
-    for name in consist:
-        car = vehicles[name]
-        z = front - car["length"]/2
-        for key, shift in [("models", 0), ("bogie1Models", car["bogie1Position"]),
-                           ("bogie2Models", car["bogie2Position"])]:
-            model = car[key][0]
-            textures.add(model["textureResource"])
-            tris = obj(resource(model["modelResource"])).copy()
-            props = json.loads(resource(model["modelPropertiesResource"]).read_text())
-            if props["parts"][0]["positionDefinitions"] == ["back"]:
-                half_turn(tris)
-            tris[:, 2:15:5] += z - shift
-            pieces.append(tris)
-        front -= car["length"]
-    assert len(textures) == 1, "Expected the pack's shared atlas"
-    return np.concatenate(pieces), Image.open(resource(textures.pop())).convert("RGBA")
+def train(vehicles, consist, card=None, door_groups=None, opened=False):
+    import sys
+    if str(ROOT.parent/'All/tools') not in sys.path:
+        sys.path.append(str(ROOT.parent/'All/tools'))
+    from photo import train as assemble
+    return assemble(ROOT,vehicles,consist,_normal_codes,card,door_groups,opened)
 
 
 class Scenery:
@@ -238,7 +225,8 @@ def draw(renderer,width,height,samples,eye,target,fov,sky,cars,atlas,scene):
     tris = np.concatenate([cars,scene.triangles()])
     params = struct.pack("=6i19f", width,height,samples,len(tris),*atlas.size,
                          *eye,*target,fov,*np.ravel(sky))
-    data = params+atlas.tobytes()+tris.tobytes()
-    pixels = subprocess.run([renderer],input=data,stdout=subprocess.PIPE,check=True,
-                            env={**os.environ,"OMP_NUM_THREADS":os.getenv("OMP_NUM_THREADS","8")}).stdout
-    return Image.frombytes("RGB",(width,height),pixels)
+    import sys
+    base=str(ROOT.parent/'All'/'tools')
+    if base not in sys.path:sys.path.insert(0,base)
+    from lighting import photograph
+    return photograph(renderer,params,atlas,tris)

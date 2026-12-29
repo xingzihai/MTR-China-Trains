@@ -64,7 +64,13 @@ SECTION=[
     (3.88,1.42, .910, .979,.813),
     (4.11,1.40, .680, .948,.902),
     (4.31,1.33, .480, .877,.971),
-    (4.44,1.18, .380, .768,1)]
+    (4.44,1.18, .380, .768,1),
+    (4.53,   0, .380,    0,1)]
+# The final sections turn through the bottom of the shroud instead of
+# leaving a flat dark wedge under the coupling hatch.
+RETURN={2.99:(.988,.648),3.11:(.976,.702),3.48:(.828,.819),
+        3.88:(.598,.918),4.11:(.408,.963),4.31:(.257,.986),
+        4.44:(.126,.997),4.53:(0.,1.)}
 U=[s[0] for s in STATIONS]
 V=[s[0] for s in SECTION]
 
@@ -74,9 +80,11 @@ def _profile(root,s):
         ring=[]
         for v,x,y,r,d in SECTION:
             # Near the coupler the lower valance curls beneath the hatch.
-            wrap=max(0,(z-7.78)/(NOSE-7.78))
-            if v>2.46:
-                r*=1-wrap**2*((v-2.46)/2.0)**2*.76
+            wrap=min(1.,max(0.,(z-7.19)/2.091))
+            wrap=wrap*wrap*(3-2*wrap)
+            if v in RETURN:
+                r+=(RETURN[v][0]-r)*wrap
+                d+=(RETURN[v][1]-d)*wrap
             # The top panes roll over the curved quarters of the roof.
             if 0<v<1.61:
                 reach=min(z/.95,1, max(0,(4.46-z)/1.62))
@@ -90,7 +98,7 @@ def _profile(root,s):
             # the original loading gauge for the extruded gasket and latch.
             recess=min(1,z/.48,max(0,(3.55-z)/1.35))
             weatherguard=min(1,max(0,(v-1.7)/.20),max(0,(3.89-v)/.39))
-            ring.append((s*(w*r-.019*recess*weatherguard),h-(h-f)*d,root+z))
+            ring.append((s*(w*r-.019*recess*weatherguard),h-(h-f)*d,root+z-.004*max(0.,(z-9.18)/.38)))
         grid.append(ring)
     return grid
 
@@ -138,6 +146,14 @@ def _paint(atlas):
         ([(-.2,4.04),(.46,4.08),(2.08,4.212),(5.95,4.225),(7.48,4.17),(8.59,4.255),(9.63,4.42)],'85939c'),
         ([(-.2,4.31),(1.542,4.33),(5.6,4.365),(7.75,4.348),(9.62,4.44)],'53606a')]:
         poly(_curve(rows)+[(9.66,4.6),(-.2,4.6)],col)
+    # Fade the exposed apron into the painted knuckle cover before
+    # adding the insignia and hinge lines. No spoke-shaped dark stripes.
+    fade=Image.new('L',(aa*w,aa*h),0)
+    brush=ImageDraw.Draw(fade)
+    for j in range(xy(7.02,0)[0],aa*w):
+        a=min(1.,max(0.,(j/(aa*w)*NOSE-7.02)/1.6))
+        brush.line((j,0,j,aa*h),round(255*a*a*(3.-2.*a)))
+    im.paste('#'+SIL,(0,0,aa*w,aa*h),fade)
     # Rearward-pointing black side panel, ending below the three large ribbons.
     stripe([(-.2,1.91,2.99),(.63,1.928,2.99),(1.72,2.063,2.978),(2.95,2.274,2.954),
             (4.04,2.547,2.906),(4.96,2.86,2.86)],BLACK)
@@ -203,7 +219,6 @@ def _paint(atlas):
                  (8.511,2.111),(8.556,2.757),(8.523,3.189),(8.375,3.773),(8.274,4.44)])
     line(seam,'727f87',.034)
     line([(u+.023,v) for u,v in seam],'e9eeee',.016)
-    line([(8.35,0),(9.62,0)],'7e8f9b',.049)
     for z,v in [(1.054,3.598),(3.983,3.55),(6.35,3.222)]:
         for r,col in [(.16,'79868f'),(.14,'cbd4db')]:
             pen.rounded_rectangle([xy(z-r,v-r),xy(z+r,v+r)],radius=aa*3,fill='#'+col)
@@ -218,7 +233,12 @@ def _paint(atlas):
     line([(.855,2.25),(1.196,2.25)],'587182',.037)
     line([(.681,3.327),(.837,3.327)],'66737d',.055)
     line([(.681,3.314),(.837,3.314)],'f1f6fa',.02)
-    return atlas.tile(key,im.resize((w,h),Image.Resampling.LANCZOS))
+    import numpy as np
+    from detail.enamel import wrapped
+    img=np.asarray(im.resize((w,h),Image.Resampling.LANCZOS),float)[:,:,:3]
+    shell,uu,vv=_refined(_profile(0,1),U,V,{0,2,3,12,13,14,15})
+    def section(x,y):return _surface(shell,uu,vv,x,y)[:2]
+    return atlas.tile(key,wrapped(img,NOSE,V[-1],0.,section))
 
 def desk(key):
     return (3.62,0.)
@@ -441,7 +461,7 @@ def front(m,root,end):
         _hull([(1.74,.832),(1.837,.683),(2.402,.71),(2.689,.821),(2.958,1.012),
                (1.866,1.026)])]
     for s in (-1,1):
-        grid,us,vs=_refined(_profile(root,s),U,V,{0,2,3,12,13,14})
+        grid,us,vs=_refined(_profile(root,s),U,V,{0,2,3,12,13,14,15})
         for i,(p,q) in enumerate(zip(grid,grid[1:])):
             for j in range(len(vs)-1):
                 ij=[(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
@@ -449,10 +469,12 @@ def front(m,root,end):
                 quad=[(us[a],vs[b],*grid[a][b],u0+(u1-u0)*us[a]/NOSE,v0+(v1-v0)*vs[b]/V[-1]) for a,b in ij]
                 lining='303b49' if vs[j]<1.81 else ('566775' if vs[j]<2.95 else '36424d')
                 _skin(m,windows,quad,None,True,lining)
-            x,y,z=p[-1]
-            X,Y,Z=q[-1]
-            m.face([p[-1],q[-1],(0,Y,Z),(0,y,z)],'475561',normal=(0,-1,0))
         def surf(u,v):return _surface(grid,us,vs,u,v)
+        if s>0:
+            from detail.loft import split_seal
+            path=[surf(8.35,0.)]+[p[0] for z,p in zip(us,grid) if z>8.35]
+            path.extend(p[-1] for z,p in zip(us[::-1],grid[::-1]) if 8.274<z<NOSE)
+            split_seal(m,path,end,'647681',.0048,.0038)
         for w in windows:_seals(m,w,surf,0.,s)
         _optics(m,grid,s,us,vs)
         _cowl(m,grid,us)

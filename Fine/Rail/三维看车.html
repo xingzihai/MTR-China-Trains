@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:">
 <title>精细版 · 中国铁路</title>
 <style>
 :root{--ink:#2b2342;--sub:#625d75;--pop:#ffd5aa;--tone:#764d9b;--lav:#eee9f6;font:15px/1.45 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
@@ -91,13 +91,8 @@ footer{flex:none;z-index:1;background:white;box-shadow:0 -4px 22px #20173009;pad
 @media(max-width:1320px){body.long #rail{display:none}}
  @media(max-width:1040px){body.long .toolbar{justify-content:center}body.long #chooseCar{width:100%}body.long #cars{flex:auto;max-width:480px;min-width:0}body.long #cars button{flex:1}}
  @media(max-width:520px){body.long #cars{gap:2px}body.long #cars button{min-width:10px;font-size:10px}body.long #chooseCar{gap:4px}body.long #all{padding:7px 5px;font-size:12px}}
- #panel #b5{font-size:12px;color:#ffe0b5;background:#51445a;line-height:1.3;padding:5px 9px;margin:-4px 0;border:1px solid #796078}
-#panel #b5:hover,#panel #b5.suggest,#panel #b5[aria-pressed=true]{color:#342236;background:#fbc48c}
-#practice{font-size:12px;color:#cec8dd;white-space:nowrap}
-@media(max-width:1170px){#practice{display:none}}
-@media(max-width:680px),(max-height:525px){#panel #b5{font-size:11px;padding:4px 6px;margin:-3px 0}.recipe .row{gap:3px;flex-wrap:wrap}.run{margin:7px 0}.recipe #metre{font-size:11px}}
-@media(max-width:380px),(max-height:525px) and (max-width:740px){#panel #b5{font-size:10px;padding:3px 4px}}
 </style>
+<link rel="stylesheet" href="../tour.css">
 </head>
 <body>
 <svg hidden><symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol></svg>
@@ -115,13 +110,24 @@ footer{flex:none;z-index:1;background:white;box-shadow:0 -4px 22px #20173009;pad
 <img hidden id="poster" alt="">
 <canvas id="stage" tabindex="0" aria-label="三维列车。拖动旋转，滚轮缩放，按住 Shift 拖动平移，方向键旋转。"></canvas>
 <div class="caption"><div id="type"></div><h1></h1><p id="sub"></p></div>
+<div id="views" hidden>
+ <label><select id="lens" aria-label="观察视角">
+  <option value="body">车厢外观</option><option value="nose">车头特写</option>
+  <option value="desk">驾驶台</option><option value="saloon">客室漫游</option>
+  <option value="roof">车顶设备</option><option value="gear">走行部</option>
+ </select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+ <label><select id="direction" aria-label="切换行车方向、车灯和示例报站">
+  <option value="0">正向运行</option><option value="1">反向运行</option><option value="2">车库停放</option>
+ </select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+</div>
+<label id="aisle">后端<input id="walk" type="range" min="0" max="100" step=".2" value="77" aria-label="沿当前车厢过道移动，可按 W 或 S">前端</label>
 <div id="tools">
  <button id="in" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
  <button id="out" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
  <button id="reset" title="重置视角" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.7 10a8.5 8.5 0 1 1 .7 6"/></svg></button>
 </div>
 <div id="msg" role="status">正在装载模型…</div><p id="bad" hidden></p>
-<p id="help">拖动旋转 · 滚轮或双指缩放 · 按住 Shift 拖动平移</p>
+<p id="help">拖动旋转 · 滚轮或双指缩放 · Shift 拖动平移 · 电子屏为示例</p>
 </main>
 <footer>
  <div class="toolbar">
@@ -135,7 +141,7 @@ footer{flex:none;z-index:1;background:white;box-shadow:0 -4px 22px #20173009;pad
  </div>
 <section id="panel" hidden aria-label="420 米虚拟驾驶练习">
  <div class="gauge"><strong id="km">0.0</strong><span id="shift">零位</span><small>km/h</small><span id="lamp">车门锁闭</span></div>
- <div class="recipe"><div class="row"><span id="metre">距停车标 420 m</span><button id="b5" data-key="service" title="直接切换至常用制动 B5 档（B 键）" aria-pressed="false">B5 制动</button><span id="practice">离线练习</span></div><div class="run"><div id="travel"></div></div><div id="tip"></div></div>
+ <div class="recipe"><div class="row"><span id="metre">距停车标 420 m</span><button id="b5" data-key="service" title="直接切换至常用制动 B5 档（B 键）" aria-pressed="false">B5 制动</button><span id="practice">离线练习</span></div><div class="run" title="实线为已行距离，虚线为当前施加 B5 后的预计制动距离"><div id="travel"></div><div id="forecast"></div></div><div id="tip"></div></div>
  <div class="pad">
   <button data-key="up" id="plus">↑ 加档</button><button data-key="down">↓ 减档</button><button data-key="coast">0 惰行</button><button id="eb" data-key="brake" title="空格键">紧急制动</button>
   <button data-key="door" id="operate">← 开门</button><button data-key="view" title="Home 键">回正视角</button><button data-key="pause" id="pause" title="P 键">暂停</button><button data-key="reset" title="R 键">重新练习</button>
@@ -147,6 +153,8 @@ footer{flex:none;z-index:1;background:white;box-shadow:0 -4px 22px #20173009;pad
 <script src="gallery/env.js"></script>
 <script src="gallery/route.js"></script>
 <script src="gallery/drive.js"></script>
+<script src="../drive.js"></script>
+<script src="../tour.js"></script>
 <script>
 'use strict';
 const $=q=>document.querySelector(q), canvas=$('#stage'), choice=$('#choice');
@@ -218,11 +226,11 @@ function init(){
  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
- gl.uniform1i(u.atlas,0);gl.uniform1i(u.details,1);gl.uniform1i(u.skyMap,2);
+ gl.uniform1i(u.atlas,0);gl.uniform1i(u.details,1);gl.uniform1i(u.skyMap,2);gl.uniform1i(u.signage,3);
  skyReady=picture(window.environment).then(img=>{skyTexture=upload(img,2)});
 }
 function setFocus(index){
- car=index;
+ tourReset();car=index;
  yaw=index<0?1.34:.883; pitch=index<0?.17:.21;
  cx=0;cy=2.035;
  const full=active.formation;
@@ -235,7 +243,7 @@ function setFocus(index){
  [...$('#cars').children].forEach((c,i)=>signal(c,i===index));
  dirty();
 }
-function zoom(delta){if(driving){fov=cap(fov*Math.exp(delta),.43,1.32);dirty();return}distance=cap(distance*Math.exp(delta),2.1,Math.max(100,total*1.8));dirty()}
+function zoom(delta){if(driving||inside()){fov=cap(fov*Math.exp(delta),.43,1.32);dirty();return}distance=cap(distance*Math.exp(delta),2.1,Math.max(100,total*1.8));dirty()}
 function auto(on){rolling=on;signal($('#spin'),on,'停止旋转','自动旋转');dirty()}
 function dirty(){if(ready && !frameID)frameID=requestAnimationFrame(draw)}
 function draw(now){
@@ -258,18 +266,24 @@ function draw(now){
  gl.uniform3f(u.rightV,cyaw,0,-sy);
  gl.uniform3f(u.upV,-sy*sp,cp,-cyaw*sp);
  gl.uniform3f(u.focus,cx,cy,cz);
- gl.uniform1i(u.cab,driving?1:0);
+ gl.uniform1i(u.cab,(driving||inside())?1:0);
+ gl.activeTexture(gl.TEXTURE3);
+ gl.bindTexture(gl.TEXTURE_2D,stock.led[driving?3:direction]);
  if(driving){
   gl.uniform2f(u.dimension,...optical());
   surroundings();
   // Draw the cab on its own depth layer. Slender rails span the clip plane.
   gl.clear(gl.DEPTH_BUFFER_BIT);showSpeed();
+ }else if(inside()){
+  gl.uniform4f(u.desk,0,0,0,0);gl.uniform3f(u.state,0,0,0);
+  const ay=fov*cap(1.02/(w/h),.615,1.345);
+  gl.uniform2f(u.dimension,ay*w/h,ay);
  }else gl.uniform2f(u.dimension,distance,distance*h/w);
  gl.uniform1f(u.extent,total);
  const curve=stock.curve, span=progress*(curve.length-1), a=Math.floor(span);
  function part(n){return curve[a][n]+(curve[Math.min(curve.length-1,a+1)][n]-curve[a][n])*(span-a)}
  const out=part(0),slide=part(1);
- if(!driving&&sp>0){
+ if(!driving&&!inside()&&sp>0){
   gl.uniform1f(u.turn,1);gl.uniform1f(u.spacing,0);
   gl.uniform3f(u.move,0,0,0);gl.uniform3f(u.extra,0,0,0);gl.uniform1f(u.mode,4);
   gl.bindVertexArray(stock.floor.vao);gl.drawArrays(gl.TRIANGLES,0,6);
@@ -283,21 +297,18 @@ function draw(now){
   gl.uniform1f(u.spacing,item.step||0);
   for(const p of model.parts){
    if((p.stage==='glass'||p.stage==='pane')!==glass)continue;
-   const lamp=p.stage==='cabopen'||p.stage==='cabclosed';
-   if(lamp && (p.stage==='cabopen')!==(progress>0))continue;
-   const bright=p.stage==='headlight'?!item.turn:p.stage==='taillight'?!!item.turn:null;
-   if(bright===false)continue;
-   gl.uniform1f(u.mode,item.rail?6:glass?1:p.stage==='light'||lamp||bright?2:0);
+   if(p.condition&&!(p.condition&lightState(item)))continue;
+   gl.uniform1f(u.mode,item.rail?6:glass?1:p.stage==='led'?7:p.stage==='light'?2:0);
    const f=driving && (item.turn?-p.dx:p.dx)>0?0:1;
-   gl.uniform3f(u.extra,p.dx*out*f,0,p.dz*slide*f);
+   gl.uniform3f(u.extra,p.dx*out*f+Math.sign(p.dx)*stock.clearance,0,p.dz*slide*f);
    gl.drawArraysInstanced(gl.TRIANGLES,p.start,p.count,item.copies||1);
   }
  }
- if(!driving&&showTrack && stock.rails)render(stock.rails,false);
+ if(!driving&&!inside()&&showTrack && stock.rails)render(stock.rails,false);
  for(const item of stock.body)render(item,false);
- gl.depthMask(false);
+ gl.enable(gl.CULL_FACE);gl.depthMask(false);
  for(const item of (cyaw>0?stock.reverse:stock.body))render(item,true);
- gl.depthMask(true);
+ gl.disable(gl.CULL_FACE);gl.depthMask(true);
  if(rolling||(!driving||!paused)&&(progress!==dest||driving&&(speed>0||notch>0||expires>now)))dirty();
 }
 function free(){
@@ -305,7 +316,7 @@ function free(){
  for(const item of stock.models.concat(stock.floor,stock.route||[])){
   gl.deleteBuffer(item.buf);gl.deleteVertexArray(item.vao);
  }
- gl.deleteTexture(stock.tex);gl.deleteTexture(stock.normal);stock=null;
+ gl.deleteTexture(stock.tex);gl.deleteTexture(stock.normal);for(const tex of stock.led)gl.deleteTexture(tex);stock=null;
 }
 async function decode(data){
  const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
@@ -316,7 +327,7 @@ window.showStock=async data=>{
  if(data.key!==active.key)return;
  try{
   const maps=await finish(data.atlas);
-  const [grids,base,material]=await Promise.all([Promise.all(data.items.map(m=>decode(m.geo))),picture(maps.albedo),picture(maps.response),skyReady]);
+  const [grids,base,material,text]=await Promise.all([Promise.all(data.items.map(m=>decode(m.geo))),picture(maps.albedo),picture(maps.response),Promise.all(data.signs.map(picture)),skyReady]);
   if(data.key!==active.key)return;
   free();
   const tex=upload(base,0),normal=upload(material,1);
@@ -326,10 +337,10 @@ window.showStock=async data=>{
   const y=-.174;
   const points=[[-66,-total-65],[-66,65],[66,65],[66,65],[66,-total-65],[-66,-total-65]];
   const floor=geometry(new Float32Array(points.flatMap(([x,z])=>[x,y,z,0,1,0,0,0])));
-  stock={models,body,normal,reverse:[...body].reverse(),tex,floor,curve:data.curve||[[0,0],[1,1]],
+  stock={models,body,normal,cars:data.cars,led:text.map(t=>upload(t,3)),reverse:[...body].reverse(),tex,floor,clearance:data.clearance||0,curve:data.curve||[[0,0],[1,1]],
          rails:rail.length?{...rail[0],step:rail[1].z-rail[0].z,copies:rail.length}:null};
   if(driving)buildRoute();
-  ready=true;$('#msg').hidden=true;$('#bad').hidden=true;
+  ready=true;tourStart();$('#msg').hidden=true;$('#bad').hidden=true;
   dirty();
  }catch(e){console.warn(e);fail('三维数据未能读取，请保留同目录下的 gallery 文件夹，使用新版浏览器打开。')}
 };
@@ -339,7 +350,7 @@ function choose(){
  const c=active;
  document.body.classList.toggle('long',c.formation.length>11);
  $('#poster').src=c.image;
- choice.value=c.key;ready=false;
+ choice.value=c.key;ready=false;$('#views').hidden=true;tourReset();
  total=Number(c.formation.reduce((a,t)=>a+t.length,0).toFixed(3));
  document.title=c.label+' · 三维看车';
  document.documentElement.style.setProperty('--line','#'+c.color);
@@ -353,7 +364,7 @@ function choose(){
   b.textContent=String(i+1).padStart(2,'0');b.title=v.name;
   b.setAttribute('aria-label',v.name);
   b.style.width=cap(v.length*3,30,Math.min(60,420/fullCount))+'px';
-  b.onclick=()=>setFocus(i);
+  b.onclick=()=>focusCar(i);
   return b;
  }));
  if(!u)return fail('当前浏览器不支持 WebGL 2 或解压功能，已切换至离线预览。');
@@ -405,6 +416,9 @@ canvas.onpointermove=e=>{
  if(driving){
   yaw=cap(yaw+dx*.0036,.7,5.58);
   pitch=cap(pitch+dy*.0036,-1.02,1.38);
+ }else if(inside()){
+  yaw+=dx*.004*fov;
+  pitch=cap(pitch+dy*.004*fov,-1.49,1.49);
  }else if(e.shiftKey||e.buttons===2){
   const s=distance/canvas.clientWidth;
   cx+=s*(-dx*Math.cos(yaw)-dy*Math.sin(yaw)*Math.sin(pitch));
@@ -421,6 +435,12 @@ canvas.onpointerup=e=>{
 };
 canvas.onkeydown=e=>{
  if(driving)return;
+ if(inside()&&e.key==='Escape'){auto(false);setFocus(car);return}
+ if(lens==='saloon'&&['w','s'].includes(e.key.toLowerCase())){
+  const [, ,a,b]=stock.cars[car].aisle;
+  walkAlong(Number($('#walk').value)+(e.key.toLowerCase()==='w'?-1:1)*Math.cos(yaw)*32/(b-a));
+  e.preventDefault();return;
+ }
  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','0'].includes(e.key))return;
  e.preventDefault();auto(false);
  if(e.key==='ArrowLeft')yaw-=.12;

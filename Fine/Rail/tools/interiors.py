@@ -68,6 +68,8 @@ def render_plate(vehicles, renderer, width, samples):
         x = margin + (i%2)*(w+gap)
         y = top + (i//2)*(h+caption+gap)
         frame = cabin(vehicles,renderer,w,h,samples,view)
+        key=view[0][view[1]]
+        frame.save(ROOT/'gallery'/('inside_'+key+'.jpg'),quality=96,subsampling=0)
         result.paste(frame,(x,y))
         d.rectangle((x,y+h,x+w-1,y+h+caption-1),'white')
         cy = y+h+caption//2
@@ -80,14 +82,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--width',type=int,default=2048)
     parser.add_argument('--samples',type=int,default=32)
+    parser.add_argument('--renderer',type=Path)
     parser.add_argument('--output',type=Path,default=ROOT/'interior.png')
     args = parser.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','4')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     data = json.loads(resource('mtr:mtr_custom_resources.json').read_text('utf8'))
     vehicles = {v['id']:v for v in data['vehicles']}
     with tempfile.TemporaryDirectory() as tmp:
-        renderer = Path(tmp)/'renderer'
-        subprocess.run(['g++','-O3','-march=native','-ffast-math','-fopenmp','-std=c++17',
+        renderer = args.renderer or Path(tmp)/'renderer'
+        if not args.renderer:
+            subprocess.run(['g++','-O3','-march=native','-ffast-math','-fopenmp','-std=c++17',
                         Path(__file__).with_name('preview_render.cpp'),'-o',renderer],check=True)
         render_plate(vehicles,renderer,args.width,args.samples).save(args.output)
     print(args.output)

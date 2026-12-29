@@ -37,8 +37,8 @@ def lights(m,d):
     m.box(-.578,1.973,d*NOSE,.578,2.247,d*(NOSE+.028),IVORY)
     m.box(-.561,1.988,d*(NOSE+.028),.561,2.233,d*(NOSE+.033),RED)
     def name(x,y,w,h,t):
-        m.label([(u*d,v,d*(NOSE+.038)) for u,v in
-                 [(x,y+h),(x,y),(x+w,y),(x+w,y+h)]],t,WHITE,RED,font='din')
+        m.raised([(u*d,v,d*(NOSE+.038)) for u,v in
+                 [(x,y+h),(x,y),(x+w,y),(x+w,y+h)]],t,WHITE,font='din')
     name(-.538,2.006,.263,.212,'DF')
     name(-.273,2.006,.105,.143,'8')
     name(-.16,2.006,.123,.212,'B')

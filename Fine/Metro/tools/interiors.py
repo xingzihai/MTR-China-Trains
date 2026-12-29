@@ -36,7 +36,7 @@ def render(vehicles,card,renderer,w,h,samples,view):
     if key!='sh14':
         if begin>0 and target[2]>eye[2]: selected[0]=order[0]
         if idx+2<len(order) and target[2]<eye[2]: selected[-1]=order[-1]
-    cars,atlas=preview.train(vehicles,selected)
+    cars,atlas=preview.train(vehicles,selected,card)
     preview.obj.cache_clear()
     origin=sum(vehicles[k]['length'] for k in selected[:idx-begin])+vehicles[ident]['length']/2
     cars[:,2:15:5]+=origin
@@ -116,7 +116,7 @@ def main():
     parser.add_argument('--renderer',type=Path)
     parser.add_argument('--no-photos',action='store_true')
     args=parser.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','5')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     vehicles,cards=load()
     with TemporaryDirectory() as tmp:
         renderer=args.renderer or Path(tmp)/'renderer'

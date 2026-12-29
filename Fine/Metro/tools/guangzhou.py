@@ -283,8 +283,8 @@ def _coupling(m,end,modern):
         for y in (h-.103,h+.12):
             m.disc((x,y,end-.087),(0,0,1),.009,PEARL,n=6)
     for s in (-1,1):
-        m.rod((s*.312,.75,end-.745),(s*.308,.477,end-.598),.031,BLACK,n=5)
-        m.rod((s*.308,.477,end-.598),(s*.184,.593,end-.245),.031,INK,n=5)
+        from detail.running import hose
+        hose(m,[(s*.312,.75,end-.745),(s*.308,.477,end-.598),(s*.184,.593,end-.245)],.031,BLACK)
         m.box(s*.218,.442,end-1.31,s*1.17,.829,end-1.017,INK)
         m.box(s*.628,.366,end-1.128,s*1.191,.454,end-.924,RIM)
         m.box(s*.632,.363,end-.936,s*1.182,.405,end-.906,LEAD)

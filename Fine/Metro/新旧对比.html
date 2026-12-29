@@ -4,55 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
 <title>中国地铁 · 新旧对比</title>
-<style>
-*{box-sizing:border-box}body,h1,p,figure{margin:0}body{font:15px/1.55 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#f3f6f6;color:#073447}
-header{background:#073447;color:white;padding:16px max(4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:650}
-header a{color:#fff}a{text-decoration:none;color:#006b66;font-weight:600}a:hover{text-decoration:underline}header span{color:#7ee8ce}
-main{max-width:min(1200px,calc(153vh - 300px));min-width:min(820px,100%);padding:0 20px 24px;margin:0 auto}
-section{display:flex;justify-content:space-between;align-items:end;gap:8px;margin:18px 0 14px}
-h1{font-size:clamp(21px,2vw,29px);line-height:1.4;letter-spacing:.012em}
-section p{font-size:14px;color:#506875;margin-top:3px}section a{white-space:nowrap}
-nav{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
-button{flex:1;border:0;border-radius:9px;color:#3d6971;background:#dcefe9;padding:9px 11px;white-space:nowrap;font:inherit;font-weight:600;cursor:pointer}
-button:hover{background:#c8e9e1}button[aria-pressed=true]{background:#075b61;color:white}
-figure{background:#d6dfe8;overflow:hidden;border-radius:15px;position:relative;isolation:isolate;aspect-ratio:32/19;box-shadow:0 2px 10px #3026440e;--cut:46%}
-figure img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:cover}
-#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-figure strong{position:absolute;top:16px;background:#102635dc;color:#fff;padding:6px 13px;border-radius:8px;font-size:14px;left:16px}
-figure strong:last-of-type{left:auto;right:16px;background:#a7f1df;color:#1c3042}
-#divider{position:absolute;top:0;bottom:0;left:var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #21173999);pointer-events:none}
-#divider b{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);background:#fff;color:#302447;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;font-size:24px}
-input{width:100%;height:100%;margin:0;opacity:0;position:absolute;inset:0;cursor:ew-resize;touch-action:none}
-figure:focus-within{outline:3px solid #1b8c81;outline-offset:4px}
-aside{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;color:#506875;font-size:13px}aside button{flex:none;padding:5px 12px;font-size:13px}
-@media(max-width:660px){main{padding:0 11px 20px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0}button{font-size:14px;padding:9px 3px}section{display:block}section p{font-size:13px}section a{display:inline-block;margin-top:9px;font-size:14px}figure{border-radius:10px}figure strong{left:8px;top:8px;padding:4px 8px;font-size:12px}figure strong:last-of-type{right:8px}#divider b{width:32px;height:32px;font-size:20px}header{font-size:14px}}
-.options{display:flex;gap:5px;padding:3px;border-radius:10px;background:#dcefe9}
-.options button{border-radius:8px;padding:7px 11px}
-.options button:not([aria-pressed=true]):not(:hover){background:transparent}
-button:focus-visible,a:focus-visible{outline:3px solid #1b8c81;outline-offset:3px}
-#tour{display:inline-block;background:#dcefe9;padding:8px 14px;border-radius:9px}
-#tour:hover{background:#c8e9e1;text-decoration:none}
-@media(max-width:780px){
- aside{align-items:stretch;flex-direction:column-reverse;margin-top:10px}
- aside p{font-size:12px}
- .options button{flex:1;padding:7px 3px;font-size:13px}
- h1{font-size:19px}
-}
-@media(max-width:390px){
- button{font-size:13px}
- section{margin:12px 0}
- nav{gap:5px}
- .options{gap:2px}
- .options button{font-size:12px}
-}
-</style>
+<link rel="stylesheet" href="../compare.css">
 </head>
 <body>
 <header><a href="地铁图鉴.html">‹　车型图鉴</a><span>中国地铁　/　精细版</span></header>
 <main>
-<nav aria-label="选择细节"></nav>
+<nav aria-label="选择细节">
+ <button data-scene="beijing" data-name="北京 1 号线 · SFM04" data-tip="比较弧形前窗、灯组、雨刮和车顶与车身的过渡。" data-tour="三维看车.html?view=nose#bj1">北京车头</button>
+ <button data-scene="shanghai" data-name="上海 14 号线 · 14A01" data-tip="顺着腰线看向前窗，观察高光、侧窗和灯带。" data-tour="三维看车.html?view=nose#sh14">上海车头</button>
+ <button data-scene="express" data-name="广州 18 号线 · D1" data-tip="看蓝色头罩与金色细线如何沿前照灯收束。" data-tour="三维看车.html?view=nose#gz18">广州快线</button>
+ <button data-scene="driver" data-name="广州 3 号线 · B2" data-tip="坐在司机位置，对照各组按键、报站屏和风挡视野。" data-tour="三维看车.html?cab=1#gz3">广州驾驶台</button>
+ <button data-scene="emergency" data-name="上海 14 号线 · 14A01" data-tip="从疏散门旁观察为游戏手动驾驶设置的操作台。" data-tour="三维看车.html?cab=1#sh14">应急驾驶台</button>
+ <button data-scene="axle" data-name="北京 1 号线 · SFM04" data-tip="从轨面上方看轮缘、轴端、弹簧和传感器线缆。" data-tour="三维看车.html?view=gear#bj1">北京轮组</button>
+ <button data-scene="vip" data-name="深圳 11 号线" data-tip="比较蓝色座椅的织物、头枕、背壳和扶手。" data-tour="三维看车.html?view=saloon&amp;vehicle=cmetro_sz11_pan_vip&amp;walk=55#sz11">深圳商务座</button>
+ <button data-scene="lounge" data-name="广州 1 号线 · A1" data-tip="沿不锈钢长椅看座面压型、爱心专座和门边扶手。" data-tour="三维看车.html?view=saloon&amp;vehicle=cmetro_gz1_mid&amp;walk=72#gz1">广州长椅</button>
+ <button data-scene="panda" data-name="成都 3 号线 · 盼达号" data-tip="看熊猫造型的拉环、竹节扶手和粉色座椅。" data-tour="三维看车.html?view=saloon&amp;vehicle=cmetro_cd3_head&amp;walk=66#cd3">成都吊环</button>
+ <button data-scene="threshold" data-name="台北松山新店线 · C381" data-tip="门扇刚开启，留意防夹标识、门槛和门楣线路图。" data-tour="三维看车.html?view=saloon&amp;vehicle=cmetro_tp381_head&amp;walk=36#tp381">台北车门</button>
+ <button data-scene="airport" data-name="桃园机场线 · 2000 型直达车" data-tip="从无障碍车厢的通道看紫色座椅、支架和门边设施。" data-tour="三维看车.html?view=saloon&amp;vehicle=cmetro_tyexp_mid_access&amp;walk=70#tyexp">桃园座席</button>
+ <button data-scene="grab" data-name="香港观塘线 · Q-Train" data-tip="看红色分叉扶手、三角吊环与金属座面。" data-tour="三维看车.html?view=saloon&amp;vehicle=cmetro_hkq_head&amp;walk=83#hkq">香港扶手</button>
+</nav>
 <section>
  <div aria-live="polite"><h1></h1><p></p></div>
  <a id="tour">三维看车 ↗</a>
@@ -60,62 +32,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #1b8c81;outline-offset:3p
 <figure>
  <img id="after" alt="精细版模型">
  <img id="before" alt="上一版模型">
- <strong>上一版</strong><strong>精细版</strong>
+ <strong>v1.1.1</strong><strong>v1.2.0</strong>
  <div id="divider"><b>↔</b></div>
  <input type="range" min="0" max="100" value="46" aria-label="向左拖动显示更多精细版，向右拖动显示更多上一版">
 </figure>
 <aside>
- <p>拖动分界线或聚焦图片后按方向键。两版模型在同一机位与光照下离线渲染。</p>
+ <p>拖动分界线或聚焦图片后按方向键。两版使用同一机位和灯光离线渲染，站名为演示。</p>
  <div class="options" role="group" aria-label="画面对比模式">
-  <button data-value="100">只看上一版</button>
+  <button data-value="100">只看 1.1.1</button>
   <button data-value="50" id="mid">左右对比</button>
-  <button data-value="0">只看精细版</button>
+  <button data-value="0">只看 1.2.0</button>
  </div>
 </aside>
 </main>
-<script>
-const sets=[
- ['beijing','北京车头','北京 1 号线 · SFM04','比较弧面前窗、灯组、雨刮和车顶与车体的过渡。','bj1'],
- ['shanghai','上海车头','上海 14 号线 · 14A01','沿青绿色腰线看向前窗，观察玻璃反光、侧窗和灯带。','sh14'],
- ['driver','广州驾驶台','广州 3 号线 · B2','把分界线向左拖，从司机位置透过弧形风挡观察前方线路。','gz3',1],
- ['emergency','应急驾驶台','上海 14 号线 · 14A01','在疏散门一侧，看看精细版为游戏手动驾驶增设的操纵台。','sh14',1],
- ['vip','深圳商务座','深圳 11 号线','比较蓝色软座上的织物纹理、头枕、扶手与窗框。','sz11'],
- ['lounge','广州长椅','广州 1 号线 · A1','观察长椅、爱心专座、吊环与门区的材质和细节。','gz1']
-];
-const $=s=>document.querySelector(s);
-const range=$('input'), figure=$('figure'), width=()=>figure.getBoundingClientRect().width;
-function compare(v){
- range.value=v;
- figure.style.setProperty('--cut',range.value+'%');
- range.setAttribute('aria-valuetext','精细版占 '+(100-range.value)+'%');
- $('figure strong:first-of-type').hidden=width()*range.value/100<110;
- $('figure strong:last-of-type').hidden=width()*(100-range.value)/100<110;
- $('#divider').style.visibility=range.value>0&&range.value<100?'visible':'hidden';
- document.querySelectorAll('[data-value]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.value===range.value));
-}
-range.oninput=()=>compare(range.value);
-window.addEventListener('resize',()=>compare(range.value));
-for(const btn of document.querySelectorAll('[data-value]')){
- btn.onclick=()=>compare(btn.dataset.value);
-}
-function select(i){
- const [id,tab,train,tip,key,cab]=sets[i];
- $('h1').textContent=train;
- $('section p').textContent=tip;
- $('#tour').textContent=cab?'进驾驶室 ↗':'三维看车 ↗';
- $('#tour').href='三维看车.html'+(cab?'?cab=1':'')+'#'+key;
- $('#before').alt='上一版 · '+train+' · '+tab;
- $('#after').alt='精细版 · '+train+' · '+tab;
- $('#before').src='gallery/compare/'+id+'-old.jpg';
- $('#after').src='gallery/compare/'+id+'-new.jpg';
- document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- compare(43);
-}
-sets.forEach((item,i)=>{
- const b=document.createElement('button');b.textContent=item[1];
- b.onclick=()=>select(i);$('nav').appendChild(b);
-});
-select(Math.max(0,sets.findIndex(v=>v[0]===location.hash.slice(1))));
-</script>
+<script src="../compare.js"></script>
 </body>
 </html>

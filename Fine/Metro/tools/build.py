@@ -9,7 +9,8 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 from mesh import Mesh,Atlas
 from running import bogie
-import metro,display
+import metro
+from detail import display
 
 ROOT=Path(__file__).resolve().parents[1]
 ZIP='ChinaMetro-Fine-MTR4-1.21.4.zip'
@@ -105,6 +106,12 @@ def props(m,rev=False,train=False):
             part['names'].append(g.replace('door_','ref_',1))
             part['names'].append(g.replace('door_','pane_',1))
             part.update(doorXMultiplier=x,doorZMultiplier=z,doorAnimationType='PLUG_FAST',renderStage='INTERIOR')
+        elif g in ('cabforward','cabreverse','cabdepot'):
+            forward=(g=='cabforward')!=rev
+            part.update(renderStage='ALWAYS_ON_LIGHT',condition='AT_DEPOT' if g=='cabdepot' else
+                        'ON_ROUTE_FORWARDS' if forward else 'ON_ROUTE_BACKWARDS')
+        elif g=='entrylit':
+            part.update(renderStage='ALWAYS_ON_LIGHT',condition='DOORS_OPENED')
         elif g in ('cabopen','cabclosed'):
             part.update(renderStage='ALWAYS_ON_LIGHT',condition='DOORS_OPENED' if g=='cabopen' else 'DOORS_CLOSED')
         elif g in ('headlight','taillight'):
@@ -125,15 +132,7 @@ def resource(model,properties,atlas):
     return dict(modelResource=NS+model+'.obj',textureResource=NS+atlas+'.png',
                 modelPropertiesResource=NS+properties+'.json',positionDefinitionsResource=NS+'poses.json',flipTextureV=True)
 
-def gangways(base):
-    for name,c,alt in [('bellows','#292f34','#181e24'),('lining','#a4a8ab','#767f82'),
-                       ('ceiling','#c7ccc6','#a1a9a5'),('tread','#797f86','#4c5961')]:
-        im=Image.new('RGB',(32,32),c)
-        d=ImageDraw.Draw(im)
-        for j in range(0,32,8):
-            d.rectangle((j,0,j+2,31),fill=alt)
-            d.rectangle((0,j,31,j+1),fill=alt)
-        im.save(base/(name+'.png'))
+from detail import gangway
 
 def build(root,only=None,offset=0):
     pack=root/'pack'
@@ -143,9 +142,9 @@ def build(root,only=None,offset=0):
     data={}
     cards=[]
     dump(base/'poses.json',dict(positionDefinitions=[dict(name='main',positions=[{}]),dict(name='back',positionsFlipped=[{}])]))
-    led,files=display.write_displays(base)
+    led,files=display.write_displays(base,base.name)
     icon(pack)
-    gangways(base)
+    gangway.write(base)
     names=set(files+['poses.json','bellows.png','lining.png','ceiling.png','tread.png'])
     def model(m,stem):
         m.write(base/(stem+'.obj'))
@@ -155,6 +154,7 @@ def build(root,only=None,offset=0):
         names.add(key+'.json')
     def save_atlas():
         print(tex,len(atlas.colors),'colours',len(atlas.tiles),'labels',atlas.y+atlas.row,'px')
+        atlas.compact()
         atlas.image.save(base/(tex+'.png'),compress_level=6)
         names.add(tex+'.png')
         maps=root/'gallery/materials'
@@ -163,7 +163,7 @@ def build(root,only=None,offset=0):
     for i,(key,(u,mod)) in enumerate(all_routes.items()):
         if i%6==0:
             if i:save_atlas()
-            atlas=Atlas(4096,3072 if REGION[u['city']]=='台湾' else 2048)
+            atlas=Atlas(4096,4096)
             tex='citymap'+str(i//6+1+offset)
             gears=set()
         label=name(u)
@@ -228,6 +228,7 @@ def build(root,only=None,offset=0):
                 hasBarrier1=False,hasBarrier2=False,
                 tags=['family:'+family,'iso_3166:'+('HK' if key in metro.HK else 'CN'),'type:'+tag,'doors:'+str(len(zs))],
                 models=[resource(modelname,stem,tex),led],bogie1Models=[gearmodel],bogie2Models=[gearmodel])
+            display.add_terminal(base,stem,m,rev,v,names)
             v['bveSoundBaseResource']='a_train' if u['train'].startswith('A') or key in metro.HK else 'eidan_9000'
             data[stem]=v
             e={field:v[field] for field in ('id','name','length','description')}

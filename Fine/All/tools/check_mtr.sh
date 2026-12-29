@@ -2,11 +2,11 @@
 # Offline, read-only. Reuse the three release-specific validators with a single
 # shared set of MTR objects. The temporary class files never enter Minecraft.
 set -eu
-if [ "$#" != 1 ]; then
-    printf 'Usage: %s ChinaTrains-All-MTR4-1.21.4.zip\n' "$0" >&2
+if [ "$#" != 1 ] && { [ "$#" != 2 ] || [ "$2" != --subset ]; }; then
+    printf 'Usage: %s ChinaTrains-All-MTR4-1.21.4.zip [--subset]\n' "$0" >&2
     exit 2
 fi
-exec python3 -B - "$0" "$1" <<'PY'
+exec python3 -B - "$0" "$@" <<'PY'
 import json, os, subprocess, sys, tempfile
 from pathlib import Path
 
@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix="mtr-check-all-") as folder:
         java.append(src)
     cp = os.pathsep.join(map(str, [tmp, *paths]))
     subprocess.run(["javac","-proc:none","-encoding","UTF-8","-cp",cp,"-d",tmp,*java], cwd=tmp, check=True)
-    jvm = ["java","-Xmx"+os.getenv("MTR_CHECK_HEAP","5g"),"-XX:ActiveProcessorCount=5",
+    jvm = ["java","-Xmx"+os.getenv("MTR_CHECK_HEAP","5g"),"-XX:ActiveProcessorCount="+os.getenv("MTR_CHECK_CPUS","2"),
            "-Djava.awt.headless=true","-Dlog4j2.statusLoggerLevel=OFF","-cp",cp]
-    sys.exit(subprocess.run([*jvm,"CheckAll",target], cwd=tmp).returncode)
+    sys.exit(subprocess.run([*jvm,"CheckAll",target,*sys.argv[3:]], cwd=tmp).returncode)
 PY

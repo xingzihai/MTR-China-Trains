@@ -274,11 +274,11 @@ def upper(m,key,u,a,b,zs,dw):
     for z in (a+2.235,b-2.235):
         m.box(-.972,3.487,z-1.516,.972,3.688,z+1.516,'8997a2')
         m.box(-.939,3.681,z-1.482,.939,3.733,z+1.482,'c9d0d2')
+        from detail import service
+        service.cover(m,z,3.733,1.878,2.964)
         for sign in (-1,1):
             center=z+sign*.667
-            m.rod((0,3.731,center),(0,3.75,center),.529,'36424c',n=22)
-            for j in range(-5,6):
-                w=sqrt(.523**2-(j*.095)**2)
-                m.box(-w,3.749,center+j*.095-.02,w,3.774,center+j*.095+.02,'adb9c2')
+            service.fan(m,center,3.733,.529)
+            service.louvre(m,sign,.974,z,3.617,2.626,.104,3)
             for j in range(6):
                 m.box(.736*sign,3.727,z-1.369+j*.45,.816*sign,3.74,z-1.112+j*.45,'657582')

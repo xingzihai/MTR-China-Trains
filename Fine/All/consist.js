@@ -14,7 +14,7 @@
         <button type="button" id="formation-close" aria-label="关闭编组表" autofocus>×</button>
       </div>
       <div id="formation-size"></div>
-      <p>在车厂的停车轨道里编辑车辆，从前往后逐节添加。相同车辆每出现一次就添加一节。</p>
+      <p>在车厂的停车轨道里编辑车辆，从前往后逐节添加。相同车辆每出现一次就添加一节。 <a id="formation-pack">选这款打包 ↗</a></p>
     </div>
     <ol id="formation-cars" aria-label="车头至车尾" tabindex="0"></ol>
     <div class="formation-bottom">
@@ -76,6 +76,7 @@
     find('#formation-title').textContent = a.label;
     find('#formation-type').textContent = a.type + '　/　' + track;
     find('#formation-size').textContent = size;
+    find('#formation-pack').href = '../MTR-China-Trains-Select.html#' + a.key;
     status.textContent = '点车名或 ID 即可复制';
     summary = [a.label, track, size, ...formation.map((v, i) =>
       [number(i),v.name,v.id,v.length + ' 格'].join('  '))].join('\n');

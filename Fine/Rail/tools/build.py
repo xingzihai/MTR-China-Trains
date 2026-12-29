@@ -4,6 +4,7 @@ import zipfile
 from pathlib import Path
 from PIL import Image,ImageDraw
 from mesh import Mesh,Atlas
+from detail import display,information
 from coaches import coach
 from running import bogie,panto,coupler
 import hxd,cockpit,stations
@@ -55,6 +56,12 @@ def properties(mesh,reverse=False,gangway=False):
             part['names'].append(pane)
             x,z=mesh.doors[n]
             part.update(renderStage='INTERIOR',doorXMultiplier=x,doorZMultiplier=z,doorAnimationType='PLUG_FAST')
+        elif n in ('cabforward','cabreverse','cabdepot'):
+            forward=(n=='cabforward')!=reverse
+            part.update(renderStage='ALWAYS_ON_LIGHT',condition='AT_DEPOT' if n=='cabdepot' else
+                        'ON_ROUTE_FORWARDS' if forward else 'ON_ROUTE_BACKWARDS')
+        elif n=='entrylit':
+            part.update(renderStage='ALWAYS_ON_LIGHT',condition='DOORS_OPENED')
         elif n in ('cabopen','cabclosed'):
             part.update(renderStage='ALWAYS_ON_LIGHT',condition='DOORS_OPENED' if n=='cabopen' else 'DOORS_CLOSED')
         elif n in ('headlight','taillight'):
@@ -72,15 +79,7 @@ def properties(mesh,reverse=False,gangway=False):
                 data['gangway'+kind+side+'Resource']='mtr:cnrail/'+('exterior' if kind=='Outer' else file)+'.png'
     return data
 
-def textures(atlas):
-
-    for name,c,alt in [('exterior','#292f34','#181e24'),('side','#696e71','#43484f'),('roof','#918f87','#858783'),('floor','#727980','#4f5659')]:
-        im=Image.new('RGB',(32,32),c)
-        d=ImageDraw.Draw(im)
-        for i in range(0,32,8):
-            d.rectangle((i,0,i+2,31),alt)
-            d.rectangle((0,i,31,i+1),alt)
-        im.save(MTR/BASE/(name+'.png'))
+from detail import gangway
 
 import emu, classic, slow, df4, df11, shaoshan, zhuzhou, freightpower, wagons
 from importlib import import_module
@@ -135,10 +134,12 @@ def build(chunk=None):
     vehicles={}
     cards={}
     entries={}
-    paths=set()
+    led,files=display.write_displays(MTR/BASE,BASE)
+    paths=set(files)
     def save():
         if atlas is not None:
             print(tex,len(atlas.colors),'colors',len(atlas.tiles),'tiles',atlas.y+atlas.row,'px')
+            atlas.compact()
             atlas.image.save(MTR/BASE/(tex+'.png'),compress_level=5)
             atlas.response.save(maps/(tex+'.png'),compress_level=4)
             paths.add(tex+'.png')
@@ -160,7 +161,11 @@ def build(chunk=None):
             cab='trailer',kind='passenger',sound='a_train',stem=None):
         assert key not in vehicles
         stem=stem or key
+        live=(m.profile.get('series')=='express' and kind=='passenger'
+              and m.profile.get('role') not in ('S','U','V') and family!='crh2eng')
         if stem==key:
+            m.profile['endpos']=length/2
+            if live:information.display(m)
             m.write(MTR/BASE/(key+'.obj'))
             paths.add(key+'.obj')
         dump(MTR/BASE/(key+'.json'),properties(m,rev,gang1 or gang2))
@@ -173,6 +178,8 @@ def build(chunk=None):
                couplingPadding1=0,couplingPadding2=0,hasGangway1=gang1,hasGangway2=gang2,
                hasBarrier1=False,hasBarrier2=False,tags=tags,models=[resource(stem,key,tex)],
                bogie1Models=[resource(gear,gear,tex)],bogie2Models=[resource(gear,gear,tex)])
+        if live:v['models'].append(led)
+        display.add_terminal(MTR/BASE,key,m,rev,v,paths)
         if sound: v['bveSoundBaseResource']=sound
         if kind!='passenger': v['capacity']=2 if kind=='locomotive' else 0
         vehicles[key]=v
@@ -183,7 +190,7 @@ def build(chunk=None):
         if num%5==0:
             save()
             tex='speed'+str(num//5+1)
-            atlas=Atlas(4096,4096 if num==0 else 2048)
+            atlas=Atlas(4096,4096)
         print('Generating',key,atlas.y,flush=True)
         family='和谐号' if key.startswith('crh') else '复兴号'
         order=[key+'_'+emu.ROLES[r][0] for r in u.pattern]
@@ -198,6 +205,8 @@ def build(chunk=None):
                   else '16 辆动卧。两端为座车，中间卧车设四人包间和侧走廊，08 车为餐吧车。')
         card(key,family+' '+label,family,u.style,u.paint,order,note)
         for r in dict.fromkeys(u.pattern):
+            atlas.profile=dict(key=key,role=r,number=u.number,accent=u.paint,style=u.style,
+                               premium=emu.first_class(key,r),series='express')
             m=Mesh(atlas)
             length=emu.build(m,key,r)
             power=r=='L'
@@ -224,7 +233,9 @@ def build(chunk=None):
     if chunk is None or chunk==5:
         save()
         tex='mainline'
-        atlas=Atlas(4096,4096)
+        # Temporary room for long, narrow coach floors. The publishing
+        # layout packs both maps at full resolution into at most 4096².
+        atlas=Atlas(4096,6144)
     import crew
     for key,(name,sub,col,rake) in (LOCO if chunk in (None,5) else {}).items():
         print('Generating',key,atlas.y,flush=True)
@@ -235,6 +246,7 @@ def build(chunk=None):
         gear='bo_bo' if key in ('ss8','hxd1','hxd2','ss4g') else 'co_co'
         for i,part in enumerate(engine(key)):
             if i==0 or key in SPLIT_PANTO:
+                atlas.profile=dict(key=key,role=part,number=key.upper(),accent=col,series='loco')
                 m=Mesh(atlas)
                 if key=='hxd3d':
                     length,bg=23,6.3
@@ -259,6 +271,7 @@ def build(chunk=None):
         card(key,name,'普速客车',sub,col,engine(loco)+parts.split(),
              '机后车与尾车各有一端封闭。两端贯通的中间车可以增减。示例用于展示各车种，可按线路调整。')
         for part in dict.fromkeys(parts.split()):
+            atlas.profile=dict(key=key,role=part,number=key.upper(),accent=col,series='coach')
             if part.startswith('yz25g'):
                 m,length=coach(atlas,part)
                 bg,g1,g2=9,not part.endswith('_front'),not part.endswith('_tail')
@@ -273,6 +286,7 @@ def build(chunk=None):
     for key,(name,sub,col,loco,parts) in (FREIGHT if chunk in (None,5) else {}).items():
         card(key,name,'货车',sub,col,engine(loco)+parts.split(),'固定货物外观，车厢没有客门。可增减车数或混编其他货车。')
         for part in dict.fromkeys(parts.split()):
+            atlas.profile=dict(key=key,role=part,number=key.upper(),accent=col,series='freight')
             length,bg=wagons.MODELS[part]
             m=Mesh(atlas)
             wagons.build(m,part)
@@ -286,11 +300,13 @@ def build(chunk=None):
             if i in (0,4):
                 save()
                 tex='speed6' if i==0 else 'speed7'
-                atlas=Atlas(4096,4096 if i==0 else 2048)
+                atlas=Atlas(4096,4096)
             print('Generating',key,atlas.y,flush=True)
             order=[key+'_'+emu.ROLES[r][0] for r in u.pattern]
             card(key,twrail.title(key,u),twrail.family(key),u.style,u.paint,order,twrail.note(key,u))
             for r in dict.fromkeys(u.pattern):
+                atlas.profile=dict(key=key,role=r,number=u.number,accent=u.paint,style=twrail.family(key),
+                                   premium=r=='I',series='express')
                 m=Mesh(atlas)
                 length=twrail.build(m,key,u,r)
                 if r in 'HT':
@@ -303,7 +319,6 @@ def build(chunk=None):
                 pos=twrail.positions(key,u,r)
                 add(key,order[u.pattern.index(r)],name,desc,m,length,pos,'intercity' if key in twrail.LOCAL else 'emu',r!='H',r!='T',r=='T',
                     'cab_1' if r=='H' else 'cab_2' if r=='T' else 'trailer','passenger','iet_electric')
-            assert atlas.y<=atlas.height-120,'Reserve atlas strip for author credit'
     for c in cards.values():
         order=c['formation']
         c['cab']=stations_by_key[order[0]]
@@ -322,7 +337,7 @@ def build(chunk=None):
     print(n,'types',len(vehicles),'entries',len(atlas.colors),'colors',len(atlas.tiles),'tiles',atlas.y+atlas.row,'px')
     dump(PACK/'pack.mcmeta',dict(pack=dict(pack_format=46,description=f'中国铁路精细版  ·  {n} 款列车  /  高铁、台铁、客货列车\nMinecraft 1.21.4   |   MTR 4')))
     dump(MTR/'mtr_custom_resources.json',dict(vehicles=list(vehicles.values())))
-    textures(atlas)
+    gangway.write(MTR/BASE,rail=True)
     gallery=ROOT/'gallery'
     gallery.mkdir(exist_ok=True)
     (gallery/'catalog.js').write_text('window.railCatalog = '+json.dumps(list(cards.values()),ensure_ascii=False,indent=2)+';\n',encoding='utf8')

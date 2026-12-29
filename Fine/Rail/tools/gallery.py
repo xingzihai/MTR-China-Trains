@@ -188,7 +188,7 @@ def frame(vehicles,card,renderer,width,samples):
     landscape(scene,setting)
     (sx,sy,sz),*rest=LIGHTS[sky]
     light=((sx*direction,sy,sz),*rest)
-    cars,atlas=preview.train(vehicles,consist)
+    cars,atlas=preview.train(vehicles,consist,card)
     preview.obj.cache_clear()
     try:
         return preview.draw(renderer,width,round(width/2.56),samples,eye,target,lens,light,cars,atlas,scene)
@@ -214,18 +214,20 @@ def main():
     parser.add_argument('--only',nargs='+')
     parser.add_argument('--width',type=int,default=1228)
     parser.add_argument('--samples',type=int,default=8)
+    parser.add_argument('--renderer',type=Path)
     parser.add_argument('--sheet',type=Path)
     parser.add_argument('--sheet-only',action='store_true')
     args=parser.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','6')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     raw=(GALLERY/'catalog.js').read_text(encoding='utf-8')
     cards=json.loads(raw.split('=',1)[1].strip().rstrip(';'))
     data=json.loads(preview.resource('mtr:mtr_custom_resources.json').read_text('utf-8'))
     vehicles={v['id']:v for v in data['vehicles']}
     if not args.sheet_only:
         with TemporaryDirectory() as tmp:
-            renderer=Path(tmp)/"renderer"
-            subprocess.run(["g++","-O3","-march=native","-ffast-math","-fopenmp","-std=c++17",
+            renderer=args.renderer or Path(tmp)/"renderer"
+            if not args.renderer:
+                subprocess.run(["g++","-O3","-march=native","-ffast-math","-fopenmp","-std=c++17",
                             Path(__file__).with_name("preview_render.cpp"),"-o",renderer],check=True)
             for i,card in enumerate(cards,1):
                 if args.only and card['key'] not in args.only:

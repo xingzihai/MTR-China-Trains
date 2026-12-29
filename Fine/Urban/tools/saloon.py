@@ -51,7 +51,7 @@ def marking(tag):
         line((42,43,64,43),ivory,6)
     if tag in ('priority','hkpriority'):
         hk=tag=='hkpriority'
-        ink='c83346' if hk else 'd45621'
+        ink='c83346' if hk else '174175' if local else 'd45621'
         box(3,3,97,61,6,ink)
         for x in (25,52,77):
             dot(x,14,5,ivory)
@@ -123,65 +123,16 @@ def tube(m, a, b, r=.023, color=STEEL, n=6):
 
 
 def screen(m,s,z,bar,paint,high,key):
-    # Divider panel with ceramic frit, upper sloping edge and grab stanchion.
-    h=2.555 if high else 2.244
-    outline=[(.695,1.414),(1.312,1.414),(1.312,h),(.85,h),(.695,h-.157)]
-    for d in (-1,1):
-        m.face([(s*x,y,z+d*.004) for x,y in outline],
-               '93b4c461','glass',(0,0,d))
-        for y,t,color in [(1.463,.104,PLINTH),(1.577,.038,paint),(1.996,.022,PALE)]:
-            m.face([(s*x,k,z+d*.008) for x,k in
-                    [(.697,y),(1.31,y),(1.31,y+t),(.697,y+t)]],color,I,(0,0,d))
-    for a,b in ((outline[2],outline[3]),(outline[3],outline[4])):
-        tube(m,(s*a[0],a[1],z),(s*b[0],b[1],z),.014,CHROME,4)
-    x=s*.673
-    tube(m,(x,1.,z),(x,2.622,z),.025,bar,6)
-    tube(m,(x,2.61,z),(.595*s,2.79,z),.025,bar)
-    tube(m,(x,1.,z),(x,1.04,z),.057,JOINT,6)
-    tube(m,(x,1.407,z),(x,1.477,z),.033,STEEL)
-    # Laser-marked ceramic dots along the divider, over a clear lower edge.
-    for d in (-1,1):
-        for k in range(7):
-            pos=.782+k*.077
-            m.face([(s*j,y,z+d*.009) for j,y in [(pos,1.965),(pos+.029,1.965),
-                    (pos+.029,1.977),(pos,1.977)]],PALE,I,(0,0,d))
+    from detail.stanchion import partition
+    partition(m,s,z,bar,paint,high,tube)
 
 
 def bench(m,s,a,b,seat,priority,steel):
-    # Pressed seat pans share the seam between adjacent passengers. Each
-    # centre drops below its edge and pushes back into the lumbar support.
+    from detail import upholstery
     count=max(1,round((b-a)/.463))
     pitch=(b-a)/count
-    edge=[(.785,1.358),(.754,1.427),(.767,1.457),(.799,1.473),(1.139,1.457),
-          (1.205,1.502),(1.254,1.801),(1.309,1.843)]
-    centre=[(.785,1.358),(.754,1.415),(.767,1.438),(.799,1.453),(1.162,1.427),
-            (1.227,1.503),(1.266,1.788),(1.309,1.843)]
-    def ring(z,profile):
-        return [(s*x,y,z) for x,y in profile]
-    for j in range(count):
-        z=a+j*pitch
-        color=priority if j<2 and priority else seat
-        e=ring(z,edge)
-        c=ring(z+.50*pitch,centre)
-        f=ring(z+pitch,edge)
-        for r,t in [(e,c),(c,f)]:
-            for k in range(len(r)-1):
-                shade=color
-                if k==0: shade=PLINTH if steel else JOINT
-                elif k==6: shade=BRUSH if steel else color
-                elif k in (3,5) and steel and color not in (ALERT,'ec7833'):
-                    shade=color+'@metal'
-                m.face([r[k],r[k+1],t[k+1],t[k]],shade,I,(-s,1,0))
-        # A slim mould line distinguishes otherwise identical seat colours.
-        if j:
-            m.face([(s*x,y,z+dz) for x,y,dz in
-                   [(.813,1.476,-.004),(1.126,1.461,-.004),
-                    (1.126,1.461,.004),(.813,1.476,.004)]],JOINT,I,(0,1,0))
-    # Close the seat ends without covering the recessed lower ventilation slots.
-    for z,d in [(a,-1),(b,1)]:
-        m.face(ring(z,edge[:6]+[(1.302,1.368)]),PLINTH,I,(0,0,d))
-        m.face(ring(z,edge[5:]+[(1.302,1.368)]),PLINTH,I,(0,0,d))
-    m.box(s*.841,1.142,a,s*1.312,1.372,b,BRUSH,I)
+    upholstery.pressed(m,s,a,b,count,seat,priority,steel)
+    m.box(s*.841,1.142,a+.011,s*1.312,1.369,b-.011,BRUSH,I)
     m.box(s*1.077,1.002,a+.13,s*1.315,1.141,b-.13,DARKSTEEL,I)
     for j in range(count):
         mid=a+(j+.5)*pitch
@@ -191,7 +142,7 @@ def bench(m,s,a,b,seat,priority,steel):
     if priority and count>=2:
         mid=a+pitch
         printmark(m,'hkpriority' if priority==ALERT else 'priority',
-            [(s*(1.217+(y-1.635)*.154),y,mid+s*t) for t,y in [(-.202,1.739),
+            [(s*(1.19+(y-1.635)*.154),y,mid+s*t) for t,y in [(-.202,1.739),
              (-.202,1.623),(.202,1.623),(.202,1.739)]])
 
 
@@ -207,7 +158,7 @@ def bay(m,s,lo,hi,col,hk):
         tube(m,(s*1.129,1.856,t),(s*1.326,1.856,t),.027,JOINT)
     p=b-.233
     m.box(1.208*s,1.535,p-.079,1.235*s,1.779,p+.079,'52606f',I)
-    printmark(m,'sos',[(s*1.204,y,p+s*t) for t,y in
+    printmark(m,'tw_sos' if hk else 'sos',[(s*1.204,y,p+s*t) for t,y in
                        [(-.073,1.77),(-.073,1.544),(.073,1.544),(.073,1.77)]])
     m.label([(s*1.23,y,z+s*t-.111) for t,y in [(-.231,1.71),(-.231,1.594),(.231,1.594),(.231,1.71)]],
             '輪椅專區' if hk or m.local_tw else '轮椅专区','ffffff','226aa0',I)
@@ -256,14 +207,8 @@ def strap(m,s,x,z,grip,variant):
         return x+s*.64*a+.77*t,y+b,z+.77*a-s*.64*t
     outer=contour
     inner=[(.72*a,.71*b+.027) for a,b in contour]
-    for j,b in enumerate(outer):
-        a=outer[j-1]
-        c,d=inner[j-1],inner[j]
-        for t in (-.013,.013):
-            m.face([point(p,t) for p in (a,b,d,c)],grip,I,(t,0,-s*.8*t))
-        for p,q in ((a,b),(d,c)):
-            m.face([point(p,-.013),point(q,-.013),point(q,.013),point(p,.013)],
-                   grip,I,((q[1]-p[1])*.64*s,p[0]-q[0],(q[1]-p[1])*.77))
+    from detail import handrail
+    handrail.grip(m,point,outer,inner,grip,.013)
 
 
 def overhead(m,s,a,b,bar,grip,variant='tri',handles=True):
@@ -274,6 +219,11 @@ def overhead(m,s,a,b,bar,grip,variant='tri',handles=True):
     spans=max(1,round((b-a)/2.25))
     for j in range(spans+1):
         z=a+(b-a)*j/spans
+        # Keep the hanger and its 52 mm ceiling rosette clear of both
+        # faces of the central passenger display, including the route tile.
+        if abs(z)<.216:
+            z=min((q for q in (-.228,.228) if a+.022<=q<=b-.022),
+                  key=lambda q:abs(q-z),default=z)
         tube(m,(x,2.798,z),(x,3.143,z),.023,bar)
         tube(m,(x,3.104,z),(x,3.143,z),.052,JOINT,6)
         tube(m,(x,2.765,z),(x,2.834,z),.034,bar)
@@ -367,60 +317,8 @@ def validator(m,s,z,bar):
 
 
 def seat_row(m,s,z,d,color,fast,first,one,club=False):
-    """Seat shell curves and folded backrest trays. Local +t faces the next row."""
-    n=1 if one else 2
-    color+='@leather' if first or club else '@fabric'
-    low=.721 if one else .467
-    width=(1.302-low)/n
-    middle=low+n*width/2
-    def box(x,y,t,X,Y,T,c):
-        m.box(s*x,y,z+t*d,s*X,Y,z+T*d,c,I)
-    def strip(x,X,p,q,color,normal):
-        a,b=p
-        c,e=q
-        m.face([(s*x,a,z+d*b),(s*X,a,z+d*b),(s*X,c,z+d*e),(s*x,c,z+d*e)],color,I,normal)
-    box(middle-.058,1.002,-.101,middle+.058,1.341,.112,JOINT)
-    box(middle-.133,1.009,-.17,middle+.133,1.043,.151,STEEL)
-    box(low+.032,1.317,-.117,1.26,1.372,.157,JOINT)
-    top=2.221 if first else 2.154 if fast else 2.005
-    profile=[(1.364,-.149),(1.364,.211),(1.437,.253),(1.467,.223),
-             (1.443,-.058),(1.501,-.093),(top-.068,-.186),(top,-.229),
-             (top,-.271),(top-.06,-.294),(1.44,-.197)]
-    # Profile is wound around the seat: one orthogonal extrusion and two caps.
-    for i in range(n):
-        x=low+i*width+.011
-        X=x+width-.022
-        for j,q in enumerate(profile):
-            p=profile[j-1]
-            tone=PLINTH if j in (0,1,9,10) and not (first or club) else color
-            strip(x,X,p,q,tone,(0,p[1]-q[1],d*(q[0]-p[0])))
-        for tx,sg in ((x,-s),(X,s)):
-            for section in ([0,1,2,3,4,5,10],[5,6,7,8,9,10]):
-                m.face([(s*tx,profile[j][0],z+d*profile[j][1]) for j in section],color,I,(sg,0,0))
-        for a in (x+.031,X-.035):
-            strip(a,a+.004,(1.506,-.089),(top-.093,-.176),
-                  'cdab84' if (first or club) else '8ca6b7',(0,0,d))
-        if fast or first:
-            trim='f3ddb3' if first else 'd4e3ea'
-            piping='c7945a' if first else '789bb7'
-            box(x+.024,top-.179,-.302,X-.024,top+.01,-.133,trim+'@fabric')
-            for j in range(3):
-                a=x+.069+j*(X-x-.138)/2
-                strip(a-.003,a+.003,(top-.148,-.131),(top-.034,-.131),piping,(0,0,d))
-            # Hinged tray and quarter-turn latch, mounted to the back of the shell.
-            box(x+.039,1.58,-.273,X-.039,1.861,-.185,JOINT)
-            box(x+.047,1.588,-.278,X-.047,1.853,-.272,'bbc2c4')
-            c=(x+X)/2
-            box(c-.029,1.826,-.286,c+.029,1.869,-.262,'596773')
-            printmark(m,'tray',[(s*c-d*t,y,z-d*.281) for t,y in
-                     [(-.094,1.768),(-.094,1.692),(.094,1.692),(.094,1.768)]])
-            strip(x+.027,X-.027,(1.625,-.122),(1.646,-.125),piping,(0,0,d))
-        else:
-            box(x+.043,top-.031,-.251,X-.043,top+.028,-.181,WOOD if club else CHROME)
-    for j in range(n+1):
-        p=low+j*width
-        box(p-.014,1.442,-.149,p+.014,1.66,-.109,BRASS if club else JOINT)
-        box(p-.02,1.64,-.133,p+.02,1.683,.138,WOOD if club else NAVY if fast else STEEL)
+    from detail.upholstery import transverse
+    transverse(m,s,z,d,color,first or club,one,2.221 if first else 2.154 if fast else 2.005,fast)
 
 
 def luggage(m,s,a,b):
@@ -437,17 +335,13 @@ def luggage(m,s,a,b):
 
 def facing_window(m,s,a,b,seat):
     """Outward-facing stools and a continuous low viewing ledge on the sky train."""
+    from detail.stanchion import lookout
     m.box(s*1.123,1.627,a,s*1.322,1.664,b,'c9dbe4',I)
     m.box(s*1.115,1.634,a,s*1.126,1.669,b,'69849d',I)
     n=max(1,round((b-a)/.673))
     for i in range(n):
         z=a+(b-a)*(i+.5)/n
-        m.rod((s*.805,1.01,z),(s*.805,1.052,z),.141,'6e8599',I,8)
-        tube(m,(s*.805,1.032,z),(s*.805,1.483,z),.056,STEEL,7)
-        m.rod((s*.805,1.466,z),(s*.805,1.519,z),.193,CHROME,I,12)
-        m.rod((s*.805,1.518,z),(s*.805,1.583,z),.193,seat+'@fabric',I,12)
-        m.box(s*.619,1.526,z-.143,s*.646,1.701,z+.143,STEEL,I)
-        m.box(s*.603,1.625,z-.161,s*.678,1.769,z+.161,seat+'@fabric',I)
+        lookout(m,s,z,seat)
 
 
 def sky_lights(m,gaps):

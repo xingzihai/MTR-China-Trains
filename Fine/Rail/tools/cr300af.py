@@ -1,5 +1,7 @@
 """CR300AF production cab. Cross sections run outwards from the saloon."""
-from math import cos, sin, tau
+from math import ceil, cos, sin, tau
+from detail.loft import rounded, split_seal
+from detail.parts import bend
 from mesh import add, mul, sub, unit
 
 BLUE = '91bef7'
@@ -60,6 +62,16 @@ def _section(spec):
     for (x,y),(u,v) in zip(aft,fore):
         arc.append((w*(x/1.42*(1-b)+u*b),
                     brow+span*((y-2.883)/.733*(1-b)+v*b)))
+    # Retain the two chines at the glass, then progressively round
+    # the side transition towards the horizontal coupler doors.
+    g=max(0,min(1,(t-6.63)/1.12))
+    g=g*g*(3.-2*g)
+    for i,q in enumerate((0.,.23,.465,.717,1.,1.228,1.443,1.536,
+                          1.633,1.715,1.789,1.853,1.911,1.956,2.)):
+        r=q*tau*.25
+        x,y=arc[i]
+        yn=chine-(chine-base if q<1. else top-chine)*cos(r)
+        arc[i]=x+g*(w*sin(r)-x),y+g*(yn-y)
     return [(x,y,t) for x,y in arc]
 
 
@@ -75,25 +87,11 @@ def _resample(rows):
     The last few millimetres of a retracting coupler fairing are nearly
     vertical in plan view, so z alone would give a badly pinched tip.
     """
-    ds=[((q[0]-p[0])**2+(q[1]-p[1])**2+(q[-1]-p[-1])**2)**.5
-        for p,q in zip(rows,rows[1:])]
-    def slope(i,j):
-        if i==0 or i==len(rows)-1:
-            a=0 if i==0 else -2
-            return (rows[a+1][j]-rows[a][j])/ds[0 if i==0 else -1]
-        l=(rows[i][j]-rows[i-1][j])/ds[i-1]
-        r=(rows[i+1][j]-rows[i][j])/ds[i]
-        if l*r<=0:return 0
-        u,v=2*ds[i]+ds[i-1],2*ds[i-1]+ds[i]
-        return (u+v)/(u/l+v/r)
-    for i,(p,q) in enumerate(zip(rows,rows[1:])):
-        yield p
-        if p[0]<.3 or (p[0]<1.1 and ds[i]<.36) or (4.3<p[0]<6.2 and ds[i]<.49):continue
-        for f in ((1/3,2/3) if p[0]>7.5 else (.5,)):
-            k=f*f*(3-2*f)
-            yield tuple(a+(b-a)*k+ds[i]*f*(1-f)*(
-                (1-f)*slope(i,j)-f*slope(i+1,j)) for j,(a,b) in enumerate(zip(p,q)))
-    yield rows[-1]
+    from math import dist
+    counts=[max(1,ceil(dist(a,b)/(.083 if a[0]>rows[-1][0]-.985 else .211)))
+            for a,b in zip(rows,rows[1:])]
+    yield from rounded(rows,counts)
+
 
 
 class _Canopy:
@@ -248,7 +246,10 @@ def front(m,root,end):
     assert abs(end-root-NOSE)<.001
     _fit_cab(m,root,desk(None)[0],4.91,.714)
     stations=list(_resample(SECTIONS))
-    grid = [_section(spec) for spec in stations]
+    splits=(1,2,3,3,3,2,2,2,2,2,2,2,2,2)
+    bands=[j for j,n in enumerate(splits) for _ in range(n)]
+    side_start,top_start=sum(splits[:3]),sum(splits[:6])
+    grid=[rounded(_section(spec),splits,flat=(1,)) for spec in stations]
     seal_index=next(i for i,row in enumerate(stations) if row[0]==7.42)
     port=[(.591,2.103),(.65,2.041),(.99,2.041),(1.049,2.103),
           (1.049,2.7),(.99,2.767),(.65,2.767),(.591,2.7)]
@@ -266,13 +267,14 @@ def front(m,root,end):
             return (sign*p[0], p[1], root+p[2])
 
         for i,(a,b) in enumerate(zip(grid,grid[1:])):
-            for j in range(len(a)-1):
+            for j,band in enumerate(bands):
                 shade = ['4a5460','818f9e','aebac5','83b0eb',
-                         '80afe7','86b6f2',BLUE,BLUE,BLUE,BLUE,
-                         '97c2f8','9ac5fb','9dc7fb','a1c9fa'][j]
-                if j in (4,5) and stations[i][0]<1.82: shade = BLUE
-                if j<3 and stations[i][0]>=5.66:
-                    shade = ['678ab8','759ed2','7ba9e2'][j]
+                         '8cbaf2','90bdf6',BLUE,BLUE,BLUE,BLUE,
+                         BLUE,BLUE,BLUE,BLUE][band]
+                if band in (4,5) and stations[i][0]<1.82: shade = BLUE
+                if band<3 and stations[i][0]>=5.66:
+                    shade = ['7da8dc','85b1e8','89b6f0'][band]
+                if i>=seal_index:shade=BLUE
                 q = [world(v) for v in (a[j],a[j+1],b[j+1],b[j])]
                 cab.panel(q if sign>0 else (q[0],q[3],q[2],q[1]),shade,shell=True)
 
@@ -283,8 +285,8 @@ def front(m,root,end):
             a,b = grid[i:i+2]
             f = (t-a[0][2])/(b[0][2]-a[0][2])
             axis = int(side)
-            start = 3 if side else 6
-            for j in range(start,14):
+            start = side_start if side else top_start
+            for j in range(start,len(bands)):
                 u = a[j][axis]*(1-f)+b[j][axis]*f
                 h = a[j+1][axis]*(1-f)+b[j+1][axis]*f
                 if min(u,h)-1e-8<=v<=max(u,h)+1e-8:
@@ -308,7 +310,7 @@ def front(m,root,end):
                 lo,hi = (a2-a1)/(z2-z1), (b2-b1)/(z2-z1)
                 for a,b in zip(grid,grid[1:]):
                     if a[0][2]>=z2 or b[0][2]<=z1: continue
-                    for j in range(3 if side else 6,14):
+                    for j in range(side_start if side else top_start,len(bands)):
                         q = (a[j],a[j+1],b[j+1],b[j])
                         if (min(p[axis] for p in q)>=max(b1,b2) or
                             max(p[axis] for p in q)<=min(a1,a2)): continue
@@ -437,17 +439,13 @@ def front(m,root,end):
                 m.face([a[j],a[j+1],b[j+1],b[j]],c,normal=(sign,j-2,.4))
         m.face(blade[0],'3c4853',normal=(0,0,-1))
 
-        # Faceted seal around the split automatic coupler cover.
+        # One continuous gasket, including the return under the chin.
         def seal(p):
-            return world(add(p,mul(unit((p[0],p[1]-1.105,p[2]-6.6)),.006)))
-        for p,q in zip(grid[seal_index],grid[seal_index][1:]):
-            m.rod(seal(p),seal(q),.009,'516a80',n=4)
+            return world(add(p,mul(unit((p[0],p[1]-1.105,p[2]-6.6)),.004)))
+        bend(m,[seal(p) for p in grid[seal_index]],.006,'50657a','body',7)
         if sign==1:
-            curve = [row[-1] for row in grid[seal_index:]]+[row[0] for row in grid[-2:seal_index-1:-1]]
-            for p,q in zip(curve,curve[1:]):
-                m.face([(x,y,min(end,root+z+.004)) for x,y,z in
-                        ((-.008,p[1],p[2]),(.008,p[1],p[2]),(.008,q[1],q[2]),(-.008,q[1],q[2]))],
-                       '526981',normal=(0,0,1))
+            curve=[row[-1] for row in grid[seal_index:]]+[row[0] for row in grid[-2:seal_index-1:-1]]
+            split_seal(m,[world(p) for p in curve],end,'455c73',.0052)
             # Single pantograph wiper, stowed diagonally towards the right.
             hub = surface(4.953,.148,.072)
             m.rod(surface(4.953,.148,.012),hub,.064,'111923')

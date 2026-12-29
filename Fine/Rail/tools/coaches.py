@@ -1,6 +1,8 @@
 """Common passenger-car construction. All dimensions in Minecraft blocks."""
 import math
 from mesh import Mesh
+import amenities
+from detail import upholstery, cabin as fixtures
 from running import DARK,STEEL,BLACK,EDGE,panto,coupler
 
 W=1.42
@@ -16,6 +18,8 @@ GREEN='204c39'
 YELLOW='ffca4c'
 BAND='16212b'
 CREAM='e9e5d9'
+
+from detail import service
 
 def side(s,z,y,w,h,x=W+.007):
     return [(s*x,y+v*h/2,z-s*u*w/2) for u,v in [(-1,1),(-1,-1),(1,-1),(1,1)]]
@@ -45,41 +49,35 @@ def softcorners(z,y,w,h,r):
             for j in range(4) for a in [math.pi*(i-j)/6]]
 
 def window(m,s,z,y,w,h,cr,frame=None,tint=None):
-    # Thin double-sided panes with a bevelled, recessed surround.
-    def ring(points,x): return [(s*x,j,i) for i,j in points]
-    outer=ring(softcorners(z,y,w,h,0),W)
-    cut=ring(softcorners(z,y,w,h,.106 if cr else .052),W)
-    lip=ring(softcorners(z,y,w-.08,h-.08,.082 if cr else .036),W-.016)
-    inner=ring(softcorners(z,y,w-.08,h-.08,.082 if cr else .036),W-.094)
-    lining=ring(softcorners(z,y,w,h,0),W-.094)
-    for a,b,c,g,d in [(outer,cut,frame or (BAND if cr else GREEN),'body',s),(cut,lip,'0d161d' if cr else 'a7aaa3','body',s),
-                      (lining,inner,'abaca7' if cr else '878880','interior',-s)]:
-        for i in range(len(lip)): m.face([a[i-1],a[i],b[i],b[i-1]],c,g,(d,0,0))
-    for i in range(len(lip)):
-        pts=[lip[i-1],lip[i],inner[i],inner[i-1]]
-        m.face(pts,'363e42','interior',(0,y-pts[0][1],z-pts[0][2]))
-    m.face(lip,tint or ('193848b8' if cr else '42717b87'),'glass',(s,0,0))
-    m.face(inner,'95b5be44','glass',(-s,0,0))
-    stripe(m,s,z-w/2+.14,z+w/2-.14,y+h/2-.108,y+h/2-.064,'89b4c461',W-.014,'glass')
+    from detail import glazing
+    glazing.window(m,s,z,y,w,h,cr,frame or (BAND if cr else GREEN),
+                   tint or ('193848b8' if cr else '42717b87'),rail=True)
     if cr:
         # Extruded guide track, rolled blind with centre pull and a wood-tone reveal.
         m.box(s*1.292,y+h*.5-.02,z-w/2,s*1.325,y+h*.5+.027,z+w/2,'beb7aa',I)
-        m.box(s*1.285,y+h*.5-.044,z-.076,s*1.307,y+h*.5-.01,z+.076,'787c80',I)
+        fixtures.blind(m,s,z,y,w,h)
         m.box(s*1.297,y-h*.5-.015,z-w/2,s*1.327,y-h*.5+.02,z+w/2,INOX,I)
     else:
         m.box(s*(W-.085),y+.144,z-w/2,s*(W+.006),y+.186,z+w/2,'727e80')
         m.box(s*(W-.08),y-h/2-.018,z-w/2,s*(W+.024),y-h/2+.025,z+w/2,'9ca5a0')
 
-def passenger_door(m,s,z,cr,index,direction,bands=None):
+def passenger_door(m,s,z,cr,index,direction,bands=None,clear=0):
     col=bands[0][1] if bands else (SIL if cr else GREEN)
     # Preserve the underlying coach variant without obscuring the glazing.
     if bands and not cr:col=next((c for hi,c in bands if hi>=2.36),col)
     g='door_'+index
+    from detail import information
+    information.door_frame(m,s,z,1.,rail=True)
+    if cr and clear:
+        from landing import fit
+        fit(m,s,z,direction,clear)
+    if s==1 and cr and m.profile.get('series')=='express':
+        fixtures.vestibule(m,z,direction)
+    information.leaf(m,g,s,z,.5,direction,rail=True)
     m.doors[g]=(s*1.68,-direction*16.5)
     x=W+.006
     # The moving leaf fills a real opening in the body. Its insertion and
     # translation are both supplied by MTR's plug-door animation.
-    radius=.094 if cr else .064
     h,w=(.836,.526) if cr else (.756,.569)
     cy=2.335
     low,high=cy-h*.5,cy+h*.5
@@ -89,24 +87,15 @@ def passenger_door(m,s,z,cr,index,direction,bands=None):
     for L,R,a,b in [(z-.487,z+.487,1.005,low),(z-.487,z+.487,high,3.075),
                     (z-.487,l,low,high),(r,z+.487,low,high)]:
         m.box(s*back,a,L,s*x,b,R,col,g)
-    def ring(xx,dr,rad):
-        return [(s*xx,y,t) for t,y in softcorners(z,cy,w-dr,h-dr,rad)]
-    cup=ring(x+.006,0,0)
-    gasket=ring(x+.012,0,radius)
-    lip=ring(x-.009,.064,radius*.77)
-    liner=ring(back,.064,radius*.77)
-    room=ring(back-.003,0,0)
-    for a,b,c,d in [(cup,gasket,BLACK,s),(gasket,lip,'23313b',s),
-                    (liner,room,'495456',-s),(liner,lip,'334043',0)]:
-        for j in range(len(a)):
-            mid=(0,cy-(a[j][1]+a[j-1][1])*.5,z-(a[j][2]+a[j-1][2])*.5)
-            m.face([a[j-1],a[j],b[j],b[j-1]],c,g,(d,0,0) if d else mid)
-    pane='pane_'+index
-    m.face(lip,'19384894' if cr else '42717b78',pane,(s,0,0))
-    m.face(liner,'95b5be39',pane,(-s,0,0))
-    stripe(m,s,l+.132,r-.094,high-.113,high-.086,'a2c6d459',x-.007,pane)
+    from detail import glazing
+    def edge(y):
+        if bands:return next((c for Y,c in bands if Y>=y),col)
+        return BAND if cr else col
+    glazing.door(m,s,z,cy,w,h,g,'pane_'+index,True,cr,(edge(low+.03),edge(high-.03)),col)
     # Inner safety plate and polished tread move with the leaf.
-    m.label(side(-s,z,low-.077,.46,.079,-back+.004),'请勿倚靠车门','1f2934','f9c84d',g)
+    local=m.profile.get('key') in ('tw700t','emu3000','temu1000','temu2000')
+    m.label(side(-s,z,low-.077,.46,.079,-back+.004),
+            '請勿倚靠車門' if local else '请勿倚靠车门','1f2934','f9c84d',g)
     stripe(m,-s,z-.45,z+.45,1.063,1.259,CHROME,-back+.003,g)
     m.box(s*(back-.01),1.76,z-.413,s*(back-.053),2.155,z-.382,INOX,g)
     for yy in (1.751,2.145):
@@ -162,15 +151,13 @@ def cabin(m,a,b,cr,diner,carpet=None,racks=True):
     for s in (-1,1):
         m.box(s*.352,1.002,a,s*.36,1.005,b,'b9b39f',I)
     m.box(-1.337,3.136,a,1.337,3.21,b,'eee9d9','interior')
-    for j in range(1,math.ceil((b-a-.44)/2.42)):
-        z=a+j*2.42
-        m.box(-.61,3.128,z-.011,.61,3.136,z+.011,'bdbeb7','interior')
-        if j%2:
-            for k in range(5):
-                m.box(-.208,3.124,z+.206+k*.049,.208,3.135,z+.233+k*.049,'8b8c85','interior')
+    fixtures.rail(m,a,b,cr,racks)
     for s in [-1,1]:
         m.box(s*.63,3.098,a,s*.785,3.135,b,'fff7dd','light')
         if not racks: continue
+        if cr:
+            from landing import pelmet
+            pelmet(m,s,a,b)
         m.box(s*.579,3.099,a,s*.598,3.13,b,CHROME,I)
         m.box(s*.79,3.115,a,s*.818,3.127,b,'686c73',I)
         m.box(s*.855,2.852,a+.4,s*1.34,2.914,b,'d4d1c5' if cr else 'a59679','interior')
@@ -190,35 +177,8 @@ def cabin(m,a,b,cr,diner,carpet=None,racks=True):
             m.box(s*1.011,2.82,z,s*1.265,2.854,z+.045,'adaeaa',I)
             m.box(s*1.061,2.814,z+.004,s*1.171,2.827,z+.042,'ffefc2','light')
     if diner:
-        m.box(-1.29,1,-3.2,-.52,1.95,3.2,WOOD,I)
-        m.box(-1.3,1.95,-3.24,-.48,2.015,3.24,'e0caa9','interior')
-        m.box(-1.32,2.24,-2.2,-1.13,2.82,2.2,WOOD,I)
-        m.box(-1.26,2.82,-2.19,-1.17,2.86,2.19,'806652','interior')
-        m.label([(-1.125,2.77,1.35),(-1.125,2.34,1.35),(-1.125,2.34,-1.35),(-1.125,2.77,-1.35)],'餐吧  ·  CAFÉ','ffdf9c','55392d','interior')
-        m.box(.99,1.75,-3,1.34,1.82,3,WOOD,I)
-        for sign in [-1,1]:
-            z=sign*2.54
-            m.box(-1.29,2.015,z-.3,-.88,2.475,z+.3,'414146','interior')
-            m.box(-.88,2.282,z-.291,-.78,2.459,z+.291,'171e27','interior')
-            m.box(-.78,2.34,z-.127,-.776,2.42,z+.127,'a8d9cd','light')
-            for q in [-1,1]:
-                m.rod((-.816,2.014,z+q*.147),(-.816,2.155,z+q*.147),.061,'eee5dd','interior')
-                m.rod((-.816,2.126,z+q*.147),(-.816,2.155,z+q*.147),.064,'854a38','interior')
-            m.box(-.526,1.153,sign*.034,-.51,1.854,sign*3.14,WOOD,I)
-        # Fascia inlay, lamp and transparent sneeze guard.
-        m.box(-.488,1.965,-3.215,-.474,1.987,3.215,CHROME,I)
-        m.box(-1.157,2.259,-2.12,-1.119,2.272,2.12,'ffefc9','light')
-        for zz in (-1.54,-.54,.54,1.54):
-            m.box(-.786,2.026,zz-.41,-.625,2.09,zz+.41,CHROME,I)
-            m.box(-.779,2.088,zz-.397,-.63,2.093,zz+.395,'c59b6b',I)
-        for zz in (-2,2):
-            m.box(-.587,2.01,zz-.012,-.56,2.264,zz+.012,INOX,I)
-        for normal in (-1,1):
-            m.face([(-.569,2.067,-2),(-.569,2.067,2),(-.612,2.247,2),(-.612,2.247,-2)],
-                   '8cb3bb3b','glass',(normal,0,0))
-        for z in [-2.34,-.78,.78,2.34]:
-            m.rod((.855,1.01,z),(.855,1.48,z),.058,CHROME,I)
-            m.rod((.855,1.47,z),(.855,1.58,z),.214,'434f63@leather',I,10)
+        from detail import galley
+        galley.cafe(m)
 
 def _section(m,s,z,d,l,r,profile,cloth,edge=None):
     """Extrude a shaped cushion. The top of each wrap has its own UV strip."""
@@ -234,25 +194,6 @@ def _section(m,s,z,d,l,r,profile,cloth,edge=None):
         sign=1 if v*(y-Y)+w*(u-U)>0 else -1
         m.face([left[n-1],left[n],right[n],right[n-1]],
                edge.get(n,cloth) if edge else cloth,I,(0,sign*v,d*sign*w))
-
-def _tray(m):
-    """Shared seat-back laminate. The latch and pocket have separate relief."""
-    key='seatback_4'
-    if key not in m.atlas.tiles:
-        from PIL import Image,ImageFont,ImageDraw
-        im=Image.new('RGB',(192,147),'#69777e')
-        dr=ImageDraw.Draw(im)
-        dr.rounded_rectangle((1,1,190,145),12,'#a7b0b1',outline='#aab9bd',width=3)
-        dr.rounded_rectangle((8,9,183,138),8,'#d9dad3',outline='#888e8d')
-        dr.rounded_rectangle((12,13,179,133),6,'#ced1cf',outline='#fffcf2')
-        f=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',14,index=2)
-        dr.text((96,82),'离座请收起小桌板',anchor='mm',font=f,fill='#454f58')
-        for x in (24,167):
-            dr.ellipse((x-3,118,x+3,124),'#838d8c')
-            dr.line((x-1,120,x+1,122),'#e7edea')
-        for y in (29,35,41): dr.line((59,y,133,y),'#b9bdbb',width=2)
-        m.atlas.tile(key,im)
-    return m.atlas.tiles[key]
 
 def _places(m,s,z,num,layout):
     # Two split digits plus the seat-letter strip let every row share a small atlas.
@@ -272,6 +213,7 @@ def _places(m,s,z,num,layout):
         m.face(side(-s,z+s*offs,mid,.045,.064,-x),None,I,uv=m.atlas.tiles[key])
 
 def seats(m,lo,hi,cr,first,diner,cloth=None,reverse=False):
+    lo=amenities.equip(m,lo)
     pitch=(1.195 if first else 1.015) if cr else 1.55
     count=int((hi-lo)/pitch)
     for i in range(count):
@@ -287,45 +229,39 @@ def seats(m,lo,hi,cr,first,diner,cloth=None,reverse=False):
             if not cr:d=1 if i%2 else -1
             def box(l,y,u,r,Y,v,c):
                 m.box(s*l,y,z+d*u,s*r,Y,z+d*v,c,I)
-            box(x0+.115,1.008,-.155,x1-.115,1.386,.155,'555958')
-            _section(m,s,z,d,x0,x1,[(1.36,-.241),(1.392,-.28),(1.464,-.285),(1.497,-.246),
-                                     (1.483,.217),(1.36,.242)],color,{0:'414b55',1:'535e69'})
+            import seatbase
             if cr:
+                seatbase.install(m,s,z,d,x0,x1,row,first)
                 _places(m,s,z,i+1,'DF' if s<0 else 'AC' if first else 'ABC')
                 for j in range(row):
                     l=x0+(x1-x0)*j/row
                     r=l+(x1-x0)/row
                     center=(l+r)*.5
-                    # An angled high back with rolled shoulders and cotton antimacassar.
-                    _section(m,s,z,d,l+.006,r-.006,
-                             [(1.392,.138),(1.617,.145),(1.998,.186),(2.116,.202),
-                              (2.175,.226),(2.201,.268),(2.198,.341),(2.162,.37),
-                              (2.009,.35),(1.39,.27)],color,
-                             {3:CLOTH,4:CLOTH,5:CLOTH,6:CLOTH,7:CLOTH,8:CLOTH})
-                    # Upright at the aisle, satin inlay and rotary armrest.
-                    box(l,1.606,-.205,l+.041,1.672,.205,'59636e')
-                    m.face([(s*x,1.674,z+d*t) for x,t in [(l,-.182),(l,.197),(l+.041,.197),(l+.041,-.182)]],
-                           CHROME,I,(0,1,0))
-                    if j==0:box(l+.004,1.438,.023,l+.034,1.62,.107,CHROME)
-                    def upper(y):return .277+(y-1.39)*.13
-                    def face(w,y,Y,bias=0):
-                        return [(s*center+d*u*min(w,(r-l)*.407),v,z+d*(upper(v)+bias))
-                                for u,v in ((-1,Y),(-1,y),(1,y),(1,Y))]
-                    m.face(face(.17,1.624,1.897),None,I,uv=_tray(m))
-                    box(center-.026,1.862,.341,center+.026,1.912,.362,INOX)
-                    m.face(face(.153,1.429,1.581,.007),RUBBER,I)
-                    m.face(face(.153,1.564,1.587,.01),'87959b',I)
-                    m.face(face(.112,1.586,1.608,.009),'e0dbcd',I)
+                    upholstery.cushion(m,s*center,z,d,r-l-.011,color,first)
+                    upholstery.backrest(m,s*center,z,d,r-l-.013,color,first,aisle=j==0)
+                    upholstery.armrest(m,s*(l+.018),z,d,'565860' if first else '59636e',first)
+                    seatbase.hinge(m,s,z,d,l,r-l,first)
+                    if first:
+                        box(l+.049,1.151,.337,r-.049,1.182,.399,'555862')
+                        box(l+.06,1.182,.339,r-.06,1.189,.394,'262d31')
+                        for pos in (l+.055,r-.055):
+                            box(pos-.011,1.145,.287,pos+.011,1.389,.335,CHROME)
             else:
+                seatbase.fixed(m,s,z,x0,1.362)
+                _section(m,s,z,d,x0,x1,[(1.36,-.241),(1.392,-.28),(1.464,-.285),(1.497,-.246),
+                                         (1.483,.217),(1.36,.242)],color,{0:'414b55',1:'535e69'})
                 _section(m,s,z,d,x0,x1,
                          [(1.39,.14),(1.893,.175),(1.951,.196),(1.977,.226),
                           (1.967,.312),(1.93,.342),(1.399,.29)],color,{2:CLOTH,3:CLOTH,4:CLOTH,5:CLOTH})
                 box(x0,1.674,.18,x0+.032,1.702,.301,CHROME)
                 if i%2==0 and i<count-1:
+                    seatbase.brace(m,s,z+.775,.68,1.722,1.214)
                     m.box(s*.68,1.722,z+.486,s*1.31,1.782,z+1.065,WOOD,I)
                     m.box(s*.697,1.782,z+.51,s*1.31,1.789,z+1.041,'e3d2b5',I)
                     m.box(s*1.214,1.13,z+.745,s*1.31,1.726,z+.82,CHROME,I)
                     m.box(s*1.174,1.787,z+.571,s*1.275,1.861,z+.941,'777c6e',I)
+                    from detail.galley import tea_set
+                    if i%4==0:tea_set(m,s,z+.72,.945,1.79,i%8==0)
                     for h in (0,.123,.246):
                         m.box(s*1.153,1.859,z+.587+h,s*1.284,1.883,z+.671+h,'999f9b',I)
 
@@ -367,33 +303,20 @@ def roof(m,a,b,cr,paint=None):
         points=[(W,3.09),(1.418,3.22),(1.319,3.417),(1.115,3.584),(.783,3.69),(.413,3.765),(0,3.78)]
         shades=[GREEN,'7b8683','919b98','9ea6a1','a3aba5','adb3b0']
     if paint: shades=paint
-    # Monotone cubic in each coordinate interpolates every surveyed roof
-    # station while holding a vertical tangent at the wall and a level crown.
-    stations=points
-    def tangent(j,axis):
-        if j==0:return 0 if axis==0 else stations[1][1]-stations[0][1]
-        if j==len(stations)-1:return stations[-1][0]-stations[-2][0] if axis==0 else 0
-        l=stations[j][axis]-stations[j-1][axis]
-        r=stations[j+1][axis]-stations[j][axis]
-        return 2*l*r/(l+r) if l*r>0 else 0
-    def sample(j,t,axis):
-        return ((2*t-3)*t*t+1)*stations[j][axis]+(3-2*t)*t*t*stations[j+1][axis]+(1-t)**2*t*tangent(j,axis)+(t-1)*t*t*tangent(j+1,axis)
-    points=[tuple(sample(j,k/3,axis) for axis in (0,1)) for j in range(len(stations)-1) for k in range(3)]+[stations[-1]]
-    shades=[shade for shade in shades for _ in range(3)]
+    from detail import roof as crown
     for s in [-1,1]:
-        for ((x,y),(u,v)),c in zip(zip(points,points[1:]),shades):
-            m.face([(x*s,y,a),(u*s,v,a),(u*s,v,b),(x*s,y,b)],c,'body',(s,1,0))
-        for z,t in [(a,-1),(b,1)]:
-            m.face([(x*s,y,z) for x,y in points]+[(0,3.09,z)],shades[1],'body',(0,0,t))
+        crown.skin(m,s,a,b,points,shades)
     if cr:
         for s in [-1,1]:
+            crown.rail_cover(m,s,a,b)
             m.box(.896*s,3.53,a,.939*s,3.604,b,'abb5bc')
         for z in [a+3.28,b-2.55]:
             m.box(-.73,3.59,z-1.5,.73,3.67,z+1.5,'9eabb6')
-            for s in [-1,1]:
-                m.box(.07*s,3.67,z-.72,.638*s,3.681,z+.72,'46525e')
-                for j in range(-7,8):
-                    m.box(.066*s,3.68,z+j*.09-.018,.641*s,3.697,z+j*.09+.018,'87929a')
+            if m.profile.get('key') not in ('crh1a','crh5a','cr200j'):
+                service.cover(m,z,3.67,1.46,3.)
+                for s in [-1,1]:
+                    service.grille(m,.326*s,3.672,z,.531,1.426,18)
+                    m.box(-.569,3.67,z+s*.987,.569,3.676,z+s*1.013,'88989e')
     else:
         for s in [-1,1]:
             m.box(s*1.411,3.197,a,s*1.474,3.247,b,'556662')
@@ -402,13 +325,10 @@ def roof(m,a,b,cr,paint=None):
             z=s*8.47
             m.box(-.931,3.635,z-1.70,.931,3.958,z+1.70,'7b8381')
             m.box(-.911,3.958,z-1.691,.911,4.013,z+1.691,'9ba5a2')
+            service.cover(m,z,4.013,1.822,3.382)
             for d in [-1,1]:
-                m.rod((0,4.01,z+d*.785),(0,4.032,z+d*.785),.56,'333e41',n=14)
-                for k in range(-5,6):
-                    w=math.sqrt(.56**2-(k*.099)**2)
-                    m.box(-w,4.032,z+d*.785+k*.099-.018,w,4.05,z+d*.785+k*.099+.018,'79817e')
-                for k in range(5):
-                    m.box(.93*d,3.739+k*.04,z-1.48,.946*d,3.76+k*.04,z+1.48,'48544f')
+                service.fan(m,z+d*.785,4.013,.56)
+                service.louvre(m,d,.932,z,3.824,2.935,.182,5)
         for z in [-5,-3,-1,1,3,5]:
             m.box(-.183,3.772,z-.117,.183,3.839,z+.117,'7b8581')
             m.box(-.222,3.839,z-.161,.222,3.864,z+.161,'a2aca8')
@@ -452,15 +372,8 @@ def underframe(m,a,b,cr,cab,limits=None):
                 v=lo+(hi-lo)*j/count
                 u=lo+(hi-lo)*(j+1)/count-.019
                 m.box(s*1.325,.388,v,s*1.384,.719,u,'929fa9')
-                for h in (.405,.693):stripe(m,s,v+.017,u-.017,h,h+.011,CHROME,1.387)
-                for p in (v+.061,u-.061):
-                    stripe(m,s,p-.016,p+.016,.603,.655,'43515d',1.389)
-                if j%3==1:
-                    for k in range(4):
-                        stripe(m,s,v+.13,u-.13,.446+k*.06,.476+k*.06,'556471',1.39)
-                else:
-                    stripe(m,s,v+.13,v+.268,.63,.669,'586671',1.39)
-                    stripe(m,s,v+.16,v+.245,.644,.659,INOX,1.393)
+                if m.profile.get('key')!='25t':
+                    service.bay(m,s,1.385,(v+u)/2,.554,u-v,.329,j,j%3==1,True,j==2)
             for z,Z in [(a,a+1.61)]+([] if cab else [(b-1.61,b)]):
                 m.box(s*1.03,.437,z,s*1.359,.773,Z,'85939e')
     else:
@@ -470,6 +383,7 @@ def underframe(m,a,b,cr,cab,limits=None):
             for s in [-1,1]:
                 m.box(1.117*s,.398,z-w/2+.033,s*1.148,.725,z+w/2-.033,'566163')
                 for j in [-1,1]: m.box(s*1.146,.35,z+j*w*.389,1.17*s,.754,z+j*w*.389+.054,'313b3e')
+                service.bay(m,s,1.149,z+.023,.565,w*.699,.309,2,z in (-3.83,2.5),True,z==.04)
 
 def coach(atlas,kind):
     m=Mesh(atlas)
@@ -489,20 +403,20 @@ def coach(atlas,kind):
         nz,w,zl,zh=12,1.212,-9.16,9.16
     windows=[(zl+(zh-zl)*i/(nz-1),w) for i in range(nz)]
     for s in [-1,1]:
+        glazed=amenities.side_lights(m,s,windows)
+        fixtures.pillars(m,s,glazed)
         prev=a
         for j,z in enumerate(doors):
-            panels(m,s,prev,z-.493,windows,cr)
-            passenger_door(m,s,z,cr,('left_' if s<0 else 'right_')+str(j),1 if j==0 else -1)
+            panels(m,s,prev,z-.493,glazed,cr)
+            passenger_door(m,s,z,cr,('left_' if s<0 else 'right_')+str(j),1 if j==0 else -1,clear=z-a if not j else b-z)
             prev=z+.493
-        panels(m,s,prev,b,windows,cr)
+        panels(m,s,prev,b,glazed,cr)
         for z in doors:
             d=1 if z<0 else -1
             m.disc((s*1.431,1.687,z+d*.613),(s,0,0),.049,'334049')
             m.disc((s*1.435,1.687,z+d*.613),(s,0,0),.03,'82e48d')
             if cr:
                 m.label(side(s,z-d*.823,2.364,.329,.257),('01' if first else '08') if cab else 'CR','eee7cb',BAND,font='din')
-                stripe(m,s,z-.105,z+.105,3.115,3.18,'34404b',W+.012)
-                stripe(m,s,z-.075,z+.075,3.128,3.167,'f2a842',W+.014)
             else:
                 m.label(side(s,z+d*.987,2.32,.63,.22),'硬 座','fbecce',GREEN)
         if cr:
@@ -538,10 +452,6 @@ def coach(atlas,kind):
         end_wall(m,b,1,cr,kind!='yz25g_front')
         coupler(m,length,1)
         if kind in ('cr400af_panto','cr400af_fold'):
-            d=1 if kind=='cr400af_panto' else -1
-            panto(m,5.33*d,3.618,d,d==1)
-            for x in (-.48,.48):
-                for z in (3.04,3.64):
-                    m.rod((x,3.606,z*d),(x,3.824,z*d),.067,'914637')
-                m.rod((x,3.84,3.04*d),(x,3.84,4.63*d),.027,'574a40')
+            from emu import collector
+            collector(m,'P' if kind=='cr400af_panto' else 'F','cr400af')
     return m,length

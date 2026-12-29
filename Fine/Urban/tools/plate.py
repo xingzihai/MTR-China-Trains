@@ -124,7 +124,7 @@ if __name__=='__main__':
     cli.add_argument('--output',type=Path,default=ROOT/'gear.png')
     cli.add_argument('--renderer',type=Path)
     args=cli.parse_args()
-    os.environ.setdefault('OMP_NUM_THREADS','5')
+    os.environ.setdefault('OMP_NUM_THREADS','2')
     with TemporaryDirectory() as tmp:
         renderer=args.renderer or Path(tmp)/'render'
         if not args.renderer:

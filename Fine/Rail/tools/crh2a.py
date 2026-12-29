@@ -104,7 +104,7 @@ class _Canopy:
         self.curve=_cubic(zs,list(zip(*[[v for pt in row for v in pt] for row in profiles])))
         cross=[0]
         for j in range(cap):
-            if j in (2,3,cap-3,cap-1):cross.append(j+.5)
+            if j<6 or j>=cap-5:cross.append(j+.5)
             cross.append(j+1)
         # Sample the mould more closely where the knuckle cover turns under.
         cuts=set(zs)
@@ -116,6 +116,7 @@ class _Canopy:
             cuts.update(z)
             paint.append((col,z[0],z[-1],_cubic(z,[lo,hi])))
         cuts=sorted(cuts)
+        self.cuts=cuts
         def emit(polygon,c,lining):
             pane=c[0]=='*'
             for side in (-1,1):
@@ -137,6 +138,9 @@ class _Canopy:
             for l,h in zip(cross,cross[1:]):
                 i,j=bisect_right(zs,z)-1,int(l)
                 col=base(i,j)
+                # Uniform paint around the rolled end. The enamel response
+                # and the actual surface curvature supply the underside tone.
+                if z>=7.2 and j<5:col='e5eaec'
                 raw=[[(z,l),(z,h),(w,h),(w,l)]]
                 lining=None
                 if z<5.62 and l>=5:
@@ -392,11 +396,10 @@ def front(m,root,end,serial='CRH2A-2212'):
 
 
 def _spine(m,shell,stations,h):
-    # Both sides meet in a continuous centre seal. Follow the same station
-    # samples as the skin so the stripe does not dip through the nose.
-    for a,b in zip(stations,stations[1:]):
-        for z,w in ((a,(a+b)/2),((a+b)/2,b)):
-            for s in (-1,1):
-                m.face([shell.point(t,k,s,.004) for t,k in
-                        ((z,h-.036),(z,h),(w,h),(w,h-.036))],
-                       '798691',normal=(s,1,1))
+    from detail.loft import split_seal
+    # Crossing the entire tip at constant physical width avoids the
+    # vanishing crease produced by a constant angular width.
+    top=[stations[0]]+[a for a in shell.cuts if a>stations[0]]
+    bottom=[a for a in reversed(shell.cuts) if a>=stations[0]-.3]
+    path=[shell.point(a,h,1,0.) for a in top]+[shell.point(a,0,1,0.) for a in bottom]
+    split_seal(m,path,path[len(top)-1][2]+.003,'71818c',.00425,.0037)

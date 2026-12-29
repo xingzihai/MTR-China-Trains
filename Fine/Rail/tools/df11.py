@@ -9,6 +9,8 @@ BLACK, STEEL, EDGE = '171d23', '737f88', 'bac2c7'
 GLASS, SKY, RED = '20354a', '465f73', 'c22835'
 
 
+from detail import service
+
 def bevel(x, y, X, Y, r):
     return [(x+r,y),(X-r,y),(X,y+r),(X,Y-r),(X-r,Y),
             (x+r,Y),(x,Y-r),(x,y+r)]
@@ -273,8 +275,8 @@ def face_detail(m, d, g):
                 m.disc((x,1.811,d*10.104),(0,0,d),.015,EDGE,n=6)
         plate(bevel(-.557,2.012,.557,2.282,.025),10.123,EDGE)
         plate(bevel(-.547,2.022,.547,2.272,.018),10.129,RED)
-        m.label([(x*d,y,d*10.134) for x,y in [(-.516,2.249),(-.516,2.046),(.516,2.046),(.516,2.249)]],
-                'DF11 0109','fff6d9',RED,font='din')
+        m.raised([(x*d,y,d*10.134) for x,y in [(-.516,2.249),(-.516,2.046),(.516,2.046),(.516,2.249)]],
+                'DF11 0109','fff6d9',font='din')
     # Headlamp pod moulded into the roof brow.
     z=9.935 if g else 9.59
     m.rod((0,3.829,d*(z-.46)),(0,3.829,d*z),.189,GRAPHITE if g else ROOF,n=16)
@@ -373,18 +375,7 @@ def side_equipment(m,s,g):
 
 
 def fan(m,y,z,r):
-    # Fan wells, swept vanes and transverse protective grille.
-    for depth,scale,col in [(0,1,STEEL),(.008,.926,BLACK),(.021,.21,ROOF)]:
-        m.disc((0,y+depth,z),(0,1,0),r*scale,col,n=20)
-    for i in range(10):
-        a=pi*i/5
-        m.face([(r*k*cos(a+t),y+.016,z+r*k*sin(a+t)) for k,t in
-                [(.19,0),(.88,.246),(.88,.504),(.19,.403)]],GRAPHITE,normal=(0,1,0))
-    for k in range(-5,6):
-        delta=k*r*.167
-        w=sqrt((r*.954)**2-delta**2)
-        m.face([(x,y+.03,z+delta+h) for x,h in [(-w,-.014),(-w,.014),(w,.014),(w,-.014)]],
-               STEEL,normal=(0,1,0))
+    service.fan(m,z,y,r)
 
 
 def top(m,g,rows):

@@ -103,7 +103,7 @@ def _mount(raw, size, coords):
     verts, tail = raw.split(b'\nvt ',1)
     uv, tail = tail.split(b'\nvn ',1)
     normals, groups = tail.split(b'\ng ',1)
-    start = groups.index(b'\ng interior\n')
+    start = 0 if groups.startswith(b'interior\n') else groups.index(b'\ng interior\n')
     end = groups.find(b'\ng ',start+1)
     end = len(groups.rstrip()) if end<0 else end
     v = verts.split(b'\nv ')[1:]
@@ -144,9 +144,10 @@ def _mount(raw, size, coords):
             b'\ng '+groups[:end]+b''.join(new_f)+groups[end:]),len(marks)
 
 
-def overlays(index, read, credit=CREDIT, repo=REPO):
+def overlays(index, read, directory, credit=CREDIT, repo=REPO):
     """Return replacement OBJ/PNG data keyed by ZIP path, leaving inputs intact."""
     output, atlases, seen = {}, {}, set()
+    protected = {}
     desks, cabs, plaques, cabins = 0, 0, 0, 0
     source = Path(__file__).resolve().parents[2]
     catalog = {}
@@ -171,20 +172,25 @@ def overlays(index, read, credit=CREDIT, repo=REPO):
             raise ValueError(f'No interior marks on {obj}')
         if tex not in atlases:
             try:
-                output[tex],size,coords = _atlas(read(tex), credit, repo)
+                page,size,coords = _atlas(read(tex), credit, repo)
+                output[tex]=directory/tex.replace("/","_")
+                output[tex].write_bytes(page)
             except ValueError as e:
                 raise ValueError(f'{tex}: {e}') from e
             atlases[tex] = size,coords
         try:
+            count=0
             if b'\ng cabopen\n' in raw:
                 raw, count = _mount(raw,*atlases[tex])
                 desks += count
                 cabs += 1
-            output[obj] = interior_credit.mount(raw,atlases[tex][1]['saloon'],surfaces)
+            output[obj]=directory/obj.replace("/","_")
+            output[obj].write_bytes(interior_credit.mount(raw,atlases[tex][1]['saloon'],surfaces))
+            protected[obj]=8*(len(surfaces)+count)
         except ValueError as e:
             raise ValueError(f'{obj}: {e}') from e
         plaques += len(surfaces)
         cabins += 1
     print(f'Cab plates: {desks} desk locations, {cabs} cab meshes, {len(atlases)} texture atlases.')
     print(f'Additional interior plates: {plaques} locations in {cabins} different vehicle meshes.')
-    return output
+    return output, protected

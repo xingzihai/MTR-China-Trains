@@ -203,6 +203,9 @@ def compartment(m,j):
             part(-1.314,y-.06,d*.353,.277,y,d*.913,SHEET)
             part(-1.305,y,d*.868,.201,y+.218,d*.914,INDIGO)
             pillow(m,-1.081,z+d*.61,y,.321,.438)
+            from detail import linen,club
+            linen.blanket(m,-.678,-.22,y,z+d*.614,.228,'7185a2')
+            linen.module(m,-.84,y+.336,z+d*.915,d)
             part(-.201,y,d*.394,.237,y+.103,d*.824,CLOTH)
             part(-.218,y+.048,d*.392,.224,y+.061,d*.826,'c5c4be')
             part(-.177,y+.103,d*.405,.217,y+.126,d*.508,CLOTH)
@@ -210,7 +213,8 @@ def compartment(m,j):
             part(-1.319,y+.363,d*.733,-1.266,y+.484,d*.851,STEEL)
             m.disc((-1.26,y+.426,z+d*.793),(1,0,0),.041,LAMP,'light',n=8)
             plate(m,-1,.296,z+d*.629,y+.407,.421,.281,'555759')
-            plate(m,-1,.292,z+d*.629,y+.407,.354,.216,'20333e')
+            m.face(club.side(-1,z+d*.629,y+.407,.354,.216,.292),None,'light',
+                   uv=club.tile(m,'salutation',club._welcome,'CRH2E'))
             # Bezel with three soft keys and stand-by telltale.
             for k in (-1,0,1):
                 plate(m,-1,.291,z+d*.629+.045*k,y+.283,.027,.009,'adb8be')
@@ -285,8 +289,9 @@ def nook(m,s,j,start=-7.5*PITCH):
         # Upholstered headrest, pillows, linen and folded edge of the cover.
         part(.489,y,.038,.896,y+.354,.095,BLUE_SEAT,'ifot')
         pillow(m,s*.719,a+.263,y,.404,.294)
-        part(.484,y,.694,1.297,y+.041,1.223,CLOTH,'itrf')
-        part(.485,y+.038,.703,1.301,y+.067,.79,CLOTH,'itrf')
+        from detail import linen
+        linen.blanket(m,*sorted([s*.484,s*1.297]),y,a+.958,.265,'d1cec0')
+        linen.module(m,s*1.124,y+.51,a+.026,-1)
         part(.911,y+.332,.021,1.32,y+.381,.385,WOOD,'itbrf')
         part(.927,y,.023,.956,y+.332,.385,WALNUT,'iof')
         # Warm reading light above the cushion, dark electrical panel beside it.
