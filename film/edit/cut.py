@@ -61,8 +61,61 @@ def plate_lengths(clips):
         check(sorted(offsets) == list(range(0, size, BEAT)),
               f'Duplicate or missing camera cuts in {name}')
         lengths[name] = size
-    check(sum(lengths.values()) == 16 * BEAT, 'Incomplete clean plate map')
+    check(sum(lengths.values()) == (45 if len(clips)==173 else 16) * BEAT, 'Incomplete clean plate map')
     return lengths
+
+
+PLATE_KEYS = {
+    64: {
+        'harbor': 'khlrt dhlrt tpbr tpyel',
+        'city': 'tp301 tp381 khred tcgreen tyloc tyexp',
+        'coast': 'emu800 emu900 temu1000 temu2000 emu3000 tw700t',
+    },
+    170: {
+        'khlrt': 'khlrt',
+        'dhlrt': 'dhlrt',
+        'tcgreen': 'tcgreen',
+        'tpbr': 'tpbr',
+        'tp301': 'tp301',
+        'tpyel': 'tpyel',
+        'tp381': 'tp381',
+        'khred': 'khred',
+        'tyloc': 'tyloc',
+        'ss4g': 'ss4g',
+        'sh11': 'sh11',
+        'tyexp': 'tyexp',
+        'bj19': 'bj19',
+        'c70': 'c70',
+        'hxd3': 'hxd3',
+        '25b': '25b',
+        'hxd3c': 'hxd3c',
+        'sz11': 'sz11',
+        'hxd2': 'hxd2',
+        'hxd1': 'hxd1',
+        '25g': '25g',
+        'gq70': 'gq70',
+        'p70': 'p70',
+        'hxd1c': 'hxd1c',
+        'emu800': 'emu800',
+        'gz3': 'gz3',
+        'emu900': 'emu900',
+        'dg2': 'dg2',
+        'temu1000': 'temu1000',
+        'wzs1': 'wzs1',
+        'temu2000': 'temu2000',
+        'hz19': 'hz19',
+        'emu3000': 'emu3000',
+        '25k': '25k',
+        'cd18': 'cd18',
+        'df4d': 'df4d',
+        'hxd1d': 'hxd1d',
+        'df11': 'df11',
+        'df11g': 'df11g',
+        'crh6a': 'crh6a',
+        'crh1a': 'crh1a',
+        'race170': 'cr300bf crh5a crh2e tw700t',
+    },
+}
 
 
 def check_speed_order(clips, full):
@@ -70,15 +123,28 @@ def check_speed_order(clips, full):
     entries = clips[1:-2]
     by_id = {c.key: c for c in full[1:-2]}
     check(len(by_id) == 170, 'The full speed table must contain 170 unique vehicles')
-    check(all(a.speed <= b.speed for a, b in zip(entries, entries[1:])),
-          'Shots must run from lowest speed to highest')
+    # A continuous tracking shot with a 300 km/h insert, without changing the chart.
+    speeds_in_cut = [c.speed for c in entries]
+    expected = sorted(speeds_in_cut)
+    if len(entries) == 170:
+        expected[124:133] = [130, 120] * 4 + [130]
+    expected.insert(expected.index(250) + (3 if len(entries)==170 else 0), expected.pop(expected.index(300)))
+    check(speeds_in_cut == expected, 'Check the order at the start of the parallel run')
+    duel = {170: 'cr300bf crh5a crh2e tw700t cr300af crh2eng crh2g crh2a crh380cl crh380a crh3c crh380d crh380b cr400afa cr400bfb cr400afz cr400bfa cr400afb cr400bfc cr400bf cr400af',
+            64: 'tw700t crh2a cr300bf crh5a cr300af crh380a crh380d crh3c crh380b cr400afz cr400bfc cr400bf cr400af'}
+    check([c.key for c in entries if c.speed >= 250] ==
+          [*duel[len(entries)].split(), 'smt'], 'The parallel run must be uninterrupted')
     speeds = [c.speed for c in by_id.values()]
     ranks = {v: 1 + sum(s > v for s in speeds) for v in set(speeds)}
     for c in entries:
         ref = by_id.get(c.key)
         check(ref and c.speed > 0 and c.speed == ref.speed, f'Check speed for {c.key}')
         check(c.rank == ref.rank == ranks[c.speed], f'Check shared rank for {c.key}')
-        check((c.clean, c.plate_in) == (ref.clean, ref.plate_in), f'Check plate for {c.key}')
+        mapping = PLATE_KEYS[len(entries)]
+        expected_plate = next(((f'plates/{name}.mp4', j * BEAT)
+                               for name, keys in mapping.items()
+                               for j, key in enumerate(keys.split()) if c.key == key), ('', 0))
+        check((c.clean, c.plate_in) == expected_plate, f'Check plate for {c.key}')
 
 
 def timeline(n):
@@ -111,8 +177,7 @@ def timeline(n):
     clips.append(Clip('flyby', '磁浮延时', last.file, last.start + BEAT, last.offset + BEAT, EXTRA))
     clips.append(Clip('table', '沙盘点灯', 'video/table.mp4', HEAD + BEAT*n + EXTRA, 0, END))
     check_speed_order(clips, clips if n == 170 else timeline(170))
-    if n == 170:
-        plate_lengths(clips)
+    plate_lengths(clips)
     return clips
 
 
@@ -160,9 +225,8 @@ def verify(root):
         clips = timeline(n)
         for name, duration in reels(clips):
             probe(root / name, duration)
-        if n == 170:
-            for name, frames in plate_lengths(clips).items():
-                probe(root / name, frames)
+        for name, frames in plate_lengths(clips).items():
+            probe(root / name, frames)
         with wave.open(str(root / 'sound' / f'{n}.wav')) as f:
             check((f.getframerate(), f.getnchannels(), f.getsampwidth(), f.getnframes())
                   == (48000, 2, 3, (clips[-1].start + END) * 800), 'Check WAV length')
@@ -197,7 +261,7 @@ def build(root, n, clips, out):
         '-i', root / f'sound/{n}.wav', '-i', HERE / f'{n}.ffmetadata',
         '-map', '0:v:0', '-map', '1:a:0', '-map_chapters', '2',
         '-c:v', 'copy', '-c:a', 'aac', '-ar', '48000', '-b:a', '320k',
-        '-metadata', f'title=MTR 中国列车追加包 · 轨变 万象 / 速度榜 {n} 款 · 音乐与音效'
+        '-metadata', f'title=轨变 · 万象 / {n} 款 · 双线竞速 · 音乐与音效'
     ], True, ('\n'.join(listing)+'\n').encode('utf-8'))
 
 

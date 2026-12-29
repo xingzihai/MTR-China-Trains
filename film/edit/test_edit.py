@@ -47,6 +47,7 @@ def run(root):
     check(plates == plate_lengths(full), 'Clean lookup must ignore program order')
     for n in (170, 64):
         clips = timeline(n)
+        plates = plate_lengths(clips)
         cuts[n] = {clip.key for clip in clips[1:-2]}
         for c in clips[1:-2]:
             check(c.rank == 1 + sum(v > c.speed for v in speeds), f'Global rank for {c.key}')
@@ -62,6 +63,7 @@ def run(root):
             check(int(lo) == position and int(hi) > position, 'Chapter alignment')
             position = int(hi)
         check(position == total, 'Chapter duration')
+        inspect_xml(HERE / f'MTR-China-Trains-{n}.xml', clips)
         if root:
             with tempfile.TemporaryDirectory() as d:
                 p = Path(d) / f'{n}.xml'
@@ -70,7 +72,7 @@ def run(root):
                 export(root, n, clips, p, plates=True)
                 inspect_xml(p, clips, plates=True)
             template = root / f'MTR-China-Trains-{n}.xml'
-            if template.is_file():
+            if template.is_file() and template.resolve().parent != HERE:
                 inspect_xml(template, clips)
         print(f'{n} ranked trains, {len(segments)} chapters, {total} frames OK')
     check(cuts[64].issubset(cuts[170]), 'Unknown vehicle in the shorter edition')

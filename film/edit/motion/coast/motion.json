@@ -1,0 +1,52 @@
+[
+  {
+    "key": "emu800",
+    "skyline_dx_px_frame": 7.284370422363281,
+    "positive_frames": 23,
+    "min_dx": 6.883827209472656,
+    "nose_dx": 0.0326385498046875,
+    "rail_recession_m_per_frame": 0.6,
+    "min_recession": 0.6,
+    "max_recession": 0.6
+  },
+  {
+    "key": "emu900",
+    "skyline_dx_px_frame": 10.014358520507812,
+    "positive_frames": 23,
+    "min_dx": 9.086299896240234,
+    "nose_dx": 0.071319580078125,
+    "rail_recession_m_per_frame": 0.6,
+    "min_recession": 0.6,
+    "max_recession": 0.6
+  },
+  {
+    "key": "temu1000",
+    "skyline_dx_px_frame": 7.333488464355469,
+    "positive_frames": 23,
+    "min_dx": 7.009014129638672,
+    "nose_dx": 0.0097503662109375,
+    "rail_recession_m_per_frame": 0.6,
+    "min_recession": 0.6,
+    "max_recession": 0.6
+  },
+  {
+    "key": "temu2000",
+    "skyline_dx_px_frame": 7.736263275146484,
+    "positive_frames": 23,
+    "min_dx": 6.576290130615234,
+    "nose_dx": 0.076904296875,
+    "rail_recession_m_per_frame": 0.6,
+    "min_recession": 0.6,
+    "max_recession": 0.6
+  },
+  {
+    "key": "emu3000",
+    "skyline_dx_px_frame": 6.428678512573242,
+    "positive_frames": 23,
+    "min_dx": 5.910987854003906,
+    "nose_dx": 0.08477783203125,
+    "rail_recession_m_per_frame": 0.6,
+    "min_recession": 0.6,
+    "max_recession": 0.6
+  }
+]

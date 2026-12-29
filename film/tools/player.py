@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Refresh the self-contained Player.html from both released 60 fps timelines.
+"""Refresh Player.html from the full film and optional 64-train edit.
 
 Run python3 film/tools/player.py to update in place, or append --check
-to verify it. The player itself stores the editable route notes, references
-and thumbnails. Both films use the rank in edit/170.tsv even after filtering.
+to verify it. Add --standalone MTR-China-Trains-Player.html to export
+or check a copy with its 4K cover embedded. Videos stay beside the page.
+The player stores the editable route notes, references and thumbnails.
+Both timelines follow the beat column and share the ranks in edit/170.tsv.
 """
 import argparse
+import base64
 import csv
 from fractions import Fraction
 import json
@@ -62,12 +65,16 @@ def make(page, tables):
         keys = [r['key'] for r in rows]
         speeds = [int(r['speed_kmh']) for r in rows]
         frames = [int(r['start_frame']) for r in rows]
-        require(speeds == sorted(speeds), f'{n}.tsv must run from slowest to fastest')
+        # Editorial transitions may cross speed groups. Only the sidebar sorts by rank.
+        require(all(s > 0 for s in speeds), f'Check speeds in {n}.tsv')
         require(len(keys) == len(set(keys)) == n and set(keys) == set(routes[n]),
                 f'Check {n}.tsv IDs against the station references in Player.html')
         require(frames == [96 + 24 * i for i in range(n)], f'{n}.tsv has an unexpected cadence')
         if n == 170:
             require(set(db) == set(keys), 'Check catalog IDs in Player.html')
+            for row in rows:
+                require(db[row['key']][:2] == [row['label'], row['model']],
+                        f"Check name or model of {row['key']} in Player.html")
             ranks = {k: 1 + sum(t > s for t in speeds) for k, s in zip(keys, speeds)}
         for i, (k, row) in enumerate(zip(keys, rows), 1):
             require(i == int(row['beat']) and ranks[k] == int(row['rank']),
@@ -93,6 +100,8 @@ def main():
     ap.add_argument('--player', type=Path, default=FILM / 'Player.html')
     ap.add_argument('--tables', type=Path, default=FILM / 'edit')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--standalone', type=Path, metavar='OUTPUT',
+                    help='embed the cover in an offline HTML copy')
     args = ap.parse_args()
     page = args.player.read_text(encoding='utf8')
     updated = make(page, args.tables)
@@ -100,6 +109,20 @@ def main():
         require(updated == page, 'Run film/tools/player.py to update Player.html')
     elif updated != page:
         args.player.write_text(updated, encoding='utf8')
+    if args.standalone:
+        dest = args.standalone
+        require(dest.resolve() != args.player.resolve() and dest.suffix.lower() == '.html',
+                'Choose a separate .html file for --standalone')
+        poster = 'poster="cover.jpg"'
+        require(updated.count(poster) == 1, 'Expected a single relative poster in Player.html')
+        cover = args.player.with_name('cover.jpg').read_bytes()
+        encoded = base64.b64encode(cover).decode('ascii')
+        offline = updated.replace(poster, f'poster="data:image/jpeg;base64,{encoded}"')
+        if args.check:
+            require(dest.read_bytes() == offline.encode('utf8'), f'Rebuild {dest}')
+        else:
+            dest.write_bytes(offline.encode('utf8'))
+        print(f'Standalone player with embedded cover: {dest}')
     print('Both edits match the 170-train speed ranking, station references and chapter timings.')
 
 

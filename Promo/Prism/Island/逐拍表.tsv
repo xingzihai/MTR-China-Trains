@@ -3,7 +3,7 @@
 2	2.0	2.0	香港 港島電車	叮叮車 · 第五代 120 號	40	最高运营	香港铁路网所列 120 号仿战后式电车所属车系的营运上限	https://hkrail.net/hk/RollingStockTram/?pageid=2	hkt
 3	2.4		香港 古典派對電車	半開篷雙層電車 128 號	40	最高运营	采用香港铁路网古典电车 128 号双层半开篷车辆资料。	https://hkrail.net/hk/RollingStockTram/TRAM_CLASSIC/	hkt2
 4	2.8	2.4	大连 201路	DL3000 百年电车	45	设计时速	DL3000 车型设计值，未核实老车在 201 路上的实际峰值	https://www.china-emu.cn/Trains/UrbanRails/Model/M-161-T.html	dlold
-5	3.2	2.8	高雄  环状轻轨	CAF Urbos 3	50	线路上限	高雄市捷运工程局列出的无架空线路段上限，路口和曲线另有速度限制。	https://mtbu.kcg.gov.tw/FAQs/C004600?PageType=1&id=1219760a-85b0-468f-bb46-8129ff76238f	khlrt
+5	3.2	2.8	高雄 环状轻轨	CAF Urbos 3	50	线路上限	高雄市捷运工程局列出的无架空线路段上限，路口和曲线另有速度限制。	https://mtbu.kcg.gov.tw/FAQs/C004600?PageType=1&id=1219760a-85b0-468f-bb46-8129ff76238f	khlrt
 6	3.6		长春 54路	文旅复古专列	60	车辆最高	参考长春文旅仿古电车 SY-YG12-1 车型参数，未查到该趟旅游专列单独的限速。	https://zhrail.huijiwiki.com/wiki/SY-YG12-1	ccold
 7	4.0	3.2	武汉 光谷空轨旅游线	光谷光子号	60	最高运营	武汉市交通运输局公布的光谷光子号最高运行时速	https://jtj.wuhan.gov.cn/jtzx/zwdt/202309/t20230926_2271776.shtml	whsky
 8	4.4	3.6	长春 G54路	SY-YG16-B/D · 900型	60	车辆最高	900 型 SY-YG16-B/D 车辆参数，54 路实际行驶另有限速。	https://www.china-emu.cn/Trains/UrbanRails/Model/M-610-T.html	cc54
@@ -21,7 +21,7 @@
 20	9.2		苏州 高新有轨电车1号线	PM067	70	最高运营	中车浦镇公布的苏州有轨电车一号线首批车运营上限。	https://www.crrcgc.cc/pz/2014-10/31/article_069D79DA010C434B95F6C494A64F939A.html	szu1
 21	9.6		青岛 城阳有轨电车1号线	SFY03	70	车辆最高	城阳线车辆公布的最高运行速度，路面区间受道路限速约束。	https://news.qingdaonews.com/qingdao/2016-03/23/content_11532340.htm	qd
 22	10.0		武汉 车都T1线	车都工匠号	70	最高运营	车都工匠号最高运行速度，取株机首列车试乘发布参数。	https://www.shifengnews.cn/content/2016/06/01/6402561.html	whc
-23	10.4	4.4	新北  淡海轻轨	行武者号	70	车辆上限	行武者号最高运行速度为 70 公里每小时，沿线各区段限速有别。	https://www.dorts.ntpc.gov.tw/admin/content/upload/file/20230426/46790ba8-79ad-4408-83d1-b349d4708f9f.pdf#page=7	dhlrt
+23	10.4	4.4	新北 淡海轻轨	行武者号	70	车辆上限	行武者号最高运行速度为 70 公里每小时，沿线各区段限速有别。	https://www.dorts.ntpc.gov.tw/admin/content/upload/file/20230426/46790ba8-79ad-4408-83d1-b349d4708f9f.pdf#page=7	dhlrt
 24	10.8	4.8	北京 1号线	SFM04	70	最高运营	SFM04车型资料列运营70，设计80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-143-T.html	bj1
 25	11.2		南京 河西线	PM069	70	最高运营	河西线PM069用运营值，车型资料另列设计时速80。	https://www.china-emu.cn/Trains/UrbanRails/Model/M-355-T.html	njhx
 26	11.6		佛山 高明氢能示范线	SFY06	70	历史运营	高明氢能源示范线开通时公布的车辆最高运行时速。	https://paper.people.com.cn/rmrbhwb/html/2020-01/09/content_1965949.htm	gm
@@ -39,15 +39,15 @@
 38	16.4		广州 黄埔有轨电车1号线	THP1 岭南红梅	70	最高运营	黄埔区政府披露的有轨电车1号线列车最高时速。	https://www.hp.gov.cn/xwzx/bmdt/content/post_8900321.html	gzhp
 39	16.8		三亚 有轨电车1号线	长客储能式低地板电车	70	设计时速	三亚五模块车设计值，市区运行另有限速，运营方报道为 50	https://gzw.gz.gov.cn/qy/qydt/content/post_6833056.html	sytr
 40	17.2	6.4	重庆 3号线	QKZ11	75	最高运营	重庆长客八节跨座式单轨列车产品参数	https://www.cme-cq.com/cpyfw_show-106-175.html	cq3
-41	17.6	6.0	台中捷运  绿线	川崎 DM1＋DM2	75	运营上限	台中市捷运工程局公布的最大巡航速度。	https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45%2C%2C%2C%2C%2C%2C%2C%2C3	tcgreen
+41	17.6	6.0	台中 绿线	川崎 DM1＋DM2	75	运营上限	台中市捷运工程局公布的最大巡航速度。	https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45%2C%2C%2C%2C%2C%2C%2C%2C3	tcgreen
 42	18.0		北京 2号线	DKZ16	75	最高运营	DKZ16车型资料列运营75，设计80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-124-T.html	bj2
 43	18.4		重庆 2号线·八编组	CCD3007	75	最高运营	2022 年上线的八节 CCD3007 设计时速为 80，取车辆运营数据。	https://www.china-emu.cn/Trains/UrbanRails/Model/M-872-T.html	cq2n
 44	18.8	5.6	重庆 2号线·六编组	QKZ9	75	最高运营	QKZ9 六节单轨，设计 80，运营 75	https://www.china-emu.cn/Trains/UrbanRails/Model/M-479-T.html	cq2
 45	19.2	6.8	赣州 兴国红轨试验线	兴国号 · 永磁磁浮	80	设计时速	赣州兴国号永磁磁浮试验线的最高设计运行速度。	https://dpc.ganzhou.gov.cn/gzsfgw/fgwzyzqszjj/202208/e9f44553125149eaa26f0f3ea013f182.shtml	red
-46	19.6	7.2	台北捷运  文湖线	VAL 256	80	车辆上限	台北捷运公布的文湖线车辆最大时速，马特拉 VAL 256 采用四节编组。	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	tpbr
-47	20.0		洛阳 1号线	株机 B2 型	80	最高运行	洛阳市政府公布的1号线六节B型车运行上限	https://oss.ly.gov.cn/lysczj/sitesources/lyczj/upload/202307/20230731193439840.pdf#page=22	ly1
-48	20.4		香港 荃灣線	M-Train	80	最高运营	港铁市区线M-Train车型资料所列营运最高速度	https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_M-Train/	hkm
-49	20.8		南昌 1号线	CCD5092	80	最高运行	按南昌轨道交通1号线延伸段车辆采购技术规格	https://www.ncmtr.com/topic_detail_12/727.html	nc1
+46	19.6		洛阳 1号线	株机 B2 型	80	最高运行	洛阳市政府公布的1号线六节B型车运行上限	https://oss.ly.gov.cn/lysczj/sitesources/lyczj/upload/202307/20230731193439840.pdf#page=22	ly1
+47	20.0		香港 荃灣線	M-Train	80	最高运营	港铁市区线M-Train车型资料所列营运最高速度	https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_M-Train/	hkm
+48	20.4		南昌 1号线	CCD5092	80	最高运行	按南昌轨道交通1号线延伸段车辆采购技术规格	https://www.ncmtr.com/topic_detail_12/727.html	nc1
+49	20.8	7.2	台北 文湖线	VAL 256	80	车辆上限	台北捷运公布的文湖线车辆最大时速，马特拉 VAL 256 采用四节编组。	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	tpbr
 50	21.2		青岛 3号线	SFM17	80	最高运营	青岛 3 号线 SFM17，运营 80，设计 90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-194-T.html	qd3
 51	21.6		长沙 2号线	CSL2	80	最高运营	长沙 2 号线最高运行 80，含停站平均约 35	https://www.hunan.gov.cn/xxgk/zdxm/201404/t20140425_4865419.html	cs2
 52	22.0		郑州 1号线	SFM48	80	最高运营	郑州 1 号线二期列车按线路最高运行速度 80 计	https://www.ndrc.gov.cn/fggz/zcssfz/zdgc/201406/t20140627_1145910.html	zz1
@@ -64,43 +64,43 @@
 63	26.4	9.2	上海 2号线	02A05	80	最高运营	02A05车型资料列运营80，设计90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-203-T.html	sh2
 64	26.8		杭州 1号线	PM0G	80	最高运营	杭州 1 号线 PM0G，运营 80，设计 90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-341-T.html	hz1
 65	27.2	7.6	香港 觀塘線	Q-Train	80	最高运营	港铁市区线Q-Train车型资料所列营运最高速度	https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_Q-Train/	hkq
-66	27.6	8.0	新北捷运  环状线	日立 · 一期	80	运营上限	环状线四节贯通列车的最大运营速度。	https://www.motc.gov.tw/201705040001/app/data/doc?detailNo=1&id=1674&module=metting&serno=202005130007&type=s#page=110	tpyel
+66	27.6	8.8	台北 淡水信义线	C301	80	车辆上限	按台北捷运运营资料采用淡水信义线车辆最大时速，C301 设计时速为 90。	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	tp301
 67	28.0		上海 14号线	14A01	80	最高运营	PM125（14A01）车型资料列运营80，设计100	https://www.china-emu.cn/Trains/UrbanRails/Model/M-243-T.html	sh14
 68	28.4		常州 1号线	PM111	80	最高运行	常州市公布的1号线六节B型车运行上限	https://zg.changzhou.gov.cn/content/suitable/show?catid=2206&id=48700	cz1
 69	28.8	8.4	成都 3号线	DKZ67 盼达号	80	最高运营	DKZ67车型资料列运营80，设计90	https://china-emu.cn/Trains/UrbanRails/Model/M-496-T.html	cd3
-70	29.2	8.8	台北捷运  淡水信义线	C301	80	车辆上限	按台北捷运运营资料采用淡水信义线车辆最大时速，C301 设计时速为 90。	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	tp301
-71	29.6		徐州 1号线	PM112	80	最高运行	徐州地铁给出的B2型车运行上限，设计速度为90	https://www.xzdtjt.com/article/31/NEWS/3998.html	xz1
-72	30.0		西安 2号线	DKZ27	80	最高运营	西安 2 号线 DKZ27，运营 80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-263-T.html	xa2
-73	30.4		上海 1号线	01A03	80	最高运营	01A03车型资料列运营80，设计90	https://china-emu.cn/Trains/UrbanRails/Model/M-208-T.html	sh1
-74	30.8		福州 1号线	唐车 B2 型	80	最高运行	福建省交通运输厅报道1号线列车自动运行系统已提速至设计上限	https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202405/t20240504_6443363.htm	fz1
-75	31.2		兰州 1号线	DKZ92	80	最高运行	中国甘肃网报道的1号线六节A型列车最高运行速度	https://gansu.gscn.com.cn/system/2019/06/24/012175705.shtml	lz1
-76	31.6		北京 S1线	唐山 玲龙号	80	最高运营	北京市交通委区分了设计 100 和实际运营最高 80	https://jtw.beijing.gov.cn/xxgk/xwfbh/201912/t20191209_1007498.html	bs1
-77	32.0		宁波 1号线	NBL1	80	最高运营	宁波 1 号线 NBL1，运营 80，设计 90	https://china-emu.cn/Trains/UrbanRails/Model/M-913-T.html	nb1
-78	32.4		成都 1号线	SFM06	80	最高运营	SFM06车型资料列运营80，设计90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-540-T.html	cd1
-79	32.8		沈阳 1号线	SY1	80	最高运营	沈阳 1 号线 SY1，运营 80，设计 90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-895-T.html	sy1
-80	33.2		南通 1号线	PM163	80	最高运营	中车浦镇交付1号线列车时公布的运营上限	https://www.crrcgc.cc/pz/2021-08/31/article_6612893B362845BA98BED6EC0CCBBEA2.html	nt1
-81	33.6		呼和浩特 1号线	CCD5024	80	最高运营	呼和浩特 1 号线中车长客 B 型车，厂家公布最高 80	https://www.crrcgc.cc/crrcgc/2019-01/17/article_87BEA9D4004B4E3CB12A21F98CFA6C3B.html	hh1
-82	34.0		南宁 1号线	NN01	80	最高运行	南宁轨道交通相关负责人在1号线全线开通时披露的上限	https://ifinance.ifeng.com/c/7ZxxGyfQpmg	nn1
-83	34.4		石家庄 1号线	唐山 A 型	80	最高运营	石家庄 1 号线中车唐山六节 A 型车，运营 80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-878-T.html	sjz1
+70	29.2		徐州 1号线	PM112	80	最高运行	徐州地铁给出的B2型车运行上限，设计速度为90	https://www.xzdtjt.com/article/31/NEWS/3998.html	xz1
+71	29.6		西安 2号线	DKZ27	80	最高运营	西安 2 号线 DKZ27，运营 80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-263-T.html	xa2
+72	30.0		上海 1号线	01A03	80	最高运营	01A03车型资料列运营80，设计90	https://china-emu.cn/Trains/UrbanRails/Model/M-208-T.html	sh1
+73	30.4		福州 1号线	唐车 B2 型	80	最高运行	福建省交通运输厅报道1号线列车自动运行系统已提速至设计上限	https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202405/t20240504_6443363.htm	fz1
+74	30.8		兰州 1号线	DKZ92	80	最高运行	中国甘肃网报道的1号线六节A型列车最高运行速度	https://gansu.gscn.com.cn/system/2019/06/24/012175705.shtml	lz1
+75	31.2		北京 S1线	唐山 玲龙号	80	最高运营	北京市交通委区分了设计 100 和实际运营最高 80	https://jtw.beijing.gov.cn/xxgk/xwfbh/201912/t20191209_1007498.html	bs1
+76	31.6		宁波 1号线	NBL1	80	最高运营	宁波 1 号线 NBL1，运营 80，设计 90	https://china-emu.cn/Trains/UrbanRails/Model/M-913-T.html	nb1
+77	32.0		成都 1号线	SFM06	80	最高运营	SFM06车型资料列运营80，设计90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-540-T.html	cd1
+78	32.4		沈阳 1号线	SY1	80	最高运营	沈阳 1 号线 SY1，运营 80，设计 90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-895-T.html	sy1
+79	32.8		南通 1号线	PM163	80	最高运营	中车浦镇交付1号线列车时公布的运营上限	https://www.crrcgc.cc/pz/2021-08/31/article_6612893B362845BA98BED6EC0CCBBEA2.html	nt1
+80	33.2		呼和浩特 1号线	CCD5024	80	最高运营	呼和浩特 1 号线中车长客 B 型车，厂家公布最高 80	https://www.crrcgc.cc/crrcgc/2019-01/17/article_87BEA9D4004B4E3CB12A21F98CFA6C3B.html	hh1
+81	33.6		南宁 1号线	NN01	80	最高运行	南宁轨道交通相关负责人在1号线全线开通时披露的上限	https://ifinance.ifeng.com/c/7ZxxGyfQpmg	nn1
+82	34.0		石家庄 1号线	唐山 A 型	80	最高运营	石家庄 1 号线中车唐山六节 A 型车，运营 80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-878-T.html	sjz1
+83	34.4	8.0	新北 环状线	日立 · 一期	80	运营上限	环状线四节贯通列车的最大运营速度。	https://www.motc.gov.tw/201705040001/app/data/doc?detailNo=1&id=1674&module=metting&serno=202005130007&type=s#page=110	tpyel
 84	34.8		天津 1号线	DKZ9	80	最高运营	天津 1 号线 DKZ9，运营 80，设计 90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-939-T.html	tj1
 85	35.2		长春 1号线	DKZ60	80	最高运营	国家发改委批复的长春1号线一期最高运营速度	https://www.ndrc.gov.cn/fzggw/jgsj/zcs/sjdt/201106/t20110610_1145125.html	cc1
-86	35.6	9.6	台北捷运  松山新店线	C381	80	车辆上限	按台北捷运公布的松山新店线车辆最大时速标示，C381 设计时速为 90。	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	tp381
-87	36.0		南京 1号线	NJ01-04 · PM079	80	最高运营	南京 1 号线 PM079（NJ01-04），运营 80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-358-T.html	nj1
+86	35.6		南京 1号线	NJ01-04 · PM079	80	最高运营	南京 1 号线 PM079（NJ01-04），运营 80	https://www.china-emu.cn/Trains/UrbanRails/Model/M-358-T.html	nj1
+87	36.0	9.6	台北 松山新店线	C381	80	车辆上限	按台北捷运公布的松山新店线车辆最大时速标示，C381 设计时速为 90。	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	tp381
 88	36.4		武汉 2号线	WHL2	80	最高运营	武汉 2 号线 WHL2，运营 80，设计 90	https://www.china-emu.cn/Trains/UrbanRails/Model/M-459-T.html	wh2
 89	36.8		哈尔滨 1号线	DKZ46	80	最高运行	中车长客转载的1号线开通报道所列最高运行速度	https://crrcgc.cc/ckgf/2013-09/27/article_73886E837F3C46A990C3DD6B6B77EE43.html	heb1
 90	37.2		乌鲁木齐 1号线	丝绸之路号	80	最高运营	中车公布的乌鲁木齐1号线首列新疆本地制造车辆运营上限	https://www.crrcgc.cc/crrcgc/2017-09/30/article_3397853224CF4347ADE30F147A685C87.html	wl1
-91	37.6	10.4	高雄捷运  红线	西门子	80	车辆上限	按《台湾铁道容量手册》表 1.4 采用高雄捷运西门子列车最大行驶速度。	https://www.iot.gov.tw/uploads/asset/data/65af90f83673763b538fae2a/2019%E5%B9%B4%E8%87%BA%E7%81%A3%E9%90%B5%E9%81%93%E5%AE%B9%E9%87%8F%E6%89%8B%E5%86%8A.pdf#page=467	khred
+91	37.6	10.4	高雄 红线	西门子	80	车辆上限	按《台湾铁道容量手册》表 1.4 采用高雄捷运西门子列车最大行驶速度。	https://www.iot.gov.tw/uploads/asset/data/65af90f83673763b538fae2a/2019%E5%B9%B4%E8%87%BA%E7%81%A3%E9%90%B5%E9%81%93%E5%AE%B9%E9%87%8F%E6%89%8B%E5%86%8A.pdf#page=467	khred
 92	38.0	10.0	芜湖 2号线	CMR II · INNOVIA 300	80	最高运营	中国中铁列出的芜湖单轨 1 号线与 2 号线一期最高运行时速。	https://www.crecg.com/web/xwzx61/gsyw87/2025110515114285485/index.html	wu2
 93	38.4		厦门 1号线	唐山 B 型	80	最高运营	中车唐山公布的厦门1号线首列车运营上限	https://www.crrcgc.cc/crrcgc/2016-10/25/article_408491F5491F446588521AA47DF96CE6.html	xm1
 94	38.8		苏州 1号线	PM0K	80	最高运营	苏州 1 号线 PM0K，四节 B 型车运营 80	https://china-emu.cn/Trains/UrbanRails/Model/M-343-T.html	su1
 95	39.2	10.8	广州 5号线	SFM08 · L2	90	最高运营	SFM08（L2）车型资料列运营90，设计100	https://www.china-emu.cn/Trains/UrbanRails/Model/M-170-T.html	gz5
 96	39.6		凤凰 磁浮观光快线	株机 金凤凰	100	最高运营	中国中铁公布的凤凰磁浮三辆编组最高运行时速。	https://www.crecg.com/web/xwzx61/zfgsdt39/2025021110092085542/index.html	fhm
-97	40.0	11.2	桃园机场捷运	1000 型 · 普通车	100	运营上限	机场捷运普通车与直达车的最高运营速度相同，普通车沿途停站更多。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	tyloc
+97	40.0	11.2	桃园 机场捷运	1000 型 · 普通车	100	运营上限	机场捷运普通车与直达车的最高运营速度相同，普通车沿途停站更多。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	tyloc
 98	40.4		济南 1号线	R1 · B2	100	最高运行	按中车四方R1四节B2型车交付参数，实际运营可能限速	https://crrcgc.cc/eportal/ui?articleKey=292752&columnId=m7123683&pageId=715122	jn1
 99	40.8		重庆 10号线	DKZ108	100	最高运营	重庆 10 号线 DKZ108，运营 100，设计 110	https://www.china-emu.cn/Trains/UrbanRails/Model/M-502-T.html	cq10
 100	41.2	12.8	韶山 SS4G	韶山 4 改 · 双节货运电力机车	100	机车最高	中车韶山 4 改进型双节机车。	https://www.crrcgc.cc/zy/2021-07/29/article_2B2854FE48984E228A89A9C54F2992F8.html	ss4g
 101	41.6	12.4	上海 11号线	11A01	100	最高运营	中车公布的上海11号线北段列车最高运行时速	https://www.crrcgc.cc/zj/2013-11/24/article_276BAB5A802A44D39D01ADF1E5057547.html	sh11
-102	42.0	11.6	桃园机场捷运	2000 型 · 直达车	100	运营上限	机场捷运直达车最高运营速度为 100 公里每小时。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	tyexp
+102	42.0	11.6	桃园 机场捷运	2000 型 · 直达车	100	运营上限	机场捷运直达车最高运营速度为 100 公里每小时。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	tyexp
 103	42.4		北京 19号线	SFM80	100	最高运营	按北京市交通委发布的19号线一期运营上限，车辆本身可达120	https://jtw.beijing.gov.cn/xxgk/xwfbh/202207/t20220729_2781907.html	bj19
 104	42.8		佛山 2号线	SFM53	100	最高运行	南方日报报道的佛山2号线一期通行上限	https://pc.nfnews.com/40/7577604.html	fs2
 105	43.2		昆明 1号线	KML1	100	最高运行	按昆明首期工程全线贯通后的最高限速，南段先期开通时为80	https://www.chinanews.com/gn/2014/04-30/6124133.shtml	km1
@@ -115,23 +115,23 @@
 114	46.8		25B 绿皮慢车	非空调 · 吊扇与开水炉	120	最高运营	西安局公布的25B型非空调客车最高运营速度。	https://m.thepaper.cn/newsDetail_forward_24057556	25b
 115	47.2	14.8	和谐 HXD3C	蓝灰客货两用电力机车	120	机车最高	中车六轴机车，可选装客运供电装置。	https://www.crrcgc.cc/crrcgc/2016-01/19/article_41F18B5E06B24F4EAF5DD8FB76107F9E.html	hxd3c
 116	47.6	14.4	深圳 11号线	11A4008长 · CCD5085	120	最高运营	中国中铁公布的深圳11号线列车最高运行速度	https://www.crecg.com/crecig/xwzx/gsyw/2021122814202347674/index.html	sz11
-117	48.0		杭州 19号线	PM179	120	最高运营	杭州 19 号线 PM179，六节 A 型列车最高运行 120	https://hznews.hangzhou.com.cn/chengshi/content/2022-09/19/content_8356690_0.htm	hz19
-118	48.4		东莞 2号线	PM063	120	最高运行	东莞市交通运输局公布的2号线六节B型车运行上限	https://gdjt.dg.gov.cn/attachment/0/357/357507/4430270.pdf#page=4	dg2
-119	48.8		和谐 HXD2	双节重载电力机车	120	机车最高	中车大同国产型与原技术引进型速度等级相同。	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050915543520087.html	hxd2
-120	49.2		和谐 HXD1	双节重载电力机车	120	机车最高	中车大秦线重载八轴车，取最高运用速度。	https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html	hxd1
-121	49.6	13.6	25G 绿皮客车	金腰线 · 空调客车	120	最高运营	中车公布的25G型客车最高运营速度。	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html	25g
-122	50.0		NX70 共用平车	双 20 英尺箱 · 空车	120	最高运营	NX70 平集共用车单车参数，实际编组受机车和线路限速约束。	https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html	nx70
-123	50.4		GQ70 轻油罐车	圆筒罐体 · 爬梯与走台	120	最高运营	GQ70 轻油罐车单车参数，实际编组受机车和线路限速约束。	https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html	gq70
-124	50.8		温州 S1线	GSYE13	120	最高运营	温州 S1 线 GSYE13，运营 120，设计 140	https://china-emu.cn/Trains/UrbanRails/Model/Detail-254-305-S.html	wzs1
-125	51.2		P70 通用棚车	棕红车体 · 侧滑货门	120	最高运营	P70 棚车单车参数，实际编组受机车和线路限速约束。	https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html	p70
-126	51.6	14.0	和谐 HXD1C	蓝白六轴货运电力机车	120	机车最高	中车六轴货运型，车钩中心距 22.67 米。	https://www.crrcgc.cc/zy/2021-07/29/article_0DAA3ED04E41463CA4ADF039096E1B19.html	hxd1c
-127	52.0		广州 3号线	B2	120	最高运营	B2车型资料列运营120，设计135	https://www.china-emu.cn/Trains/UrbanRails/Model/M-468-T.html	gz3
-128	52.4		X70 集装箱专用平车	中欧班列 · 40 英尺箱	120	最高运营	X70 专用平车单车参数，实际编组受机车和线路限速约束。	https://crrcgc.cc/cj/2013-12/07/article_C89AC0EF3EC54DBC9D5ED19209F5D9AB.html	x70
-129	52.8	15.2	台铁  EMU800	微笑号 · 区间车	130	运营上限	按铁道局通勤电联车资料采用 EMU800 的最高运营速度。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	emu800
-130	53.2	15.6	台铁  EMU900	区间车	130	运营上限	按铁道局通勤电联车资料采用 EMU900 的最高运营速度。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	emu900
-131	53.6	16.0	台铁  太鲁阁号	TEMU1000	130	车辆上限	台铁列车编组及最高速率表列出的八节太鲁阁号上限。	https://tip.railway.gov.tw/tra-tip-web/tip/file/b4b00c47-4205-4f34-a96e-3aa347083fc8#page=7	temu1000
-132	54.0	16.4	台铁  普悠玛号	TEMU2000	130	运营上限	铁道局城际列车表中，普悠玛号的最高运营时速是 130。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	temu2000
-133	54.4	16.8	台铁  新自强号	EMU3000	130	运营上限	铁道局城际列车表中，EMU3000 的最高运营时速是 130。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	emu3000
+117	48.0		和谐 HXD2	双节重载电力机车	120	机车最高	中车大同国产型与原技术引进型速度等级相同。	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050915543520087.html	hxd2
+118	48.4		和谐 HXD1	双节重载电力机车	120	机车最高	中车大秦线重载八轴车，取最高运用速度。	https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html	hxd1
+119	48.8	13.6	25G 绿皮客车	金腰线 · 空调客车	120	最高运营	中车公布的25G型客车最高运营速度。	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html	25g
+120	49.2		NX70 共用平车	双 20 英尺箱 · 空车	120	最高运营	NX70 平集共用车单车参数，实际编组受机车和线路限速约束。	https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html	nx70
+121	49.6		GQ70 轻油罐车	圆筒罐体 · 爬梯与走台	120	最高运营	GQ70 轻油罐车单车参数，实际编组受机车和线路限速约束。	https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html	gq70
+122	50.0		P70 通用棚车	棕红车体 · 侧滑货门	120	最高运营	P70 棚车单车参数，实际编组受机车和线路限速约束。	https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html	p70
+123	50.4	14.0	和谐 HXD1C	蓝白六轴货运电力机车	120	机车最高	中车六轴货运型，车钩中心距 22.67 米。	https://www.crrcgc.cc/zy/2021-07/29/article_0DAA3ED04E41463CA4ADF039096E1B19.html	hxd1c
+124	50.8		X70 集装箱专用平车	中欧班列 · 40 英尺箱	120	最高运营	X70 专用平车单车参数，实际编组受机车和线路限速约束。	https://crrcgc.cc/cj/2013-12/07/article_C89AC0EF3EC54DBC9D5ED19209F5D9AB.html	x70
+125	51.2	15.2	台铁 EMU800	微笑号 · 区间车	130	运营上限	按铁道局通勤电联车资料采用 EMU800 的最高运营速度。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	emu800
+126	51.6		广州 3号线	B2	120	最高运营	B2车型资料列运营120，设计135	https://www.china-emu.cn/Trains/UrbanRails/Model/M-468-T.html	gz3
+127	52.0	15.6	台铁 EMU900	区间车	130	运营上限	按铁道局通勤电联车资料采用 EMU900 的最高运营速度。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	emu900
+128	52.4		东莞 2号线	PM063	120	最高运行	东莞市交通运输局公布的2号线六节B型车运行上限	https://gdjt.dg.gov.cn/attachment/0/357/357507/4430270.pdf#page=4	dg2
+129	52.8	16.0	台铁 太鲁阁号	TEMU1000	130	车辆上限	台铁列车编组及最高速率表列出的八节太鲁阁号上限。	https://tip.railway.gov.tw/tra-tip-web/tip/file/b4b00c47-4205-4f34-a96e-3aa347083fc8#page=7	temu1000
+130	53.2		温州 S1线	GSYE13	120	最高运营	温州 S1 线 GSYE13，运营 120，设计 140	https://china-emu.cn/Trains/UrbanRails/Model/Detail-254-305-S.html	wzs1
+131	53.6	16.4	台铁 普悠玛号	TEMU2000	130	运营上限	铁道局城际列车表中，普悠玛号的最高运营时速是 130。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	temu2000
+132	54.0		杭州 19号线	PM179	120	最高运营	杭州 19 号线 PM179，六节 A 型列车最高运行 120	https://hznews.hangzhou.com.cn/chengshi/content/2022-09/19/content_8356690_0.htm	hz19
+133	54.4	16.8	台铁 新自强号	EMU3000	130	运营上限	铁道局城际列车表中，EMU3000 的最高运营时速是 130。	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	emu3000
 134	54.8	17.6	25K 快速客车	经典蓝白 · 红色细带	140	最高运营	中车公布的25K型客车最高运营速度。	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html	25k
 135	55.2	17.2	成都 18号线	SFM64	140	最高运营	SFM64车型资料列最高运营140，试验154	https://www.china-emu.cn/Trains/UrbanRails/Model/M-160-T.html	cd18
 136	55.6	18.0	东风 DF4D	奶油红 · 提速客运内燃机车	145	机车最高	按图鉴 0488 号提速客运型，区别于 3000 系准高速型。	https://www.crrcgc.cc/crrcgc/2016-01/19/article_D386F51537E249AA9F843FAC85899A54.html	df4d
@@ -147,14 +147,14 @@
 146	59.6		东风 DF11G	双节客运内燃机车	170	机车最高	按中车双节重联客运机车参数，整列运行还受客车和线路限制。	https://www.crrcgc.cc/crrcgc/2015-12/04/article_3F676320356943F4A99F4F1B2CCE0019.html	df11g
 147	60.0	20.8	和谐号 CRH6A	城际 · 广珠	200	最高运营	中车公布的跨站持续运行上限	https://www.crrcgc.cc/crrcgc/2015-06/03/article_5079D6328BF54566BA3F9E89C932E73A.html	crh6a
 148	60.4	21.2	和谐号 CRH1A	大地铁	210	车型运营	早期 1025 号属 200 级，图鉴运营栏列 210	https://www.china-emu.cn/Trains/Model/CRH1A-200/	crh1a
-149	60.8	22.0	复兴号 CR300BF	天蓝车身 · 双金线	250	最高运营	中车公布的八辆编组速度	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050916544978851.html	cr300bf
-150	61.2	22.4	和谐号 CRH5A	高寒动车	250	车型运营	高寒动车组参数表的运营速度	https://www.china-emu.cn/Trains/Model/CRH5A/	crh5a
+149	60.8	22.4	复兴号 CR300BF	天蓝车身 · 双金线	250	最高运营	中车公布的八辆编组速度	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050916544978851.html	cr300bf
+150	61.2	22.8	和谐号 CRH5A	高寒动车	250	车型运营	高寒动车组参数表的运营速度	https://www.china-emu.cn/Trains/Model/CRH5A/	crh5a
 151	61.6		和谐号 CRH2E-2121	动卧 · 四人包厢	250	车型运营	四人包间卧铺型运营上限	https://www.china-emu.cn/Trains/Model/CRH2E/	crh2e
-152	62.0	22.8	复兴号 CR300AF	蓝色车身 · 红腰线	250	最高运营	CR300AF 首发报道的运营上限	https://kjt.hunan.gov.cn/kjt/xxgk/gzdt/szdt/zz/202101/t20210114_14140261.html	cr300af
-153	62.4		和谐号 CRH2E-2463	动卧 · 纵向铺位	250	车型运营	纵向卧铺 2463 号参数表	https://www.china-emu.cn/Trains/Model/CRH2E-Z/	crh2eng
-154	62.8		和谐号 CRH2G	高寒防风沙	250	车型运营	高寒防风沙型参数表的运营速度	https://www.china-emu.cn/Trains/Model/CRH2G/	crh2g
-155	63.2	21.6	和谐号 CRH2A	统型 · 蓝白子弹头	250	车型运营	统型 CRH2A 运营栏，不取 275 的试验值	https://www.china-emu.cn/Trains/Model/CRH2A-T/	crh2a
-156	63.6	23.2	台湾高铁  700T	十二节编组	300	运营上限	按台湾高铁公布的 700T 最高运营速度标注。	https://en.thsrc.com.tw/Corp/ab8a023d-6f3c-41a2-aff8-ce06f37aa8d3/assets/9271b3d5-2dbc-4934-9d3b-45d41104cbe1.pdf#page=5	tw700t
+152	62.0	21.6	台湾高铁 700T	十二节编组	300	运营上限	按台湾高铁公布的 700T 最高运营速度标注。	https://en.thsrc.com.tw/Corp/ab8a023d-6f3c-41a2-aff8-ce06f37aa8d3/assets/9271b3d5-2dbc-4934-9d3b-45d41104cbe1.pdf#page=5	tw700t
+153	62.4	23.2	复兴号 CR300AF	蓝色车身 · 红腰线	250	最高运营	CR300AF 首发报道的运营上限	https://kjt.hunan.gov.cn/kjt/xxgk/gzdt/szdt/zz/202101/t20210114_14140261.html	cr300af
+154	62.8		和谐号 CRH2E-2463	动卧 · 纵向铺位	250	车型运营	纵向卧铺 2463 号参数表	https://www.china-emu.cn/Trains/Model/CRH2E-Z/	crh2eng
+155	63.2		和谐号 CRH2G	高寒防风沙	250	车型运营	高寒防风沙型参数表的运营速度	https://www.china-emu.cn/Trains/Model/CRH2G/	crh2g
+156	63.6	22.0	和谐号 CRH2A	统型 · 蓝白子弹头	250	车型运营	统型 CRH2A 运营栏，不取 275 的试验值	https://www.china-emu.cn/Trains/Model/CRH2A-T/	crh2a
 157	64.0		和谐号 CRH380CL	十六辆长编组	310	车型运营	十六辆编组，图鉴运营栏列 310，常称 300 级	https://www.china-emu.cn/Trains/Model/CRH380CL/	crh380cl
 158	64.4	23.6	和谐号 CRH380A	长鼻流线型	310	车型运营	图鉴运营栏列 310，常称 300 级，设计 380	https://www.china-emu.cn/Trains/Model/CRH380A/	crh380a
 159	64.8	24.4	和谐号 CRH3C	唐山 · 早期型	310	车型运营	一期 3001 号，图鉴运营栏列 310，常称 300 级	https://www.china-emu.cn/Trains/Model/CRH3C-Gen1/	crh3c

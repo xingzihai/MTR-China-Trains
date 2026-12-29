@@ -48,7 +48,7 @@ def export(root, count, clips, out, relative=False, plates=False):
         lengths[c.file] = max(lengths.get(c.file, 0), c.offset + c.frames)
     if plates:
         from cut import plate_lengths, timeline
-        lengths.update(plate_lengths(timeline(170)))
+        lengths.update(plate_lengths(clips))
     audio = f'sound/{count}.wav'
     lengths[audio] = size
     ids = {}

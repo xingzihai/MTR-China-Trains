@@ -43,10 +43,10 @@ bj2	北京站	https://zdzqgw.beijing.gov.cn/zqfw/bjzdq/bjzjtjb/202008/t20200820_
 cq2n	大坪	https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202312/t20231231_12771092.html	大坪地下站与一号线换乘	75	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-872-T.html	2022 年上线的八节 CCD3007 设计时速为 80，取车辆运营数据。
 cq2	李子坝	https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982335.html	嘉陵江畔的穿楼单轨	75	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-479-T.html	QKZ9 六节单轨，设计 80，运营 75
 red	兴国西	https://dpc.ganzhou.gov.cn/gzsfgw/fgwzyzqszjj/202208/e9f44553125149eaa26f0f3ea013f182.shtml	永丰站旁的悬挂式磁浮试验线	80	设计时速	https://dpc.ganzhou.gov.cn/gzsfgw/fgwzyzqszjj/202208/e9f44553125149eaa26f0f3ea013f182.shtml	赣州兴国号永磁磁浮试验线的最高设计运行速度。
-tpbr	剑南路	https://web.metro.taipei/pages2026/WebStation/022/1	文湖线胶轮列车从大直驶向西湖，途中停靠 BR15 剑南路。	80	车辆上限	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	台北捷运公布的文湖线车辆最大时速，马特拉 VAL 256 采用四节编组。
 ly1	应天门	https://www.ly.gov.cn/2026/08-13/1079077.html	隋唐洛阳城的宫门意象	80	最高运行	https://oss.ly.gov.cn/lysczj/sitesources/lyczj/upload/202307/20230731193439840.pdf#page=22	洛阳市政府公布的1号线六节B型车运行上限
 hkm	尖沙咀	https://www.mtr.com.hk/ch/customer/services/service_hours_search.php?query_type=search&station=3	荃湾线亮黄色的马赛克柱面	80	最高运营	https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_M-Train/	港铁市区线M-Train车型资料所列营运最高速度
 nc1	八一广场	https://www.ncmtr.com/zdts_1/5783089.html	红色一号线穿过英雄城中心	80	最高运行	https://www.ncmtr.com/topic_detail_12/727.html	按南昌轨道交通1号线延伸段车辆采购技术规格
+tpbr	剑南路	https://web.metro.taipei/pages2026/WebStation/022/1	文湖线胶轮列车从大直驶向西湖，途中停靠 BR15 剑南路。	80	车辆上限	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	台北捷运公布的文湖线车辆最大时速，马特拉 VAL 256 采用四节编组。
 qd3	五四广场	https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202412/t20241230_8760310.shtml	五四广场的红色螺旋与浮山湾白帆	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-194-T.html	青岛 3 号线 SFM17，运营 80，设计 90
 cs2	橘子洲	https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070837.html	暮色湘江穿过桥孔，橘子洲绿意层叠	80	最高运营	https://www.hunan.gov.cn/xxgk/zdxm/201404/t20140425_4865419.html	长沙 2 号线最高运行 80，含停站平均约 35
 zz1	二七广场	https://zzjt.zhengzhou.gov.cn/mtjj/7875203.jhtml	二七广场双塔钟面与层层檐灯	80	最高运营	https://www.ndrc.gov.cn/fggz/zcssfz/zdgc/201406/t20140627_1145910.html	郑州 1 号线二期列车按线路最高运行速度 80 计
@@ -63,11 +63,10 @@ dl2	中山广场	https://www.amap.com/place/BV10101796	中山广场弧形车流�
 sh2	陆家嘴	https://www.shanghai.gov.cn/pdwl/index.html	陆家嘴塔群在黄浦江中映出霞光	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-203-T.html	02A05车型资料列运营80，设计90
 hz1	龙翔桥	https://zfgb.hangzhou.gov.cn/131/106220253/t101220253064/524963.shtml	西湖的柳枝画舫和山间塔影	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-341-T.html	杭州 1 号线 PM0G，运营 80，设计 90
 hkq	黃埔	https://www.mtr.com.hk/ch/corporate/operations/detail_network.html	黃埔花園住宅群中的白色船形商場	80	最高运营	https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_Q-Train/	港铁市区线Q-Train车型资料所列营运最高速度
-tpyel	板桥	https://www.ntmetro.com.tw/basic/?mode=detail&node=805	新北环状线一期的 Y16 站位于板桥车站一带。	80	运营上限	https://www.motc.gov.tw/201705040001/app/data/doc?detailNo=1&id=1674&module=metting&serno=202005130007&type=s#page=110	环状线四节贯通列车的最大运营速度。
+tp301	淡水	https://web.metro.taipei/pages2026/WebStation/071	淡水信义线北端的 R28 站紧邻淡水老街。	80	车辆上限	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	按台北捷运运营资料采用淡水信义线车辆最大时速，C301 设计时速为 90。
 sh14	豫园	https://www.sheitc.sh.gov.cn/gydt/20200927/0331bd1fd69141ab85b0bc011742f37c.html	粉蓝起伏的弧形穹顶与园林漏窗	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-243-T.html	PM125（14A01）车型资料列运营80，设计100
 cz1	文化宫	https://cz.bendibao.com/traffic/2023720/64899.shtm	运河水镇壁画和交错的朱红色梁架	80	最高运行	https://zg.changzhou.gov.cn/content/suitable/show?catid=2206&id=48700	常州市公布的1号线六节B型车运行上限
 cd3	熊猫大道	https://www.panda.org.cn/cn/service/transit/	竹林熊猫马赛克与盼达号开门分屏	80	最高运营	https://china-emu.cn/Trains/UrbanRails/Model/M-496-T.html	DKZ67车型资料列运营80，设计90
-tp301	淡水	https://web.metro.taipei/pages2026/WebStation/071	淡水信义线北端的 R28 站紧邻淡水老街。	80	车辆上限	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	按台北捷运运营资料采用淡水信义线车辆最大时速，C301 设计时速为 90。
 xz1	彭城广场	https://js.people.com.cn/n2/2026/0129/c358232-41486842.html	砖红色汉代画像石纹样与金色檐口	80	最高运行	https://www.xzdtjt.com/article/31/NEWS/3998.html	徐州地铁给出的B2型车运行上限，设计速度为90
 xa2	钟楼	https://shxgdjt.com/news/info/49	暖光宫灯、钟楼浮雕与朱漆梁柱	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-263-T.html	西安 2 号线 DKZ27，运营 80
 sh1	人民广场	https://www.shanghai.gov.cn/nw17239/20251016/f1b184c983f748b989c80608257defb3.html	老式白瓷砖立柱与醒目的红色腰线	80	最高运营	https://china-emu.cn/Trains/UrbanRails/Model/M-208-T.html	01A03车型资料列运营80，设计90
@@ -81,10 +80,11 @@ nt1	和平桥	https://zh.wikipedia.org/wiki/%E5%92%8C%E5%B9%B3%E6%A1%A5%E7%AB%99
 hh1	新华广场	https://www.hhhtmetro.com/hsdtwap/bmfw_lcskb	朱色站名带与青铜檐口纹理	80	最高运营	https://www.crrcgc.cc/crrcgc/2019-01/17/article_87BEA9D4004B4E3CB12A21F98CFA6C3B.html	呼和浩特 1 号线中车长客 B 型车，厂家公布最高 80
 nn1	会展中心	https://v.gxnews.com.cn/live2/44069?order=asc	翠绿色站名带与白色竖椽反光	80	最高运行	https://ifinance.ifeng.com/c/7ZxxGyfQpmg	南宁轨道交通相关负责人在1号线全线开通时披露的上限
 sjz1	北国商城	https://www.metroman.cn/cities/shijiazhuang/lines/line-1	金橙色站名带与玻璃幕墙晚霞	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-878-T.html	石家庄 1 号线中车唐山六节 A 型车，运营 80
+tpyel	板桥	https://www.ntmetro.com.tw/basic/?mode=detail&node=805	新北环状线一期的 Y16 站位于板桥车站一带。	80	运营上限	https://www.motc.gov.tw/201705040001/app/data/doc?detailNo=1&id=1674&module=metting&serno=202005130007&type=s#page=110	环状线四节贯通列车的最大运营速度。
 tj1	小白楼	https://tjmetro.epis2048.net/Line1/Xiaobailou.html	小白楼音乐厅的金顶和罗马柱在雨中亮起	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-939-T.html	天津 1 号线 DKZ9，运营 80，设计 90
 cc1	人民广场	https://zh.wikipedia.org/wiki/%E4%BA%BA%E6%B0%91%E5%B9%BF%E5%9C%BA%E7%AB%99_%28%E9%95%BF%E6%98%A5%E5%B8%82%29	人民广场的纪念塔从暮色里的树丛间升起	80	最高运营	https://www.ndrc.gov.cn/fzggw/jgsj/zcs/sjdt/201106/t20110610_1145125.html	国家发改委批复的长春1号线一期最高运营速度
-tp381	松山	https://web.metro.taipei/pages2026/WebStation/111/1	松山新店线的 G19 松山站设在地下，远景台北 101 仅作示意。	80	车辆上限	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	按台北捷运公布的松山新店线车辆最大时速标示，C381 设计时速为 90。
 nj1	鼓楼	https://www.nanjing.gov.cn/xxgkn/jytabljggk/2023njytabl/shirddbjy/202312/t20231205_4115599.html	紫峰大厦错层塔冠映着鼓楼街区的灯火	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-358-T.html	南京 1 号线 PM079（NJ01-04），运营 80
+tp381	松山	https://web.metro.taipei/pages2026/WebStation/111/1	松山新店线的 G19 松山站设在地下，远景台北 101 仅作示意。	80	车辆上限	https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B	按台北捷运公布的松山新店线车辆最大时速标示，C381 设计时速为 90。
 wh2	江汉路	https://3g.wuhan.gov.cn/sy/whyw/202212/t20221228_2120501.shtml	穿江隧道上方的江汉关钟楼投下暖光	80	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-459-T.html	武汉 2 号线 WHL2，运营 80，设计 90
 heb1	工程大学	https://heucice.hrbeu.edu.cn/info/1037/3256.htm	哈工程的中式飞檐掩映在雨后林木间	80	最高运行	https://crrcgc.cc/ckgf/2013-09/27/article_73886E837F3C46A990C3DD6B6B77EE43.html	中车长客转载的1号线开通报道所列最高运行速度
 wl1	二道桥	https://www.wlmq.gov.cn/wlmqs/c123097/202504/93b026da851b4ccca951adff4841dc11.shtml	以国际大巴扎砖塔与穹顶勾勒二道桥夜色	80	最高运营	https://www.crrcgc.cc/crrcgc/2017-09/30/article_3397853224CF4347ADE30F147A685C87.html	中车公布的乌鲁木齐1号线首列新疆本地制造车辆运营上限
@@ -114,22 +114,22 @@ hxd3	京沪货运	https://www.crrcgc.cc/dl/2008-03/20/article_FA80855DBA084AF08D
 25b	秦岭慢车	https://www.bilibili.com/video/BV1nN4y1P7jw/	宝成铁路的 6064 次曾使用带吊扇的非空调 25B 车厢。	120	最高运营	https://m.thepaper.cn/newsDetail_forward_24057556	西安局公布的25B型非空调客车最高运营速度。
 hxd3c	客货两用	https://www.crrcgc.cc/dl/2014-04/08/article_F65EF37B4A3344139010D6B06C3748A3.html	和谐 3C 兼顾货运和客运，曾牵引经韩原线的太原至大同列车。	120	机车最高	https://www.crrcgc.cc/crrcgc/2016-01/19/article_41F18B5E06B24F4EAF5DD8FB76107F9E.html	中车六轴机车，可选装客运供电装置。
 sz11	机场	https://jtys.sz.gov.cn/jtzx/wycx/hccx/hczfb/content/post_9979890.html	宝安国际机场三号航站楼	120	最高运营	https://www.crecg.com/crecig/xwzx/gsyw/2021122814202347674/index.html	中国中铁公布的深圳11号线列车最高运行速度
-hz19	御道	https://zzhz.zjol.com.cn/ycpd/zhwgrym/202207/t20220716_24528365.shtml	彭埠大桥边的高架换乘站	120	最高运营	https://hznews.hangzhou.com.cn/chengshi/content/2022-09/19/content_8356690_0.htm	杭州 19 号线 PM179，六节 A 型列车最高运行 120
-dg2	虎门火车站	https://gdjt.dg.gov.cn/xwzx/tpxw/content/post_4472271.html	二号线接驳虎门高铁枢纽	120	最高运行	https://gdjt.dg.gov.cn/attachment/0/357/357507/4430270.pdf#page=4	东莞市交通运输局公布的2号线六节B型车运行上限
 hxd2	湖东站	https://finance.sina.cn/sa/2007-12-11/detail-ikftssap0768054.d.html?vt=4&wm=3049_0015	和谐 2 型曾牵引万吨列车，从大同湖东出发驶上大秦线。	120	机车最高	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050915543520087.html	中车大同国产型与原技术引进型速度等级相同。
 hxd1	大秦铁路	https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html	和谐 1 型为大秦铁路重载运输而研发。	120	机车最高	https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html	中车大秦线重载八轴车，取最高运用速度。
 25g	空调客车	https://m.thepaper.cn/newsDetail_forward_24057556	25G 的车顶设有集中式空调，可由机车或发电车供电。	120	最高运营	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html	中车公布的25G型客车最高运营速度。
 nx70	平集共用	https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html	同一辆平车既能装集装箱，也能运送钢材或汽车。	120	最高运营	https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html	NX70 平集共用车单车参数，实际编组受机车和线路限速约束。
 gq70	轻油运输	https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html	圆筒形罐体可运输汽油、煤油和柴油，在罐顶装卸。	120	最高运营	https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html	GQ70 轻油罐车单车参数，实际编组受机车和线路限速约束。
-wzs1	灵昆	https://news.66wz.com/system/2023/08/25/105596844.shtml	瓯江口的市域铁路换乘站	120	最高运营	https://china-emu.cn/Trains/UrbanRails/Model/Detail-254-305-S.html	温州 S1 线 GSYE13，运营 120，设计 140
 p70	棚车货运	https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html	封闭货厢为袋装、箱装货物遮阳挡雨，侧门方便叉车作业。	120	最高运营	https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html	P70 棚车单车参数，实际编组受机车和线路限速约束。
 hxd1c	六轴货运	https://paper.people.com.cn/rmrbhwb/html/2023-08/23/content_26012847.htm	和谐 1C 借助六轴交流传动牵引重载货列。	120	机车最高	https://www.crrcgc.cc/zy/2021-07/29/article_0DAA3ED04E41463CA4ADF039096E1B19.html	中车六轴货运型，车钩中心距 22.67 米。
-gz3	广州塔	https://kjj.gz.gov.cn/kpzl/kpjd/content/post_6940921.html	珠江南岸的广州塔与媒体港	120	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-468-T.html	B2车型资料列运营120，设计135
 x70	集装箱专运	https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050810010727413.html	低平的车面上可固定一只四十英尺集装箱。	120	最高运营	https://crrcgc.cc/cj/2013-12/07/article_C89AC0EF3EC54DBC9D5ED19209F5D9AB.html	X70 专用平车单车参数，实际编组受机车和线路限速约束。
 emu800	基隆	https://www.railway.gov.tw/tra-tip-web/tip/file/82471f3f-a800-468a-9c51-c79208c62593#page=2	台铁的 EMU800 运用资料列有自基隆经台中南下的纵贯线交路。	130	运营上限	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	按铁道局通勤电联车资料采用 EMU800 的最高运营速度。
+gz3	广州塔	https://kjj.gz.gov.cn/kpzl/kpjd/content/post_6940921.html	珠江南岸的广州塔与媒体港	120	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-468-T.html	B2车型资料列运营120，设计135
 emu900	新竹	https://www.railway.gov.tw/tra-tip-web/tip/file/72d6c901-8166-4a32-ab59-7602a45072a9#page=9	台铁西部区间车运转规划列有往返基隆和新竹的 EMU900。	130	运营上限	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	按铁道局通勤电联车资料采用 EMU900 的最高运营速度。
+dg2	虎门火车站	https://gdjt.dg.gov.cn/xwzx/tpxw/content/post_4472271.html	二号线接驳虎门高铁枢纽	120	最高运行	https://gdjt.dg.gov.cn/attachment/0/357/357507/4430270.pdf#page=4	东莞市交通运输局公布的2号线六节B型车运行上限
 temu1000	花莲	https://tip.railway.gov.tw/tra-tip-web/tip/file/58a03fe5-f8aa-4727-afa9-8b3ca8c629f4#page=2	台铁公布的太鲁阁号 5243 次由台东经花莲驶向树林。	130	车辆上限	https://tip.railway.gov.tw/tra-tip-web/tip/file/b4b00c47-4205-4f34-a96e-3aa347083fc8#page=7	台铁列车编组及最高速率表列出的八节太鲁阁号上限。
+wzs1	灵昆	https://news.66wz.com/system/2023/08/25/105596844.shtml	瓯江口的市域铁路换乘站	120	最高运营	https://china-emu.cn/Trains/UrbanRails/Model/Detail-254-305-S.html	温州 S1 线 GSYE13，运营 120，设计 140
 temu2000	台东	https://tip.railway.gov.tw/tra-tip-web/tip/file/996e89f0-c250-4f19-a450-f9012c814805#page=3	普悠玛号曾从台东沿南回线开往高雄，再向北跨线运行。	130	运营上限	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	铁道局城际列车表中，普悠玛号的最高运营时速是 130。
+hz19	御道	https://zzhz.zjol.com.cn/ycpd/zhwgrym/202207/t20220716_24528365.shtml	彭埠大桥边的高架换乘站	120	最高运营	https://hznews.hangzhou.com.cn/chengshi/content/2022-09/19/content_8356690_0.htm	杭州 19 号线 PM179，六节 A 型列车最高运行 120
 emu3000	台北	https://www.railway.gov.tw/tra-tip-web/tip/file/b74e9c5a-85e4-4a0e-99ac-157c562192bd#page=2	东线新自强号经花莲、宜兰方向进出台北。	130	运营上限	https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/	铁道局城际列车表中，EMU3000 的最高运营时速是 130。
 25k	提速客车	https://m.thepaper.cn/newsDetail_forward_24057556	蓝白相间的 25K 采用空气弹簧和盘式制动。	140	最高运营	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html	中车公布的25K型客车最高运营速度。
 cd18	天府机场	https://sichuan.scol.com.cn/ggxw/202401/82445968.html	十八号线衔接两座航站楼	140	最高运营	https://www.china-emu.cn/Trains/UrbanRails/Model/M-160-T.html	SFM64车型资料列最高运营140，试验154
@@ -149,11 +149,11 @@ crh1a	广深铁路	https://www.china-emu.cn/Trains/Model/CRH1A-200/	2007 年初�
 cr300bf	银西高铁	https://news.cnr.cn/native/city/20201225/t20201225_525374403.shtml	蓝色复兴号迎着西北风沙驶上银西线，开通时即采用该型动车。	250	最高运营	https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050916544978851.html	中车公布的八辆编组速度
 crh5a	哈齐高铁	https://www.crrcgc.cc/ckgf/2015-08/18/article_310AA5BE8BDC4D9B876E29FDDBA0B0A2.html	高寒平原上的哈齐客专开通时，由 CRH5A 从哈尔滨首发。	250	车型运营	https://www.china-emu.cn/Trains/Model/CRH5A/	高寒动车组参数表的运营速度
 crh2e	深蓉动卧	https://www.ctdsb.net/c1666_202501/2345083.html	2121 号曾担当 D962 次，经深圳北连夜开往成都东。	250	车型运营	https://www.china-emu.cn/Trains/Model/CRH2E/	四人包间卧铺型运营上限
+tw700t	左营	https://www.thsrc.com.tw/ArticleContent/f2519629-5973-4d08-913b-479cce78a356	台湾高铁南端的左营站位于高雄，衔接台铁与高雄捷运。	300	运营上限	https://en.thsrc.com.tw/Corp/ab8a023d-6f3c-41a2-aff8-ce06f37aa8d3/assets/9271b3d5-2dbc-4934-9d3b-45d41104cbe1.pdf#page=5	按台湾高铁公布的 700T 最高运营速度标注。
 cr300af	贵广高铁	https://www.crrcgc.cc/crrcgc/2021-01/28/article_C9D1A07B70164E40AD1B619C28CCA15E.html	该型在贵州首次载客，由贵阳北经桂林西开往广州南。	250	最高运营	https://kjt.hunan.gov.cn/kjt/xxgk/gzdt/szdt/zz/202101/t20210114_14140261.html	CR300AF 首发报道的运营上限
 crh2eng	京沪动卧	https://www.visitbeijing.com.cn/article/47QrmCcYxVb	纵向卧铺版在北京南至上海的 D311 次首次亮相。	250	车型运营	https://www.china-emu.cn/Trains/Model/CRH2E-Z/	纵向卧铺 2463 号参数表
 crh2g	兰新高铁	https://news.bandao.cn/news_html/201707/20170708/news_20170708_2744335.shtml	这款高寒抗风沙动车率先在兰新高铁投入运营。	250	车型运营	https://www.china-emu.cn/Trains/Model/CRH2G/	高寒防风沙型参数表的运营速度
 crh2a	贵南高铁	https://www.crrcgc.cc/crrcgc/2023-08/15/article_EC1BC3E332FA454A9E51B6029CCACD7B.html	贵南高铁贵阳至荔波段开通初期投入过 CRH2A。	250	车型运营	https://www.china-emu.cn/Trains/Model/CRH2A-T/	统型 CRH2A 运营栏，不取 275 的试验值
-tw700t	左营	https://www.thsrc.com.tw/ArticleContent/f2519629-5973-4d08-913b-479cce78a356	台湾高铁南端的左营站位于高雄，衔接台铁与高雄捷运。	300	运营上限	https://en.thsrc.com.tw/Corp/ab8a023d-6f3c-41a2-aff8-ce06f37aa8d3/assets/9271b3d5-2dbc-4934-9d3b-45d41104cbe1.pdf#page=5	按台湾高铁公布的 700T 最高运营速度标注。
 crh380cl	京沪高铁	https://www.crrcgc.cc/crrcgc/2014-01/08/article_BA6B722F393E4145813B8C489499FD89.html	2013 年起，十六辆编组的 CRH380CL 投入京沪高铁运营。	310	车型运营	https://www.china-emu.cn/Trains/Model/CRH380CL/	十六辆编组，图鉴运营栏列 310，常称 300 级
 crh380a	沪杭高铁	https://news.cnnb.com.cn/system/2010/10/26/006720607.shtml	沪杭开通当天，长鼻头的 CRH380A 从杭州担当 G5002 次。	310	车型运营	https://www.china-emu.cn/Trains/Model/CRH380A/	图鉴运营栏列 310，常称 300 级，设计 380
 crh3c	京津城际	https://peking.bjd.com.cn/content/s65f3d2f8e4b0f6c5abd5afac.html	京津城际开通之初，CRH3C 已在北京南与天津之间往返。	310	车型运营	https://www.china-emu.cn/Trains/Model/CRH3C-Gen1/	一期 3001 号，图鉴运营栏列 310，常称 300 级

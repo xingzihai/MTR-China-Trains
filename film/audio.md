@@ -2,7 +2,7 @@
 
 [中国列车追加包](https://github.com/xingzihai/MTR-China-Trains)　·　[进入 Releases](https://github.com/xingzihai/MTR-China-Trains/releases)　·　[混音脚本](audio_rebuild.py)
 
-在 Releases 选取 **`MTR-China-Trains-Audio.zip`**。包内共 35 个 WAV，全部为 48 kHz 立体声。解压后直接试听 `sfx/` 中 12 个可单独拖进时间线的拟音，或用下方脚本重建 170 款与 64 款无旁白混音。视频复剪包里已有两条最终母带，音频包保留上游素材，避免重复下载。
+本版沿用 [v1.1.0 的原始声音工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-Audio.zip)。包内共 35 个 WAV，全部为 48 kHz 立体声。解压后直接试听 `sfx/` 中 12 个可单独拖进时间线的拟音，或用下方脚本重建 170 款与 64 款无旁白混音。视频复剪包里已有两条最终母带，音频包保留上游素材，避免重复下载。
 
 ## 在新目录重建两条母带
 

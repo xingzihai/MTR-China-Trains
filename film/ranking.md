@@ -1,10 +1,12 @@
 # 中国列车 · 170 款速度总榜
 
-[放映与制作](README.md)　·　[逐拍表](edit/170.tsv)　·　[编组清单](../docs/formations.md)
+[放映与制作](README.md)　·　[逐拍表](edit/170.tsv)　·　[精剪时间线](edit/64.tsv)　·　[编组清单](../docs/formations.md)
 
-按片中采用的速度数值从高到低排列。名次为比它快的车辆款数加一，速度相同则并列。64 款精剪保留同一名次。影片从低速往高速播放，点速度或站点可查看参考资料。
+全部 170 款按片中标注速度从高到低排列。名次等于速度更高的车型数加一，同速并列。点速度或站点可查看参考资料。
 
-表中包含最高运营、车辆上限、设计值、线路限速和历史记录，各项口径见表内说明。站点用作取景参考，数值不表示该站实际通过速度、现行时刻或游戏中的限速。时间单位为秒。
+**按时间找车时，请看右侧两列。** 完整版第 125 至 133 拍交叉剪辑 120 和 130 km/h 两档车型。第 152 拍的 700T 位于 CRH2E-2121 与 CR300AF 之间。换车顺序不影响总榜名次。精剪一列对应 v1.1.1 复剪包的 64 款时间线，沿用同一排名，未收录的车型以“—”标记。
+
+表中包含最高运营、车辆上限、设计值、线路限速和历史记录，各项口径见表内说明。取景一列以完整版为准。精剪里有两处不同，香港觀塘線取景九龍灣，上海 11 号线取景安亭。数值不表示该站实际通过速度、现行时刻或游戏中的限速。时间单位为秒。
 
 | 名次 | 车型 | km/h | 速度口径 | 取景 | 全片 | 精剪 |
 | ---: | --- | ---: | --- | --- | ---: | ---: |
@@ -22,14 +24,14 @@
 | 10 | 和谐号 CRH3C · 唐山 · 早期型 | [310](https://www.china-emu.cn/Trains/Model/CRH3C-Gen1/) | 车型运营 | [京津城际](https://peking.bjd.com.cn/content/s65f3d2f8e4b0f6c5abd5afac.html) | 64.8 | 24.4 |
 | 10 | 和谐号 CRH380D · 统型 · 宽体客室 | [310](https://www.china-emu.cn/Trains/Model/CRH380D-T/) | 车型运营 | [成渝高铁](https://www.china-emu.cn/Trains/Model/CRH380D-T/) | 65.2 | 24.0 |
 | 10 | 和谐号 CRH380B · 统型 · 八辆编组 | [310](https://www.china-emu.cn/Trains/Model/CRH380B/) | 车型运营 | [郑徐高铁](https://www.xinhuanet.com/politics/2016-08/05/c_129205884.htm) | 65.6 | 24.8 |
-| 15 | 台湾高铁 700T · 十二节编组 | [300](https://en.thsrc.com.tw/Corp/ab8a023d-6f3c-41a2-aff8-ce06f37aa8d3/assets/9271b3d5-2dbc-4934-9d3b-45d41104cbe1.pdf#page=5) | 运营上限 | [左营](https://www.thsrc.com.tw/ArticleContent/f2519629-5973-4d08-913b-479cce78a356) | 63.6 | 23.2 |
-| 16 | 复兴号 CR300BF · 天蓝车身 · 双金线 | [250](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050916544978851.html) | 最高运营 | [银西高铁](https://news.cnr.cn/native/city/20201225/t20201225_525374403.shtml) | 60.8 | 22.0 |
-| 16 | 和谐号 CRH5A · 高寒动车 | [250](https://www.china-emu.cn/Trains/Model/CRH5A/) | 车型运营 | [哈齐高铁](https://www.crrcgc.cc/ckgf/2015-08/18/article_310AA5BE8BDC4D9B876E29FDDBA0B0A2.html) | 61.2 | 22.4 |
+| 15 | 台湾高铁 700T · 十二节编组 | [300](https://en.thsrc.com.tw/Corp/ab8a023d-6f3c-41a2-aff8-ce06f37aa8d3/assets/9271b3d5-2dbc-4934-9d3b-45d41104cbe1.pdf#page=5) | 运营上限 | [左营](https://www.thsrc.com.tw/ArticleContent/f2519629-5973-4d08-913b-479cce78a356) | 62.0 | 21.6 |
+| 16 | 复兴号 CR300BF · 天蓝车身 · 双金线 | [250](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050916544978851.html) | 最高运营 | [银西高铁](https://news.cnr.cn/native/city/20201225/t20201225_525374403.shtml) | 60.8 | 22.4 |
+| 16 | 和谐号 CRH5A · 高寒动车 | [250](https://www.china-emu.cn/Trains/Model/CRH5A/) | 车型运营 | [哈齐高铁](https://www.crrcgc.cc/ckgf/2015-08/18/article_310AA5BE8BDC4D9B876E29FDDBA0B0A2.html) | 61.2 | 22.8 |
 | 16 | 和谐号 CRH2E-2121 · 动卧 · 四人包厢 | [250](https://www.china-emu.cn/Trains/Model/CRH2E/) | 车型运营 | [深蓉动卧](https://www.ctdsb.net/c1666_202501/2345083.html) | 61.6 | — |
-| 16 | 复兴号 CR300AF · 蓝色车身 · 红腰线 | [250](https://kjt.hunan.gov.cn/kjt/xxgk/gzdt/szdt/zz/202101/t20210114_14140261.html) | 最高运营 | [贵广高铁](https://www.crrcgc.cc/crrcgc/2021-01/28/article_C9D1A07B70164E40AD1B619C28CCA15E.html) | 62.0 | 22.8 |
-| 16 | 和谐号 CRH2E-2463 · 动卧 · 纵向铺位 | [250](https://www.china-emu.cn/Trains/Model/CRH2E-Z/) | 车型运营 | [京沪动卧](https://www.visitbeijing.com.cn/article/47QrmCcYxVb) | 62.4 | — |
-| 16 | 和谐号 CRH2G · 高寒防风沙 | [250](https://www.china-emu.cn/Trains/Model/CRH2G/) | 车型运营 | [兰新高铁](https://news.bandao.cn/news_html/201707/20170708/news_20170708_2744335.shtml) | 62.8 | — |
-| 16 | 和谐号 CRH2A · 统型 · 蓝白子弹头 | [250](https://www.china-emu.cn/Trains/Model/CRH2A-T/) | 车型运营 | [贵南高铁](https://www.crrcgc.cc/crrcgc/2023-08/15/article_EC1BC3E332FA454A9E51B6029CCACD7B.html) | 63.2 | 21.6 |
+| 16 | 复兴号 CR300AF · 蓝色车身 · 红腰线 | [250](https://kjt.hunan.gov.cn/kjt/xxgk/gzdt/szdt/zz/202101/t20210114_14140261.html) | 最高运营 | [贵广高铁](https://www.crrcgc.cc/crrcgc/2021-01/28/article_C9D1A07B70164E40AD1B619C28CCA15E.html) | 62.4 | 23.2 |
+| 16 | 和谐号 CRH2E-2463 · 动卧 · 纵向铺位 | [250](https://www.china-emu.cn/Trains/Model/CRH2E-Z/) | 车型运营 | [京沪动卧](https://www.visitbeijing.com.cn/article/47QrmCcYxVb) | 62.8 | — |
+| 16 | 和谐号 CRH2G · 高寒防风沙 | [250](https://www.china-emu.cn/Trains/Model/CRH2G/) | 车型运营 | [兰新高铁](https://news.bandao.cn/news_html/201707/20170708/news_20170708_2744335.shtml) | 63.2 | — |
+| 16 | 和谐号 CRH2A · 统型 · 蓝白子弹头 | [250](https://www.china-emu.cn/Trains/Model/CRH2A-T/) | 车型运营 | [贵南高铁](https://www.crrcgc.cc/crrcgc/2023-08/15/article_EC1BC3E332FA454A9E51B6029CCACD7B.html) | 63.6 | 22.0 |
 | 23 | 和谐号 CRH1A · 大地铁 | [210](https://www.china-emu.cn/Trains/Model/CRH1A-200/) | 车型运营 | [广深铁路](https://www.china-emu.cn/Trains/Model/CRH1A-200/) | 60.4 | 21.2 |
 | 24 | 和谐号 CRH6A · 城际 · 广珠 | [200](https://www.crrcgc.cc/crrcgc/2015-06/03/article_5079D6328BF54566BA3F9E89C932E73A.html) | 最高运营 | [广珠城际](https://w.zhbus.org/CRH6A) | 60.0 | 20.8 |
 | 25 | 韶山 SS9G · 红白客运电力机车 | [170](https://www.crrcgc.cc/crrcgc/2015-12/08/article_95A5F67218704CCF868C50DE8161E752.html) | 机车最高 | [干线提速](https://news.sina.com.cn/s/2004-02-25/08471890985s.shtml) | 58.4 | 20.4 |
@@ -45,10 +47,10 @@
 | 35 | 东风 DF4D · 奶油红 · 提速客运内燃机车 | [145](https://www.crrcgc.cc/crrcgc/2016-01/19/article_D386F51537E249AA9F843FAC85899A54.html) | 机车最高 | [提速客运](https://www.crrcgc.cc/crrcgc/2016-01/19/article_D386F51537E249AA9F843FAC85899A54.html) | 55.6 | 18.0 |
 | 36 | 25K 快速客车 · 经典蓝白 · 红色细带 | [140](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html) | 最高运营 | [提速客车](https://m.thepaper.cn/newsDetail_forward_24057556) | 54.8 | 17.6 |
 | 36 | 成都 18号线 · SFM64 | [140](https://www.china-emu.cn/Trains/UrbanRails/Model/M-160-T.html) | 最高运营 | [天府机场](https://sichuan.scol.com.cn/ggxw/202401/82445968.html) | 55.2 | 17.2 |
-| 38 | 台铁 EMU800 · 微笑号 · 区间车 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [基隆](https://www.railway.gov.tw/tra-tip-web/tip/file/82471f3f-a800-468a-9c51-c79208c62593#page=2) | 52.8 | 15.2 |
-| 38 | 台铁 EMU900 · 区间车 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [新竹](https://www.railway.gov.tw/tra-tip-web/tip/file/72d6c901-8166-4a32-ab59-7602a45072a9#page=9) | 53.2 | 15.6 |
-| 38 | 台铁 太鲁阁号 · TEMU1000 | [130](https://tip.railway.gov.tw/tra-tip-web/tip/file/b4b00c47-4205-4f34-a96e-3aa347083fc8#page=7) | 车辆上限 | [花莲](https://tip.railway.gov.tw/tra-tip-web/tip/file/58a03fe5-f8aa-4727-afa9-8b3ca8c629f4#page=2) | 53.6 | 16.0 |
-| 38 | 台铁 普悠玛号 · TEMU2000 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [台东](https://tip.railway.gov.tw/tra-tip-web/tip/file/996e89f0-c250-4f19-a450-f9012c814805#page=3) | 54.0 | 16.4 |
+| 38 | 台铁 EMU800 · 微笑号 · 区间车 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [基隆](https://www.railway.gov.tw/tra-tip-web/tip/file/82471f3f-a800-468a-9c51-c79208c62593#page=2) | 51.2 | 15.2 |
+| 38 | 台铁 EMU900 · 区间车 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [新竹](https://www.railway.gov.tw/tra-tip-web/tip/file/72d6c901-8166-4a32-ab59-7602a45072a9#page=9) | 52.0 | 15.6 |
+| 38 | 台铁 太鲁阁号 · TEMU1000 | [130](https://tip.railway.gov.tw/tra-tip-web/tip/file/b4b00c47-4205-4f34-a96e-3aa347083fc8#page=7) | 车辆上限 | [花莲](https://tip.railway.gov.tw/tra-tip-web/tip/file/58a03fe5-f8aa-4727-afa9-8b3ca8c629f4#page=2) | 52.8 | 16.0 |
+| 38 | 台铁 普悠玛号 · TEMU2000 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [台东](https://tip.railway.gov.tw/tra-tip-web/tip/file/996e89f0-c250-4f19-a450-f9012c814805#page=3) | 53.6 | 16.4 |
 | 38 | 台铁 新自强号 · EMU3000 | [130](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [台北](https://www.railway.gov.tw/tra-tip-web/tip/file/b74e9c5a-85e4-4a0e-99ac-157c562192bd#page=2) | 54.4 | 16.8 |
 | 43 | 金华 金义东线 · CCD5038 | [120](https://www.yonggui-cq.com/news/yonggui-gangway-system-are-used-for-the-jinyi-east-line-the-first-urban-project-in-jinhua-zhejiang-proninve.html) | 最高运行 | [金华南站](https://cs.zjol.com.cn/kzl/202208/t20220830_24728122.shtml) | 45.6 | — |
 | 43 | C70 通用敞车 · 煤炭 · 空车 | [120](https://www.crrcgc.cc/cj/2013-12/06/article_23666D10D04A4EC7AA4BA9388C628B4F.html) | 最高运营 | [煤矿外运](https://crrcgc.cc/sjz/2016-05/03/article_F23648F693C84663A9736363BE2F0A28.html) | 46.0 | — |
@@ -56,26 +58,26 @@
 | 43 | 25B 绿皮慢车 · 非空调 · 吊扇与开水炉 | [120](https://m.thepaper.cn/newsDetail_forward_24057556) | 最高运营 | [秦岭慢车](https://www.bilibili.com/video/BV1nN4y1P7jw/) | 46.8 | — |
 | 43 | 和谐 HXD3C · 蓝灰客货两用电力机车 | [120](https://www.crrcgc.cc/crrcgc/2016-01/19/article_41F18B5E06B24F4EAF5DD8FB76107F9E.html) | 机车最高 | [客货两用](https://www.crrcgc.cc/dl/2014-04/08/article_F65EF37B4A3344139010D6B06C3748A3.html) | 47.2 | 14.8 |
 | 43 | 深圳 11号线 · 11A4008长 · CCD5085 | [120](https://www.crecg.com/crecig/xwzx/gsyw/2021122814202347674/index.html) | 最高运营 | [机场](https://jtys.sz.gov.cn/jtzx/wycx/hccx/hczfb/content/post_9979890.html) | 47.6 | 14.4 |
-| 43 | 杭州 19号线 · PM179 | [120](https://hznews.hangzhou.com.cn/chengshi/content/2022-09/19/content_8356690_0.htm) | 最高运营 | [御道](https://zzhz.zjol.com.cn/ycpd/zhwgrym/202207/t20220716_24528365.shtml) | 48.0 | — |
-| 43 | 东莞 2号线 · PM063 | [120](https://gdjt.dg.gov.cn/attachment/0/357/357507/4430270.pdf#page=4) | 最高运行 | [虎门火车站](https://gdjt.dg.gov.cn/xwzx/tpxw/content/post_4472271.html) | 48.4 | — |
-| 43 | 和谐 HXD2 · 双节重载电力机车 | [120](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050915543520087.html) | 机车最高 | [湖东站](https://finance.sina.cn/sa/2007-12-11/detail-ikftssap0768054.d.html?vt=4&wm=3049_0015) | 48.8 | — |
-| 43 | 和谐 HXD1 · 双节重载电力机车 | [120](https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html) | 机车最高 | [大秦铁路](https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html) | 49.2 | — |
-| 43 | 25G 绿皮客车 · 金腰线 · 空调客车 | [120](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html) | 最高运营 | [空调客车](https://m.thepaper.cn/newsDetail_forward_24057556) | 49.6 | 13.6 |
-| 43 | NX70 共用平车 · 双 20 英尺箱 · 空车 | [120](https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html) | 最高运营 | [平集共用](https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html) | 50.0 | — |
-| 43 | GQ70 轻油罐车 · 圆筒罐体 · 爬梯与走台 | [120](https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html) | 最高运营 | [轻油运输](https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html) | 50.4 | — |
-| 43 | 温州 S1线 · GSYE13 | [120](https://china-emu.cn/Trains/UrbanRails/Model/Detail-254-305-S.html) | 最高运营 | [灵昆](https://news.66wz.com/system/2023/08/25/105596844.shtml) | 50.8 | — |
-| 43 | P70 通用棚车 · 棕红车体 · 侧滑货门 | [120](https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html) | 最高运营 | [棚车货运](https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html) | 51.2 | — |
-| 43 | 和谐 HXD1C · 蓝白六轴货运电力机车 | [120](https://www.crrcgc.cc/zy/2021-07/29/article_0DAA3ED04E41463CA4ADF039096E1B19.html) | 机车最高 | [六轴货运](https://paper.people.com.cn/rmrbhwb/html/2023-08/23/content_26012847.htm) | 51.6 | 14.0 |
-| 43 | 广州 3号线 · B2 | [120](https://www.china-emu.cn/Trains/UrbanRails/Model/M-468-T.html) | 最高运营 | [广州塔](https://kjj.gz.gov.cn/kpzl/kpjd/content/post_6940921.html) | 52.0 | — |
-| 43 | X70 集装箱专用平车 · 中欧班列 · 40 英尺箱 | [120](https://crrcgc.cc/cj/2013-12/07/article_C89AC0EF3EC54DBC9D5ED19209F5D9AB.html) | 最高运营 | [集装箱专运](https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050810010727413.html) | 52.4 | — |
+| 43 | 杭州 19号线 · PM179 | [120](https://hznews.hangzhou.com.cn/chengshi/content/2022-09/19/content_8356690_0.htm) | 最高运营 | [御道](https://zzhz.zjol.com.cn/ycpd/zhwgrym/202207/t20220716_24528365.shtml) | 54.0 | — |
+| 43 | 东莞 2号线 · PM063 | [120](https://gdjt.dg.gov.cn/attachment/0/357/357507/4430270.pdf#page=4) | 最高运行 | [虎门火车站](https://gdjt.dg.gov.cn/xwzx/tpxw/content/post_4472271.html) | 52.4 | — |
+| 43 | 和谐 HXD2 · 双节重载电力机车 | [120](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050915543520087.html) | 机车最高 | [湖东站](https://finance.sina.cn/sa/2007-12-11/detail-ikftssap0768054.d.html?vt=4&wm=3049_0015) | 48.0 | — |
+| 43 | 和谐 HXD1 · 双节重载电力机车 | [120](https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html) | 机车最高 | [大秦铁路](https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050815432386368.html) | 48.4 | — |
+| 43 | 25G 绿皮客车 · 金腰线 · 空调客车 | [120](https://www.crrcgc.cc/crrcgc/2026-05/09/article_2026050913223522162.html) | 最高运营 | [空调客车](https://m.thepaper.cn/newsDetail_forward_24057556) | 48.8 | 13.6 |
+| 43 | NX70 共用平车 · 双 20 英尺箱 · 空车 | [120](https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html) | 最高运营 | [平集共用](https://www.crrcgc.cc/sjz/2016-05/03/article_9C3BEDE1724040D597CAA237B57BDD66.html) | 49.2 | — |
+| 43 | GQ70 轻油罐车 · 圆筒罐体 · 爬梯与走台 | [120](https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html) | 最高运营 | [轻油运输](https://www.crrcgc.cc/sjz/2016-05/03/article_029C7A7521A1454CB2A57AEDB3BD2F85.html) | 49.6 | — |
+| 43 | 温州 S1线 · GSYE13 | [120](https://china-emu.cn/Trains/UrbanRails/Model/Detail-254-305-S.html) | 最高运营 | [灵昆](https://news.66wz.com/system/2023/08/25/105596844.shtml) | 53.2 | — |
+| 43 | P70 通用棚车 · 棕红车体 · 侧滑货门 | [120](https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html) | 最高运营 | [棚车货运](https://www.crrcgc.cc/crrcgc/2015-06/04/article_F298C6D36EB2460ABD4083FCD8A4D025.html) | 50.0 | — |
+| 43 | 和谐 HXD1C · 蓝白六轴货运电力机车 | [120](https://www.crrcgc.cc/zy/2021-07/29/article_0DAA3ED04E41463CA4ADF039096E1B19.html) | 机车最高 | [六轴货运](https://paper.people.com.cn/rmrbhwb/html/2023-08/23/content_26012847.htm) | 50.4 | 14.0 |
+| 43 | 广州 3号线 · B2 | [120](https://www.china-emu.cn/Trains/UrbanRails/Model/M-468-T.html) | 最高运营 | [广州塔](https://kjj.gz.gov.cn/kpzl/kpjd/content/post_6940921.html) | 51.6 | — |
+| 43 | X70 集装箱专用平车 · 中欧班列 · 40 英尺箱 | [120](https://crrcgc.cc/cj/2013-12/07/article_C89AC0EF3EC54DBC9D5ED19209F5D9AB.html) | 最高运营 | [集装箱专运](https://www.crrcgc.cc/crrcgc/2026-05/08/article_2026050810010727413.html) | 50.8 | — |
 | 61 | 长沙 磁浮快线 · 株机磁浮 · 红白版 | [110](https://jtt.hunan.gov.cn/xxgk/gzdt/szdt1/202107/t20210705_19850143.html) | 最高运营 | [磁浮机场](https://hn.rednet.cn/c/2016/05/05/1042730.htm) | 45.2 | 13.2 |
 | 62 | 凤凰 磁浮观光快线 · 株机 金凤凰 | [100](https://www.crecg.com/web/xwzx61/zfgsdt39/2025021110092085542/index.html) | 最高运营 | [沱江](https://whhlyt.hunan.gov.cn/whhlyt/news/mtjj/202308/t20230831_29473755.html) | 39.6 | — |
-| 62 | 桃园机场捷运 · 1000 型 · 普通车 | [100](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [林口](https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/A9/A9) | 40.0 | 11.2 |
+| 62 | 桃园 机场捷运 · 1000 型 · 普通车 | [100](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [林口](https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/A9/A9) | 40.0 | 11.2 |
 | 62 | 济南 1号线 · R1 · B2 | [100](https://crrcgc.cc/eportal/ui?articleKey=292752&columnId=m7123683&pageId=715122) | 最高运行 | [济南西站](https://www.jinan.gov.cn/col/col1761/2025nzt/xmtsn/xmrl/art/2025/art_c1dbbc2963244686a85108b122bfe4ba.html) | 40.4 | — |
 | 62 | 重庆 10号线 · DKZ108 | [100](https://www.china-emu.cn/Trains/UrbanRails/Model/M-502-T.html) | 最高运营 | [曾家岩](https://cq.gov.cn/zt/szzqjs/fngxnzl/cszl/cskjzl/202503/t20250331_14468541.html) | 40.8 | — |
 | 62 | 韶山 SS4G · 韶山 4 改 · 双节货运电力机车 | [100](https://www.crrcgc.cc/zy/2021-07/29/article_2B2854FE48984E228A89A9C54F2992F8.html) | 机车最高 | [鹰厦铁路](https://www.crrcgc.cc/crrcgc/2015-12/08/article_63150F675BDB4100A9B90ABDAB065DBC.html) | 41.2 | 12.8 |
 | 62 | 上海 11号线 · 11A01 | [100](https://www.crrcgc.cc/zj/2013-11/24/article_276BAB5A802A44D39D01ADF1E5057547.html) | 最高运营 | [上海赛车场](https://www.shanghai.gov.cn/nw17239/20260902/81edff8d175c48f7951ae484f2663011.html) | 41.6 | 12.4 |
-| 62 | 桃园机场捷运 · 2000 型 · 直达车 | [100](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [机场第一航厦](https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/A12) | 42.0 | 11.6 |
+| 62 | 桃园 机场捷运 · 2000 型 · 直达车 | [100](https://www.rb.gov.tw/zh-TW/main/main_71/main_80/main_87/main_89/) | 运营上限 | [机场第一航厦](https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/A12) | 42.0 | 11.6 |
 | 62 | 北京 19号线 · SFM80 | [100](https://jtw.beijing.gov.cn/xxgk/xwfbh/202207/t20220729_2781907.html) | 最高运营 | [积水潭](https://fgw.beijing.gov.cn/gzdt/fgzs/mtbdx/bzwlxw/202204/t20220422_2685960.htm) | 42.4 | — |
 | 62 | 佛山 2号线 · SFM53 | [100](https://pc.nfnews.com/40/7577604.html) | 最高运行 | [湾华](https://online.foshanplus.com/FS_PLUS/1080356.html?alias=home) | 42.8 | — |
 | 62 | 昆明 1号线 · KML1 | [100](https://www.chinanews.com/gn/2014/04-30/6124133.shtml) | 最高运行 | [昆明南火车站](https://www.kunming.cn/news/c/2016-12-26/4468092.shtml) | 43.2 | — |
@@ -85,10 +87,10 @@
 | 62 | 东风 DF8B · 蓝白干线货运内燃机车 | [100](https://www.crrcgc.cc/qsy/2013-12/26/article_33554D93781347AF92C0209CDFB0C50F.html) | 机车最高 | [内燃重载](https://www.crrcgc.cc/qsy/2016-04/22/article_FC5890533D1C4750B1513722B9C3461F.html) | 44.8 | — |
 | 76 | 广州 5号线 · SFM08 · L2 | [90](https://www.china-emu.cn/Trains/UrbanRails/Model/M-170-T.html) | 最高运营 | [珠江新城](https://kjj.gz.gov.cn/kpzl/kpjd/content/post_8972973.html) | 39.2 | 10.8 |
 | 77 | 赣州 兴国红轨试验线 · 兴国号 · 永磁磁浮 | [80](https://dpc.ganzhou.gov.cn/gzsfgw/fgwzyzqszjj/202208/e9f44553125149eaa26f0f3ea013f182.shtml) | 设计时速 | [兴国西](https://dpc.ganzhou.gov.cn/gzsfgw/fgwzyzqszjj/202208/e9f44553125149eaa26f0f3ea013f182.shtml) | 19.2 | 6.8 |
-| 77 | 台北捷运 文湖线 · VAL 256 | [80](https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B) | 车辆上限 | [剑南路](https://web.metro.taipei/pages2026/WebStation/022/1) | 19.6 | 7.2 |
-| 77 | 洛阳 1号线 · 株机 B2 型 | [80](https://oss.ly.gov.cn/lysczj/sitesources/lyczj/upload/202307/20230731193439840.pdf#page=22) | 最高运行 | [应天门](https://www.ly.gov.cn/2026/08-13/1079077.html) | 20.0 | — |
-| 77 | 香港 荃灣線 · M-Train | [80](https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_M-Train/) | 最高运营 | [尖沙咀](https://www.mtr.com.hk/ch/customer/services/service_hours_search.php?query_type=search&station=3) | 20.4 | — |
-| 77 | 南昌 1号线 · CCD5092 | [80](https://www.ncmtr.com/topic_detail_12/727.html) | 最高运行 | [八一广场](https://www.ncmtr.com/zdts_1/5783089.html) | 20.8 | — |
+| 77 | 台北 文湖线 · VAL 256 | [80](https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B) | 车辆上限 | [剑南路](https://web.metro.taipei/pages2026/WebStation/022/1) | 20.8 | 7.2 |
+| 77 | 洛阳 1号线 · 株机 B2 型 | [80](https://oss.ly.gov.cn/lysczj/sitesources/lyczj/upload/202307/20230731193439840.pdf#page=22) | 最高运行 | [应天门](https://www.ly.gov.cn/2026/08-13/1079077.html) | 19.6 | — |
+| 77 | 香港 荃灣線 · M-Train | [80](https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_M-Train/) | 最高运营 | [尖沙咀](https://www.mtr.com.hk/ch/customer/services/service_hours_search.php?query_type=search&station=3) | 20.0 | — |
+| 77 | 南昌 1号线 · CCD5092 | [80](https://www.ncmtr.com/topic_detail_12/727.html) | 最高运行 | [八一广场](https://www.ncmtr.com/zdts_1/5783089.html) | 20.4 | — |
 | 77 | 青岛 3号线 · SFM17 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-194-T.html) | 最高运营 | [五四广场](https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202412/t20241230_8760310.shtml) | 21.2 | — |
 | 77 | 长沙 2号线 · CSL2 | [80](https://www.hunan.gov.cn/xxgk/zdxm/201404/t20140425_4865419.html) | 最高运营 | [橘子洲](https://whhlyt.hunan.gov.cn/whhlyt/news/sxxw/202609/t20260923_34070837.html) | 21.6 | — |
 | 77 | 郑州 1号线 · SFM48 | [80](https://www.ndrc.gov.cn/fggz/zcssfz/zdgc/201406/t20140627_1145910.html) | 最高运营 | [二七广场](https://zzjt.zhengzhou.gov.cn/mtjj/7875203.jhtml) | 22.0 | — |
@@ -105,37 +107,37 @@
 | 77 | 上海 2号线 · 02A05 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-203-T.html) | 最高运营 | [陆家嘴](https://www.shanghai.gov.cn/pdwl/index.html) | 26.4 | 9.2 |
 | 77 | 杭州 1号线 · PM0G | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-341-T.html) | 最高运营 | [龙翔桥](https://zfgb.hangzhou.gov.cn/131/106220253/t101220253064/524963.shtml) | 26.8 | — |
 | 77 | 香港 觀塘線 · Q-Train | [80](https://www.hkrail.net/hk/RollingStockMTR/MTR_URL_Q-Train/) | 最高运营 | [黃埔](https://www.mtr.com.hk/ch/corporate/operations/detail_network.html) | 27.2 | 7.6 |
-| 77 | 新北捷运 环状线 · 日立 · 一期 | [80](https://www.motc.gov.tw/201705040001/app/data/doc?detailNo=1&id=1674&module=metting&serno=202005130007&type=s#page=110) | 运营上限 | [板桥](https://www.ntmetro.com.tw/basic/?mode=detail&node=805) | 27.6 | 8.0 |
+| 77 | 新北 环状线 · 日立 · 一期 | [80](https://www.motc.gov.tw/201705040001/app/data/doc?detailNo=1&id=1674&module=metting&serno=202005130007&type=s#page=110) | 运营上限 | [板桥](https://www.ntmetro.com.tw/basic/?mode=detail&node=805) | 34.4 | 8.0 |
 | 77 | 上海 14号线 · 14A01 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-243-T.html) | 最高运营 | [豫园](https://www.sheitc.sh.gov.cn/gydt/20200927/0331bd1fd69141ab85b0bc011742f37c.html) | 28.0 | — |
 | 77 | 常州 1号线 · PM111 | [80](https://zg.changzhou.gov.cn/content/suitable/show?catid=2206&id=48700) | 最高运行 | [文化宫](https://cz.bendibao.com/traffic/2023720/64899.shtm) | 28.4 | — |
 | 77 | 成都 3号线 · DKZ67 盼达号 | [80](https://china-emu.cn/Trains/UrbanRails/Model/M-496-T.html) | 最高运营 | [熊猫大道](https://www.panda.org.cn/cn/service/transit/) | 28.8 | 8.4 |
-| 77 | 台北捷运 淡水信义线 · C301 | [80](https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B) | 车辆上限 | [淡水](https://web.metro.taipei/pages2026/WebStation/071) | 29.2 | 8.8 |
-| 77 | 徐州 1号线 · PM112 | [80](https://www.xzdtjt.com/article/31/NEWS/3998.html) | 最高运行 | [彭城广场](https://js.people.com.cn/n2/2026/0129/c358232-41486842.html) | 29.6 | — |
-| 77 | 西安 2号线 · DKZ27 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-263-T.html) | 最高运营 | [钟楼](https://shxgdjt.com/news/info/49) | 30.0 | — |
-| 77 | 上海 1号线 · 01A03 | [80](https://china-emu.cn/Trains/UrbanRails/Model/M-208-T.html) | 最高运营 | [人民广场](https://www.shanghai.gov.cn/nw17239/20251016/f1b184c983f748b989c80608257defb3.html) | 30.4 | — |
-| 77 | 福州 1号线 · 唐车 B2 型 | [80](https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202405/t20240504_6443363.htm) | 最高运行 | [东街口](https://gzw.fuzhou.gov.cn/zwgk/gqfc/202310/t20231019_4701255.htm) | 30.8 | — |
-| 77 | 兰州 1号线 · DKZ92 | [80](https://gansu.gscn.com.cn/system/2019/06/24/012175705.shtml) | 最高运行 | [西关](https://www.lzgdjt.com/lzgd/detail.jsp?contentId=42732) | 31.2 | — |
-| 77 | 北京 S1线 · 唐山 玲龙号 | [80](https://jtw.beijing.gov.cn/xxgk/xwfbh/201912/t20191209_1007498.html) | 最高运营 | [金安桥](https://www.bjsubway.com/station/xltcx/lines1/2017-12-29/516.html) | 31.6 | — |
-| 77 | 宁波 1号线 · NBL1 | [80](https://china-emu.cn/Trains/UrbanRails/Model/M-913-T.html) | 最高运营 | [鼓楼](https://news.cnnb.com.cn/system/2021/09/07/030286423.shtml) | 32.0 | — |
-| 77 | 成都 1号线 · SFM06 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-540-T.html) | 最高运营 | [天府广场](https://www.cdmuseum.com/zhinan/) | 32.4 | — |
-| 77 | 沈阳 1号线 · SY1 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-895-T.html) | 最高运营 | [中街](https://www.sypm.org.cn/daolan_1/21.html) | 32.8 | — |
-| 77 | 南通 1号线 · PM163 | [80](https://www.crrcgc.cc/pz/2021-08/31/article_6612893B362845BA98BED6EC0CCBBEA2.html) | 最高运营 | [和平桥](https://zh.wikipedia.org/wiki/%E5%92%8C%E5%B9%B3%E6%A1%A5%E7%AB%99) | 33.2 | — |
-| 77 | 呼和浩特 1号线 · CCD5024 | [80](https://www.crrcgc.cc/crrcgc/2019-01/17/article_87BEA9D4004B4E3CB12A21F98CFA6C3B.html) | 最高运营 | [新华广场](https://www.hhhtmetro.com/hsdtwap/bmfw_lcskb) | 33.6 | — |
-| 77 | 南宁 1号线 · NN01 | [80](https://ifinance.ifeng.com/c/7ZxxGyfQpmg) | 最高运行 | [会展中心](https://v.gxnews.com.cn/live2/44069?order=asc) | 34.0 | — |
-| 77 | 石家庄 1号线 · 唐山 A 型 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-878-T.html) | 最高运营 | [北国商城](https://www.metroman.cn/cities/shijiazhuang/lines/line-1) | 34.4 | — |
+| 77 | 台北 淡水信义线 · C301 | [80](https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B) | 车辆上限 | [淡水](https://web.metro.taipei/pages2026/WebStation/071) | 27.6 | 8.8 |
+| 77 | 徐州 1号线 · PM112 | [80](https://www.xzdtjt.com/article/31/NEWS/3998.html) | 最高运行 | [彭城广场](https://js.people.com.cn/n2/2026/0129/c358232-41486842.html) | 29.2 | — |
+| 77 | 西安 2号线 · DKZ27 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-263-T.html) | 最高运营 | [钟楼](https://shxgdjt.com/news/info/49) | 29.6 | — |
+| 77 | 上海 1号线 · 01A03 | [80](https://china-emu.cn/Trains/UrbanRails/Model/M-208-T.html) | 最高运营 | [人民广场](https://www.shanghai.gov.cn/nw17239/20251016/f1b184c983f748b989c80608257defb3.html) | 30.0 | — |
+| 77 | 福州 1号线 · 唐车 B2 型 | [80](https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202405/t20240504_6443363.htm) | 最高运行 | [东街口](https://gzw.fuzhou.gov.cn/zwgk/gqfc/202310/t20231019_4701255.htm) | 30.4 | — |
+| 77 | 兰州 1号线 · DKZ92 | [80](https://gansu.gscn.com.cn/system/2019/06/24/012175705.shtml) | 最高运行 | [西关](https://www.lzgdjt.com/lzgd/detail.jsp?contentId=42732) | 30.8 | — |
+| 77 | 北京 S1线 · 唐山 玲龙号 | [80](https://jtw.beijing.gov.cn/xxgk/xwfbh/201912/t20191209_1007498.html) | 最高运营 | [金安桥](https://www.bjsubway.com/station/xltcx/lines1/2017-12-29/516.html) | 31.2 | — |
+| 77 | 宁波 1号线 · NBL1 | [80](https://china-emu.cn/Trains/UrbanRails/Model/M-913-T.html) | 最高运营 | [鼓楼](https://news.cnnb.com.cn/system/2021/09/07/030286423.shtml) | 31.6 | — |
+| 77 | 成都 1号线 · SFM06 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-540-T.html) | 最高运营 | [天府广场](https://www.cdmuseum.com/zhinan/) | 32.0 | — |
+| 77 | 沈阳 1号线 · SY1 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-895-T.html) | 最高运营 | [中街](https://www.sypm.org.cn/daolan_1/21.html) | 32.4 | — |
+| 77 | 南通 1号线 · PM163 | [80](https://www.crrcgc.cc/pz/2021-08/31/article_6612893B362845BA98BED6EC0CCBBEA2.html) | 最高运营 | [和平桥](https://zh.wikipedia.org/wiki/%E5%92%8C%E5%B9%B3%E6%A1%A5%E7%AB%99) | 32.8 | — |
+| 77 | 呼和浩特 1号线 · CCD5024 | [80](https://www.crrcgc.cc/crrcgc/2019-01/17/article_87BEA9D4004B4E3CB12A21F98CFA6C3B.html) | 最高运营 | [新华广场](https://www.hhhtmetro.com/hsdtwap/bmfw_lcskb) | 33.2 | — |
+| 77 | 南宁 1号线 · NN01 | [80](https://ifinance.ifeng.com/c/7ZxxGyfQpmg) | 最高运行 | [会展中心](https://v.gxnews.com.cn/live2/44069?order=asc) | 33.6 | — |
+| 77 | 石家庄 1号线 · 唐山 A 型 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-878-T.html) | 最高运营 | [北国商城](https://www.metroman.cn/cities/shijiazhuang/lines/line-1) | 34.0 | — |
 | 77 | 天津 1号线 · DKZ9 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-939-T.html) | 最高运营 | [小白楼](https://tjmetro.epis2048.net/Line1/Xiaobailou.html) | 34.8 | — |
 | 77 | 长春 1号线 · DKZ60 | [80](https://www.ndrc.gov.cn/fzggw/jgsj/zcs/sjdt/201106/t20110610_1145125.html) | 最高运营 | [人民广场](https://zh.wikipedia.org/wiki/%E4%BA%BA%E6%B0%91%E5%B9%BF%E5%9C%BA%E7%AB%99_%28%E9%95%BF%E6%98%A5%E5%B8%82%29) | 35.2 | — |
-| 77 | 台北捷运 松山新店线 · C381 | [80](https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B) | 车辆上限 | [松山](https://web.metro.taipei/pages2026/WebStation/111/1) | 35.6 | 9.6 |
-| 77 | 南京 1号线 · NJ01-04 · PM079 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-358-T.html) | 最高运营 | [鼓楼](https://www.nanjing.gov.cn/xxgkn/jytabljggk/2023njytabl/shirddbjy/202312/t20231205_4115599.html) | 36.0 | — |
+| 77 | 台北 松山新店线 · C381 | [80](https://www.metro.taipei/cp.aspx?n=ccf30033e6ed8008&s=405306CC7ACD137B) | 车辆上限 | [松山](https://web.metro.taipei/pages2026/WebStation/111/1) | 36.0 | 9.6 |
+| 77 | 南京 1号线 · NJ01-04 · PM079 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-358-T.html) | 最高运营 | [鼓楼](https://www.nanjing.gov.cn/xxgkn/jytabljggk/2023njytabl/shirddbjy/202312/t20231205_4115599.html) | 35.6 | — |
 | 77 | 武汉 2号线 · WHL2 | [80](https://www.china-emu.cn/Trains/UrbanRails/Model/M-459-T.html) | 最高运营 | [江汉路](https://3g.wuhan.gov.cn/sy/whyw/202212/t20221228_2120501.shtml) | 36.4 | — |
 | 77 | 哈尔滨 1号线 · DKZ46 | [80](https://crrcgc.cc/ckgf/2013-09/27/article_73886E837F3C46A990C3DD6B6B77EE43.html) | 最高运行 | [工程大学](https://heucice.hrbeu.edu.cn/info/1037/3256.htm) | 36.8 | — |
 | 77 | 乌鲁木齐 1号线 · 丝绸之路号 | [80](https://www.crrcgc.cc/crrcgc/2017-09/30/article_3397853224CF4347ADE30F147A685C87.html) | 最高运营 | [二道桥](https://www.wlmq.gov.cn/wlmqs/c123097/202504/93b026da851b4ccca951adff4841dc11.shtml) | 37.2 | — |
-| 77 | 高雄捷运 红线 · 西门子 | [80](https://www.iot.gov.tw/uploads/asset/data/65af90f83673763b538fae2a/2019%E5%B9%B4%E8%87%BA%E7%81%A3%E9%90%B5%E9%81%93%E5%AE%B9%E9%87%8F%E6%89%8B%E5%86%8A.pdf#page=467) | 车辆上限 | [美丽岛](https://www.krtc.com.tw/Guide/station_info?n=R10) | 37.6 | 10.4 |
+| 77 | 高雄 红线 · 西门子 | [80](https://www.iot.gov.tw/uploads/asset/data/65af90f83673763b538fae2a/2019%E5%B9%B4%E8%87%BA%E7%81%A3%E9%90%B5%E9%81%93%E5%AE%B9%E9%87%8F%E6%89%8B%E5%86%8A.pdf#page=467) | 车辆上限 | [美丽岛](https://www.krtc.com.tw/Guide/station_info?n=R10) | 37.6 | 10.4 |
 | 77 | 芜湖 2号线 · CMR II · INNOVIA 300 | [80](https://www.crecg.com/web/xwzx61/gsyw87/2025110515114285485/index.html) | 最高运营 | [神山公园](https://www.wuhurailtransit.com/StationInformation/info.aspx?itemid=352) | 38.0 | 10.0 |
 | 77 | 厦门 1号线 · 唐山 B 型 | [80](https://www.crrcgc.cc/crrcgc/2016-10/25/article_408491F5491F446588521AA47DF96CE6.html) | 最高运营 | [集美学村](https://www.xmrd.gov.cn/zt/xmsj/wzbd/202402/t20240226_5589340.htm) | 38.4 | — |
 | 77 | 苏州 1号线 · PM0K | [80](https://china-emu.cn/Trains/UrbanRails/Model/M-343-T.html) | 最高运营 | [东方之门](https://www.suzhou.gov.cn/szsrmzf/szyw/202403/c09b0c31b24149408d8b25854dcaa882.shtml) | 38.8 | — |
 | 127 | 重庆 3号线 · QKZ11 | [75](https://www.cme-cq.com/cpyfw_show-106-175.html) | 最高运营 | [牛角沱](https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14315707.html) | 17.2 | 6.4 |
-| 127 | 台中捷运 绿线 · 川崎 DM1＋DM2 | [75](https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45%2C%2C%2C%2C%2C%2C%2C%2C3) | 运营上限 | [高铁台中站](https://www.tmrt.com.tw/static/files/TMRT%20Green%20Line%20Fares.pdf#page=1) | 17.6 | 6.0 |
+| 127 | 台中 绿线 · 川崎 DM1＋DM2 | [75](https://tcrt.taichung.gov.tw/form/index?Parser=2%2C6%2C45%2C%2C%2C%2C%2C%2C%2C%2C3) | 运营上限 | [高铁台中站](https://www.tmrt.com.tw/static/files/TMRT%20Green%20Line%20Fares.pdf#page=1) | 17.6 | 6.0 |
 | 127 | 北京 2号线 · DKZ16 | [75](https://www.china-emu.cn/Trains/UrbanRails/Model/M-124-T.html) | 最高运营 | [北京站](https://zdzqgw.beijing.gov.cn/zqfw/bjzdq/bjzjtjb/202008/t20200820_1987829.html) | 18.0 | — |
 | 127 | 重庆 2号线·八编组 · CCD3007 | [75](https://www.china-emu.cn/Trains/UrbanRails/Model/M-872-T.html) | 最高运营 | [大坪](https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202312/t20231231_12771092.html) | 18.4 | — |
 | 127 | 重庆 2号线·六编组 · QKZ9 | [75](https://www.china-emu.cn/Trains/UrbanRails/Model/M-479-T.html) | 最高运营 | [李子坝](https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982335.html) | 18.8 | 5.6 |

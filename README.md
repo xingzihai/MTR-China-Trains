@@ -4,11 +4,15 @@
 
 Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xingzihai
 
-**[免费下载完整追加包](https://github.com/xingzihai/MTR-China-Trains/releases/latest/download/ChinaTrains-All-MTR4-1.21.4.zip)**　·　[逐节编组清单](docs/formations.md)　·　[离线三维图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-Gallery.zip)　·　[全部发布文件](https://github.com/xingzihai/MTR-China-Trains/releases/latest)
+**[免费下载完整追加包](https://github.com/xingzihai/MTR-China-Trains/releases/latest/download/ChinaTrains-All-MTR4-1.21.4.zip)**　·　[逐节编组清单](docs/formations.md)　·　[离线三维图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Gallery.zip)　·　[全部发布文件](https://github.com/xingzihai/MTR-China-Trains/releases/latest)
 
 从复兴号和 25G 客车到地铁、有轨电车和磁浮，在 MTR 车厂里按节编排自己的列车。只想在游戏里开车，下载上方的 **ChinaTrains-All-MTR4-1.21.4.zip** 就够了。官方版本永久免费，无需付费入群或购买激活码。
 
-![复兴号、HXD3D、北京地铁、驾驶台、25G 客室与成都地铁的模型渲染](docs/preview.jpg)
+[![《轨变 · 万象》170 款完整版，水墨机车、蓝图地铁与漫画高铁](film/cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)
+
+**[下载 170 款完整版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)**　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[制作源码与素材](film/README.md)　·　[v1.1.1 发布说明](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.1.1)
+
+**v1.1.1** 更新了宣传片、封面、复剪工程和离线图鉴。游戏追加包与 v1.1.0 完全相同，已经安装的玩家无需重装。
 
 ## 第一次发车
 
@@ -17,9 +21,11 @@ Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xi
 3. 进入 MTR 铁路仪表板，在车厂选中停车轨并编辑车辆。打开[编组清单](docs/formations.md)，搜索城市、车型或车辆 ID，按车位顺序逐节添加。重复出现的车厢也要按数量添加。
 4. 第一次可以用 CR400AF 的「01 头车 → 08 尾车」做两节试车，预留 60 格停车轨。铺好轨道、设置站台和路径，再安排发车。手动驾驶需启用可驾驶车辆并使用对应司机钥匙。
 
-不进游戏也可以选车。解压[离线图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-Gallery.zip)，用支持 WebGL 2 的浏览器打开 `Fine/列车总览.html`，可查车位、看车厢和练习驾驶。网页和影片中的场景、光照及操作演示均为离线制作。
+不进游戏也可以选车。解压[离线图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Gallery.zip)，用支持 WebGL 2 的浏览器打开 `Fine/列车总览.html`，可查车位、看车厢和练习驾驶。网页和影片中的场景、光照及操作演示均为离线制作。
 
 ## 收录内容
+
+![复兴号、HXD3D、北京地铁、驾驶台、25G 客室与成都地铁的模型渲染](docs/preview.jpg)
 
 | 系列 | 示例编组 | 车辆条目 | 部分代表 |
 | --- | ---: | ---: | --- |
@@ -28,7 +34,7 @@ Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xi
 | 轻轨、单轨、磁浮与其他城轨 | 50 | 151 | 广州海珠电车、高雄环状轻轨、香港叮叮车、重庆单轨、武汉空轨、上海磁浮 |
 | **合计** | **170** | **626** | 另含 5 种轨道外观 |
 
-v1.1.0 比上版增加 16 款编组、58 个条目。原有车辆 ID、5 种轨道和 1,210 项引用资源保持不变。示例编组包括长度、用途与涂装变体，部分编组共用机车或车厢。全部列车使用 MTR 的 TRAIN 模式。窄轨和胶轮结构按游戏尺寸简化，部分无人驾驶车型也可手动操作。特殊轨道外观包括嵌入式槽轨、跨座式梁、悬挂式箱梁、中低速 F 轨和高速长定子梁。
+v1.1.0 相比 v1.0.0 增加 16 款编组、58 个条目。原有车辆 ID、5 种轨道和 1,210 项引用资源保持不变。示例编组包括长度、用途与涂装变体，部分编组共用机车或车厢。全部列车使用 MTR 的 TRAIN 模式。窄轨和胶轮结构按游戏尺寸简化，部分无人驾驶车型也可手动操作。特殊轨道外观包括嵌入式槽轨、跨座式梁、悬挂式箱梁、中低速 F 轨和高速长定子梁。
 
 | 复兴号客室 | 北京地铁客室 | 700T 驾驶室 |
 | --- | --- | --- |
@@ -38,15 +44,16 @@ v1.1.0 比上版增加 16 款编组、58 个条目。原有车辆 ID、5 种轨�
 
 ## 《轨变 · 万象》宣传片与制作工程
 
-[![轨变 · 万象，170 款列车宣传片封面](film/cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-170-Music.mp4)
+从 25 km/h 的银川云轨到 430 km/h 的上海磁浮，77.6 秒看遍 170 款列车。音乐每分钟 150 拍，车头每 24 帧换一次。所有编组共用[一张速度榜](film/ranking.md)，同速并列。片中速度按各车标注口径计算，出场顺序可随镜头交叉切换。
 
-**[170 款速度榜全片 · 77.6 秒](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-170-Music.mp4)**　·　[64 款精剪 · 35.2 秒](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-64-Music.mp4)　·　[制作手册](film/handbook.md)　·　[全部源码与素材](film/README.md)
-
-[170 款速度总榜](film/ranking.md)按画面标注值统一排名。同速并列，两版从 25 加速到 430 km/h，精剪保留总榜名次。影片以 150 BPM 连续换车，每拍 24 帧。想试着重剪，可以从[四拍蓝图练习](film/handbook.md#先做一个四拍样片)开始。仓库还提供[车头跟拍与方块场景渲染](film/render/README.md)、[逐拍剪辑与 XML 时间线](film/edit/README.md)和[配乐、拟音与分轨重建](film/audio.md)。视频工程与游戏资源包可分开下载。
+- **看全片**　[1080p 60 帧完整版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)含音乐和轮轨音效，共 22 章。把 MP4 和[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放进同一文件夹，打开网页搜索车型或车站即可跳转。
+- **看制作**　[从四拍蓝图转场开始](film/handbook.md#先做一个四拍样片)，再看 [41 个跟拍镜头](film/edit/motion/README.md)怎样让近轨和远景按车速后退，以及[双线竞速的 96 帧运镜](film/edit/camera/README.md)怎样衔接下一个车头。
+- **动手复剪**　[下载复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)，按[逐拍表和 XML 时间线说明](film/edit/README.md)调整顺序。更多内容见[单镜头渲染](film/render/README.md)、[配乐与拟音](film/audio.md)和[封面渲染源码](film/cover/README.md)。
+- **保存封面**　[4K JPG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.jpg)　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[下载源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Source.zip)
 
 ## 构建与反馈
 
-[从源码构建并校验追加包](docs/build.md)　·　[v1.1.0 校验记录](docs/validation.md)　·　[反馈问题](https://github.com/xingzihai/MTR-China-Trains/issues)
+[从源码构建并校验追加包](docs/build.md)　·　[v1.1.1 校验记录](docs/validation.md)　·　[反馈问题](https://github.com/xingzihai/MTR-China-Trains/issues)
 
 本版经 MTR 4.1.0-beta.2 离线解析，并独立重建了相同 SHA-256 的完整 ZIP。尚未进存档验证帧率、联机和光影兼容性。反馈时请注明 Minecraft、MTR 版本、车辆 ID 与复现步骤。
 
