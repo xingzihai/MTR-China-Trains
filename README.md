@@ -4,7 +4,7 @@
 
 从复兴号、25G 客车到地铁、有轨电车和磁浮，MTR 3 与 MTR 4 均收录全部 170 款编组。**官方发布永久免费**，无需付费入群或购买激活码。powered by xingzihai
 
-**[《轨变 · 万象》原配乐完整版 · 4K60 · 819 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4)**　·　[逐车看 170 款分镜](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-Storyboard.jpg)　·　[制作源码与复现步骤](film/emblems/README.md)　·　[影片发布页 v1.4.1](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.4.1)
+**原生 4K60 宣传片**　[P1《轨变 · 万象》原创音乐版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4)　·　[P2《普通MTR》](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.2/MTR-China-Trains-170-P2-PutongMTR-4K60-DV-HDR10-ALAC.mp4)　·　[按车型查两版出场时间](film/ranking.md)　·　[影片制作源码](film/README.md)　·　[最新发布 v1.4.2](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.4.2)
 
 ## 按游戏版本下载
 
@@ -74,20 +74,23 @@
 
 列车驾驶室和车厢内可找到作者署名与仓库地址。[CR400AF 驾驶台](docs/plate-cr400af.jpg)　·　[香港电车驾驶台](docs/plate-hkt.jpg)　·　[C381 客室](docs/interior-tp381.jpg)　·　[文湖线端墙](docs/interior-tpbr.jpg)
 
-## 《轨变 · 万象》原配乐完整版 · v1.4.1
+## 一张速度榜，两版宣传片
 
-[![下载《轨变 · 万象》，水墨机车、蓝图地铁与漫画高铁](film/cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4)
+[![水墨机车、蓝图地铁与漫画高铁，点击进入两版制作工程](film/cover.jpg)](film/README.md)
 
-**[下载原生 4K60 全片 · MP4，819 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4)**　·　[下载影片制作源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-Emblems-OriginalScore-4K60-v1.4.1-Source.zip)　·　[在线浏览工程](film/emblems/README.md)　·　[校验文件](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/SHA256SUMS.txt)
+从银川云轨的 25 km/h 到上海磁浮的历史运营速度 430 km/h，170 款编组共用[一张速度榜](film/ranking.md)。点片名下载原片，按车型查表可以看到 P1 和 P2 各自的出场时间。
 
-从银川云轨的 25 km/h 到上海磁浮的 430 km/h，77.6 秒看遍 170 款编组。原配乐每分钟 150 拍，每 24 帧切换一款列车。所有列车共用[一张速度榜](film/ranking.md)，同速并列，部分镜头交叉剪辑。画面右下角标明速度口径。
+| 4K60 完整版 | 时长 | 看点 | 工程与下载 |
+| --- | ---: | --- | --- |
+| [P1《轨变 · 万象》](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4) | 1:17.60 | 原创音乐，每 24 帧换一款车 | [源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-Emblems-OriginalScore-4K60-v1.4.1-Source.zip) · [分镜](film/emblems/records/coverage.tsv) · [v1.4.1](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.4.1) |
+| [P2《普通MTR》](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.2/MTR-China-Trains-170-P2-PutongMTR-4K60-DV-HDR10-ALAC.mp4) | 1:56.73 | 《普通DISCO》伴奏精修，车门、汽笛和风压接过鼓点 | [源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.2/MTR-China-Trains-P2-PutongMTR-v1.4.2-Source.zip) · [分镜](film/disco/records/coverage.tsv) · [v1.4.2](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.4.2) |
 
-这次用 v1.4.0 车徽与字形校正版模型重新渲染了全部 4,656 帧。原有 22 章、蓝图扫描、像素转场、双线竞速和站台飞掠时的声音停顿都保留了。影片是模型离线渲染，游戏内效果随光影和模组配置而异。
+**P2 推荐从 00:44 听起。** 成都地铁 3 号线车门打开，右侧镜头带你看进车厢。01:05 切入蓝图剖面，01:31 两车并行，01:44 复兴号掠过站台，声音短暂停顿后切到磁浮。
 
-[看八张成片抽帧](film/emblems-preview.jpg)　·　[找一款车的出场时间](film/emblems/records/coverage.tsv)　·　[下载 170 款分镜图](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-Storyboard.jpg)　·　[查看原生帧与模型核验](film/emblems/records/verified.json)
+两版都用 v1.4.0 车徽校正版模型离线渲染，游戏内效果随光影和设置变化。[P1 工程](film/emblems/README.md)保留 4,656 帧的原剪辑。[P2 工程](film/disco/README.md)按新节拍重新生成 7,004 帧，保留 22 个章节。查看 [P2 分镜图](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.2/MTR-China-Trains-170-P2-PutongMTR-4K60-Storyboard.jpg)、[混音方法](film/disco/audio/README.md)与[文件校验](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.2/SHA256SUMS.txt)。
 
 - **播放 4K**　3840 × 2160，60 帧/秒，HEVC Main 10，杜比视界 Profile 8.1 兼容 HDR10，ALAC 24 位 48 kHz 双声道无损音轨。建议下载后用支持 HEVC 和 ALAC 的播放器打开。
-- **旧版与放映室**　[v1.2.1 原生 4K 版](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.2.1)提供本次使用的原声。[v1.1.1 的 1080p 版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)使用当时的模型。与[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放在同一目录，可按车型或车站定位。
+- **旧版与放映室**　[v1.2.1 原生 4K 版](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.2.1)提供 P1 使用的原声。[v1.1.1 的 1080p 版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)使用当时的模型。与[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放在同一目录，可按车型或车站定位。
 - **看制作**　[从四拍蓝图转场开始](film/handbook.md#先做一个四拍样片)，再看 [41 个跟拍镜头](film/edit/motion/README.md)怎样让近轨和远景按车速后退，以及[双线竞速的 96 帧运镜](film/edit/camera/README.md)怎样衔接下一个车头。
 - **动手复剪**　[下载 1080p 复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)，按[逐拍表和 XML 时间线说明](film/edit/README.md)调整顺序。更多内容见[单镜头渲染](film/render/README.md)、[配乐与拟音](film/audio.md)和[封面渲染源码](film/cover/README.md)。
 - **保存封面**　[4K JPG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.jpg)　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[封面配套源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Source.zip)
@@ -104,7 +107,7 @@ MTR 4 原生加载器离线解析全部 634 个车辆定义，MTR 3 + NTE 离线
 
 - **程序代码**采用 [GNU AGPL v3 only](Fine/All/LICENSES/AGPL-3.0-only.txt)。这份强著佐权许可允许商业使用。分发适用的修改版时应按许可提供相应源码。若修改后的程序支持通过网络远程交互，还须按第 13 条向相应用户提供获取对应源码的机会。
 - **原创美术、影音与文档**采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。在作者有权许可的范围内可非商业分享和改编，第三方材料及生成素材详见[视频工程说明](film/README.md)。合理署名并注明来源、许可及改动情况，分享改编作品须遵守相同方式共享条款。购买本包不会使购买者获得额外的商业授权。
-- **第三方内容**按其原条款使用。[贴图原素材](Fine/assets/textures/SOURCES.md)保留 CC0 许可。列车名称、标志、商标和字形的相关权利归其权利人。[车徽](Fine/detail/OPERATOR_MARKS.md)与[题字](Fine/detail/LETTERING.md)所附的其他许可和署名要求继续适用。本项目由社区独立制作，与游戏、模组和铁路运营方无官方隶属关系。
+- **第三方内容**按其原条款使用。P2 所用[《普通DISCO》伴奏](https://www.bilibili.com/video/BV1vW411G71B/)的词曲与录音权利归相应权利人，项目许可不涵盖这些权利。[贴图原素材](Fine/assets/textures/SOURCES.md)保留 CC0 许可。列车名称、标志、商标和字形的相关权利归其权利人。[车徽](Fine/detail/OPERATOR_MARKS.md)与[题字](Fine/detail/LETTERING.md)所附的其他许可和署名要求继续适用。本项目由社区独立制作，与游戏、模组和铁路运营方无官方隶属关系。
 
 建议署名为 [MTR China Trains · powered by xingzihai](https://github.com/xingzihai/MTR-China-Trains)，并附 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 链接。详见[许可范围](LICENSE)和[包内免费声明](Fine/All/NOTICE.txt)。
 

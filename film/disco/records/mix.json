@@ -1,0 +1,13 @@
+{
+  "LUFS": -13.6,
+  "LRA": 4.4,
+  "dBTP": -1.5,
+  "seconds": 116.73333333333333,
+  "frames": 7004,
+  "samples": 5603200,
+  "lead_forward_only": true,
+  "station_pre": -24.1380672454834,
+  "station_post": -8.71148681640625,
+  "jump": 15.426580429077148,
+  "max_gr_db": -3.549790859222412
+}
