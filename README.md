@@ -2,11 +2,18 @@
 
 **170 款示例编组**　·　**626 个车辆条目**　·　**5 种轨道外观**
 
-Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xingzihai
+从复兴号和 25G 客车到地铁、有轨电车和磁浮，两个版本都收录 170 款编组。官方版本永久免费，无需付费入群或购买激活码。powered by xingzihai
 
-**[免费下载完整追加包](https://github.com/xingzihai/MTR-China-Trains/releases/latest/download/ChinaTrains-All-MTR4-1.21.4.zip)**　·　[自选打包工具](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.0/MTR-China-Trains-Select.html)　·　[逐节编组清单](docs/formations.md)　·　[离线三维图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.0/MTR-China-Trains-Gallery.zip)　·　[全部发布文件](https://github.com/xingzihai/MTR-China-Trains/releases/latest)
+## 按游戏版本下载
 
-从复兴号和 25G 客车到地铁、有轨电车和磁浮，在 MTR 车厂里按节编排自己的列车。只想在游戏里开车，下载上方的 **ChinaTrains-All-MTR4-1.21.4.zip** 就够了。官方版本永久免费，无需付费入群或购买激活码。
+| 资源包 | Minecraft Java · Fabric | 必装模组 | 使用说明 |
+| --- | --- | --- | --- |
+| **[下载 MTR 4 完整版](https://github.com/xingzihai/MTR-China-Trains/releases/latest/download/ChinaTrains-All-MTR4-1.21.4.zip)** | 1.21.4 | MTR 4.1.0-beta.2 | [逐节编组清单](docs/formations.md) |
+| **[下载 MTR 3 + NTE 兼容版 · Beta 1](https://github.com/xingzihai/MTR-China-Trains/releases/download/mtr3-v1.2.1-beta.1/ChinaTrains-All-MTR3-NTE-1.20.1.zip)** | 1.20.1 | MTR 3.2.2-hotfix-1 **和** NTE 0.5.2 | [安装指南](compat/mtr3/README.md) · [停车轨长度表](compat/mtr3/formations.tsv) |
+
+请选择与实例匹配的一份 ZIP，原样放入 `resourcepacks` 并启用。**MTR 3 版依赖 [Nemo’s Transit Expansion（NTE）](https://github.com/zbx1425/mtr-nte)**，两个版本请勿同时启用。
+
+[MTR 3 测试版与源码](https://github.com/xingzihai/MTR-China-Trains/releases/tag/mtr3-v1.2.1-beta.1)　·　[MTR 4 自选打包工具](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.0/MTR-China-Trains-Select.html)　·　[离线三维图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.0/MTR-China-Trains-Gallery.zip)　·　[所有发布版本](https://github.com/xingzihai/MTR-China-Trains/releases)
 
 **[《轨变 · 万象》原生 4K60 完整版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)**　·　[制作源码与逐帧记录](film/uhd/README.md)　·　[170 款列车出场时间](film/uhd/coverage.tsv)
 
@@ -14,7 +21,7 @@ Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xi
 
 ## v1.2.0 全车队精修
 
-这次更新覆盖 **170 款编组**，沿用原有的 626 个车辆 ID、车长和 5 种轨道外观。已安装旧版的玩家请替换资源包。每款编组的车厢顺序见[车厂编组清单](docs/formations.md)。
+这次更新覆盖 **170 款编组**，沿用原有的 626 个车辆 ID、车长和 5 种轨道外观。MTR 4 玩家升级时请替换同名旧版资源包。每款编组的车厢顺序见[车厂编组清单](docs/formations.md)。
 
 - **车外**　从车头斜前方看灯罩、驾驶窗黑边和车钩罩接缝。切换到车顶、转向架视角，查看受电弓关节、绝缘子、轴箱与轮缘。单轨、空轨和磁浮各有配套走行结构。
 - **车内**　在复兴号二等座看头枕滚边、折叠桌和网袋。到卧铺、餐车或地铁，查看对应的铺具、吧台设备、扶手吊环和门区细节。
@@ -22,7 +29,15 @@ Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xi
 
 [同机位新旧对照](docs/before-after.jpg)左侧为 v1.1.1，右侧为 v1.2.0。图鉴中还可拖动分界线，查看 36 组对照。图片从两份游戏包直接读取模型，以离线灯光和示例线路渲染。
 
-## 第一次发车
+## MTR 3 + NTE · 第一次发车
+
+在铁路仪表板的车厂中选择停车轨，查找名称以「[中国]」开头的车型。MTR 3 按停车轨有效长度确定节数。例如，8 节 CR400AF 建议使用 209 格停车轨，9 节 HXD3D 牵引 25G 建议使用 226 格。[查看全部 170 款编组的建议长度](compat/mtr3/formations.tsv)。
+
+兼容版使用 NTE 加载模型、控制车门和灯组，并在配有信息屏的车辆上显示线路或站名。车距按整格计算，长短车混编在急弯处可能错位。170 款编组均经过离线测试，游戏内画面、乘降、性能和联机仍待实测。建议先用独立测试世界试车。
+
+[兼容版安装与限制](compat/mtr3/README.md)　·　[浏览适配代码](compat/mtr3/)　·　[下载独立源码和测试记录](https://github.com/xingzihai/MTR-China-Trains/releases/download/mtr3-v1.2.1-beta.1/MTR-China-Trains-MTR3-Source.zip)
+
+## MTR 4 · 第一次发车
 
 1. 安装匹配版本的 Fabric 和 Minecraft Transit Railway。在游戏中打开「选项 → 资源包 → 打开资源包文件夹」。
 2. 把完整 ZIP 原样复制到 `resourcepacks`。停用同名旧包、分包和自选包，启用「中国列车追加包 1.2.0 · 免费」。GitHub 自动生成的 Source code 压缩包供开发使用。
@@ -72,7 +87,7 @@ v1.2.1 更新宣传片与制作工程。已安装 v1.2.0 完整追加包的玩�
 
 [从源码构建并校验追加包](docs/build.md)　·　[v1.2.0 校验记录](docs/validation.md)　·　[反馈问题](https://github.com/xingzihai/MTR-China-Trains/issues)
 
-本版使用 MTR 4.1.0-beta.2 的原生解析器离线检查。尚未进存档验证帧率、联机和光影兼容性。反馈时请注明 Minecraft、MTR 版本、车辆 ID 与复现步骤。
+MTR 4 版使用 MTR 4.1.0-beta.2 的原生解析器离线检查。尚未进存档验证帧率、联机和光影兼容性。反馈时请注明 Minecraft、MTR 版本、车型和复现步骤。使用兼容版时请一并注明 NTE 版本。
 
 ## 免费声明与许可
 
