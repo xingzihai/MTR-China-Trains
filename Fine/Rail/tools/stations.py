@@ -4,9 +4,19 @@ import cockpit,emu
 from mesh import Mesh
 from coaches import floor
 
+# Heights in metres from the model datum, only for the practice camera.
+# Locomotive-hauled consists inherit the camera of their leading unit.
+def practice_eye(key):
+    if key in ('df11','df11g','crh380a','crh380b','crh380cl','crh380d'):
+        return 2.67
+    if key in ('cr400bfc','cr300bf','crh2a','crh2e','crh3c',
+               'hxd1','hxd1c','hxd1d'):
+        return 2.64
+    return 2.59
+
 def instrument(m,key,u,z,x):
     cockpit.furnish(m,key,u,z,x)
-    return dict(eye=[x,2.59,round(z-.68,6)],desk=round(z,6),controls=cockpit.controls(key,u,z,x),
+    return dict(eye=[x,practice_eye(key),round(z-.68,6)],desk=round(z,6),controls=cockpit.controls(key,u,z,x),
                 k=.625 if abs(x)>.22 else 1.,vmax=cockpit.scale(key,u))
 
 def loco(m,key,z,x,paint,double):

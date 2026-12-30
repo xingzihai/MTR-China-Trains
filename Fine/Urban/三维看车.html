@@ -295,7 +295,10 @@ function draw(now){
    if(p.condition&&!(p.condition&lightState(item)))continue;
    gl.uniform1f(u.mode,glass?1:p.stage==='led'?7:p.stage==='light'?2:0);
    const f=driving && (item.turn?-p.dx:p.dx)>0?0:1;
-   gl.uniform3f(u.extra,p.dx*out*f+Math.sign(p.dx)*stock.clearance,0,p.dz*slide*f);
+   const pocket=p.motion==='STANDARD';
+   const lift=p.motion==='PLUG_SLOW_2'?Math.min(1,15*progress):out;
+   const shift=pocket?.5*(1-Math.cos(progress*Math.PI)):slide;
+   gl.uniform3f(u.extra,pocket?0:p.dx*lift*f+Math.sign(p.dx)*stock.clearance,0,p.dz*shift*f);
    gl.drawArraysInstanced(gl.TRIANGLES,p.start,p.count,item.copies||1);
   }
  }
@@ -328,6 +331,10 @@ window.showStock=async data=>{
   const [grids,base,material,text]=await Promise.all([Promise.all(data.items.map(m=>decode(m.geo))),picture(maps.albedo),picture(maps.response),Promise.all(data.signs.map(picture)),skyReady]);
   if(data.key!==active.key)return;
   free();
+  if(data.presentation){
+   Object.assign(active,data.presentation);
+   describe(active);resetRun();
+  }
   const tex=upload(base,0),normal=upload(material,1);
   const models=data.items.map((m,i)=>({...geometry(grids[i]),parts:m.parts}));
   const rail=data.instances.filter(s=>s.rail);
@@ -342,12 +349,7 @@ window.showStock=async data=>{
   dirty();
  }catch(e){console.warn(e);fail('三维数据未能读取，请保留同目录下的 gallery 文件夹，使用新版浏览器打开。')}
 };
-function choose(){
- active=cards.find(t=>t.key===location.hash.slice(1))||cards[0];
- if(!active)return fail('请将此页面和 gallery 文件夹保存在一起。');
- const c=active;
- $('#poster').src=c.image;
- choice.value=c.key;ready=false;$('#views').hidden=true;tourReset();
+function describe(c){
  total=Number(c.formation.reduce((a,t)=>a+t.length,0).toFixed(3));
  document.title=c.label+' · 三维看车';
  document.documentElement.style.setProperty('--line','#'+c.color);
@@ -363,6 +365,14 @@ function choose(){
   b.onclick=()=>focusCar(i);
   return b;
  }));
+}
+function choose(){
+ active=cards.find(t=>t.key===location.hash.slice(1))||cards[0];
+ if(!active)return fail('请将此页面和 gallery 文件夹保存在一起。');
+ const c=active;
+ $('#poster').src=c.image;
+ choice.value=c.key;ready=false;$('#views').hidden=true;tourReset();
+ describe(c);
  if(!u)return fail('当前浏览器不支持 WebGL 2 或解压功能，已切换至离线预览。');
  $('#msg').hidden=$('#tools').hidden=$('footer').hidden=$('#help').hidden=false;
  $('#poster').hidden=$('#bad').hidden=true;
@@ -377,7 +387,7 @@ choice.onchange=()=>{location.hash=choice.value;canvas.focus()};
 $('#enter').onclick=()=>changeView(!driving);
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{handleCommand(b.dataset.key);canvas.focus()});
 window.addEventListener('keydown',keyDown,true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&driving&&speed&&!paused)handleCommand('pause')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&driving&&!paused&&(speed||notch>0||progress!==dest))handleCommand('pause')});
 $('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
 $('#all').onclick=()=>setFocus(-1);
 $('#in').onclick=()=>zoom(-.23);$('#out').onclick=()=>zoom(.23);
@@ -400,12 +410,13 @@ canvas.onpointermove=e=>{
   canvas.title=({up:'单击加档，按住上下拖动调档',door:'开关车门 ←',brake:'紧急制动 · 空格'})[action]||'';
   return;
  }
+ if(tapping&&Math.hypot(e.x-tapping.x,e.y-tapping.y)>6)tapping=null;
  if(lever){
+  pointers.set(e.pointerId,e);
   const steps=Math.trunc((lever.y-e.y)/14);
   if(steps){tapping=null;lever.y-=steps*14;for(let i=0;i<Math.min(15,Math.abs(steps));i++)handleCommand(steps>0?'up':'down')}
   return;
  }
- if(tapping&&Math.hypot(e.x-tapping.x,e.y-tapping.y)>6)tapping=null;
  const before=pinch();pointers.set(e.pointerId,e);
  if(pointers.size>1){zoom(Math.log(Math.max(1,before)/Math.max(1,pinch())));return}
  const dx=e.x-last.x,dy=e.y-last.y;
@@ -424,9 +435,14 @@ canvas.onpointermove=e=>{
  dirty();
 };
 canvas.oncontextmenu=e=>e.preventDefault();
-canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{
+ if(pointers.delete(e.pointerId))tapping=lever=null;
+};
 canvas.onpointerup=e=>{
- if(tapping&&driving&&e.button===0){const action=nearControl(e);if(action)handleCommand(action)}
+ if(tapping&&driving&&e.button===0&&tapping.pointerId===e.pointerId&&Math.hypot(e.x-tapping.x,e.y-tapping.y)<=6){
+  const action=nearControl(e);
+  if(action&&action===nearControl(tapping))handleCommand(action);
+ }
  tapping=null;lever=null;pointers.delete(e.pointerId);
 };
 canvas.onkeydown=e=>{

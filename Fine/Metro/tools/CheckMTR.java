@@ -313,7 +313,11 @@ class CheckMTR {
             double ax=field(p,schema,"doorXMultiplier"), az=field(p,schema,"doorZMultiplier");
             double dx=-type.getDoorAnimationX(ax,d.flipped(),1)/16;
             double dz=-type.getDoorAnimationZ(az,!d.flipped(),1,true)/16;
-            check(dx*x > 0 && Math.abs(dx)>.085, "Door must move outwards");
+            if (type == DoorAnimationType.STANDARD) {
+                check(Math.abs(dx) < 1.e-8 && Math.abs(ax) > 0, "Sliding door must stay on its guide and retain its side");
+            } else {
+                check(dx*x > 0 && Math.abs(dx)>.085, "Plug door must move outwards");
+            }
             double half=(box.field_1324-box.field_1321)/2;
             check((z-bz)*dz>0, "Door slides toward centre of opening "+z+" / "+bz+" / "+dz);
             int bit=dz>0?1:2;

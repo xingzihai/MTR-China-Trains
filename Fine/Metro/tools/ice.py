@@ -330,7 +330,7 @@ def _display(m,P,h,dest):
                 text,c,RUBBER,'light',font=font)
     sign(-.658,3.161,.114,.184,'1','din')
     sign(.062,3.212,.761,.127,dest)
-    sign(.062,3.093,.821,.053,'XINJIANG DAJIE' if h else 'BEIHUANCHENG LU','din')
+    sign(.062,3.093,.821,.053,'HARBIN METRO' if h else 'CHANGCHUN RAIL TRANSIT','din')
 
 
 def front(m,key,root,end):

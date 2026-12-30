@@ -1,6 +1,6 @@
 ﻿代号	名称	原编组节数	每节占格	建议停车轨长度（格）	车辆顺序
-cr400af	复兴号 CR400AF	8	26	209	cn_cr400af_head,cn_cr400af_mid,cn_cr400af_panto,cn_cr400af_mid,cn_cr400af_cafe,cn_cr400af_fold,cn_cr400af_mid,cn_cr400af_tail
-cr400bf	复兴号 CR400BF	8	26	209	cn_cr400bf_head,cn_cr400bf_mid,cn_cr400bf_panto,cn_cr400bf_mid,cn_cr400bf_cafe,cn_cr400bf_fold,cn_cr400bf_mid,cn_cr400bf_tail
+cr400af	复兴号 CR400AF	8	26	209	cn_cr400af_head,cn_cr400af_mid,cn_cr400af_panto,cn_cr400af_access,cn_cr400af_cafe,cn_cr400af_fold,cn_cr400af_mid,cn_cr400af_tail
+cr400bf	复兴号 CR400BF	8	26	209	cn_cr400bf_head,cn_cr400bf_mid,cn_cr400bf_panto,cn_cr400bf_access,cn_cr400bf_cafe,cn_cr400bf_fold,cn_cr400bf_mid,cn_cr400bf_tail
 cr400afz	复兴号 CR400AF-Z	8	26	209	cn_cr400afz_head,cn_cr400afz_mid,cn_cr400afz_panto,cn_cr400afz_mid,cn_cr400afz_cafe,cn_cr400afz_fold,cn_cr400afz_mid,cn_cr400afz_tail
 cr400bfc	复兴号 CR400BF-C	8	26	209	cn_cr400bfc_head,cn_cr400bfc_mid,cn_cr400bfc_panto,cn_cr400bfc_mid,cn_cr400bfc_cafe,cn_cr400bfc_fold,cn_cr400bfc_mid,cn_cr400bfc_tail
 cr400afa	复兴号 CR400AF-A	16	26	417	cn_cr400afa_head,cn_cr400afa_first,cn_cr400afa_panto,cn_cr400afa_mid,cn_cr400afa_mid,cn_cr400afa_fold,cn_cr400afa_mid,cn_cr400afa_mid,cn_cr400afa_cafe,cn_cr400afa_mid,cn_cr400afa_panto,cn_cr400afa_mid,cn_cr400afa_mid,cn_cr400afa_fold,cn_cr400afa_first,cn_cr400afa_tail
@@ -37,20 +37,20 @@ df4d	东风 DF4D	6	25	151	cn_df4d,cn_25b_front,cn_25b_mid,cn_25b_mid,cn_25b_yw,c
 df8b	东风 DF8B	9	13	118	cn_df8b,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70
 df11	东风 DF11	9	25	226	cn_df11,cn_yz25k_front,cn_yz25k,cn_rz25k,cn_ca25k,cn_yw25k,cn_rw25k,cn_xl25k,cn_yz25k_tail
 df11g	东风 DF11G	10	25	251	cn_df11g,cn_df11g_b,cn_yz25t_front,cn_yz25t,cn_rz25t,cn_ca25t,cn_yw25t,cn_rw25t,cn_xl25t,cn_yz25t_tail
-25g	25G 绿皮客车	9	25	226	cn_hxd3d,cn_yz25g_front,cn_yz25g,cn_rz25g,cn_ca25g,cn_yw25g,cn_rw25g,cn_xl25g,cn_yz25g_tail
-25k	25K 快速客车	9	25	226	cn_ss8,cn_yz25k_front,cn_yz25k,cn_rz25k,cn_ca25k,cn_yw25k,cn_rw25k,cn_xl25k,cn_yz25k_tail
-25t	25T 特快客车	10	25	251	cn_df11g,cn_df11g_b,cn_yz25t_front,cn_yz25t,cn_rz25t,cn_ca25t,cn_yw25t,cn_rw25t,cn_xl25t,cn_yz25t_tail
-25b	25B 绿皮慢车	6	25	151	cn_df4d,cn_25b_front,cn_25b_mid,cn_25b_mid,cn_25b_yw,cn_25b_tail
+25g	25G 绿皮客车	9	25	226	cn_hxd3d,cn_yz25g_front,cn_xl25g,cn_rw25g,cn_yw25g,cn_ca25g,cn_rz25g,cn_yz25g,cn_yz25g_tail
+25k	25K 快速客车	9	25	226	cn_ss8,cn_yz25k_front,cn_xl25k,cn_rw25k,cn_yw25k,cn_ca25k,cn_rz25k,cn_yz25k,cn_yz25k_tail
+25t	25T 特快客车	10	25	251	cn_df11g,cn_df11g_b,cn_yz25t_front,cn_xl25t,cn_rw25t,cn_yw25t,cn_ca25t,cn_rz25t,cn_yz25t,cn_yz25t_tail
+25b	25B 绿皮慢车	6	25	151	cn_df4d,cn_25b_front,cn_25b_mid,cn_25b_mid,cn_25b_mid,cn_25b_tail
 qz25t	青藏 25T 高原型	6	25	151	cn_hxd1d,cn_qz25t_front,cn_qz25t_mid,cn_qz25t_mid,cn_qz25t_rw,cn_qz25t_tail
-c70	C70 通用敞车	10	15	151	cn_hxd1,cn_hxd1_b,cn_c70,cn_c70,cn_c70,cn_c70_empty,cn_c70_empty,cn_c70,cn_c70,cn_c70
-p70	P70 通用棚车	7	18	127	cn_df4b,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70
-nx70	NX70 共用平车	9	17	154	cn_hxd2,cn_hxd2_b,cn_nx70,cn_nx70,cn_nx70_empty,cn_nx70,cn_nx70,cn_nx70_empty,cn_nx70
+c70	C70 通用敞车	10	15	151	cn_hxd1,cn_hxd1_b,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70
+p70	P70 通用棚车	6	18	109	cn_df4b,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70
+nx70	NX70 共用平车	9	17	154	cn_hxd2,cn_hxd2_b,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty
 x70	X70 集装箱专用平车	9	14	127	cn_hxd3c,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70
 gq70	GQ70 轻油罐车	9	13	118	cn_df4b,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70
-tw700t	台湾高铁 700T	12	25	301	cn_tw700t_head,cn_tw700t_mid,cn_tw700t_mid,cn_tw700t_panto,cn_tw700t_mid,cn_tw700t_first,cn_tw700t_mid,cn_tw700t_mid,cn_tw700t_panto,cn_tw700t_mid,cn_tw700t_mid,cn_tw700t_tail
+tw700t	台湾高铁 700T	12	25	301	cn_tw700t_head,cn_tw700t_mid,cn_tw700t_short,cn_tw700t_express_panto,cn_tw700t_family,cn_tw700t_first,cn_tw700t_access,cn_tw700t_mid,cn_tw700t_panto,cn_tw700t_mid,cn_tw700t_short,cn_tw700t_tail
 temu1000	台铁 TEMU1000 太鲁阁号	8	21	169	cn_temu1000_head,cn_temu1000_mid,cn_temu1000_panto,cn_temu1000_mid,cn_temu1000_mid,cn_temu1000_panto,cn_temu1000_mid,cn_temu1000_tail
 temu2000	台铁 TEMU2000 普悠玛号	8	21	169	cn_temu2000_head,cn_temu2000_mid,cn_temu2000_panto,cn_temu2000_mid,cn_temu2000_mid,cn_temu2000_panto,cn_temu2000_mid,cn_temu2000_tail
-emu3000	台铁 EMU3000 新自强号	12	21	253	cn_emu3000_head,cn_emu3000_panto,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_first,cn_emu3000_mid,cn_emu3000_panto,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_panto,cn_emu3000_tail
+emu3000	台铁 EMU3000 新自强号	12	21	253	cn_emu3000_head,cn_emu3000_mid,cn_emu3000_access_panto,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_first,cn_emu3000_family_panto,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_panto,cn_emu3000_mid,cn_emu3000_tail
 emu800	台铁 EMU800 微笑号	8	21	169	cn_emu800_head,cn_emu800_mid,cn_emu800_panto,cn_emu800_mid,cn_emu800_mid,cn_emu800_panto,cn_emu800_mid,cn_emu800_tail
 emu900	台铁 EMU900 区间车	10	21	211	cn_emu900_head,cn_emu900_mid,cn_emu900_panto,cn_emu900_mid,cn_emu900_panto,cn_emu900_mid,cn_emu900_mid,cn_emu900_panto,cn_emu900_mid,cn_emu900_tail
 bj1	北京 1号线	6	20	121	cmetro_bj1_head,cmetro_bj1_mid,cmetro_bj1_mid,cmetro_bj1_mid,cmetro_bj1_mid,cmetro_bj1_tail

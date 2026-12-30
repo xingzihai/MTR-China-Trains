@@ -52,7 +52,7 @@ def decorate(m,key,s,lo,hi,cab):
         m.label(side(s,center,1.278,.705,.123,1.428),line,'304c5e',SIL)
         m.label(side(-s,center,2.979,1.49,.137,-1.293),'請勿倚靠車門','224565','eeeeed','interior')
     if center>2.7:
-        m.label(side(s,center+.83*s,2.966,.692,.129,1.428),MODELS[key]['dest'],'ff7751',INK,'light')
+        m.label(side(s,center+.83*s,2.966,.692,.129,1.428),{'tp301':'C301','tp381':'C381','khred':'KRTC'}[key],'ff7751',INK,'light')
 
 def door_art(m,key,s,center,h,x,g):
     m.face(side(s,center,1.303,.167,.047,x),'a3afb4',g)

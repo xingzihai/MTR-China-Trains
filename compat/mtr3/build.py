@@ -1,4 +1,4 @@
-"""MTR 3.2.2 + NTE 0.5.2. Read only the signed v1.2 vehicle pack and catalogues."""
+"""MTR 3.2.2 + NTE 0.5.2. Build from an MTR 4 vehicle pack and project catalogues."""
 # SPDX-License-Identifier: AGPL-3.0-only
 from pathlib import Path
 import json, re, sys, argparse, hashlib, zipfile, csv, os, math, io
@@ -8,6 +8,14 @@ here = Path(__file__).resolve().parent
 root = here.parents[1]
 sys.path.insert(0,str(root/'Fine'))
 from detail import signs
+import display as ui
+from joints import bellows_texture, bellows_model
+from stock_sound import select_nte, copy_sounds
+from infill import infill
+# Fine's optional seat variants import OBJ helpers from the All tools folder.
+# Keep this after our local NTE modules. Both toolsets have a stock_sound.py.
+sys.path.append(str(root/'Fine'/'All'/'tools'))
+from All.tools.precision_formations import update as formation_update
 
 prefix='assets/mtr/ct3/'
 index='assets/mtr/mtr_custom_resources.json'
@@ -53,16 +61,30 @@ def build(source,out,keys):
             used.add(k)
             entry=zipfile.ZipInfo(k,(2026,1,1,0,0,0))
             dest.writestr(entry,v,compress_type=zipfile.ZIP_DEFLATED,compresslevel=4)
-        @lru_cache(128)
+        @lru_cache(40)
         def read(r):return z.read(path(r))
         vs={v['id']:v for v in json.loads(z.read(index))['vehicles']}
         for filename in z.namelist():
             if filename in ['pack.png','NOTICE.txt','CREDITS.md'] or filename.startswith('LICENSES/'):put(filename,z.read(filename))
-        put('pack.mcmeta',data(dict(pack=dict(pack_format=15,description='中国列车 · MTR 3 + NTE · '+str(len(cards))+' 款 · 免费\n'+credit))))
-        put(prefix+'train.js',(here/'train.js').read_bytes())
+        desc=json.loads(z.read('pack.mcmeta'))['pack']['description']
+        series='实车精修版 Precision' if 'Precision' in str(desc) else '实车精修版' if '实车精修版' in str(desc) else '中国列车'
+        guide={}
+        if 'FORMATIONS.tsv' in z.namelist():
+            rows=csv.reader(io.StringIO(z.read('FORMATIONS.tsv').decode('utf-8-sig')),delimiter='\t')
+            next(rows)
+            guide={r[0]:r[-1].split(',') for r in rows}
+            if not keys:assert len(guide)==len(cards)
+        put('pack.mcmeta',data(dict(pack=dict(pack_format=15,description=series+' · MTR 3 + NTE · '+str(len(cards))+' 款 · 免费\n'+credit))))
+        put(prefix+'train.js',b'\n'.join((here/f).read_bytes() for f in ('display.js','joints.js','train.js')))
+        put(prefix+'bellows.png',bellows_texture())
+        put(prefix+'bellows.obj',bellows_model())
+        selected=set()
+        extensions={}
         for sub,c in cards:
             key=c['key']
-            ids=[v['id'] for v in c['formation']]
+            ids=formation_update(key,[v['id'] for v in c['formation']],vs)
+            if guide:assert ids==guide[key], key
+            selected.update(ids)
             lengths=[vs[i]['length'] for i in ids]
             pitch=math.floor(sum(lengths)/len(ids)+.5)
             label=c.get('label') or c['name']
@@ -70,17 +92,23 @@ def build(source,out,keys):
             assert code not in trains and re.fullmatch('[a-z0-9_]+',code)
             table.writerow([key,label,len(ids),pitch,len(ids)*pitch+1,','.join(ids)])
             meta=dict(cars=ids,lengths=lengths,pitch=pitch,label=label)
+            if len(ids)==2:
+                extensions[ids[0]]=meta['infill']=ids[0]+'_infill'
             put(prefix+'trains/'+key+'.json',data(meta))
             trains[code]=dict(name='[中国] '+label,description=f'{len(ids)} 节 · 建议停车轨 {len(ids)*pitch+1} 格 · NTE · '+credit,
                 color=vs[ids[0]]['color'].lstrip('#'),base_type=f'train_{pitch-1}_2',
-                bogie_position=round(min(pitch*.36,abs(vs[ids[0]]['bogie1Position'])),3),
+                # The logical camera pivot must stay away from the centre even on a
+                # short articulated tram module with one real centre-mounted bogie.
+                bogie_position=round(min(pitch*.36,max(pitch*.23,abs(vs[ids[0]]['bogie1Position']))),3),
                 has_gangway_connection=any(vs[i]['hasGangway1'] for i in ids),
-                bve_sound_base_id='a_train',script_texts=['var ctKey = "'+key+'";'],script_files=['mtr:ct3/train.js'])
-        ids=sorted({x['id'] for _,c in cards for x in c['formation']})
-        if not keys:assert set(ids)==set(vs) and len(ids)==626
+                bve_sound_base_id=select_nte(vs[ids[0]]),script_texts=['var ctKey = "'+key+'";'],script_files=['mtr:ct3/train.js'])
+        ids=sorted(selected)
+        if not keys:assert selected==set(vs) and len(ids)>=626, selected ^ set(vs)
         for i,cid in enumerate(ids):
             car=vs[cid]
             shapes=[]
+            motion=None
+            body=None
             for typ,origin in [('models',0),('bogie1Models',car['bogie1Position']),('bogie2Models',car['bogie2Position'])]:
                 m,=[q for q in car[typ] if q['modelResource'].endswith('.obj')]
                 tex=name(m['textureResource'])
@@ -88,14 +116,18 @@ def build(source,out,keys):
                 if prefix+tex not in used:put(prefix+tex,read(m['textureResource']))
                 assert m['flipTextureV']
                 if obj not in objects:
-                    raw=z.read(path(m['modelResource']))
+                    raw=read(m['modelResource'])
+                    raw=ui.split_lamps(raw)
                     groups=set(re.findall(rb'^g (\S+)',raw,re.M))
                     objects[obj]={n.decode() for n in groups}
                     # Texture is bound per car. Do not use the MTR4 shader suffix in NTE.
                     raw=re.sub(rb'^mtllib [^\n]*\n',b'',raw,flags=re.M)
                     raw=raw.replace(b'usemtl default.png#interior_translucent',b'usemtl default.png')
                     put(prefix+obj,raw)
+                    if typ=='models' and cid in extensions:body=raw
                 props=json.loads(read(m['modelPropertiesResource']))
+                if typ=='models':
+                    fit=[props.get('gangwayWidth',1.314)*.5,props.get('gangwayZOffset',.313)]
                 mounts=json.loads(read(m['positionDefinitionsResource']))
                 pos={}
                 for d in mounts['positionDefinitions']:
@@ -109,20 +141,42 @@ def build(source,out,keys):
                     dx=part.get('doorXMultiplier',0)
                     dz=part.get('doorZMultiplier',0)
                     if dx or dz:
-                        assert len(poses)==1 and dx and part['doorAnimationType']=='PLUG_FAST'
+                        mode=part.get('doorAnimationType','STANDARD')
+                        assert len(poses)==1 and dx and mode in ('STANDARD','PLUG_FAST','PLUG_SLOW_2')
+                        assert motion in (None,mode), (cid,motion,mode)
+                        motion=mode
+                        stats[mode]+=1
                         dx=round(dx*poses[0][0]/16,7)
                         dz=round(-dz*poses[0][0]/16,7)
                         stats['leaves']+=1
                     groups=[tag for tag in part['names'] if not tag.startswith('ref_')]
-                    if not set(groups)<=objects[obj]:raise ValueError((obj,set(groups)-objects[obj]))
-                    parts.append([groups,stage,part.get('condition',''),dx,dz,poses])
+                    for labels,condition in ui.lamps(groups,part.get('condition',''),poses):
+                        if not set(labels)<=objects[obj]:raise ValueError((obj,set(labels)-objects[obj]))
+                        parts.append([labels,stage,condition,dx,dz,poses])
                     stats['placements']+=len(poses)*len(groups)
                 shapes.append([obj,tex,parts])
+            dial=ui.speed_obj(car,read)
+            if dial:
+                stats['dials']+=1
+                put(prefix+'pis/'+cid+'_dmi.obj',dial)
             screen=display(car,read)
             if screen:
                 stats['displayCars']+=1
                 put(prefix+'pis/'+cid+'.obj',screen)
-            put(prefix+'cars/'+cid+'.json',data(dict(shapes=shapes,screen=bool(screen))))
+            info=dict(shapes=shapes,screen=bool(screen),dial=bool(dial),fit=fit,motion=motion or 'PLUG_FAST',
+                      gangways=[car['hasGangway1'],car['hasGangway2']])
+            put(prefix+'cars/'+cid+'.json',data(info))
+            if cid in extensions:
+                # Non-driving centre section for odd-length depot extensions only.
+                if body is None:
+                    source_mesh,= [m for m in car['models'] if m['modelResource'].endswith('.obj')]
+                    body=ui.split_lamps(read(source_mesh['modelResource']))
+                    body=re.sub(rb'^mtllib [^\n]*\n',b'',body,flags=re.M).replace(b'usemtl default.png#interior_translucent',b'usemtl default.png')
+                mid,body=infill(cid,info,body)
+                mid['shapes'][0][0]=filename='infill/'+extensions[cid]+'.obj'
+                put(prefix+filename,body)
+                put(prefix+'cars/'+extensions[cid]+'.json',data(mid))
+                stats['infill']+=1
             if i%75==0:print(i,cid,flush=True)
         # NTE has an independent rail registry. Keep the five beam profiles
         # selectable with the brush, including for partial Urban bundles.
@@ -139,6 +193,7 @@ def build(source,out,keys):
             stats['rails']=len(rails)
             assert len(rails)==5
             put('assets/mtrsteamloco/rails/ct3.json',data(rails))
+        copy_sounds(z,put,trains)
         put(index,data(dict(custom_trains=trains)))
         stats.update(trains=len(trains),cars=len(ids),meshes=len(objects))
         put('MTR3.txt',('Minecraft Java 1.20.1 / MTR 3.2.2-hotfix-1 / NTE 0.5.2\n'+credit+'\n'+repo+'\n'+str(dict(stats))+'\n').encode())

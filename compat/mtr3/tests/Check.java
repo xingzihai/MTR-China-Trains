@@ -17,6 +17,7 @@ public class Check {
  static ZipFile z;
  static int uploads,calls,closed,frames;
  static long faces;
+ static final Set<String> decoded=new HashSet<>();
 
  public static class Res {
   public static Object manager(){return null;}
@@ -38,6 +39,7 @@ public class Check {
    throw new Error();
   }
   public static Map<String,RawModel> loadPartedRawModel(Object mgr,class_2960 id,Object opt)throws Exception{
+   if(!decoded.add(id.toString()))throw new Error("repeated OBJ "+id);
    var map=new HashMap<String,RawModel>();
    try(var s=Res.read(id)){
     Obj obj=ObjReader.read(s);
@@ -75,6 +77,7 @@ public class Check {
   cx.setOptimizationLevel(-1);
   cx.setLanguageVersion(Context.VERSION_ES6);Scriptable scope=new ImporterTopLevel(cx);
   bind(scope,"ModelManager",Models.class);bind(scope,"Resources",Res.class);bind(scope,"RawModel",RawModel.class);
+  bind(scope,"Vector3f",fabric.cn.zbx1425.sowcer.math.Vector3f.class);
   bind(scope,"GraphicsTexture",Screen.class);bind(scope,"Matrices",Matrices.class);bind(scope,"DynamicModelHolder",Holder.class);
   scope.put("ctx",scope,Context.javaToJS(new Draw(),scope));
   String js=Res.readString(Res.id("mtr:ct3/train.js"));
@@ -106,7 +109,10 @@ public class Check {
    if(args.length>1&&!Arrays.asList(args).contains(key))continue;
    System.out.println("start "+key+" pitch "+pitch);
    cx.evaluateString(scope,init+"var NN=readPlan('trains/'+ctKey).cars.length; if(readPlan('trains/'+ctKey).pitch!="+pitch+")throw 'pitch';","setup",1,null);
+   decoded.clear();
    cx.evaluateString(scope,Files.readString(Path.of("test.js")),"test.js",1,null);
+   decoded.clear();
+   cx.evaluateString(scope,"if(NN===2)exercise(3);","infill.js",1,null);
    if(uploads!=closed)throw new Error("leak");
    System.out.println("OK "+key+" totals "+faces+" triangles "+uploads+" batches "+calls+" draws "+frames+" screens");
   }

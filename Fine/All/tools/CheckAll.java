@@ -158,20 +158,22 @@ public final class CheckAll {
         return n;
     }
 
-    // The offline viewer and the rendered examples both sample PLUG_FAST
-    // at 25 equally spaced times. Check the full travel, not just the stops.
+    // Compare 25 samples on every supported motion to the actual MTR evaluator.
     static void verifyDoorCurve() {
-        var type = org.mtr.resource.DoorAnimationType.PLUG_FAST;
-        for(int i=0;i<=24;i++) {
-            double time = i/48.;
-            for(double swing : new double[]{-1.72,-1.68,1.68,1.72}) {
-                double lateral = Math.copySign(.05+Math.abs(swing)*Math.min(1,i*10./24),swing)/16;
-                require(Math.abs(type.getDoorAnimationX(swing,false,time)/16-lateral)<1e-7,
-                        "PLUG_FAST lateral travel "+i+" differs from viewer");
+        for(String name:List.of("PLUG_FAST","PLUG_SLOW_2","STANDARD")) {
+            var type = org.mtr.resource.DoorAnimationType.valueOf(name);
+            boolean pocket=name.equals("STANDARD");
+            for(int i=0;i<=24;i++) {
+                double time = i*(name.equals("PLUG_SLOW_2")?.75:.5)/24;
+                for(double swing : new double[]{-1.72,-1.68,1.68,1.72}) {
+                    double lateral = pocket?0:Math.copySign(.05+Math.abs(swing)*Math.min(1,20*time),swing)/16;
+                    require(Math.abs(type.getDoorAnimationX(swing,false,time)/16-lateral)<1e-7,
+                            name+" lateral travel "+i+" differs from viewer");
+                }
+                double longitudinal = pocket?(1-Math.cos(i*Math.PI/24))/2:Math.sin(i*Math.PI/48);
+                require(Math.abs(type.getDoorAnimationZ(16.,false,time,true)/16-longitudinal)<1e-7,
+                        name+" sample "+i+" differs from viewer");
             }
-            double longitudinal = Math.sin(i*Math.PI/48);
-            require(Math.abs(type.getDoorAnimationZ(16.,false,time,true)/16-longitudinal)<1e-7,
-                    "PLUG_FAST sample "+i+" differs from viewer");
         }
     }
 
@@ -203,9 +205,15 @@ public final class CheckAll {
             if (snd!=null && sounds.add(snd.getAsString()))
                 require(!CheckRail.read("mtr:sounds/"+snd.getAsString()+"/sound.cfg").isBlank(), id);
         }
-        require(subset ? !specs.isEmpty() && specs.size()<=626 : specs.size()==626, "Incorrect vehicle count");
+        boolean precision=meta.getAsJsonObject("pack").get("description").getAsString().contains("Precision");
+        int fleet=precision ? 634 : 626;
+        if(precision && !subset) require(specs.keySet().containsAll(Set.of(
+                "cn_cr400af_access","cn_cr400bf_access","cn_tw700t_short","cn_tw700t_express_panto",
+                "cn_tw700t_family","cn_tw700t_access","cn_emu3000_access_panto","cn_emu3000_family_panto")),
+                "Precision interior variants missing");
+        require(subset ? !specs.isEmpty() && specs.size()<=fleet : specs.size()==fleet, "Incorrect vehicle count");
         references(root,cfg);
-        System.out.printf("Index contains %d vehicles, %d unique assets and %d built-in sound configurations.%n",
+        System.out.printf("Index contains %d vehicles, %d unique assets and %d sound configurations.%n",
                 specs.size(),checked.size(),sounds.size());
 
         // The native parser is given the whole index in a single invocation.
@@ -226,8 +234,8 @@ public final class CheckAll {
             else throw new IllegalStateException("Unknown vehicle series " + id);
         }
         require(specs.isEmpty(), "Unloaded vehicles");
-        require(subset ? railway<=226 && metro<=249 && urban<=151 :
-                railway==226 && metro==249 && urban==151, "Wrong vehicle split");
+        require(subset ? railway<=fleet-400 && metro<=249 && urban<=151 :
+                railway==fleet-400 && metro==249 && urban==151, "Wrong vehicle split");
         Set<String> textures = new HashSet<>(CheckRail.textures);
         textures.addAll(CheckMetro.textures);
         textures.addAll(CheckUrban.textures);

@@ -156,7 +156,9 @@ class CheckMTR {
                     boolean side=small || name.endsWith("/platform_sign.bbmodel");
                     boolean compact=name.endsWith("/cab_compact.bbmodel");
                     boolean destination=compact || name.endsWith("/cab_terminal.bbmodel");
-                    boolean front=name.contains("_front_");
+                    // Both front and enamel/LED coach plates use a single
+                    // centred field on each mount, with arbitrary orientation.
+                    boolean front=name.contains("_front_") || name.contains("_plate_");
                     String mountFile=m.get("positionDefinitionsResource").getAsString();
                     var mount=JsonParser.parseString(read(mountFile)).getAsJsonObject()
                             .getAsJsonArray("positionDefinitions").get(0).getAsJsonObject();
@@ -341,7 +343,11 @@ class CheckMTR {
             double ax=field(p,schema,"doorXMultiplier"), az=field(p,schema,"doorZMultiplier");
             double dx=-type.getDoorAnimationX(ax,d.flipped(),1)/16;
             double dz=-type.getDoorAnimationZ(az,!d.flipped(),1,true)/16;
-            check(dx*x > 0 && Math.abs(dx)>.085, "Door must move outwards");
+            if (type == DoorAnimationType.STANDARD) {
+                check(Math.abs(dx) < 1.e-8 && Math.abs(ax) > 0, "Sliding door must stay on its guide and retain its side");
+            } else {
+                check(dx*x > 0 && Math.abs(dx)>.085, "Plug door must move outwards");
+            }
             check(Math.abs(bz+dz) + (box.field_1324-box.field_1321)/2 < length/2 && Math.abs(dz) > box.field_1324-box.field_1321,
                   "Door must clear the doorway and stay within the car");
         }

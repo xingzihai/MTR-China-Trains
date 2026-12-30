@@ -24,7 +24,7 @@ FINE=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(FINE))
 from detail import signs
 import instances as native
-from motion import CURVE, CLEARANCE
+from motion import CURVE, CLEARANCE, DURATION
 
 def encoded(data):
     return base64.b64encode(data).decode('ascii')
@@ -86,9 +86,16 @@ class Edition:
                     y+=self.atlas(r).height
             else:
                 out=Image.new('RGB',(w,h),(128,128,64))
-                with Image.open(self.root/'gallery/materials'/(name+'.png')) as img:
-                    assert img.size==self.atlas(resources[0]).size
-                    out.paste(img,(0,0))
+                source=self.root/'gallery/materials'/(name+'.png')
+                # Identity and Precision append new shelves at the bottom.
+                # Keep the original UVs; missing response texels are neutral.
+                if source.is_file():
+                    with Image.open(source) as img:
+                        base=self.atlas(resources[0])
+                        assert img.width==base.width and img.height<=base.height
+                        out.paste(img,(0,0))
+                else:
+                    print('Using neutral response for '+name, file=sys.stderr)
             png=BytesIO()
             out.save(png,format='PNG',compress_level=5)
             maps[channel]='data:image/png;base64,'+encoded(png.getvalue())
@@ -120,23 +127,26 @@ def groupdata(edition,model,props,views,turn):
         if g=='hit_floor_aisle':continue
         dx,dz=0,0
         stage=g
+        motion='PLUG_FAST'
         if g.startswith(('door_','pane_')):
             stage=g.split('_')[0]
             p=rules[g]
-            assert p['doorAnimationType']=='PLUG_FAST' and 1.6<=abs(p['doorXMultiplier'])<=1.8
+            motion=p['doorAnimationType']
+            assert motion in DURATION and 0<abs(p['doorXMultiplier'])<=1.8
             dx=round(p['doorXMultiplier']/16,8)
             dz=round(-p['doorZMultiplier']/16,7)
         elif mask[g]:
             assert rules[g]['renderStage']=='ALWAYS_ON_LIGHT'
             stage='light'
         assert stage in ('body','pane','interior','light','door','glass'),(model,g)
-        grouped[stage,dx,dz,mask[g]].append(data)
+        grouped[stage,dx,dz,mask[g],motion].append(data)
     parts=[]
     blocks=[]
     start=0
-    for (stage,dx,dz,condition),meshes in grouped.items():
+    for (stage,dx,dz,condition,motion),meshes in grouped.items():
         count=sum(len(m) for m in meshes)
         parts.append(dict(stage=stage,start=start,count=count,dx=dx,dz=dz,condition=condition))
+        if motion!='PLUG_FAST':parts[-1]['motion']=motion
         start+=count
         blocks.extend(meshes)
     data=np.concatenate(blocks).astype('<f4',copy=False)
@@ -172,6 +182,33 @@ def track_segment():
             beam(X+j*.109,.048,.056,.04,.095,.397,.04)
             beam(X+j*.105,.081,.025,.033,.042,.56,.039)
     return dict(parts=[dict(stage='rail',start=0,count=len(vertices),dx=0,dz=0)],geo=np.array(vertices,dtype='<f4'))
+
+def presentation(card,vehicles):
+    """Scene-specific override; older catalogues and packs remain read-only."""
+    old=[c['id'] for c in card['formation']]
+    refs=old
+    if 'cn_cr400af_access' in vehicles:
+        from precision_formations import update
+        refs=update(card['key'],old,vehicles)
+    if refs==old and all(vehicles[c['id']]['length']==c['length'] for c in card['formation']):
+        return {}
+    edited=dict(formation=[
+        dict(id=cid,name=vehicles[cid]['name'].split('|')[0],length=vehicles[cid]['length'])
+        for cid in refs])
+    key=card['key']
+    if key in ('hkt','hkt2') and vehicles[refs[0]]['length']==8.89:
+        # The narrow saloon keeps the steering centres, while each outer
+        # handle follows its desk return. See hk_tram._saloon().
+        cab=card['cab']
+        scale=8.89/(8.868 if key=='hkt' else 9.108)
+        def mounted(point):
+            x,y,z=point
+            outer=max(0.,abs(x)-.575)
+            return [x-(1 if x>0 else -1)*outer*(1.-(.9905-.575)/(1.42-.575)), y, z*scale]
+        edited['cab']=dict(cab,eye=mounted(cab['eye']),desk=cab['desk']*scale,
+                           controls={k:mounted(v) for k,v in cab['controls'].items()})
+    return edited
+
 
 def stock(edition,card,vehicles,rails):
     meshes={}
@@ -238,7 +275,9 @@ def export(edition,only=None):
         cards=[c for c in cards if c['key'] in only]
     edition.out.mkdir(exist_ok=True,parents=True)
     for c in cards:
-        data=stock(edition,c,vehicles,rails)
+        edited=presentation(c,vehicles)
+        data=stock(edition,dict(c,**edited),vehicles,rails)
+        if edited:data['presentation']=edited
         path=edition.out/(c['key']+'.js')
         path.write_text('window.showStock('+json.dumps(data,separators=(',',':'))+');\n',encoding='ascii')
         print(c['key'],path.stat().st_size,flush=True)

@@ -280,7 +280,7 @@ def equipment(m,key,u,mod,a,b,zs,dw):
                     v=(.475*s,4.525,mid+t*1.145)
                     for y in (3.756,5.31):
                         m.rod((s*.478,y,mid+t*.205),v,.04,'352f2b',n=6)
-                    m.rod(v,(-.475*s,4.525,mid+t*1.145),.034,'6f635c',n=6)
+                    if s==1:m.rod(v,(-.475*s,4.525,mid+t*1.145),.034,'6f635c',n=6)
                 m.box(-.839,5.292,mid+s*.236,.839,5.38,mid+s*.177,'584941')
         else:
             from detail import collector

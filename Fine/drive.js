@@ -1,7 +1,7 @@
 /* This local practice run never sends commands to a Minecraft instance. */
 let driving=new URLSearchParams(location.search).get('cab')==='1';
 let speed=0,meters=0,notch=0,fov=1,paused=false,memo='',expires=0;
-let aim=null,tapping=null,lever=null;
+let aim=null,tapping=null,lever=null,fitX=0,fitY=0;
 let effort=0,profile;
 const drag=.00035,rollingLoss=.024;
 // The series script supplies a short offline exercise profile. This is
@@ -27,16 +27,50 @@ const targetStop=420;
 function statusLine(text){
  memo=text;expires=performance.now()+2300;
 }
+// Keep projected touch targets coupled to the moving levers in light.js.
+function controlPoint(name,anchor,step){
+ let [x,y,z]=anchor;
+ if(active.kind==='heritage'&&name!=='door'){
+  const dir=Math.sign(x),ang=Math.max(0,dir*step)*.157,ix=dir*.536;
+  const dx=x-ix,dz=z-active.cab.desk;
+  x=ix+dx*Math.cos(ang)-dz*Math.sin(ang);
+  z=active.cab.desk+dz*Math.cos(ang)+dx*Math.sin(ang);
+ }else if(name==='drive'){
+  const a=step*.063;
+  y+=.094*(Math.cos(a)-1)+.032*Math.sin(a);
+  z+=.094*Math.sin(a)-.032*(Math.cos(a)-1);
+ }
+ return [x-cx,y-cy,z-active.formation[0].length/2-cz];
+}
 function driveView(){
  [cx,cy,cz]=active.cab.eye;cz-=active.formation[0].length/2;
  if(active.kind==='fast')cy+=.105;
  yaw=Math.PI;pitch=active.kind==='fast'?.443:active.trackKey ? .495 : active.kind==='emu'?.397:.407;
- fov=1;dirty();
+ // Keep the rise in eye height from pushing the desk off the lower edge.
+ pitch+=.45*(active.cab.eye[1]-2.59);
+ aim=tapping=lever=null;fov=1;
+ // Frame all three targets throughout the stroke. Compute once per home
+ // view, not per frame, so changing notches never causes a camera jump.
+ fitX=fitY=0;
+ const sp=Math.sin(pitch),cp=Math.cos(pitch);
+ for(const [name,anchor] of Object.entries(active.cab.controls)){
+  for(let step=-8;step<=7;step++){
+   const [a,b,c]=controlPoint(name,anchor,step);
+   const depth=c*cp-b*sp;
+   if(depth<.03)continue;
+   fitX=Math.max(fitX,Math.abs(a)/depth);
+   fitY=Math.max(fitY,Math.abs(b*cp+c*sp)/depth);
+  }
+ }
+ dirty();
 }
 function optical(){
- let aspect=canvas.clientWidth/Math.max(canvas.clientHeight,1);
- let tv=fov*Math.min(1.27,Math.max(active.trackKey ? .711 : .832,1.02/aspect));
- return [tv*aspect,tv];
+ const w=Math.max(canvas.clientWidth,1),h=Math.max(canvas.clientHeight,1),aspect=w/h;
+ const tv=Math.min(1.27,Math.max(active.trackKey ? .711 : .832,1.02/aspect));
+ // Preserve the original camera on landscape screens, and leave room to
+ // reach both handles with a thumb even on a narrow portrait canvas.
+ const v=fov*Math.max(tv,fitY/Math.max(.82,1-40/h),fitX/(aspect*Math.max(.82,1-40/w)));
+ return [v*aspect,v];
 }
 function resetRun(){
  dest=progress=notch=speed=meters=expires=effort=0;paused=false;
@@ -175,18 +209,7 @@ function projectControls(){
  const [tx,ty]=optical(),box=canvas.getBoundingClientRect();
  aim=[];
  for(const [name,anchor] of Object.entries(active.cab.controls)){
-  let [x,y,z]=anchor;
-  if(active.kind==='heritage'&&name!=='door'){
-   const dir=Math.sign(x),ang=Math.max(0,dir*notch)*.157,ix=dir*.536;
-   const dx=x-ix,dz=z-active.cab.desk;
-   x=ix+dx*Math.cos(ang)-dz*Math.sin(ang);
-   z=active.cab.desk+dz*Math.cos(ang)+dx*Math.sin(ang);
-  }else if(name==='drive'){
-   const a=notch*.063;
-   y+=.094*(Math.cos(a)-1)+.032*Math.sin(a);
-   z+=.094*Math.sin(a)-.032*(Math.cos(a)-1);
-  }
-  const a=x-cx,b=y-cy,c=z-active.formation[0].length/2-cz;
+  const [a,b,c]=controlPoint(name,anchor,notch);
   const u=a*sy+c*cyaw,d=-u*cp-b*sp;
   if(d<.03)continue;
   const left=box.width*(.5+.5*(a*cyaw-c*sy)/(d*tx)),top=box.height*(.5-.5*(b*cp-u*sp)/(d*ty));
@@ -194,7 +217,7 @@ function projectControls(){
  }
 }
 function nearControl(e){
- if(!aim||!driving)return;
+ if(!ready||!aim||!driving)return;
  let best=1,result;
  for(const a of aim){
   const distance=Math.hypot(e.clientX-a.x,e.clientY-a.y)/a.r;
@@ -204,6 +227,6 @@ function nearControl(e){
 }
 function keyDown(e){
  if(!driving||!ready||e.ctrlKey||e.altKey||e.metaKey||e.target===choice)return;
- const key=({b:'service',B:'service',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'door',Escape:'exit',' ':'brake','0':'coast',r:'reset',p:'pause',Home:'view'})[e.key];
+ const key=({b:'service',B:'service',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'door',Escape:'exit',' ':'brake','0':'coast',r:'reset',R:'reset',p:'pause',P:'pause',Home:'view'})[e.key];
  if(key){e.preventDefault();e.stopPropagation();if(!e.repeat)handleCommand(key)}
 }

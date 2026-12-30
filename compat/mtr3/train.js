@@ -7,34 +7,112 @@ function resource(path) { return Resources.id("mtr:ct3/" + path); }
 function readPlan(path) {
     return JSON.parse(String(Resources.readString(resource(path + ".json"))));
 }
-function sequence(plan, count) {
-    var last = plan.cars.length - 1, list = [], length = 0;
-    for (var i = 0; i < count; i++) {
-        // Preserve both ends, including on shorter depot sidings.
-        var j = i === 0 ? 0 : i === count - 1 ? last :
-            last <= 1 ? 0 : 1 + Math.floor((i - 1) * (last - 1) / (count - 2));
-        list.push({id:plan.cars[j], length:plan.lengths[j]});
+// Preserve the depot's stock list verbatim at the original length. For shorter
+// consists, reserve the paired locomotive, a raised collector and a transition
+// coach before sampling the remaining positions. Do not make duplicate cabs.
+function sequence(plan,count) {
+    var ids = plan.cars, n = ids.length, last = n-1;
+    var list = [], length = 0, i;
+    function add(j,id) {
+        list.push({id:id || ids[j], length:plan.lengths[j], index:list.length});
         length += plan.lengths[j];
     }
-    // MTR3 uses integer pitch. Distribute the rounding error over the consist,
-    // retaining the different proportions of short locomotives and long coaches.
-    var scale = count * plan.pitch / length, cursor = 0;
-    for (var k = 0; k < count; k++) {
-        var slot = list[k];
-        slot.offset = (k + 0.5) * plan.pitch - (cursor + slot.length / 2) * scale;
+    if (count < 1) return list;
+    if (n === 1 || count === 1) {
+        for (i = 0; i < count; i++) add(0);
+    } else if (n === 2) {
+        // Couple complete two-car sets. Only an odd extension needs a new
+        // centre section derived from the non-driving half of its own cab car.
+        for (i = 0; i < count-3; i += 2) { add(0); add(1); }
+        add(0);
+        if (count % 2) add(0,plan.infill || ids[0]+"_infill");
+        add(1);
+    } else if (count < n) {
+        var chosen = [], paired = ids[1] === ids[0]+"_b";
+        function reserve(k) {
+            if (chosen.indexOf(k) < 0 && chosen.length < count) chosen.push(k);
+        }
+        reserve(0);
+        if (paired) reserve(1);
+        reserve(last);
+        var priorities = [/_(?:panto|pan(?:_vip|_link|_row)?|sleep_up)$/, /_front$/, /_(?:mid_link|fold|sleep_down|bar_fold)$/];
+        for (var p = 0; p < priorities.length; p++) {
+            for (i = 1; i < last; i++) if (priorities[p].test(ids[i])) { reserve(i); break; }
+        }
+        while (chosen.length < count) {
+            var best = -1, widest = 0;
+            for (i = 1; i < last; i++) {
+                var gap = n;
+                for (var k = 0; k < chosen.length; k++) gap = Math.min(gap,Math.abs(i-chosen[k]));
+                if (gap > widest) { best = i; widest = gap; }
+            }
+            reserve(best);
+        }
+        chosen.sort(function(a,b){return a-b;});
+        for (i = 0; i < chosen.length; i++) add(chosen[i]);
+    } else {
+        // Lengthen with ordinary coaches, never a second B half of a loco.
+        var extra = count-n, repeat = [];
+        for (i = 1; i < last; i++) {
+            if (/_(?:mid|sleep|yz25[gtk]|[a-z]+70)$/.test(ids[i])) repeat.push(i);
+        }
+        if (!repeat.length) repeat.push(Math.max(ids[1] === ids[0]+"_b" ? 2 : 1,Math.floor(last/2)));
+        for (i = 0; i < n; i++) {
+            add(i);
+            var pos = repeat.indexOf(i);
+            if (pos < 0) continue;
+            var copies = Math.floor((pos+1)*extra/repeat.length)-Math.floor(pos*extra/repeat.length);
+            for (var r = 0; r < copies; r++) add(i);
+        }
+    }
+    // Native MTR3 has integer pitch. Keep short tram sets much nearer to
+    // full scale by using up to 0.475 m of end clearance on the recommended
+    // siding, symmetrically, never accumulating an error at individual joins.
+    var logical = count*plan.pitch;
+    var fitted = Math.max(logical-.95,Math.min(logical+.95,Math.max(.96*length,Math.min(1.04*length,logical))));
+    var scale = fitted / length, cursor = (logical-fitted)/2;
+    for (i = 0; i < count; i++) {
+        var slot = list[i];
+        slot.offset = (i+.5)*plan.pitch - (cursor + slot.length*scale/2);
         slot.scale = scale;
-        cursor += slot.length;
+        slot.pitch = plan.pitch;
+        slot.count = count;
+        cursor += slot.length*scale;
     }
     return list;
 }
-function buildCar(id, scale) {
-    var info = readPlan("cars/" + id), buckets = {}, groups = {}, filename = "";
+// Interpolate model orientation over the actual offset along a curved track.
+// Positive local Z points towards the previous slot. Use a wrapped heading
+// difference, and ignore discontinuous / stale poses close to render limits.
+function slotPose(m,train,s,i) {
+    var off = s.offset, pitch = s.pitch;
+    var j = off > 0 ? i-1 : i+1;
+    if (j < 0 || j >= s.count) j = 2*i-j;
+    if (Math.abs(off) > .001 && j >= 0 && j < s.count && train.lastCarRotation) {
+        var a = train.lastCarRotation[i], b = train.lastCarRotation[j];
+        if (a && b) {
+            var yaw = b.y()-a.y(), slope = b.x()-a.x();
+            yaw = Math.atan2(Math.sin(yaw),Math.cos(yaw));
+            if (Math.abs(yaw) < 1.1 && Math.abs(slope) < .55) {
+                var fraction = Math.max(-1,Math.min(1,off*(i-j)/pitch));
+                m.translate(0,0,off/2);
+                m.rotateY(yaw*fraction);
+                m.rotateX(slope*fraction);
+                m.translate(0,-1,off/2);
+                return;
+            }
+        }
+    }
+    m.translate(0,-1,off);
+}
+function buildCar(info, scale, meshes, refs) {
+    var buckets = {};
     for (var si = 0; si < info.shapes.length; ++si) {
         var shape = info.shapes[si];
-        if (filename !== shape[0]) {
-            filename = shape[0];
-            groups = ModelManager.loadPartedRawModel(Resources.manager(), resource(filename), null);
-        }
+        var filename = shape[0];
+        if (!meshes[filename]) meshes[filename] = ModelManager.loadPartedRawModel(Resources.manager(),resource(filename),null);
+        var groups = meshes[filename];
+        if (--refs[filename] === 0) delete meshes[filename];
         var tex = resource(shape[1]);
         for (var j = 0; j < shape[2].length; ++j) {
             var part = shape[2][j], key = [part[2],part[3],part[4]].join("/");
@@ -67,7 +145,7 @@ function buildCar(id, scale) {
         delete b.raw;
         batches.push(b);
     }
-    return {batches:batches, screen:info.screen, users:0};
+    return {batches:batches, screen:info.screen, dial:info.dial, motion:info.motion, fit:info.fit, gangways:info.gangways, users:0};
 }
 function create(ctx,state,train) {
     var plan = readPlan("trains/" + ctKey);
@@ -76,14 +154,27 @@ function create(ctx,state,train) {
     state.screens = {};
     state.tick = 0;
     state.label = plan.label;
+    // One creation-local cache: reuse parsed OBJ groups across cars, and
+    // release each immediately after its final mount. No raw meshes survive.
+    var infos = {}, meshes = {}, refs = {};
+    for (var t = 0; t < state.slots.length; ++t) {
+        var x = state.slots[t];
+        if (shared[x.id+"/"+x.scale] || infos[x.id]) continue;
+        var info = infos[x.id] = readPlan("cars/"+x.id);
+        for (var b = 0; b < info.shapes.length; ++b) {
+            var file = info.shapes[b][0];
+            refs[file] = (refs[file] || 0) + 1;
+        }
+    }
     for (var i = 0; i < state.slots.length; ++i) {
         var s = state.slots[i];
         if (state.cars[s.id]) continue;
         var key = s.id + "/" + s.scale;
-        if (!shared[key]) shared[key] = buildCar(s.id,s.scale);
+        if (!shared[key]) shared[key] = buildCar(infos[s.id],s.scale,meshes,refs);
         var car = shared[key];
         car.users++;
         state.cars[s.id] = car;
+        if (car.dial) attachDial(state,s);
         if (car.screen) {
             if (!state.board) state.board = new GraphicsTexture(512,12*64);
             var model = ModelManager.loadRawModel(Resources.manager(),resource("pis/" + s.id + ".obj"),null).copy();
@@ -96,80 +187,48 @@ function create(ctx,state,train) {
         }
     }
 }
-function firstPart(value) {
-    return value == null ? "" : String(value).split("||")[0].split("|")[0].trim();
-}
-function updateDisplay(state,train) {
-    var route = "", destination = "回库", next = "", line = 0x27bcbf;
-    if (train.isOnRoute()) {
-        destination = "运行中";
-        var stops = train.getThisRoutePlatforms(), index = train.getThisRoutePlatformsNextIndex();
-        if (index >= 0 && index < stops.size()) {
-            var stop = stops.get(index);
-            if (stop.route) {
-                route = firstPart(stop.route.name);
-                line = stop.route.color & 0xffffff;
-            }
-            if (stop.station) next = firstPart(stop.station.name);
-            destination = firstPart(stop.destinationName) || (stop.destinationStation ? firstPart(stop.destinationStation.name) : next);
-        }
-    }
-    var text = [route,destination,next,destination,route,destination,route,destination,next,destination,next];
-    var signature = text.join("/") + line;
-    if (state.last === signature) return;
-    var g = state.board.graphics;
-    g.setComposite(java.awt.AlphaComposite.Clear);
-    g.fillRect(0,0,512,768);
-    g.setComposite(java.awt.AlphaComposite.SrcOver);
-    g.setFont(Resources.getSystemFont("Noto Sans").deriveFont(44.0));
-    var metrics = g.getFontMetrics();
-    var aspect = [2,5.33,4.67,4,1.67,4,1.8,4,4,6,6];
-    for (var t = 0; t < text.length; t++) {
-        var word = text[t];
-        if (!word) continue;
-        g.setColor(new java.awt.Color(t === 0 || t === 4 ? 0x97e2f7 : t === 3 || t === 9 ? 0xa9f2e0 : 0xffca73));
-        var size = Math.max(1,metrics.stringWidth(word));
-        var sx = Math.min(8/aspect[t],488/size);
-        var transform = g.getTransform();
-        g.translate(256,64*t+32);
-        g.scale(sx,1);
-        g.drawString(word,Math.round(-size/2),Math.round((metrics.getAscent()-metrics.getDescent())/2));
-        g.setTransform(transform);
-    }
-    g.setColor(new java.awt.Color(line));
-    g.fillOval(8,708,496,56);
-    state.board.upload();
-    state.last = signature;
+function doorStroke(motion,progress) {
+    // NTE doorValue is clamped to [0,1]. Match the native MTR4 curves.
+    var t = Math.min(1,progress/(motion === "PLUG_SLOW_2" ? .75 : .5));
+    if (motion === "STANDARD") return {bias:0,out:0,slide:(1-Math.cos(t*Math.PI))/2};
+    return {bias:.003125,out:Math.min(1,20*progress),slide:Math.sin(t*Math.PI/2)};
 }
 function render(ctx,state,train) {
     if (!state.slots) return;
-    if (state.board && state.tick++ % 12 === 0) updateDisplay(state,train);
+    var doors = readDoorState(train,state.slots.length);
+    if (state.board && state.tick++ % 12 === 0) updateDisplay(state,train,doors);
+    if (state.dial) updateDial(state,train,doors);
     var progress = Math.max(0,Math.min(1,train.doorValue()));
-    var out = Math.min(1,10*progress), slide = Math.sin(progress*Math.PI/2);
+    var plug = doorStroke("PLUG_FAST",progress);
+    var slow = doorStroke("PLUG_SLOW_2",progress);
+    var pocket = doorStroke("STANDARD",progress);
     var route = train.isOnRoute() ? (train.isReversed() ? "ON_ROUTE_BACKWARDS" : "ON_ROUTE_FORWARDS") : "AT_DEPOT";
     var m = new Matrices();
     for (var i = 0; i < state.slots.length; i++) {
-        var s = state.slots[i], batches = state.cars[s.id].batches;
+        var s = state.slots[i], car = state.cars[s.id], batches = car.batches;
+        var move = car.motion === "STANDARD" ? pocket : car.motion === "PLUG_SLOW_2" ? slow : plug;
         var left = train.doorLeftOpen[i], right = train.doorRightOpen[i];
-        var door = (progress > 0 && (left || right)) ? "DOORS_OPENED" : "DOORS_CLOSED";
         m.pushPose();
-        m.translate(0,-1,s.offset);
+        slotPose(m,train,s,i);
         for (var j = 0; j < batches.length; ++j) {
             var b = batches[j];
-            if (b.condition && b.condition !== route && b.condition !== door) continue;
+            if (!matchesSignal(b.condition,route,doors,i)) continue;
             if (b.dx) {
                 var open = b.dx > 0 ? left : right;
                 m.pushPose();
-                m.translate((b.dx > 0 ? 1 : -1)*0.003125 + (open ? b.dx*out : 0),0,open ? b.dz*slide : 0);
+                m.translate((b.dx > 0 ? 1 : -1)*move.bias + (open ? b.dx*move.out : 0),0,open ? b.dz*move.slide : 0);
             }
             ctx.drawCarModel(b.holder,i,m);
             if (b.dx) m.popPose();
         }
+        if (state.dials && state.dials[s.id]) ctx.drawCarModel(state.dials[s.id],i,m);
         if (state.screens[s.id]) ctx.drawCarModel(state.screens[s.id],i,m);
         m.popPose();
     }
+    drawJoints(ctx,state,train);
 }
 function dispose(ctx,state,train) {
+    disposeJoints(ctx,state,train);
     for (var id in state.cars) {
         var car = state.cars[id];
         if (--car.users === 0) {
@@ -179,4 +238,5 @@ function dispose(ctx,state,train) {
     }
     for (var key in state.screens) state.screens[key].close();
     if (state.board) state.board.close();
+    if (state.dial) closeDial(state);
 }

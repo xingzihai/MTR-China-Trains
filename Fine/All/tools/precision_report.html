@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国列车追加包 · Precision 车型图鉴</title>
+<style>
+:root{color-scheme:dark;--fg:#eff6f7;--sub:#acbeca;--rule:#2d414f;--accent:#76ead3}
+*{box-sizing:border-box} body{background:#0b131b;margin:0;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--fg)}
+main{max-width:1400px;margin:auto;padding:28px 4vw 80px}nav, .row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav{justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--rule)}b,small,a{color:var(--accent)}nav b,small{letter-spacing:2px;font-weight:750}
+h1{font-size:clamp(30px,4vw,56px);line-height:1.2;margin:34px 0 16px;letter-spacing:-.02em}h2{font-size:30px;margin:38px 0 14px}p{color:var(--sub);margin:10px 0 22px}a{text-decoration:none}
+select,input,button{color:inherit;border:1px solid #314858;background:#142331;border-radius:7px;padding:10px 14px;font:inherit}button,select{cursor:pointer}button:hover,a:hover,button:focus-visible{color:var(--accent);border-color:var(--accent)}
+figure{margin:0;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--rule);background:#162633}
+img{display:block;width:100%;object-fit:cover}figure img{aspect-ratio:2}figure img:nth-of-type(2){position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,50%))}
+figure i{position:absolute;top:0;bottom:0;width:2px;background:white;left:var(--split,50%);box-shadow:0 0 5px #000}
+figure label{position:absolute;bottom:12px;left:12px;background:#101b25eb;border-radius:4px;padding:4px 10px;font:600 13px/1.5 system-ui}figure label+label{left:auto;right:12px;color:var(--accent)}
+#range{position:absolute;inset:0;width:100%;margin:0;cursor:ew-resize;height:100%;opacity:0}figure:focus-within{outline:2px solid var(--accent)}
+#view{flex:1;min-width:0;max-width:100%}#filter{flex:1;min-width:140px}#nav{margin-top:12px}#grid{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,248px),1fr));gap:16px}
+#grid button{text-align:left;padding:0;overflow:hidden}#grid img{aspect-ratio:16/9}#grid span,#grid strong{display:block;padding:0 14px}#grid strong{padding-top:10px;font-size:17px}#grid span{font-size:13px;color:var(--sub);padding-bottom:13px}dialog{width:min(770px,96vw);background:#111e29;color:var(--fg);border:1px solid var(--rule);border-radius:12px}dialog::backdrop{background:#020911cf}dialog h2{font-size:23px;margin:0}dialog .row{justify-content:space-between;margin-bottom:12px}dialog img{max-height:37vh;object-fit:contain}#detail{white-space:pre-line;overflow-wrap:anywhere}footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;color:var(--sub)}
+</style>
+<main><nav><b>MTR　 /　 CHINA TRAINS</b><a href="https://github.com/xingzihai/MTR-China-Trains">powered by xingzihai　↗</a></nav>
+<h1>中国列车追加包 · 实车精修</h1>
+<p>Precision v1.3.0　 /　 54 款铁路列车、66 款地铁和 50 款其他城轨。以下图片直接读取两版成品模型离线渲染，行先牌文字为示例。贯通道取自 MTR 3，其余对照取自 MTR 4。</p>
+<figure id="pair"><img id="before" alt="上版"><img id="after" alt="新版"><i></i><label>上版 Fidelity</label><label>本版 Precision</label><input type="range" min="0" max="100" id="range" aria-label="拖动比较前后"></figure>
+<div id="nav" class="row"><button id="prev" aria-label="上一个细节">←</button><select id="view" aria-label="细节选择"></select><button id="next" aria-label="下一个细节">→</button></div>
+<p>拖动图片左右比较，或使用方向键。选择下方任一车款，可查看完整编组、两版长度和驾驶台信息。</p>
+<h2>编组图鉴　<small id="count">170</small></h2><div class="row"><input type="search" id="filter" placeholder="搜索车型、城市、代号或制造单位" aria-label="搜索"><select id="series" aria-label="类别"><option value="">全部车系</option><option>铁路</option><option>地铁</option><option>其他城轨</option></select></div>
+<div id="grid"></div>
+<footer>制造资料按系列统计，具体批次可能不同。音效为按车系合成的机械声。MTR 3 采用 NTE 脚本，列车按整数车距适配。游戏中的实际光照、过弯和站台间隙受地图与客户端影响。</footer></main>
+<dialog id="car"><div class="row"><h2 id="title"></h2><button id="close">关闭</button></div><img id="photo" alt="代表车辆"><p id="detail"></p><b>从前至后选车</b><div id="line"></div></dialog>
+<script>
+const pairs=/*pairs*/,rows=/*fleet*/,get=id=>document.getElementById(id),view=get("view"),range=get("range"),pair=get("pair");
+pairs.forEach(([t],i)=>view.add(new Option(String(i+1).padStart(2,'0')+'　'+t,i)));
+function slide(dir=0){let i=(view.selectedIndex+dir+pairs.length)%pairs.length;view.selectedIndex=i;get("before").src=pairs[i][1];get("after").src=pairs[i][2];range.value=50;range.oninput()}
+range.oninput=()=>pair.style.setProperty('--split',range.value+'%');get("prev").onclick=()=>slide(-1);get("next").onclick=()=>slide(1);view.onchange=()=>slide();slide();
+const card=get('car');get('close').onclick=()=>card.close();card.onclick=e=>{if(e.target===card&&e.clientX<card.getBoundingClientRect().left)card.close()};
+function show(r){get('title').textContent=r[0]+'　 /　'+r[1];get('photo').src=r[17];get('detail').textContent=[
+r[3]+' 节　·　MTR 4 车长合计 '+r[4]+' 格　·　MTR 3 建议停车轨 '+r[5]+' 格',
+'贯通接口 '+r[7]+' 处　·　动态屏 '+r[8]+' 节　·　NTE 数字速度表 '+r[9]+' 节',
+'制造资料　'+r[14], 'MTR 4 音效　'+r[11], 'MTR 3 音效　'+r[12]].join('\n');get('line').textContent=r[16];card.showModal();card.scrollTop=0}
+const grid=get("grid");for(const r of rows){const b=document.createElement("button"),img=new Image(),name=document.createElement("strong"),sub=document.createElement("span");img.loading="lazy";img.alt=r[0];img.src=r[17];name.textContent=r[0];sub.textContent=r[2]+'　/　'+r[3]+' 节　/　'+r[1];b.append(img,name,sub);b.onclick=()=>show(r);grid.append(b)}
+function filter(){let n=0,q=get('filter').value.trim().toLowerCase(),s=get('series').value;rows.forEach((r,i)=>{const hit=(!s||s===r[2])&&[r[0],r[1],r[14],r[16]].join(' ').toLowerCase().includes(q);grid.children[i].hidden=!hit;if(hit)n++});get('count').textContent=n+' / 170'}
+get("filter").oninput=filter;get("series").onchange=filter;
+</script></html>

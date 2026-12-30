@@ -1,0 +1,171 @@
+﻿编组	代号	车系	节数	MTR 4 长度（格）	MTR 3 建议停车轨（格）	MTR 3 车长偏差（%）	贯通接口	带动态屏车辆	带数字速度表车辆	门动画	MTR 4 声音配置	MTR 3 声音配置	材质改动覆盖车辆	制造资料参考	车辆 ID 顺序
+复兴号 CR400AF	cr400af	铁路	8	208.95	209	-0.455	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	中车青岛四方机车车辆股份有限公司	cn_cr400af_head,cn_cr400af_mid,cn_cr400af_panto,cn_cr400af_access,cn_cr400af_cafe,cn_cr400af_fold,cn_cr400af_mid,cn_cr400af_tail
+复兴号 CR400BF	cr400bf	铁路	8	209.06	209	-0.507	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	中车长春轨道客车股份有限公司	cn_cr400bf_head,cn_cr400bf_mid,cn_cr400bf_panto,cn_cr400bf_access,cn_cr400bf_cafe,cn_cr400bf_fold,cn_cr400bf_mid,cn_cr400bf_tail
+复兴号 CR400AF-Z	cr400afz	铁路	8	209.06	209	-0.507	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	中车青岛四方机车车辆股份有限公司	cn_cr400afz_head,cn_cr400afz_mid,cn_cr400afz_panto,cn_cr400afz_mid,cn_cr400afz_cafe,cn_cr400afz_fold,cn_cr400afz_mid,cn_cr400afz_tail
+复兴号 CR400BF-C	cr400bfc	铁路	8	211.31	209	-1.566	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	中车长春轨道客车股份有限公司	cn_cr400bfc_head,cn_cr400bfc_mid,cn_cr400bfc_panto,cn_cr400bfc_mid,cn_cr400bfc_cafe,cn_cr400bfc_fold,cn_cr400bfc_mid,cn_cr400bfc_tail
+复兴号 CR400AF-A	cr400afa	铁路	16	414.15	417	0.447	15	16	2	PLUG_SLOW_2	ct_hsr	ct_hsr	16	中车青岛四方机车车辆股份有限公司	cn_cr400afa_head,cn_cr400afa_first,cn_cr400afa_panto,cn_cr400afa_mid,cn_cr400afa_mid,cn_cr400afa_fold,cn_cr400afa_mid,cn_cr400afa_mid,cn_cr400afa_cafe,cn_cr400afa_mid,cn_cr400afa_panto,cn_cr400afa_mid,cn_cr400afa_mid,cn_cr400afa_fold,cn_cr400afa_first,cn_cr400afa_tail
+复兴号 CR400AF-B	cr400afb	铁路	17	439.8	443	0.5	16	17	2	PLUG_SLOW_2	ct_hsr	ct_hsr	17	中车青岛四方机车车辆股份有限公司	cn_cr400afb_head,cn_cr400afb_first,cn_cr400afb_panto,cn_cr400afb_mid,cn_cr400afb_mid,cn_cr400afb_fold,cn_cr400afb_mid,cn_cr400afb_mid,cn_cr400afb_cafe,cn_cr400afb_mid,cn_cr400afb_panto,cn_cr400afb_mid,cn_cr400afb_mid,cn_cr400afb_fold,cn_cr400afb_mid,cn_cr400afb_first,cn_cr400afb_tail
+复兴号 CR400BF-A	cr400bfa	铁路	16	414.26	417	0.42	15	16	2	PLUG_SLOW_2	ct_hsr	ct_hsr	16	中车长春轨道客车股份有限公司	cn_cr400bfa_head,cn_cr400bfa_first,cn_cr400bfa_panto,cn_cr400bfa_mid,cn_cr400bfa_mid,cn_cr400bfa_fold,cn_cr400bfa_mid,cn_cr400bfa_mid,cn_cr400bfa_cafe,cn_cr400bfa_mid,cn_cr400bfa_panto,cn_cr400bfa_mid,cn_cr400bfa_mid,cn_cr400bfa_fold,cn_cr400bfa_first,cn_cr400bfa_tail
+复兴号 CR400BF-B	cr400bfb	铁路	17	439.91	443	0.475	16	17	2	PLUG_SLOW_2	ct_hsr	ct_hsr	17	中车长春轨道客车股份有限公司	cn_cr400bfb_head,cn_cr400bfb_first,cn_cr400bfb_panto,cn_cr400bfb_mid,cn_cr400bfb_mid,cn_cr400bfb_fold,cn_cr400bfb_mid,cn_cr400bfb_mid,cn_cr400bfb_cafe,cn_cr400bfb_mid,cn_cr400bfb_panto,cn_cr400bfb_mid,cn_cr400bfb_mid,cn_cr400bfb_fold,cn_cr400bfb_mid,cn_cr400bfb_first,cn_cr400bfb_tail
+复兴号 CR300AF	cr300af	铁路	8	208.95	209	-0.455	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	中车青岛四方机车车辆股份有限公司	cn_cr300af_head,cn_cr300af_mid,cn_cr300af_panto,cn_cr300af_mid,cn_cr300af_cafe,cn_cr300af_fold,cn_cr300af_mid,cn_cr300af_tail
+复兴号 CR300BF	cr300bf	铁路	8	208.95	209	-0.455	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	中车唐山机车车辆有限公司	cn_cr300bf_head,cn_cr300bf_mid,cn_cr300bf_panto,cn_cr300bf_mid,cn_cr300bf_cafe,cn_cr300bf_fold,cn_cr300bf_mid,cn_cr300bf_tail
+复兴号 CR200J	cr200j	铁路	9	234.511	235	-0.218	7	9	2	PLUG_SLOW_2	ct_coach, ct_loco	ct_loco	9	动力车 中车株机 / 客车 中车浦镇	cn_cr200j_power,cn_cr200j_front,cn_cr200j_mid,cn_cr200j_mid,cn_cr200j_cafe,cn_cr200j_mid,cn_cr200j_mid,cn_cr200j_mid,cn_cr200j_tail
+和谐号 CRH1A	crh1a	铁路	8	213.5	217	1.171	7	8	2	PLUG_FAST	ct_emu	ct_emu	8	青岛四方庞巴迪铁路运输设备有限公司	cn_crh1a_head,cn_crh1a_panto,cn_crh1a_mid,cn_crh1a_mid,cn_crh1a_cafe,cn_crh1a_mid,cn_crh1a_fold,cn_crh1a_tail
+和谐号 CRH2A	crh2a	铁路	8	201.4	201	-0.695	7	8	2	STANDARD	ct_emu	ct_emu	8	南车青岛四方机车车辆股份有限公司	cn_crh2a_head,cn_crh2a_mid,cn_crh2a_mid,cn_crh2a_panto,cn_crh2a_cafe,cn_crh2a_fold,cn_crh2a_mid,cn_crh2a_tail
+和谐号 CRH2G	crh2g	铁路	8	201.4	201	-0.695	7	8	2	PLUG_SLOW_2	ct_emu	ct_emu	8	中车青岛四方机车车辆股份有限公司	cn_crh2g_head,cn_crh2g_mid,cn_crh2g_mid,cn_crh2g_panto,cn_crh2g_cafe,cn_crh2g_fold,cn_crh2g_mid,cn_crh2g_tail
+和谐号 CRH2E-2121	crh2e	铁路	16	401.4	401	-0.349	15	16	2	STANDARD	ct_emu	ct_emu	16	南车青岛四方机车车辆股份有限公司	cn_crh2e_head,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_sleep_up,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_cafe,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_sleep_down,cn_crh2e_sleep,cn_crh2e_sleep,cn_crh2e_tail
+和谐号 CRH2E-2463	crh2eng	铁路	16	412.75	417	0.787	15	3	2	PLUG_SLOW_2	ct_emu	ct_emu	16	中车青岛四方机车车辆股份有限公司	cn_crh2eng_head,cn_crh2eng_sleep,cn_crh2eng_sleep,cn_crh2eng_sleep_up,cn_crh2eng_sleep_down,cn_crh2eng_sleep,cn_crh2eng_sleep,cn_crh2eng_sleep,cn_crh2eng_cafe,cn_crh2eng_sleep,cn_crh2eng_sleep,cn_crh2eng_sleep_up,cn_crh2eng_sleep_down,cn_crh2eng_sleep,cn_crh2eng_sleep,cn_crh2eng_tail
+和谐号 CRH3C	crh3c	铁路	8	200.67	201	-0.334	7	8	2	PLUG_FAST	ct_hsr	ct_hsr	8	唐山轨道客车有限责任公司	cn_crh3c_head,cn_crh3c_panto,cn_crh3c_mid,cn_crh3c_cafe,cn_crh3c_first,cn_crh3c_mid,cn_crh3c_fold,cn_crh3c_tail
+和谐号 CRH5A	crh5a	铁路	8	211.5	209	-1.655	7	8	2	PLUG_FAST	ct_emu	ct_emu	8	长春轨道客车股份有限公司	cn_crh5a_head,cn_crh5a_mid,cn_crh5a_panto,cn_crh5a_mid,cn_crh5a_mid,cn_crh5a_bar_fold,cn_crh5a_mid,cn_crh5a_tail
+和谐号 CRH6A	crh6a	铁路	8	201.4	201	-0.695	7	8	2	PLUG_FAST	ct_rapid	ct_rapid	8	中车南京浦镇车辆有限公司	cn_crh6a_head,cn_crh6a_mid,cn_crh6a_mid,cn_crh6a_panto,cn_crh6a_mid,cn_crh6a_fold,cn_crh6a_mid,cn_crh6a_tail
+和谐号 CRH380A	crh380a	铁路	8	203.0	201	-1.478	7	8	2	STANDARD	ct_hsr	ct_hsr	8	中车青岛四方机车车辆股份有限公司	cn_crh380a_head,cn_crh380a_mid,cn_crh380a_mid,cn_crh380a_panto,cn_crh380a_cafe,cn_crh380a_fold,cn_crh380a_mid,cn_crh380a_tail
+和谐号 CRH380B	crh380b	铁路	8	202.95	201	-1.454	7	8	2	PLUG_SLOW_2	ct_hsr	ct_hsr	8	长春轨道客车股份有限公司	cn_crh380b_head,cn_crh380b_panto,cn_crh380b_mid,cn_crh380b_mid,cn_crh380b_cafe,cn_crh380b_mid,cn_crh380b_fold,cn_crh380b_tail
+和谐号 CRH380CL	crh380cl	铁路	16	400.47	401	-0.117	15	16	2	PLUG_FAST	ct_hsr	ct_hsr	16	长春轨道客车股份有限公司	cn_crh380cl_head,cn_crh380cl_first_pan,cn_crh380cl_first,cn_crh380cl_mid,cn_crh380cl_mid,cn_crh380cl_mid,cn_crh380cl_fold,cn_crh380cl_mid,cn_crh380cl_cafe,cn_crh380cl_panto,cn_crh380cl_mid,cn_crh380cl_mid,cn_crh380cl_mid,cn_crh380cl_mid,cn_crh380cl_fold,cn_crh380cl_tail
+和谐号 CRH380D	crh380d	铁路	8	215.3	217	0.325	7	8	2	PLUG_FAST	ct_hsr	ct_hsr	8	青岛四方庞巴迪铁路运输设备有限公司	cn_crh380d_head,cn_crh380d_panto,cn_crh380d_mid,cn_crh380d_mid,cn_crh380d_cafe,cn_crh380d_mid,cn_crh380d_fold,cn_crh380d_tail
+和谐 HXD3D	hxd3d	铁路	9	227.0	226	-0.881	7	9	1	PLUG_FAST	ct_coach, ct_loco	ct_loco	9	大连机车车辆有限公司	cn_hxd3d,cn_yz25g_front,cn_yz25g,cn_rz25g,cn_ca25g,cn_yw25g,cn_rw25g,cn_xl25g,cn_yz25g_tail
+和谐 HXD1D	hxd1d	铁路	9	226.446	226	-0.639	7	9	1	PLUG_FAST	ct_coach, ct_loco	ct_loco	9	南车株洲电力机车有限公司	cn_hxd1d,cn_yz25t_front,cn_yz25t,cn_rz25t,cn_ca25t,cn_yw25t,cn_rw25t,cn_xl25t,cn_yz25t_tail
+和谐 HXD3C	hxd3c	铁路	9	224.846	226	0.068	7	9	1	PLUG_FAST	ct_coach, ct_loco	ct_loco	9	大连机车车辆有限公司	cn_hxd3c,cn_yz25g_front,cn_yz25g,cn_rz25g,cn_ca25g,cn_yw25g,cn_rw25g,cn_xl25g,cn_yz25g_tail
+和谐 HXD1	hxd1	铁路	10	147.048	151	2.008	0	2	2	PLUG_FAST	ct_freight, ct_loco	ct_loco	10	株洲电力机车有限公司	cn_hxd1,cn_hxd1_b,cn_c70,cn_c70,cn_c70,cn_c70_empty,cn_c70_empty,cn_c70,cn_c70,cn_c70
+和谐 HXD2	hxd2	铁路	9	152.512	154	0.32	0	2	2	PLUG_FAST	ct_freight, ct_loco	ct_loco	9	大同电力机车有限责任公司	cn_hxd2,cn_hxd2_b,cn_nx70,cn_nx70,cn_nx70_empty,cn_nx70,cn_nx70,cn_nx70_empty,cn_nx70
+和谐 HXD1C	hxd1c	铁路	9	130.398	127	-3.373	0	1	1	PLUG_FAST	ct_freight, ct_loco	ct_loco	9	南车资阳机车有限公司	cn_hxd1c,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70
+和谐 HXD3	hxd3	铁路	7	123.242	127	2.238	0	1	1	PLUG_FAST	ct_freight, ct_loco	ct_loco	7	未确定具体总装厂	cn_hxd3,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70
+韶山 SS4G	ss4g	铁路	10	144.64	141	-3.208	0	2	2	PLUG_FAST	ct_dc, ct_freight	ct_dc	10	株洲电力机车厂	cn_ss4g,cn_ss4g_b,cn_c70,cn_c70,cn_c70,cn_c70_empty,cn_c70_empty,cn_c70,cn_c70,cn_c70
+韶山 SS8	ss8	铁路	9	221.516	226	1.573	7	9	1	PLUG_FAST	ct_coach, ct_dc	ct_dc	9	株洲电力机车厂	cn_ss8,cn_yz25k_front,cn_yz25k,cn_rz25k,cn_ca25k,cn_yw25k,cn_rw25k,cn_xl25k,cn_yz25k_tail
+韶山 SS9G	ss9g	铁路	9	226.216	226	-0.538	7	9	1	PLUG_FAST	ct_coach, ct_dc	ct_dc	9	株洲电力机车厂	cn_ss9g,cn_yz25t_front,cn_yz25t,cn_rz25t,cn_ca25t,cn_yw25t,cn_rw25t,cn_xl25t,cn_yz25t_tail
+东风 DF4B	df4b	铁路	7	123.496	127	2.028	0	1	1	PLUG_FAST	ct_diesel, ct_freight	ct_diesel	7	大连机车车辆厂	cn_df4b,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70
+东风 DF4D	df4d	铁路	6	148.6	151	0.942	4	6	1	PLUG_FAST	ct_coach, ct_diesel	ct_diesel	6	大连机车车辆厂	cn_df4d,cn_25b_front,cn_25b_mid,cn_25b_mid,cn_25b_yw,cn_25b_tail
+东风 DF8B	df8b	铁路	9	119.728	118	-2.278	0	1	1	PLUG_FAST	ct_diesel, ct_freight	ct_diesel	9	戚墅堰机车车辆厂	cn_df8b,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70
+东风 DF11	df11	铁路	9	225.25	226	-0.111	7	9	1	PLUG_FAST	ct_coach, ct_diesel	ct_diesel	9	戚墅堰机车车辆厂	cn_df11,cn_yz25k_front,cn_yz25k,cn_rz25k,cn_ca25k,cn_yw25k,cn_rw25k,cn_xl25k,cn_yz25k_tail
+东风 DF11G	df11g	铁路	10	248.4	251	0.644	7	10	2	PLUG_FAST	ct_coach, ct_diesel	ct_diesel	10	戚墅堰机车车辆厂	cn_df11g,cn_df11g_b,cn_yz25t_front,cn_yz25t,cn_rz25t,cn_ca25t,cn_yw25t,cn_rw25t,cn_xl25t,cn_yz25t_tail
+25G 绿皮客车	25g	铁路	9	227.0	226	-0.881	7	9	1	PLUG_FAST	ct_coach, ct_loco	ct_loco	9	未确定具体总装厂	cn_hxd3d,cn_yz25g_front,cn_xl25g,cn_rw25g,cn_yw25g,cn_ca25g,cn_rz25g,cn_yz25g,cn_yz25g_tail
+25K 快速客车	25k	铁路	9	221.516	226	1.573	7	9	1	PLUG_FAST	ct_coach, ct_dc	ct_dc	9	未确定具体总装厂	cn_ss8,cn_yz25k_front,cn_xl25k,cn_rw25k,cn_yw25k,cn_ca25k,cn_rz25k,cn_yz25k,cn_yz25k_tail
+25T 特快客车	25t	铁路	10	248.4	251	0.644	7	10	2	PLUG_FAST	ct_coach, ct_diesel	ct_diesel	10	未确定具体总装厂	cn_df11g,cn_df11g_b,cn_yz25t_front,cn_xl25t,cn_rw25t,cn_yw25t,cn_ca25t,cn_rz25t,cn_yz25t,cn_yz25t_tail
+25B 绿皮慢车	25b	铁路	6	148.6	151	0.942	4	6	1	PLUG_FAST	ct_coach, ct_diesel	ct_diesel	6	未确定具体总装厂	cn_df4d,cn_25b_front,cn_25b_mid,cn_25b_mid,cn_25b_mid,cn_25b_tail
+青藏 25T 高原型	qz25t	铁路	6	149.946	151	0.036	4	6	1	PLUG_FAST	ct_coach, ct_loco	ct_loco	6	未确定具体总装厂	cn_hxd1d,cn_qz25t_front,cn_qz25t_mid,cn_qz25t_mid,cn_qz25t_rw,cn_qz25t_tail
+C70 通用敞车	c70	铁路	10	147.048	151	2.008	0	2	2	PLUG_FAST	ct_freight, ct_loco	ct_loco	10	未确定具体总装厂	cn_hxd1,cn_hxd1_b,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70,cn_c70
+P70 通用棚车	p70	铁路	6	106.43	109	1.475	0	1	1	PLUG_FAST	ct_diesel, ct_freight	ct_diesel	6	未确定具体总装厂	cn_df4b,cn_p70,cn_p70,cn_p70,cn_p70,cn_p70
+NX70 共用平车	nx70	铁路	9	152.512	154	0.32	0	2	2	PLUG_FAST	ct_freight, ct_loco	ct_loco	9	未确定具体总装厂	cn_hxd2,cn_hxd2_b,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty,cn_nx70_empty
+X70 集装箱专用平车	x70	铁路	9	128.574	127	-2.002	0	1	1	PLUG_FAST	ct_freight, ct_loco	ct_loco	9	未确定具体总装厂	cn_hxd3c,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70,cn_x70
+GQ70 轻油罐车	gq70	铁路	9	118.828	118	-1.538	0	1	1	PLUG_FAST	ct_diesel, ct_freight	ct_diesel	9	未确定具体总装厂	cn_df4b,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70,cn_gq70
+台湾高铁 700T	tw700t	铁路	12	304.0	301	-1.316	11	12	2	PLUG_FAST	ct_hsr	ct_hsr	12	川崎重工／日本車輌／日立	cn_tw700t_head,cn_tw700t_mid,cn_tw700t_short,cn_tw700t_express_panto,cn_tw700t_family,cn_tw700t_first,cn_tw700t_access,cn_tw700t_mid,cn_tw700t_panto,cn_tw700t_mid,cn_tw700t_short,cn_tw700t_tail
+台铁 TEMU1000 太鲁阁号	temu1000	铁路	8	165.5	169	1.511	7	8	2	PLUG_FAST	ct_emu	ct_emu	8	日立製作所	cn_temu1000_head,cn_temu1000_mid,cn_temu1000_panto,cn_temu1000_mid,cn_temu1000_mid,cn_temu1000_panto,cn_temu1000_mid,cn_temu1000_tail
+台铁 TEMU2000 普悠玛号	temu2000	铁路	8	165.2	169	1.695	7	8	2	PLUG_FAST	ct_emu	ct_emu	8	日本車輌製造	cn_temu2000_head,cn_temu2000_mid,cn_temu2000_panto,cn_temu2000_mid,cn_temu2000_mid,cn_temu2000_panto,cn_temu2000_mid,cn_temu2000_tail
+台铁 EMU3000 新自强号	emu3000	铁路	12	248.5	253	1.408	11	12	2	PLUG_FAST	ct_emu	ct_emu	12	日立製作所	cn_emu3000_head,cn_emu3000_mid,cn_emu3000_access_panto,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_first,cn_emu3000_family_panto,cn_emu3000_mid,cn_emu3000_mid,cn_emu3000_panto,cn_emu3000_mid,cn_emu3000_tail
+台铁 EMU800 微笑号	emu800	铁路	8	165.0	169	1.818	7	8	2	PLUG_FAST	ct_rapid	ct_rapid	8	日本車輌製造	cn_emu800_head,cn_emu800_mid,cn_emu800_panto,cn_emu800_mid,cn_emu800_mid,cn_emu800_panto,cn_emu800_mid,cn_emu800_tail
+台铁 EMU900 区间车	emu900	铁路	10	205.56	211	2.16	9	10	2	PLUG_FAST	ct_rapid	ct_rapid	10	Hyundai Rotem	cn_emu900_head,cn_emu900_mid,cn_emu900_panto,cn_emu900_mid,cn_emu900_panto,cn_emu900_mid,cn_emu900_mid,cn_emu900_panto,cn_emu900_mid,cn_emu900_tail
+北京 1号线	bj1	地铁	6	117.56	121	2.076	5	6	2	STANDARD	ct_metrob	ct_metrob	6	京车	cmetro_bj1_head,cmetro_bj1_mid,cmetro_bj1_mid,cmetro_bj1_mid,cmetro_bj1_mid,cmetro_bj1_tail
+北京 2号线	bj2	地铁	6	117.92	121	1.764	5	6	2	STANDARD	ct_metrob	ct_metrob	6	北车长客	cmetro_bj2_head,cmetro_bj2_mid,cmetro_bj2_mid,cmetro_bj2_mid,cmetro_bj2_mid,cmetro_bj2_tail
+北京 14号线	bj14	地铁	6	139.98	139	-1.414	5	6	2	STANDARD	ct_metroa	ct_metroa	6	北车长客	cmetro_bj14_head,cmetro_bj14_pan,cmetro_bj14_mid,cmetro_bj14_mid,cmetro_bj14_pan,cmetro_bj14_tail
+北京 19号线	bj19	地铁	8	185.58	185	-0.851	7	8	2	PLUG_FAST	ct_rapid	ct_rapid	8	中车四方	cmetro_bj19_head,cmetro_bj19_pan,cmetro_bj19_mid,cmetro_bj19_pan_row,cmetro_bj19_mid_row,cmetro_bj19_mid,cmetro_bj19_pan,cmetro_bj19_tail
+上海 1号线	sh1	地铁	8	188.42	193	1.9	7	8	2	STANDARD	ct_metroa	ct_metroa	8	Adtranz	cmetro_sh1_head,cmetro_sh1_pan,cmetro_sh1_mid,cmetro_sh1_pan,cmetro_sh1_mid,cmetro_sh1_pan,cmetro_sh1_mid,cmetro_sh1_tail
+上海 2号线	sh2	地铁	8	188.42	193	1.9	7	8	2	PLUG_FAST	ct_metroa	ct_metroa	8	中车株机	cmetro_sh2_head,cmetro_sh2_pan,cmetro_sh2_mid,cmetro_sh2_pan,cmetro_sh2_mid,cmetro_sh2_mid,cmetro_sh2_pan,cmetro_sh2_tail
+上海 11号线	sh11	地铁	6	138.38	139	-0.275	5	6	2	STANDARD	ct_metroa	ct_metroa	6	南车株机	cmetro_sh11_head,cmetro_sh11_pan,cmetro_sh11_mid,cmetro_sh11_mid,cmetro_sh11_pan,cmetro_sh11_tail
+上海 14号线	sh14	地铁	8	185.6	185	-0.862	7	8	2	STANDARD	ct_metroa	ct_metroa	8	中车浦镇	cmetro_sh14_head,cmetro_sh14_pan,cmetro_sh14_mid,cmetro_sh14_pan,cmetro_sh14_mid,cmetro_sh14_mid,cmetro_sh14_pan,cmetro_sh14_tail
+广州 1号线	gz1	地铁	6	139.98	139	-1.414	5	6	2	STANDARD	ct_metroa	ct_metroa	6	Adtranz／Siemens	cmetro_gz1_head,cmetro_gz1_mid,cmetro_gz1_mid,cmetro_gz1_mid,cmetro_gz1_mid,cmetro_gz1_tail
+广州 3号线	gz3	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车株机	cmetro_gz3_head,cmetro_gz3_pan,cmetro_gz3_mid,cmetro_gz3_mid,cmetro_gz3_pan,cmetro_gz3_tail
+广州 5号线	gz5	地铁	6	106.24	109	1.657	5	6	2	PLUG_FAST	ct_metrolinear	ct_metrolinear	6	南车四方	cmetro_gz5_head,cmetro_gz5_mid,cmetro_gz5_mid_fold,cmetro_gz5_mid,cmetro_gz5_mid,cmetro_gz5_tail
+广州 18号线	gz18	地铁	8	186.0	185	-1.075	7	8	2	PLUG_FAST	ct_rapid	ct_rapid	8	中车株机	cmetro_gz18_head,cmetro_gz18_pan,cmetro_gz18_mid,cmetro_gz18_mid,cmetro_gz18_mid,cmetro_gz18_mid,cmetro_gz18_pan,cmetro_gz18_tail
+深圳 1号线	sz1	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	长客庞巴迪	cmetro_sz1_head,cmetro_sz1_pan,cmetro_sz1_mid,cmetro_sz1_mid,cmetro_sz1_pan,cmetro_sz1_tail
+深圳 11号线	sz11	地铁	8	185.6	185	-0.862	7	8	2	PLUG_FAST	ct_rapid	ct_rapid	8	中车长客	cmetro_sz11_head,cmetro_sz11_pan,cmetro_sz11_mid,cmetro_sz11_mid,cmetro_sz11_mid,cmetro_sz11_mid,cmetro_sz11_pan_vip,cmetro_sz11_tail_vip
+香港 荃灣線	hkm	地铁	8	178.16	177	-1.212	7	8	2	STANDARD	ct_metroa	ct_metroa	8	Metro Cammell	cmetro_hkm_head,cmetro_hkm_pan,cmetro_hkm_mid,cmetro_hkm_mid,cmetro_hkm_pan,cmetro_hkm_mid,cmetro_hkm_pan,cmetro_hkm_tail
+香港 觀塘線	hkq	地铁	8	178.46	177	-1.378	7	8	2	STANDARD	ct_metroa	ct_metroa	8	中车四方	cmetro_hkq_head,cmetro_hkq_pan,cmetro_hkq_mid,cmetro_hkq_mid,cmetro_hkq_pan,cmetro_hkq_mid,cmetro_hkq_pan,cmetro_hkq_tail
+成都 1号线	cd1	地铁	6	117.12	121	2.459	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车四方	cmetro_cd1_head,cmetro_cd1_pan,cmetro_cd1_mid,cmetro_cd1_mid,cmetro_cd1_pan,cmetro_cd1_tail
+成都 3号线	cd3	地铁	6	118.36	121	1.386	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	长客／成都机车	cmetro_cd3_head,cmetro_cd3_pan,cmetro_cd3_mid,cmetro_cd3_mid,cmetro_cd3_pan,cmetro_cd3_tail
+成都 18号线	cd18	地铁	8	188.42	193	1.9	7	8	2	PLUG_FAST	ct_rapid	ct_rapid	8	中车四方	cmetro_cd18_head,cmetro_cd18_mid,cmetro_cd18_pan,cmetro_cd18_mid,cmetro_cd18_mid,cmetro_cd18_pan,cmetro_cd18_mid,cmetro_cd18_tail
+重庆 1号线	cq1	地铁	6	118.36	121	1.386	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	北车长客	cmetro_cq1_head,cmetro_cq1_pan,cmetro_cq1_mid,cmetro_cq1_mid,cmetro_cq1_pan,cmetro_cq1_tail
+重庆 10号线	cq10	地铁	6	122.0	121	-1.639	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车长客	cmetro_cq10_head,cmetro_cq10_pan,cmetro_cq10_mid,cmetro_cq10_mid,cmetro_cq10_pan,cmetro_cq10_tail
+杭州 1号线	hz1	地铁	6	119.58	121	0.351	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车浦镇	cmetro_hz1_head,cmetro_hz1_pan,cmetro_hz1_mid,cmetro_hz1_mid,cmetro_hz1_pan,cmetro_hz1_tail
+杭州 19号线	hz19	地铁	6	141.62	145	1.681	5	6	2	PLUG_FAST	ct_rapid	ct_rapid	6	中车浦镇	cmetro_hz19_head,cmetro_hz19_pan,cmetro_hz19_mid,cmetro_hz19_mid,cmetro_hz19_pan,cmetro_hz19_tail
+武汉 2号线	wh2	地铁	6	117.96	121	1.729	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车株机	cmetro_wh2_head,cmetro_wh2_mid,cmetro_wh2_mid,cmetro_wh2_mid,cmetro_wh2_mid,cmetro_wh2_tail
+武汉 6号线	wh6	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车株机	cmetro_wh6_head,cmetro_wh6_pan,cmetro_wh6_mid,cmetro_wh6_mid,cmetro_wh6_pan,cmetro_wh6_tail
+南京 1号线	nj1	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车浦镇	cmetro_nj1_head,cmetro_nj1_pan,cmetro_nj1_mid,cmetro_nj1_mid,cmetro_nj1_pan,cmetro_nj1_tail
+西安 2号线	xa2	地铁	6	115.04	115	-0.904	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	北车长客	cmetro_xa2_head,cmetro_xa2_pan,cmetro_xa2_mid,cmetro_xa2_mid,cmetro_xa2_pan,cmetro_xa2_tail
+天津 1号线	tj1	地铁	6	115.0	115	-0.87	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	北车长客	cmetro_tj1_head,cmetro_tj1_mid,cmetro_tj1_mid,cmetro_tj1_mid,cmetro_tj1_mid,cmetro_tj1_tail
+苏州 1号线	su1	地铁	4	79.94	81	0.075	3	4	2	PLUG_FAST	ct_metrob	ct_metrob	4	南车浦镇	cmetro_su1_head,cmetro_su1_pan,cmetro_su1_pan,cmetro_su1_tail
+郑州 1号线	zz1	地铁	6	118.788	121	1.02	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车四方	cmetro_zz1_head,cmetro_zz1_pan,cmetro_zz1_mid,cmetro_zz1_mid,cmetro_zz1_pan,cmetro_zz1_tail
+长沙 2号线	cs2	地铁	6	118.784	121	1.024	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车株机	cmetro_cs2_head,cmetro_cs2_pan,cmetro_cs2_mid,cmetro_cs2_mid,cmetro_cs2_pan,cmetro_cs2_tail
+沈阳 1号线	sy1	地铁	6	118.12	121	1.592	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车大连	cmetro_sy1_head,cmetro_sy1_pan,cmetro_sy1_mid,cmetro_sy1_mid,cmetro_sy1_pan,cmetro_sy1_tail
+青岛 3号线	qd3	地铁	6	118.37	121	1.377	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车四方	cmetro_qd3_head,cmetro_qd3_mid,cmetro_qd3_mid,cmetro_qd3_mid,cmetro_qd3_mid,cmetro_qd3_tail
+石家庄 1号线	sjz1	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车唐山	cmetro_sjz1_head,cmetro_sjz1_pan,cmetro_sjz1_mid,cmetro_sjz1_mid,cmetro_sjz1_pan,cmetro_sjz1_tail
+太原 2号线	ty2	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车大连	cmetro_ty2_head,cmetro_ty2_pan,cmetro_ty2_mid,cmetro_ty2_mid,cmetro_ty2_pan,cmetro_ty2_tail
+呼和浩特 1号线	hh1	地铁	6	115.04	115	-0.904	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车长客	cmetro_hh1_head,cmetro_hh1_pan,cmetro_hh1_mid,cmetro_hh1_mid,cmetro_hh1_pan,cmetro_hh1_tail
+宁波 1号线	nb1	地铁	6	118.788	121	1.02	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车株机	cmetro_nb1_head,cmetro_nb1_pan,cmetro_nb1_mid,cmetro_nb1_mid,cmetro_nb1_pan,cmetro_nb1_tail
+绍兴 1号线	sx1	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	河北京车	cmetro_sx1_head,cmetro_sx1_pan,cmetro_sx1_mid,cmetro_sx1_mid,cmetro_sx1_pan,cmetro_sx1_tail
+温州 S1线	wzs1	地铁	4	95.24	97	0.798	3	4	2	PLUG_FAST	ct_rapid	ct_rapid	4	中车四方	cmetro_wzs1_head,cmetro_wzs1_pan,cmetro_wzs1_pan,cmetro_wzs1_tail
+无锡 1号线	wx1	地铁	6	118.788	121	1.02	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车株机	cmetro_wx1_head,cmetro_wx1_mid,cmetro_wx1_mid,cmetro_wx1_mid,cmetro_wx1_mid,cmetro_wx1_tail
+常州 1号线	cz1	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车浦镇	cmetro_cz1_head,cmetro_cz1_pan,cmetro_cz1_mid,cmetro_cz1_mid,cmetro_cz1_pan,cmetro_cz1_tail
+徐州 1号线	xz1	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车浦镇	cmetro_xz1_head,cmetro_xz1_pan,cmetro_xz1_mid,cmetro_xz1_mid,cmetro_xz1_pan,cmetro_xz1_tail
+南通 1号线	nt1	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车浦镇	cmetro_nt1_head,cmetro_nt1_pan,cmetro_nt1_mid,cmetro_nt1_mid,cmetro_nt1_pan,cmetro_nt1_tail
+金华 金义东线	jh1	地铁	6	118.56	121	1.215	5	6	2	PLUG_FAST	ct_rapid	ct_rapid	6	中车长客	cmetro_jh1_head,cmetro_jh1_mid,cmetro_jh1_mid,cmetro_jh1_mid,cmetro_jh1_mid,cmetro_jh1_tail
+济南 1号线	jn1	地铁	4	79.33	81	0.845	3	4	2	PLUG_FAST	ct_metrob	ct_metrob	4	中车四方	cmetro_jn1_head,cmetro_jn1_pan,cmetro_jn1_pan,cmetro_jn1_tail
+合肥 1号线	hf1	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车浦镇	cmetro_hf1_head,cmetro_hf1_pan,cmetro_hf1_mid,cmetro_hf1_mid,cmetro_hf1_pan,cmetro_hf1_tail
+福州 1号线	fz1	地铁	6	118.64	121	1.146	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	泉州唐车	cmetro_fz1_head,cmetro_fz1_pan,cmetro_fz1_mid,cmetro_fz1_mid,cmetro_fz1_pan,cmetro_fz1_tail
+厦门 1号线	xm1	地铁	6	118.68	121	1.112	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车唐山	cmetro_xm1_head,cmetro_xm1_pan,cmetro_xm1_mid,cmetro_xm1_mid,cmetro_xm1_pan,cmetro_xm1_tail
+南昌 1号线	nc1	地铁	6	118.84	121	0.976	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车长客	cmetro_nc1_head,cmetro_nc1_pan,cmetro_nc1_mid,cmetro_nc1_mid,cmetro_nc1_pan,cmetro_nc1_tail
+佛山 2号线	fs2	地铁	6	118.12	121	1.592	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	佛山中车四方	cmetro_fs2_head,cmetro_fs2_pan,cmetro_fs2_mid,cmetro_fs2_mid,cmetro_fs2_pan,cmetro_fs2_tail
+东莞 2号线	dg2	地铁	6	120.6	121	-0.498	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	浦镇车辆	cmetro_dg2_head,cmetro_dg2_pan,cmetro_dg2_mid,cmetro_dg2_mid,cmetro_dg2_pan,cmetro_dg2_tail
+南宁 1号线	nn1	地铁	6	117.96	121	1.729	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	株洲电力机车	cmetro_nn1_head,cmetro_nn1_pan,cmetro_nn1_mid,cmetro_nn1_mid,cmetro_nn1_pan,cmetro_nn1_tail
+昆明 1号线	km1	地铁	6	118.788	121	1.02	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	南车株机	cmetro_km1_head,cmetro_km1_mid,cmetro_km1_mid,cmetro_km1_mid,cmetro_km1_mid,cmetro_km1_tail
+贵阳 1号线	gy1	地铁	6	119.88	121	0.1	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车浦镇	cmetro_gy1_head,cmetro_gy1_pan,cmetro_gy1_mid,cmetro_gy1_mid,cmetro_gy1_pan,cmetro_gy1_tail
+洛阳 1号线	ly1	地铁	6	118.0	121	1.695	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	洛阳中车	cmetro_ly1_head,cmetro_ly1_pan,cmetro_ly1_mid,cmetro_ly1_mid,cmetro_ly1_pan,cmetro_ly1_tail
+哈尔滨 1号线	heb1	地铁	6	119.08	121	0.773	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	北车长客	cmetro_heb1_head,cmetro_heb1_pan,cmetro_heb1_mid,cmetro_heb1_mid,cmetro_heb1_pan,cmetro_heb1_tail
+长春 1号线	cc1	地铁	6	119.08	121	0.773	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	中车长客	cmetro_cc1_head,cmetro_cc1_pan,cmetro_cc1_mid,cmetro_cc1_mid,cmetro_cc1_pan,cmetro_cc1_tail
+大连 2号线	dl2	地铁	6	118.12	121	1.592	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	北车大连	cmetro_dl2_head,cmetro_dl2_pan,cmetro_dl2_mid,cmetro_dl2_mid,cmetro_dl2_pan,cmetro_dl2_tail
+兰州 1号线	lz1	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车长客	cmetro_lz1_head,cmetro_lz1_pan,cmetro_lz1_mid,cmetro_lz1_mid,cmetro_lz1_pan,cmetro_lz1_tail
+乌鲁木齐 1号线	wl1	地铁	6	140.0	139	-1.429	5	6	2	PLUG_FAST	ct_metroa	ct_metroa	6	中车株机	cmetro_wl1_head,cmetro_wl1_pan,cmetro_wl1_mid,cmetro_wl1_mid,cmetro_wl1_pan,cmetro_wl1_tail
+台北 淡水信义线	tp301	地铁	6	141.0	145	2.128	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	川崎重工／URC	cmetro_tp301_head,cmetro_tp301_mid,cmetro_tp301_mid,cmetro_tp301_mid,cmetro_tp301_mid,cmetro_tp301_tail
+台北 松山新店线	tp381	地铁	6	141.42	145	1.824	5	6	2	PLUG_FAST	ct_metrob	ct_metrob	6	台灣車輛	cmetro_tp381_head,cmetro_tp381_mid,cmetro_tp381_mid,cmetro_tp381_mid,cmetro_tp381_mid,cmetro_tp381_tail
+高雄 红线	khred	地铁	3	65.4	67	0.917	2	3	2	PLUG_FAST	ct_metrob	ct_metrob	3	Siemens	cmetro_khred_head,cmetro_khred_mid,cmetro_khred_tail
+桃园 机场线直达车	tyexp	地铁	5	102.31	101	-2.258	4	5	2	PLUG_FAST	ct_rapid	ct_rapid	5	川崎重工	cmetro_tyexp_head,cmetro_tyexp_mid_access,cmetro_tyexp_mid,cmetro_tyexp_mid,cmetro_tyexp_tail
+桃园 机场线普通车	tyloc	地铁	4	82.06	85	2.364	3	4	2	PLUG_FAST	ct_rapid	ct_rapid	4	川崎重工	cmetro_tyloc_head,cmetro_tyloc_mid,cmetro_tyloc_mid,cmetro_tyloc_tail
+台中 绿线	tcgreen	地铁	2	44.34	45	-0.767	1	2	2	PLUG_FAST	ct_metrob	ct_metrob	2	川崎重工／台灣車輛	cmetro_tcgreen_head,cmetro_tcgreen_tail
+广州 海珠有轨电车1号线	gzh	其他城轨	4	36.548	37	-1.499	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	南车株机	curban_gzh_head,curban_gzh_mid,curban_gzh_mid_3,curban_gzh_tail
+重庆 2号线·六编组	cq2	其他城轨	6	89.4	91	0.671	5	6	2	PLUG_FAST	ct_rubber	ct_rubber	6	重庆长客	curban_cq2_head,curban_cq2_mid,curban_cq2_mid,curban_cq2_mid,curban_cq2_mid,curban_cq2_tail
+武汉 光谷空轨旅游线	whsky	其他城轨	2	24.0	25	0.0	1	2	0	PLUG_FAST	ct_rubber	ct_rubber	2	中车四方	curban_whsky_head,curban_whsky_tail
+上海 磁浮示范线	smt	其他城轨	5	128.8	131	0.932	4	5	2	PLUG_FAST	ct_transrapid	ct_transrapid	5	ThyssenKrupp／Siemens	curban_smt_head,curban_smt_mid,curban_smt_mid_vip,curban_smt_mid,curban_smt_tail
+香港 港島電車	hkt	其他城轨	1	8.89	10	1.237	0	1	0	PLUG_FAST	ct_vintage	ct_vintage	1	香港電車	curban_hkt_single
+成都 蓉2号线	cdt	其他城轨	5	32.6	36	4.448	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	成都中车长客	curban_cdt_head,curban_cdt_mid,curban_cdt_pan_link,curban_cdt_mid,curban_cdt_tail
+重庆 3号线	cq3	其他城轨	8	118.6	121	1.18	7	8	2	PLUG_FAST	ct_rubber	ct_rubber	8	重庆长客	curban_cq3_head,curban_cq3_mid,curban_cq3_mid,curban_cq3_mid,curban_cq3_mid,curban_cq3_mid,curban_cq3_mid,curban_cq3_tail
+长沙 磁浮快线	csm	其他城轨	3	48.28	49	-0.58	2	3	2	PLUG_FAST	ct_maglev	ct_maglev	3	中车株机	curban_csm_head,curban_csm_mid,curban_csm_tail
+北京 西郊线	bjx	其他城轨	5	32.35	31	-4.328	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	中车大连	curban_bjx_head,curban_bjx_mid,curban_bjx_pan_link,curban_bjx_mid,curban_bjx_tail
+大连 201路	dlold	其他城轨	1	13.8	15	1.449	0	1	0	PLUG_FAST	ct_vintage	ct_vintage	1	未确定具体总装厂	curban_dlold_single
+芜湖 1号线	wu1	其他城轨	6	73.6	73	-2.174	5	6	0	PLUG_FAST	ct_rubber	ct_rubber	6	浦镇庞巴迪	curban_wu1_head,curban_wu1_mid,curban_wu1_mid,curban_wu1_mid,curban_wu1_mid,curban_wu1_tail
+北京 S1线	bs1	其他城轨	6	89.6	91	0.446	5	6	2	PLUG_FAST	ct_maglev	ct_maglev	6	中车唐山	curban_bs1_head,curban_bs1_mid,curban_bs1_mid,curban_bs1_mid,curban_bs1_mid,curban_bs1_tail
+上海 松江T1线	sjt	其他城轨	5	33.0	36	4.0	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	上海轨道交通设备发展	curban_sjt_head,curban_sjt_mid,curban_sjt_pan_link,curban_sjt_mid,curban_sjt_tail
+深圳 龙华有轨电车1路	szlh	其他城轨	4	36.59	37	-1.612	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	中车株机	curban_szlh_head,curban_szlh_mid,curban_szlh_mid_3,curban_szlh_tail
+三亚 有轨电车1号线	sytr	其他城轨	5	33.05	36	4.0	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	中车长客	curban_sytr_head,curban_sytr_mid,curban_sytr_mid_link,curban_sytr_mid,curban_sytr_tail
+丽江 雪山观光火车	lj	其他城轨	3	40.08	40	-2.695	2	3	2	PLUG_FAST	ct_tram	ct_tram	3	中车株机	curban_lj_head,curban_lj_pan,curban_lj_tail
+佛山 南海有轨电车1号线	nh	其他城轨	3	35.19	37	2.302	2	3	2	PLUG_FAST	ct_tram	ct_tram	3	中车四方	curban_nh_head,curban_nh_pan,curban_nh_tail
+北京 亦庄T1线	bjy	其他城轨	5	33.5	36	4.0	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	京车	curban_bjy_head,curban_bjy_mid,curban_bjy_pan_link,curban_bjy_mid,curban_bjy_tail
+南京 河西线	njhx	其他城轨	5	32.23	31	-4.0	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	南车浦镇	curban_njhx_head,curban_njhx_mid,curban_njhx_mid_link,curban_njhx_mid,curban_njhx_tail
+南京 麒麟线	njql	其他城轨	5	32.23	31	-4.0	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	浦镇车辆	curban_njql_head,curban_njql_mid,curban_njql_mid_link,curban_njql_mid,curban_njql_tail
+嘉兴 有轨电车T1线	jx	其他城轨	5	34.8	36	0.575	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	中车长客	curban_jx_head,curban_jx_mid,curban_jx_mid_link,curban_jx_mid,curban_jx_tail
+大连 202路	dl202	其他城轨	3	25.2	25	-4.0	2	3	2	PLUG_FAST	ct_tram	ct_tram	3	大连现代轨道交通	curban_dl202_head,curban_dl202_pan_link,curban_dl202_tail
+天水 有轨电车1号线	ts	其他城轨	5	32.2	31	-4.0	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	中国通号	curban_ts_head,curban_ts_mid,curban_ts_mid_link,curban_ts_mid,curban_ts_tail
+天津 开发区导轨电车1号线	teda	其他城轨	3	25.0	25	-4.0	2	3	2	PLUG_FAST	ct_rubber	ct_rubber	3	Lohr	curban_teda_head,curban_teda_pan,curban_teda_tail
+广州 黄埔有轨电车1号线	gzhp	其他城轨	4	36.5	37	-1.37	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	中车株机	curban_gzhp_head,curban_gzhp_mid,curban_gzhp_mid_3,curban_gzhp_tail
+文山 普者黑4号线	ws	其他城轨	4	35.66	37	0.953	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	昆明中车	curban_ws_head,curban_ws_mid,curban_ws_mid,curban_ws_tail
+武汉 光谷L3线	wht	其他城轨	5	34.8	36	0.575	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	中车长客	curban_wht_head,curban_wht_mid,curban_wht_mid_link,curban_wht_mid,curban_wht_tail
+武汉 车都T1线	whc	其他城轨	4	36.96	37	-2.597	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	中车株机	curban_whc_head,curban_whc_mid,curban_whc_mid,curban_whc_tail
+沈阳 浑南5号线	sy	其他城轨	3	28.8	31	4.0	2	3	2	PLUG_FAST	ct_tram	ct_tram	3	北车长客	curban_sy_head,curban_sy_pan_link,curban_sy_tail
+淮安 有轨电车1号线	ha	其他城轨	4	36.39	37	-1.072	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	株洲电力机车	curban_ha_head,curban_ha_mid,curban_ha_mid,curban_ha_tail
+苏州 高新有轨电车1号线	szu1	其他城轨	5	32.33	31	-4.268	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	南车浦镇	curban_szu1_head,curban_szu1_mid,curban_szu1_pan_link,curban_szu1_mid,curban_szu1_tail
+苏州 高新有轨电车2号线	szu2	其他城轨	5	32.42	31	-4.534	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	中车浦镇	curban_szu2_head,curban_szu2_mid,curban_szu2_pan_link,curban_szu2_mid,curban_szu2_tail
+长春 G54路	cc54	其他城轨	1	15.85	17	0.946	0	1	1	PLUG_FAST	ct_tram	ct_tram	1	沈阳新阳光	curban_cc54_single
+青岛 城阳有轨电车1号线	qd	其他城轨	3	35.19	37	2.302	2	3	2	PLUG_FAST	ct_tram	ct_tram	3	中车四方	curban_qd_head,curban_qd_pan,curban_qd_tail
+香港 輕鐵610綫	lr1	其他城轨	1	20.2	21	-0.99	0	1	0	PLUG_FAST	ct_tram	ct_tram	1	Comeng	curban_lr1_single
+香港 輕鐵751綫	lr5	其他城轨	1	20.2	21	-0.99	0	1	1	PLUG_FAST	ct_tram	ct_tram	1	中车浦镇	curban_lr5_single
+黄石 有轨电车1号线	hs	其他城轨	4	36.59	37	-1.612	3	4	2	PLUG_FAST	ct_tram	ct_tram	4	武汉中车株机	curban_hs_head,curban_hs_mid,curban_hs_mid,curban_hs_tail
+长春 54路	ccold	其他城轨	1	16.0	17	0.0	0	1	0	PLUG_FAST	ct_vintage	ct_vintage	1	沈阳新阳光	curban_ccold_single
+香港 古典派對電車	hkt2	其他城轨	1	8.89	10	1.237	0	1	0	PLUG_FAST	ct_vintage	ct_vintage	1	太古船塢	curban_hkt2_single
+芜湖 2号线	wu2	其他城轨	4	50.0	53	4.0	3	4	0	PLUG_FAST	ct_rubber	ct_rubber	4	浦镇庞巴迪	curban_wu2_head,curban_wu2_mid,curban_wu2_mid,curban_wu2_tail
+重庆 2号线·八编组	cq2n	其他城轨	8	118.6	121	1.18	7	8	2	PLUG_FAST	ct_rubber	ct_rubber	8	重庆中车长客	curban_cq2n_head,curban_cq2n_mid,curban_cq2n_mid,curban_cq2n_mid,curban_cq2n_mid,curban_cq2n_mid,curban_cq2n_mid,curban_cq2n_tail
+银川 花博园云轨	byd	其他城轨	3	40.0	40	-2.5	2	3	0	PLUG_FAST	ct_rubber	ct_rubber	3	比亚迪	curban_byd_head,curban_byd_mid,curban_byd_tail
+凤凰 磁浮观光快线	fhm	其他城轨	3	48.28	49	-0.58	2	3	2	PLUG_FAST	ct_maglev	ct_maglev	3	中车株机	curban_fhm_head,curban_fhm_mid,curban_fhm_tail
+佛山 高明氢能示范线	gm	其他城轨	3	35.19	37	2.302	2	3	2	PLUG_FAST	ct_tram	ct_tram	3	佛山中车四方	curban_gm_head,curban_gm_mid,curban_gm_tail
+成都 双流空铁试验线	cdsky	其他城轨	2	18.0	19	0.0	1	2	0	PLUG_FAST	ct_rubber	ct_rubber	2	中车浦镇	curban_cdsky_head,curban_cdsky_tail
+赣州 兴国红轨试验线	red	其他城轨	2	20.0	21	0.0	1	2	0	PLUG_FAST	ct_maglev	ct_maglev	2	中铁科工	curban_red_head,curban_red_tail
+高雄 环状轻轨	khlrt	其他城轨	5	34.16	36	2.459	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	CAF	curban_khlrt_head,curban_khlrt_mid,curban_khlrt_mid_link,curban_khlrt_mid,curban_khlrt_tail
+新北 淡海轻轨	dhlrt	其他城轨	5	34.45	36	1.597	4	5	2	PLUG_FAST	ct_tram	ct_tram	5	台灣車輛	curban_dhlrt_head,curban_dhlrt_mid,curban_dhlrt_pan_link,curban_dhlrt_mid,curban_dhlrt_tail
+台北 捷运文湖线	tpbr	其他城轨	4	55.12	57	1.597	0	4	0	PLUG_FAST	ct_rubber	ct_rubber	4	MATRA／GEC Alsthom	curban_tpbr_head,curban_tpbr_mid,curban_tpbr_mid,curban_tpbr_tail
+新北 捷运环状线	tpyel	其他城轨	4	68.43	69	-0.628	3	4	0	PLUG_FAST	ct_metrob	ct_metrob	4	Hitachi Rail Italy	curban_tpyel_head,curban_tpyel_mid,curban_tpyel_mid,curban_tpyel_tail

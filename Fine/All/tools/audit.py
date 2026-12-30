@@ -15,6 +15,7 @@ from build import check, FINE, INDEX, OUTPUT, SIGNATURE
 sys.path.insert(0,str(FINE))
 from detail.signs import panels
 import instances
+from motion import part_pose
 
 
 def path(resource):
@@ -158,7 +159,8 @@ def blockers(mesh,car,read):
     moving=instances.unfurl_doors({g:p[f[:,:,0]] for g,f in groups.items()
                                     if g.startswith(('door_','pane_','seal_'))},props,table)
     for g,shape in moving.items():
-        shift=np.array([parts[g]['doorXMultiplier']*1.02906977,0.,-parts[g]['doorZMultiplier']])/16.
+        dx,dz=part_pose(parts[g],1.)
+        shift=np.array([dx,0.,dz])
         opening.append((shape,shift))
     problems=[]
     counts=Counter()
@@ -254,7 +256,14 @@ def inspect(z,report=None,diagnose=False):
     print(len(vehicles),'vehicles,',len(sources),'OBJs',dict(summary),len(issues),'issues')
     if not diagnose:
         check(not issues,'Unresolved mesh or display problems')
-        check(len(vehicles)==626 and len(sources)==590 and summary['bodies']==517,'Incomplete fleet')
+        if b'Precision' in z.read('pack.mcmeta'):
+            check(len(vehicles)==634 and summary['bodies']==525,'Incomplete Precision fleet')
+            expected={path(m['modelResource']) for v in vehicles for k in ['models','bogie1Models','bogie2Models']
+                      for m in v[k] if m['modelResource'].endswith('.obj')}
+            expected.update(path(r['modelResource']) for r in json.loads(z.read(INDEX))['rails'])
+            check(expected==set(sources),'Unresolved or unused OBJ resources')
+        else:
+            check(len(vehicles)==626 and len(sources)==590 and summary['bodies']==517,'Incomplete fleet')
 
 
 if __name__=='__main__':

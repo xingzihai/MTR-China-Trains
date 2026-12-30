@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const fine=join(dirname(fileURLToPath(import.meta.url)), '../Fine');
 const read=path=>readFileSync(join(fine,path),'utf8');
 const counts={Rail:54,Metro:66,Urban:50};
-let worst=0, runs=0;
+let worst=0, runs=0,targets=0;
 
 for (const [folder,count] of Object.entries(counts)){
   const raw=read(folder+'/gallery/catalog.js');
@@ -22,7 +22,9 @@ for (const [folder,count] of Object.entries(counts)){
     });
     return nodes.get(name);
   }
-  const env={location:{search:'?cab=1'},performance,URLSearchParams,assert,cap:(x,a,b)=>Math.min(b,Math.max(a,x)),
+  const canvas={clientWidth:0,clientHeight:0,
+    getBoundingClientRect(){return {x:0,y:0,width:this.clientWidth,height:this.clientHeight}}};
+  const env={canvas,location:{search:'?cab=1'},performance,URLSearchParams,assert,cap:(x,a,b)=>Math.min(b,Math.max(a,x)),
     $,ready:true,signal(){},auto(){},dirty(){},progress:0,dest:0,active:null,cz:0,cy:0,cx:0,yaw:0,pitch:0,tick:0};
   const script=read(folder+'/gallery/drive.js')+'\n'+read('drive.js')+`
   (card,dt)=>{
@@ -75,7 +77,27 @@ for (const [folder,count] of Object.entries(counts)){
     return error;
   }`;
   const exercise=runInNewContext(script,env);
+  const pointerTest=runInNewContext(read('drive.js')+`
+   (card)=>{
+    active=card;driveView();
+    let checked=0;
+    for(const [width,height] of [[1920,760],[1366,520],[960,460],[480,640],[390,490],[350,740]]){
+     canvas.clientWidth=width;canvas.clientHeight=height;
+     for(notch=-8;notch<=7;notch++){
+      projectControls();assert.equal(aim.length,3);
+      for(const target of aim){
+       const {x,y,key}=target;
+       assert(x>=19&&x<=width-19&&y>=19&&y<=height-19,card.key+' '+key+' out of frame');
+       assert.equal(nearControl({clientX:x,clientY:y}),key,card.key);
+       checked++;
+      }
+     }
+    }
+    return checked;
+   }`,{...env});
   for(const card of cards){
+    targets+=pointerTest(card);
+
     for(const dt of [1/60,1/24,.12]){
       worst=Math.max(worst,exercise(card,dt));runs++;
     }
@@ -83,3 +105,4 @@ for (const [folder,count] of Object.entries(counts)){
   console.log(folder+' · '+count+' formations');
 }
 console.log(runs+' runs, largest B5 stop error '+worst.toFixed(3)+' m');
+console.log(targets+' control targets within reach across six canvas sizes');

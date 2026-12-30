@@ -141,7 +141,7 @@ def workstation(key,u,mod):
     dz,x=mod.desk(key)
     z=u['head']/2-u['nose']+dz
     c=cockpit.controls(key,u,z,x)
-    return dict(eye=[round(x*scale,6),2.59,round(z-.68,6)],desk=round(z,6),
+    return dict(eye=[round(x*scale,6),2.64 if key=='wl1' else 2.59,round(z-.68,6)],desk=round(z,6),
                 controls={n:[round(X*scale,6),round(Y,6),round(Z,6)] for n,(X,Y,Z) in c.items()},
                 k=round((.595 if abs(x)>.22 else 1)*scale,7),vmax=cockpit.scale(key,u))
 
