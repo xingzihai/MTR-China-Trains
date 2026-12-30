@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-8 0 390 154">
+<title>001</title><desc>https://www.mtii.cn/upfile/image/20230406/20230406145494489448.jpg 011. Cabin digit outlines extrapolated from the operator's 011.</desc>
+<g fill="#f3f7fb" fill-rule="evenodd">
+<path id="zero" d="M78 3C161 2 111 150 42 150C-42 150 12 4 78 3ZM73 17C36 18 0 136 43 136C83 136 118 17 73 17Z"/>
+<use xlink:href="#zero" x="137"/>
+<path d="M298 29Q332 27 352 4H370L329 150H305L339 42H295Z"/>
+</g></svg>

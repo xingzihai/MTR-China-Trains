@@ -1,0 +1,2072 @@
+{
+ "brands": {
+  "bj1": {
+   "title": "北京地铁",
+   "url": "https://www.bjsubway.com/subway/images/logo.png",
+   "note": "取北京地铁官网蓝色组合字标，排除下排英文。01048 实拍可见区域未确认同位字标。",
+   "sha256": "5fdcb94185d13c70c9f192cd57b52ee0623607a0beeb02f89eaca396d623c59d"
+  },
+  "bj14": {
+   "title": "京港地铁",
+   "url": "https://cdnwww.mtr.bj.cn/bjmtr/default/r1kiNI3k83drNl5SRGQ_V.png",
+   "note": "京港地铁官网页眉深蓝色圆角字标，不采用 BJMTR 英文或车头书法北京。侧面贴位未确认。",
+   "sha256": "87ad9ff20a47893f39c89f8999c3044ff9e52b4f93f49c0a05948dae4716fe82"
+  },
+  "sh1": {
+   "title": "上海地铁",
+   "url": "https://www.shmetro.com/r/cms/www/default/index/images/logo-b@3x.png",
+   "note": "上海地铁官网高清透明组合标原字形，分离上行“上海地铁”，剔除下方英文与左侧图案。侧面未逐车核准。",
+   "sha256": "1cdda133d3011268b72223509f87dd69ee34d02c0f7982bd168fda511af95f21"
+  },
+  "gz1": {
+   "title": "广州地铁",
+   "url": "https://www.gzmtr.com/gywm/gggk/qypp.htm",
+   "note": "广州地铁官方企业品牌高清组合标，直接分离上层中文四字透明通道，保留原始笔画和字距。实拍未清晰确认同位中文。",
+   "sha256": "4d6a2eeac08504af9dbf18796d409c0de92238c637f55e0d52d390d0594de75a"
+  },
+  "sz1": {
+   "title": "深圳地铁",
+   "url": "https://www.szmc.net/home/a/C1598273781995S.png",
+   "note": "深圳地铁官方页眉四字字标，沿原图透明边界矢量化。实拍未清晰确认同位中文。",
+   "sha256": "0edf604888baf98c9f69ef6cc4e2d03a65a186d28ba3499a2eb3b49d4ecfe645"
+  },
+  "hkm": {
+   "title": "港鐵",
+   "url": "https://www.mtr.com.hk/archive/ch/pdf/fam2021/Octopus_and_QRCode.pdf#page=1",
+   "note": "港铁官方折页封面「港鐵」标题两字直接取原始 PDF 轮廓。不是 MTR 英文企业标，未确认车身印有同样中文，仅作已有文字的官方印刷参照。",
+   "sha256": "0063423bd400ae1b62d60b3f77adb9a2ebc0f4ecebb3257457ac56697e77e9f7"
+  },
+  "hz1": {
+   "title": "杭州地铁",
+   "url": "https://apps.apple.com/cn/app/id1131121104",
+   "note": "杭州市地铁集团官方应用首张截图顶部自有组合标，分离中文后依据灰度轮廓插值去模糊。原图字面较小，未逐车验证。",
+   "sha256": "74386e15ff7606a7349cb1b878f4d4f66d7a68c38cafc7535d53ec89b4440745"
+  },
+  "wh2": {
+   "title": "武汉地铁",
+   "url": "https://www.wuhanrt.com/images/logo.png",
+   "note": "武汉地铁集团官网字标，按亮度分离上排深色中文并去除外发光。侧面字样未单独确认。",
+   "sha256": "ef214ce0d27c4f05f881d245827321bc21dd0e08aa0a538d45da2586aea2943b"
+  },
+  "nj1": {
+   "title": "南京地铁",
+   "url": "https://www.njmetro.com.cn/njdtweb/dtweb/images/logo.png",
+   "note": "南京地铁官网组合标上行四字原始透明轮廓，097–098 侧窗可见梅花图，中文实车位置及字形未核实。",
+   "sha256": "424eddb7e439f25505f5d1605adf8d5e1b7446ff5a9f3cf554119d78f0161538"
+  },
+  "xa2": {
+   "title": "西安地铁",
+   "url": "https://www.xianrail.com/assets/logo_metro-B6_CpgPL.png",
+   "note": "西安地铁官网原始组合标 1524×423，单独截取“西安地铁”透明中文字形。DKZ27 现有实拍不能确认侧字的具体位置。",
+   "sha256": "cbaf2f8c22a3c7401d3a15f5dd255b3c3e4a70706d5efdac417a070c419e2962"
+  },
+  "tj1": {
+   "title": "天津地铁",
+   "url": "https://www.lzgdjt.com/lzgd/upload/2020-11-19/16057567100414028e194739bcf729080175de8eec993f8f.png",
+   "note": "兰州轨交官网各地路徽图集天津地铁中文轮廓，津字下缘按蓝通道对比度提取，精度有限。123 实车照侧门仅认出红色图案，未确认文字。",
+   "sha256": "013fda0da8db94608157c095b802c7f3410473c788f2c436692bc2f6fbf12b01"
+  },
+  "su1": {
+   "title": "苏州轨道交通",
+   "url": "https://www.jiuweisheji.com/post/858",
+   "note": "苏州更名前旧标对照图，截取苏州轨道交通六字原始轮廓。2025 官网新版为苏州地铁，此处保留原六字，未核实同车字形。",
+   "sha256": "1ae6b9fc419808c414dfe1614cd923f7cccec09b5326c46f15c1e63e651fe6fd"
+  },
+  "cs2": {
+   "title": "长沙轨道交通",
+   "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2024-04-24/240980_20240424_MBFH.pdf#page=1",
+   "note": "长沙市轨道交通集团官方募集说明书封面，取标识中长沙和轨道交通六个字的透明图层，去掉市及集团后缀。未核实同车侧面。",
+   "sha256": "8ab7383ca5318c74f211d237c93d0d8d9d0b62c19fc5bb1447db540e72d5a9fb"
+  },
+  "sy1": {
+   "title": "沈阳地铁",
+   "url": "https://www.symtc.com/assets/logo-sy4-99bfafdb.png",
+   "note": "取沈阳地铁官网图标中的四字原字，分离英文，未核同车侧字形。",
+   "sha256": "085251a96159a2b9b9951d5e091af651b305f8e4e345c07544c956b29d1d175c"
+  },
+  "qd3": {
+   "title": "QINGDAO",
+   "url": "https://commons.wikimedia.org/wiki/File:四方南车青岛地铁3号线样车_2014-06-05.jpg",
+   "note": "按青岛3号线样车实拍调整为司机室旁的独立大写 QINGDAO，按实拍字距及轮廓手工拟合，非官方字体原件。样车照片 https://commons.wikimedia.org/wiki/File:四方南车青岛地铁3号线样车_2014-06-05.jpg 与下线报道 https://pic.dailyqd.com/uploadfiles/hw/channelzt/img/attachement/jpg/site3/20141023/74d435d3248415b311f016.jpg",
+   "sha256": "2247091f1ba58ca4614350e91c6a85007cbc4969eddcd676ea83c90b7c235b13"
+  },
+  "sjz1": {
+   "title": "石家庄地铁",
+   "url": "https://shijiazhuangdt.etrading.cn/images/img_logo.png",
+   "note": "石家庄地铁电子招采服务平台官网中文组合字标，侧面字样未单独确认。",
+   "sha256": "f39a8eac4fef6de9d63b8f271cee0808b479549bf3718316fcbfdf67bffb6391"
+  },
+  "hh1": {
+   "title": "呼和浩特地铁",
+   "url": "https://www.hhhtmetro.com/images/hsdt/logo.png",
+   "note": "从呼市地铁官网组合标提取呼和浩特地铁六字，实拍确认侧标位于司机窗与首客门之间，细笔画以官网为准。http://pic.people.com.cn/n1/2019/0404/c1016-31014810-2.html",
+   "sha256": "5d24bf5f736a40e7bdf10906a9759c3fa1a55548975b04f6119d4e85a1016203"
+  },
+  "nb1": {
+   "title": "宁波轨道交通",
+   "url": "https://logo9.net/userfiles/images/9Ningbo.jpg",
+   "note": "宁波轨道交通公开组合标高分辨率中文图样，已对照兰州轨交官网标识图集。非运营方原始矢量稿，未逐车验证。",
+   "sha256": "7d5e2f4ccddc63caa7953a78d23b2e2cb7ac4376846e9cb0a58fb3f78f97582b"
+  },
+  "sx1": {
+   "title": "绍兴地铁",
+   "url": "https://k.sinaimg.cn/n/front/331/w696h435/20180926/Yzrw-hkmwytp2471123.jpg/w700d1q75cms.jpg",
+   "note": "绍兴轨道交通标志发布报道，两套中英字标对照页取下方“绍兴地铁”版。未逐车验证。",
+   "sha256": "213d77cc7acd03bfb7613569d5e5bde901d6099d3332cd766684bd21dbe6c88c"
+  },
+  "wzs1": {
+   "title": "温州轨道",
+   "url": "https://logo9.net/userfiles/images/9WENZHOU1(1).jpg",
+   "note": "温州公开组合标“温州轨道”，与兰州轨交官网标识图集一致，非“温州轨道交通”六字版。未逐车验证。",
+   "sha256": "136596d28657878f2a07bd518457dca7ad07a3b47e5eb6254977964329a56d20"
+  },
+  "wx1": {
+   "title": "无锡地铁",
+   "url": "https://www.wxmetro.net/img/logo.611dae78.png",
+   "note": "无锡地铁官网页眉中文组合标的四字透明轮廓，剔除左侧波纹、下方英文，按原稿 alpha 矢量化。官网企业字标参考，未确认同号车侧字体。",
+   "sha256": "778b46d7b7a2bc83fa42d666bcf80b775dc75a74c0a8f6819beb50abb96610cd"
+  },
+  "cz1": {
+   "title": "常州地铁",
+   "url": "https://www.czmetro.net.cn/static/js/Logo3-CqNKGjgB.js",
+   "note": "常州地铁官网 Logo3 内嵌透明图直接提取四字，保留原笔画，剔除图形和英文。0129 侧照角度偏斜，未核实同车侧面字标位置。",
+   "sha256": "f867c6514a78b04ce9fabf98f9a452bade6d8f264a8dcf957bdd6608a2254e82"
+  },
+  "xz1": {
+   "title": "徐州地铁",
+   "url": "https://www.xzdtjt.com/static/images/desktop/logo.png",
+   "note": "徐州地铁官网页眉四字透明轮廓，原标为白色，未核实 0112 同号车身字体。",
+   "sha256": "66f0cdfb99f8a73dbb3f5181088db86beac4d8c330dc901e1b9c8a9725d78cff"
+  },
+  "nt1": {
+   "title": "南通轨道交通",
+   "url": "https://www.ntrailway.com/html/default/images/logo.png",
+   "note": "南通轨道交通官网组合标六字透明轮廓，采用实际企业标准字，未能确认首列车侧面同款印字。",
+   "sha256": "ba3aca91643085a1cb2e090480c76251ac3329818ec88ee7d14bae7d444cb483"
+  },
+  "jh1": {
+   "title": "金华轨道交通",
+   "url": "https://zjzcj-com.oss-cn-hangzhou.aliyuncs.com/UploadFiles/pds/1659949031.pdf#page=30",
+   "note": "浙江省材料第30页所载企业标志，图中正式中文为“金华轨道交通”，非“金华地铁”。未逐车验证。",
+   "sha256": "302f6e1df1c836edd983afbb669871a8b359c1cafe166f60c9faa2e262db8c6f"
+  },
+  "jn1": {
+   "title": "济南地铁",
+   "url": "https://jnjtj.jinan.gov.cn/attach/0/8053738ea6514bf3ba1d90ca66cd5ac9.pdf#page=1",
+   "note": "由济南市交通运输局公布的济南轨道交通集团《济南轨道交通3号线二期工程保护区范围图册》（2024年10月）封面原图提取“济南地铁”四字，2025年4号线图册封面同形。未核实1号线同车号实际侧标。",
+   "sha256": "6020f640677a9a44c05fd86eb6cc9733ded8d555421b43f53adc8b0dbfd9275a"
+  },
+  "hf1": {
+   "title": "合肥轨道",
+   "url": "https://zh.wikipedia.org/wiki/File:Hefei_Metro_Logo.png",
+   "note": "公开的原合肥轨道组合标图片，页面注明来自运营方，单独分离下方中文，未核实同号车侧字体。",
+   "sha256": "2fa1706824e6ff02555a3ea4bd8ba0704d026496b7c39aabbb26732a0d33af36"
+  },
+  "nc1": {
+   "title": "南昌地铁",
+   "url": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202303/023522_20230309_AH76.pdf#page=1",
+   "note": "南昌轨道交通集团在上交所披露的公司文件封面，提取红色「南昌地铁」四字。0161 实拍司机室旁未见同位字标，仅作为原有字位的企业标准字参考。",
+   "sha256": "a50f88efdd98215f662dd24481de57a4e19892a62a173d5d45225811b94de8b9"
+  },
+  "fs2": {
+   "title": "佛山地铁",
+   "url": "https://www.fmetro.net/upload/main/site/logo/image/1e5d40cf770b49af960390786fed5fe2.png",
+   "note": "佛山地铁官网中文与 FMETRO 组合标，分离中文矢量化。原图中文仅约 98×23 像素，细笔画精度有限。实拍未清晰确认同位中文。",
+   "sha256": "51ecc18de775efc928ac29db293f4e1718d6b3c924451f5a6a925bb61615a76b"
+  },
+  "nn1": {
+   "title": "南宁轨道交通",
+   "url": "https://www.nngdjt.com/img/icon/logo4.png",
+   "note": "南宁轨道交通投资集团官网 3508×861 透明原图中截取六字“南宁轨道交通”。官方 App 名称同。NN01 实拍侧面字迹不可辨，不能确认同位有字。",
+   "sha256": "5a31c49d66d7957a704aaf4175f24134e85ff88b00596d2705484dc86ce497c9"
+  },
+  "km1": {
+   "title": "昆明地铁",
+   "url": "https://www.km-metro.com/static/img/logo.5935ca7b.png",
+   "note": "昆明地铁运营有限公司官网透明页眉取前四字“昆明地铁”，保留原始字形轮廓。0129 同号列车照片角度较斜，无法确认侧面印字与官网字体完全一致。",
+   "sha256": "9f6adfe8c213d6d391fbdb5608cf943496ceab9fde08352fa4e1675b99d0d027"
+  },
+  "gy1": {
+   "title": "贵阳轨道交通",
+   "url": "https://www.3wen.com/userfiles/images/2473.jpg",
+   "note": "品牌设计案例收录的贵阳轨道交通六字组合图，提取原图中文轮廓，非贵阳地铁四字，未核实 PM094 同车侧面用字。",
+   "sha256": "2adab9b0acc5d3d6ed64798da534470bad08080c323140589673de786d81b455"
+  },
+  "cc1": {
+   "title": "长春轨道交通",
+   "url": "http://www.ccqg.com/tpl/index/pc/default/static/images/logo.png",
+   "note": "取长春轨道集团官网原字「长春市轨道交通集团有限公司」，仅保留长春、轨道交通六字并去掉市，未核同车侧面字形。",
+   "sha256": "58c6cf34c5ba7516a553ccdfabdb2bd0628350896a6d25851c8e3a16cce00282"
+  },
+  "dl2": {
+   "title": "大连地铁",
+   "url": "https://zh.wikipedia.org/wiki/File:Logo_of_Dalian_Metro.jpg",
+   "note": "取注明来自大连交通集团官网 https://www.dltransgrp.com/portal/indexShow.do 的存档组合图，按亮度分离“大连地铁”四字原始轮廓后矢量化。现官网页眉已改为集团全称，未确认 0201 侧面字形。",
+   "sha256": "d411552897d6750c953457d116a773b26ee92955eaa183383e5c1b7ef21b0015"
+  },
+  "lz1": {
+   "title": "兰州轨道交通",
+   "url": "https://www.lzgdjt.com/lzgd/template/img/headerLogo.png",
+   "note": "兰州市轨道交通有限公司官网 1682×422 透明原图中截取斜体字标“兰州轨道交通”。同型车实拍未辨明侧面有无该字样。",
+   "sha256": "bb5c1ab7fe327a4c8f280703d691861facbd673f8e92dbb5a482824190623a21"
+  },
+  "wl1": {
+   "title": "乌鲁木齐地铁",
+   "url": "https://apps.apple.com/cn/app/id1392820823",
+   "note": "运营方 App 图标中分离“乌鲁木齐地铁”六字，依据蓝底亮度恢复白色笔画透明度。010101 实拍未看清车侧印刷字形。",
+   "sha256": "793861dd487097509ca7ac94ababb54f4e1e9866439ad70a8059f29c46497aeb"
+  },
+  "tp301": {
+   "title": "台北捷運",
+   "url": "https://www.newmetro.taipei/",
+   "note": "台北捷运品牌官网 logotype-all-03 横式标准字，按原稿采用「台北捷運」而非「臺北捷運」。C301 可见侧照未见同位字标，仅作为原有字位的企业标准字参考。原图 https://static.wixstatic.com/media/594db5_c685da44234e48a4a8c46e05e66c7ed3~mv2.png",
+   "sha256": "b7a7fcaa181a29cd7d9a759d0d0e28664261e9a9994f4e508f369a3d275ae276"
+  },
+  "khred": {
+   "title": "高雄捷運",
+   "url": "https://corp.krtc.com.tw/Content/Files/userfiles/images/KRTC_logo.png",
+   "note": "高雄捷运企业识别图版下方灰色「高雄捷運」字样透明通道分离。未核实同车次侧面字形。",
+   "sha256": "a22483dca40febee1dcd786ffb0247b027806ffe3e2f4f1c9f8d125579dcf3b6"
+  },
+  "tyexp": {
+   "title": "桃園捷運",
+   "url": "https://www.tymetro.com.tw/tymetro-new/tw/_images/about/a-logo2.jpg",
+   "note": "桃园捷运官网企业识别制图分离「桃園捷運」，保留原斜体，排除红色制图线。直达车所查照片未见同位字标，仅作为原有字位的企业标准字参考。",
+   "sha256": "e002a84393bf17e92ce7e624d8e81a5ff2d5ffcdcdf63ff8d1bb4388a5dc68d2"
+  },
+  "tcgreen": {
+   "title": "台中捷運",
+   "url": "https://www.tmrt.com.tw/Content/Uploads/Editor/2ec250d4-5687-42c0-9606-67b4c9b6ccce.jpg",
+   "note": "台中捷运公司官网企业识别页中文标志，按原稿采用「台中捷運」而非「臺中捷運」。未核实同车次侧面字形。",
+   "sha256": "5d0a1578be72aecab087b5382d8ee4b750060fe1c7a37268597da2f87c3508ad"
+  }
+ },
+ "tiles": [
+  {
+   "key": "bj1",
+   "brand": "bj1",
+   "name": "北京地铁",
+   "atlas": "citymap1.png",
+   "box": [
+    2690,
+    2248,
+    3103,
+    2361
+   ],
+   "tile": [
+    2540,
+    2248,
+    3137,
+    2361
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    404,
+    85
+   ],
+   "vehicles": [
+    "cmetro_bj1_head",
+    "cmetro_bj1_mid",
+    "cmetro_bj2_head",
+    "cmetro_bj2_mid"
+   ],
+   "before": "2eaa97486b60d5dc7709f675d28c04bc67c7052fed97e10485aea9eeb7f23ebb"
+  },
+  {
+   "key": "bj14",
+   "brand": "bj14",
+   "name": "京港地铁",
+   "atlas": "citymap1.png",
+   "box": [
+    3304,
+    2248,
+    3716,
+    2361
+   ],
+   "tile": [
+    3153,
+    2248,
+    3750,
+    2361
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    403,
+    85
+   ],
+   "vehicles": [
+    "cmetro_bj14_head",
+    "cmetro_bj14_mid",
+    "cmetro_bj14_pan"
+   ],
+   "before": "b3e118df77ada167935c6938c5a4bba493a344217e0ccf7d81d1138661270aeb"
+  },
+  {
+   "key": "sh1",
+   "brand": "sh1",
+   "name": "上海地铁",
+   "atlas": "citymap1.png",
+   "box": [
+    156,
+    2405,
+    573,
+    2518
+   ],
+   "tile": [
+    8,
+    2405,
+    605,
+    2518
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    407,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sh1_head",
+    "cmetro_sh1_mid",
+    "cmetro_sh1_pan"
+   ],
+   "before": "64157fffe02565e7ac09d7fa0651729ecd8f3d92d82653a8517b788e43c9de11"
+  },
+  {
+   "key": "sh2",
+   "brand": "sh1",
+   "name": "上海地铁",
+   "atlas": "citymap1.png",
+   "box": [
+    769,
+    2405,
+    1186,
+    2518
+   ],
+   "tile": [
+    621,
+    2405,
+    1218,
+    2518
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    407,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sh2_head",
+    "cmetro_sh2_mid",
+    "cmetro_sh2_pan"
+   ],
+   "before": "a8f2ba2beaceb5c4037019adb1a5c035b1c6311bacc4139cb5b59f7df98bb234"
+  },
+  {
+   "key": "sh11",
+   "brand": "sh1",
+   "name": "上海地铁",
+   "atlas": "citymap2.png",
+   "box": [
+    2688,
+    2312,
+    3105,
+    2425
+   ],
+   "tile": [
+    2540,
+    2312,
+    3137,
+    2425
+   ],
+   "ink": [
+    243,
+    243,
+    236,
+    255
+   ],
+   "fit": [
+    4,
+    13,
+    408,
+    86
+   ],
+   "vehicles": [
+    "cmetro_sh11_head",
+    "cmetro_sh11_mid",
+    "cmetro_sh11_pan"
+   ],
+   "before": "fd21f7f5881edbe83dcfb16206e9ebd3668ed970f9c4eae95b3c89658e09cb56"
+  },
+  {
+   "key": "sh14",
+   "brand": "sh1",
+   "name": "上海地铁",
+   "atlas": "citymap2.png",
+   "box": [
+    3301,
+    2312,
+    3718,
+    2425
+   ],
+   "tile": [
+    3153,
+    2312,
+    3750,
+    2425
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    407,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sh14_head",
+    "cmetro_sh14_mid",
+    "cmetro_sh14_pan"
+   ],
+   "before": "db4720f6bcb46e638beb200442da873b87f2a378025271f5181796344ae94306"
+  },
+  {
+   "key": "gz1",
+   "brand": "gz1",
+   "name": "广州地铁",
+   "atlas": "citymap2.png",
+   "box": [
+    150,
+    2469,
+    564,
+    2582
+   ],
+   "tile": [
+    8,
+    2469,
+    605,
+    2582
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    404,
+    84
+   ],
+   "vehicles": [
+    "cmetro_gz1_head",
+    "cmetro_gz1_mid"
+   ],
+   "before": "6ce166ef44c575cbf6a050a3ae09d178b9416f7c4ddaecfa24040d22459119a5"
+  },
+  {
+   "key": "gz3",
+   "brand": "gz1",
+   "name": "广州地铁",
+   "atlas": "citymap2.png",
+   "box": [
+    763,
+    2469,
+    1177,
+    2582
+   ],
+   "tile": [
+    621,
+    2469,
+    1218,
+    2582
+   ],
+   "ink": [
+    243,
+    243,
+    236,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    404,
+    85
+   ],
+   "vehicles": [
+    "cmetro_gz3_head",
+    "cmetro_gz3_mid",
+    "cmetro_gz3_pan"
+   ],
+   "before": "9a2d22dac175e60f895e128d7399a604ef78d16b06cf59e6f5eea1407f9306e8"
+  },
+  {
+   "key": "gz5",
+   "brand": "gz1",
+   "name": "广州地铁",
+   "atlas": "citymap2.png",
+   "box": [
+    1378,
+    2469,
+    1791,
+    2582
+   ],
+   "tile": [
+    1234,
+    2469,
+    1834,
+    2582
+   ],
+   "ink": [
+    24,
+    68,
+    121,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    404,
+    84
+   ],
+   "vehicles": [
+    "cmetro_gz5_head",
+    "cmetro_gz5_mid",
+    "cmetro_gz5_mid_fold"
+   ],
+   "before": "0e07c46787ac4716653a270abcebfb96804be4e2208d7ee0c1f7406a59aab043"
+  },
+  {
+   "key": "gz18",
+   "brand": "gz1",
+   "name": "广州地铁",
+   "atlas": "citymap2.png",
+   "box": [
+    1993,
+    2469,
+    2406,
+    2582
+   ],
+   "tile": [
+    1850,
+    2469,
+    2447,
+    2582
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    404,
+    84
+   ],
+   "vehicles": [
+    "cmetro_gz18_head",
+    "cmetro_gz18_mid",
+    "cmetro_gz18_pan"
+   ],
+   "before": "56ac71263e10df7a93fd9ad6376322e2761d926b1c74810901cbd89a4dfb6b68"
+  },
+  {
+   "key": "sz1",
+   "brand": "sz1",
+   "name": "深圳地铁",
+   "atlas": "citymap3.png",
+   "box": [
+    2684,
+    2376,
+    3101,
+    2489
+   ],
+   "tile": [
+    2540,
+    2376,
+    3137,
+    2489
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    408,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sz11_head",
+    "cmetro_sz11_mid",
+    "cmetro_sz11_pan",
+    "cmetro_sz11_pan_vip",
+    "cmetro_sz11_tail_vip",
+    "cmetro_sz1_head",
+    "cmetro_sz1_mid",
+    "cmetro_sz1_pan"
+   ],
+   "before": "3cacf835e7e165a332e2c5e3dde55b826f4acf7ef328ed6534cb5ef579acea3d"
+  },
+  {
+   "key": "hkm",
+   "brand": "hkm",
+   "name": "港鐵",
+   "atlas": "citymap3.png",
+   "box": [
+    3420,
+    2376,
+    3632,
+    2489
+   ],
+   "tile": [
+    3153,
+    2376,
+    3762,
+    2489
+   ],
+   "ink": [
+    250,
+    250,
+    248,
+    255
+   ],
+   "fit": [
+    4,
+    13,
+    203,
+    87
+   ],
+   "vehicles": [
+    "cmetro_hkm_head",
+    "cmetro_hkm_mid",
+    "cmetro_hkm_pan"
+   ],
+   "before": "6a053ac510a34acd522832d60ef9ebfcf9869c501f499ed2cd4a814c7abb2ebb"
+  },
+  {
+   "key": "hkq",
+   "brand": "hkm",
+   "name": "港鐵",
+   "atlas": "citymap3.png",
+   "box": [
+    275,
+    2533,
+    487,
+    2646
+   ],
+   "tile": [
+    8,
+    2533,
+    617,
+    2646
+   ],
+   "ink": [
+    24,
+    48,
+    68,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    203,
+    85
+   ],
+   "vehicles": [
+    "cmetro_hkq_head",
+    "cmetro_hkq_mid",
+    "cmetro_hkq_pan"
+   ],
+   "before": "11d1184fba03474efcb8cf3196d7f88f931fe5d1b37ef6cc9b0eff3600269b3c"
+  },
+  {
+   "key": "hz1",
+   "brand": "hz1",
+   "name": "杭州地铁",
+   "atlas": "citymap4.png",
+   "box": [
+    1873,
+    2405,
+    2285,
+    2518
+   ],
+   "tile": [
+    1722,
+    2405,
+    2319,
+    2518
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    403,
+    85
+   ],
+   "vehicles": [
+    "cmetro_hz1_head",
+    "cmetro_hz1_mid",
+    "cmetro_hz1_pan"
+   ],
+   "before": "d6416b5815037250696c60f98cd839ee0015046f4377b8bf6b8e7d4955c38b0e"
+  },
+  {
+   "key": "hz19",
+   "brand": "hz1",
+   "name": "杭州地铁",
+   "atlas": "citymap4.png",
+   "box": [
+    2486,
+    2405,
+    2897,
+    2518
+   ],
+   "tile": [
+    2335,
+    2405,
+    2932,
+    2518
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    401,
+    85
+   ],
+   "vehicles": [
+    "cmetro_hz19_head",
+    "cmetro_hz19_mid",
+    "cmetro_hz19_pan"
+   ],
+   "before": "e4dd55685c13dc404fc928b8d9d56f2586ca61bfe00259d8bacea34ecd1e3ef9"
+  },
+  {
+   "key": "wh2",
+   "brand": "wh2",
+   "name": "武汉地铁",
+   "atlas": "citymap4.png",
+   "box": [
+    3098,
+    2405,
+    3513,
+    2518
+   ],
+   "tile": [
+    2948,
+    2405,
+    3545,
+    2518
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_wh2_head",
+    "cmetro_wh2_mid"
+   ],
+   "before": "d833175717a5a337b8dc063e58803a2c82ea344a1cba2baf8f5fd31dc11bf9f6"
+  },
+  {
+   "key": "wh6",
+   "brand": "wh2",
+   "name": "武汉地铁",
+   "atlas": "citymap5.png",
+   "box": [
+    2690,
+    2056,
+    3105,
+    2169
+   ],
+   "tile": [
+    2540,
+    2056,
+    3137,
+    2169
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_wh6_head",
+    "cmetro_wh6_mid",
+    "cmetro_wh6_pan"
+   ],
+   "before": "d833175717a5a337b8dc063e58803a2c82ea344a1cba2baf8f5fd31dc11bf9f6"
+  },
+  {
+   "key": "nj1",
+   "brand": "nj1",
+   "name": "南京地铁",
+   "atlas": "citymap5.png",
+   "box": [
+    3306,
+    2056,
+    3717,
+    2169
+   ],
+   "tile": [
+    3153,
+    2056,
+    3750,
+    2169
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    402,
+    85
+   ],
+   "vehicles": [
+    "cmetro_nj1_head",
+    "cmetro_nj1_mid",
+    "cmetro_nj1_pan"
+   ],
+   "before": "828c507f8da79d863b0ae9ffc7e7e7889c9ab7b1a31dc37df37518ae93bdd179"
+  },
+  {
+   "key": "xa2",
+   "brand": "xa2",
+   "name": "西安地铁",
+   "atlas": "citymap5.png",
+   "box": [
+    157,
+    2213,
+    573,
+    2326
+   ],
+   "tile": [
+    8,
+    2213,
+    605,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_xa2_head",
+    "cmetro_xa2_mid",
+    "cmetro_xa2_pan"
+   ],
+   "before": "4684f7c3b15ebc8ee58e0f6a36260f4afdefcfaca02c2727eb5b30fb451c28b1"
+  },
+  {
+   "key": "tj1",
+   "brand": "tj1",
+   "name": "天津地铁",
+   "atlas": "citymap5.png",
+   "box": [
+    771,
+    2213,
+    1187,
+    2326
+   ],
+   "tile": [
+    621,
+    2213,
+    1218,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    13,
+    407,
+    86
+   ],
+   "vehicles": [
+    "cmetro_tj1_head",
+    "cmetro_tj1_mid"
+   ],
+   "before": "c06ce38b01d543066fac188cffee857cd8ca35156f2144161926aa6b6784c7cd"
+  },
+  {
+   "key": "su1",
+   "brand": "su1",
+   "name": "苏州轨道交通",
+   "atlas": "citymap5.png",
+   "box": [
+    1416,
+    2213,
+    1828,
+    2326
+   ],
+   "tile": [
+    1234,
+    2213,
+    1831,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    402,
+    85
+   ],
+   "vehicles": [
+    "cmetro_su1_head",
+    "cmetro_su1_pan"
+   ],
+   "before": "88f589c30b7b23dd4829c2636e145f41b707093ee5a36468068169926e85fd2d"
+  },
+  {
+   "key": "cs2",
+   "brand": "cs2",
+   "name": "长沙轨道交通",
+   "atlas": "citymap6.png",
+   "box": [
+    2660,
+    2056,
+    3134,
+    2169
+   ],
+   "tile": [
+    2540,
+    2056,
+    3137,
+    2169
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    465,
+    85
+   ],
+   "vehicles": [
+    "cmetro_cs2_head",
+    "cmetro_cs2_mid",
+    "cmetro_cs2_pan"
+   ],
+   "before": "1cdbc5a6c9cdcc12e8faaae37d94186d028ca603ccb4ef698a13331df7613981"
+  },
+  {
+   "key": "sy1",
+   "brand": "sy1",
+   "name": "沈阳地铁",
+   "atlas": "citymap6.png",
+   "box": [
+    3302,
+    2056,
+    3718,
+    2169
+   ],
+   "tile": [
+    3153,
+    2056,
+    3750,
+    2169
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    407,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sy1_head",
+    "cmetro_sy1_mid",
+    "cmetro_sy1_pan"
+   ],
+   "before": "f7f7990802f6488245e67a65799336e336a090968d3bc29190b0d2a27a93de1b"
+  },
+  {
+   "key": "sy1",
+   "brand": "sy1",
+   "name": "沈阳地铁",
+   "atlas": "citymap6.png",
+   "box": [
+    145,
+    2213,
+    560,
+    2326
+   ],
+   "tile": [
+    8,
+    2213,
+    581,
+    2326
+   ],
+   "ink": [
+    66,
+    76,
+    80,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sy1_head"
+   ],
+   "before": "18c97dce914ade1c3552b590bb9527df0d5ca0319224f64a3fbe6da88182c1bf"
+  },
+  {
+   "key": "qd3",
+   "brand": "qd3",
+   "name": "青岛地铁",
+   "atlas": "citymap6.png",
+   "box": [
+    745,
+    2213,
+    1158,
+    2326
+   ],
+   "tile": [
+    597,
+    2213,
+    1194,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    13,
+    404,
+    86
+   ],
+   "vehicles": [
+    "cmetro_qd3_head",
+    "cmetro_qd3_mid"
+   ],
+   "before": "cbe0d5afd6b34caf311791f3773637d9d43686680ec68badb232abca2de4ce9c"
+  },
+  {
+   "key": "sjz1",
+   "brand": "sjz1",
+   "name": "石家庄地铁",
+   "atlas": "citymap6.png",
+   "box": [
+    1331,
+    2213,
+    1804,
+    2326
+   ],
+   "tile": [
+    1210,
+    2213,
+    1807,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    464,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sjz1_head",
+    "cmetro_sjz1_mid",
+    "cmetro_sjz1_pan"
+   ],
+   "before": "d7136adede3f2aa072e5e074922ba180399d3ab6df9e39b88cc4919b3995bc18"
+  },
+  {
+   "key": "hh1",
+   "brand": "hh1",
+   "name": "呼和浩特地铁",
+   "atlas": "citymap6.png",
+   "box": [
+    2882,
+    2213,
+    3490,
+    2326
+   ],
+   "tile": [
+    2763,
+    2213,
+    3493,
+    2326
+   ],
+   "ink": [
+    6,
+    124,
+    193,
+    255
+   ],
+   "fit": [
+    4,
+    13,
+    599,
+    87
+   ],
+   "vehicles": [
+    "cmetro_hh1_head",
+    "cmetro_hh1_mid",
+    "cmetro_hh1_pan"
+   ],
+   "before": "c3de4feaacfce1b0b46923d9432be1585809fb1552315600786cfcc518678ac0"
+  },
+  {
+   "key": "nb1",
+   "brand": "nb1",
+   "name": "宁波轨道交通",
+   "atlas": "citymap7.png",
+   "box": [
+    2660,
+    2056,
+    3134,
+    2169
+   ],
+   "tile": [
+    2540,
+    2056,
+    3137,
+    2169
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    465,
+    85
+   ],
+   "vehicles": [
+    "cmetro_nb1_head",
+    "cmetro_nb1_mid",
+    "cmetro_nb1_pan"
+   ],
+   "before": "33534fdc0afaa9507acce3fb3b9a79a941d92dda99cf7fc1927162999a9986c3"
+  },
+  {
+   "key": "sx1",
+   "brand": "sx1",
+   "name": "绍兴地铁",
+   "atlas": "citymap7.png",
+   "box": [
+    3301,
+    2056,
+    3719,
+    2169
+   ],
+   "tile": [
+    3153,
+    2056,
+    3750,
+    2169
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    409,
+    85
+   ],
+   "vehicles": [
+    "cmetro_sx1_head",
+    "cmetro_sx1_mid",
+    "cmetro_sx1_pan"
+   ],
+   "before": "9af20442372b89fb55199339fb005f014780ed1e6a14bd5544f43d40eaeee0ae"
+  },
+  {
+   "key": "wzs1",
+   "brand": "wzs1",
+   "name": "温州轨道交通",
+   "atlas": "citymap7.png",
+   "box": [
+    181,
+    2213,
+    797,
+    2326
+   ],
+   "tile": [
+    8,
+    2213,
+    849,
+    2326
+   ],
+   "ink": [
+    48,
+    60,
+    70,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    607,
+    85
+   ],
+   "vehicles": [
+    "cmetro_wzs1_head",
+    "cmetro_wzs1_pan"
+   ],
+   "before": "09626a84095ef13b151d7b8af0033c8f17eba68634128a263c97cee03e9100a0"
+  },
+  {
+   "key": "wx1",
+   "brand": "wx1",
+   "name": "无锡地铁",
+   "atlas": "citymap7.png",
+   "box": [
+    1014,
+    2213,
+    1430,
+    2326
+   ],
+   "tile": [
+    865,
+    2213,
+    1462,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_wx1_head",
+    "cmetro_wx1_mid"
+   ],
+   "before": "469ef44b6a92a75349389e310006c477cc0b6e9e500132afdb2ffcd59fe8b946"
+  },
+  {
+   "key": "cz1",
+   "brand": "cz1",
+   "name": "常州地铁",
+   "atlas": "citymap7.png",
+   "box": [
+    1629,
+    2213,
+    2041,
+    2326
+   ],
+   "tile": [
+    1478,
+    2213,
+    2075,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    403,
+    85
+   ],
+   "vehicles": [
+    "cmetro_cz1_head",
+    "cmetro_cz1_mid",
+    "cmetro_cz1_pan"
+   ],
+   "before": "b99f63049c5a86a1300397ba4f7a91c4fbbc905fb41e38894fe1b6bdb38aaec5"
+  },
+  {
+   "key": "xz1",
+   "brand": "xz1",
+   "name": "徐州地铁",
+   "atlas": "citymap7.png",
+   "box": [
+    2237,
+    2213,
+    2654,
+    2326
+   ],
+   "tile": [
+    2091,
+    2213,
+    2688,
+    2326
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    408,
+    85
+   ],
+   "vehicles": [
+    "cmetro_xz1_head",
+    "cmetro_xz1_mid",
+    "cmetro_xz1_pan"
+   ],
+   "before": "d0df82fef419a580312fa3c9ca5c4fc4d67ce8eaede7fa2076cfa323279761d2"
+  },
+  {
+   "key": "nt1",
+   "brand": "nt1",
+   "name": "南通地铁",
+   "atlas": "citymap8.png",
+   "box": [
+    2689,
+    2120,
+    3104,
+    2233
+   ],
+   "tile": [
+    2540,
+    2120,
+    3137,
+    2233
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_nt1_head",
+    "cmetro_nt1_mid",
+    "cmetro_nt1_pan"
+   ],
+   "before": "ef2d627a23367eed082700da1b108660cfdb49941eaed8ab666a19f31e6db0ab"
+  },
+  {
+   "key": "jh1",
+   "brand": "jh1",
+   "name": "金华地铁",
+   "atlas": "citymap8.png",
+   "box": [
+    3318,
+    2120,
+    3732,
+    2233
+   ],
+   "tile": [
+    3153,
+    2120,
+    3750,
+    2233
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    405,
+    85
+   ],
+   "vehicles": [
+    "cmetro_jh1_head",
+    "cmetro_jh1_mid"
+   ],
+   "before": "34a6a6dfef166343e541d1a1c0cbaf7a731b2f01c79e22e9e7f28eaeff7b5837"
+  },
+  {
+   "key": "jn1",
+   "brand": "jn1",
+   "name": "济南地铁",
+   "atlas": "citymap8.png",
+   "box": [
+    158,
+    2277,
+    573,
+    2390
+   ],
+   "tile": [
+    8,
+    2277,
+    605,
+    2390
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    406,
+    85
+   ],
+   "vehicles": [
+    "cmetro_jn1_head",
+    "cmetro_jn1_pan"
+   ],
+   "before": "b0dce63f73c1b2e13bd83ea4608c013895d0592e8a36a1119f0dae0fb6321784"
+  },
+  {
+   "key": "hf1",
+   "brand": "hf1",
+   "name": "合肥轨道",
+   "atlas": "citymap8.png",
+   "box": [
+    788,
+    2277,
+    1201,
+    2390
+   ],
+   "tile": [
+    621,
+    2277,
+    1218,
+    2390
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    403,
+    85
+   ],
+   "vehicles": [
+    "cmetro_hf1_head",
+    "cmetro_hf1_mid",
+    "cmetro_hf1_pan"
+   ],
+   "before": "4ec3c7ef9246d210abaf525e54f8859841f77fe7a07aa167fde7ed852aa6b2fb"
+  },
+  {
+   "key": "nc1",
+   "brand": "nc1",
+   "name": "南昌地铁",
+   "atlas": "citymap9.png",
+   "box": [
+    2784,
+    1928,
+    3134,
+    2041
+   ],
+   "tile": [
+    2540,
+    1928,
+    3137,
+    2041
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    341,
+    85
+   ],
+   "vehicles": [
+    "cmetro_nc1_head",
+    "cmetro_nc1_mid",
+    "cmetro_nc1_pan"
+   ],
+   "before": "f0ef7b8b7ec345870a04ddf940d53104b1856eb69b6ddb797ca38b4a7aa3ac3a"
+  },
+  {
+   "key": "fs2",
+   "brand": "fs2",
+   "name": "佛山地铁",
+   "atlas": "citymap9.png",
+   "box": [
+    3397,
+    1928,
+    3747,
+    2041
+   ],
+   "tile": [
+    3153,
+    1928,
+    3750,
+    2041
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    341,
+    85
+   ],
+   "vehicles": [
+    "cmetro_fs2_head",
+    "cmetro_fs2_mid",
+    "cmetro_fs2_pan"
+   ],
+   "before": "eaf9bdf2ce44c3e3da9778f7fc1c1d7a3e6426a4babc4d188371326716d40763"
+  },
+  {
+   "key": "nn1",
+   "brand": "nn1",
+   "name": "南宁地铁",
+   "atlas": "citymap9.png",
+   "box": [
+    785,
+    2085,
+    1197,
+    2198
+   ],
+   "tile": [
+    621,
+    2085,
+    1218,
+    2198
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    402,
+    85
+   ],
+   "vehicles": [
+    "cmetro_nn1_head",
+    "cmetro_nn1_mid",
+    "cmetro_nn1_pan"
+   ],
+   "before": "6a292c00e98e7488a90f9289399c28f2cb6ed84f09249a7d7cf30f4e0a9de3e5"
+  },
+  {
+   "key": "km1",
+   "brand": "km1",
+   "name": "昆明地铁",
+   "atlas": "citymap9.png",
+   "box": [
+    1392,
+    2085,
+    1799,
+    2198
+   ],
+   "tile": [
+    1234,
+    2085,
+    1831,
+    2198
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    398,
+    85
+   ],
+   "vehicles": [
+    "cmetro_km1_head",
+    "cmetro_km1_mid"
+   ],
+   "before": "5d6ace2a345019444e8e202ce205589bc0fbeeca78f9ba7f48c3e73d5591e604"
+  },
+  {
+   "key": "gy1",
+   "brand": "gy1",
+   "name": "贵阳地铁",
+   "atlas": "citymap9.png",
+   "box": [
+    2035,
+    2085,
+    2441,
+    2198
+   ],
+   "tile": [
+    1847,
+    2085,
+    2444,
+    2198
+   ],
+   "ink": [
+    252,
+    253,
+    247,
+    255
+   ],
+   "fit": [
+    4,
+    13,
+    397,
+    87
+   ],
+   "vehicles": [
+    "cmetro_gy1_head",
+    "cmetro_gy1_mid",
+    "cmetro_gy1_pan"
+   ],
+   "before": "60d127378667e8ef984fd21d89316542866063d21b3af1a5d83be69ec18dc665"
+  },
+  {
+   "key": "cc1",
+   "brand": "cc1",
+   "name": "长春轨道交通",
+   "atlas": "citymap10.png",
+   "box": [
+    127,
+    2149,
+    476,
+    2262
+   ],
+   "tile": [
+    8,
+    2149,
+    478,
+    2262
+   ],
+   "ink": [
+    239,
+    241,
+    237,
+    255
+   ],
+   "fit": [
+    4,
+    18,
+    340,
+    77
+   ],
+   "vehicles": [
+    "cmetro_cc1_head"
+   ],
+   "before": "d4ef42413709d9c8bfd1d5aeb7dea5630b6b17d7c5cc5bad4cc62a9d618a36e6"
+  },
+  {
+   "key": "dl2",
+   "brand": "dl2",
+   "name": "大连地铁",
+   "atlas": "citymap10.png",
+   "box": [
+    645,
+    2149,
+    1057,
+    2262
+   ],
+   "tile": [
+    494,
+    2149,
+    1091,
+    2262
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    402,
+    85
+   ],
+   "vehicles": [
+    "cmetro_dl2_head",
+    "cmetro_dl2_mid",
+    "cmetro_dl2_pan"
+   ],
+   "before": "ef57a4479c8904c0ad86a549915e72320277a55b72381d37f2c5b1f5fba55d06"
+  },
+  {
+   "key": "dl2",
+   "brand": "dl2",
+   "name": "大连地铁",
+   "atlas": "citymap10.png",
+   "box": [
+    1292,
+    2149,
+    1704,
+    2262
+   ],
+   "tile": [
+    1107,
+    2149,
+    1773,
+    2262
+   ],
+   "ink": [
+    22,
+    83,
+    148,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    403,
+    85
+   ],
+   "vehicles": [
+    "cmetro_dl2_head"
+   ],
+   "before": "e3d6831ad9af8f62cfacf4a1963b69d4bce1f234439ce9f64020dc75369b4583"
+  },
+  {
+   "key": "lz1",
+   "brand": "lz1",
+   "name": "兰州地铁",
+   "atlas": "citymap10.png",
+   "box": [
+    1939,
+    2149,
+    2352,
+    2262
+   ],
+   "tile": [
+    1789,
+    2149,
+    2386,
+    2262
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    3,
+    14,
+    405,
+    85
+   ],
+   "vehicles": [
+    "cmetro_lz1_head",
+    "cmetro_lz1_mid",
+    "cmetro_lz1_pan"
+   ],
+   "before": "5f828732891d93176654f95198ec407b6aa2307ab1df0da7bb2ec14ab2bdace6"
+  },
+  {
+   "key": "wl1",
+   "brand": "wl1",
+   "name": "乌鲁木齐地铁",
+   "atlas": "citymap10.png",
+   "box": [
+    2645,
+    2149,
+    2996,
+    2262
+   ],
+   "tile": [
+    2402,
+    2149,
+    2999,
+    2262
+   ],
+   "ink": [
+    41,
+    63,
+    81,
+    255
+   ],
+   "fit": [
+    5,
+    19,
+    341,
+    75
+   ],
+   "vehicles": [
+    "cmetro_wl1_head",
+    "cmetro_wl1_mid",
+    "cmetro_wl1_pan"
+   ],
+   "before": "e59b0230043df5ae122d2bd239ac0a1c10d2de033cfcf0f3adf3489d357ccc1c"
+  },
+  {
+   "key": "tp301",
+   "brand": "tp301",
+   "name": "臺北捷運",
+   "atlas": "citymap11.png",
+   "box": [
+    2768,
+    2248,
+    3182,
+    2361
+   ],
+   "tile": [
+    2540,
+    2248,
+    3188,
+    2361
+   ],
+   "ink": [
+    48,
+    76,
+    94,
+    255
+   ],
+   "fit": [
+    5,
+    14,
+    404,
+    85
+   ],
+   "vehicles": [
+    "cmetro_tp301_head",
+    "cmetro_tp301_mid",
+    "cmetro_tp381_head",
+    "cmetro_tp381_mid"
+   ],
+   "before": "2d9c70ffbd1e5217200dcac7a9b863ff47dee25b1cbf87ff8f1beeb01654ce27"
+  },
+  {
+   "key": "khred",
+   "brand": "khred",
+   "name": "高雄捷運",
+   "atlas": "citymap11.png",
+   "box": [
+    3406,
+    2248,
+    3817,
+    2361
+   ],
+   "tile": [
+    3204,
+    2248,
+    3852,
+    2361
+   ],
+   "ink": [
+    48,
+    76,
+    94,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    402,
+    85
+   ],
+   "vehicles": [
+    "cmetro_khred_head",
+    "cmetro_khred_mid"
+   ],
+   "before": "3ec3576eb55892523d41abd9f3e41c40de29c1355fb2ba1dd1b146af815e9057"
+  },
+  {
+   "key": "tyexp",
+   "brand": "tyexp",
+   "name": "桃園捷運",
+   "atlas": "citymap11.png",
+   "box": [
+    304,
+    2405,
+    721,
+    2518
+   ],
+   "tile": [
+    8,
+    2405,
+    872,
+    2518
+   ],
+   "ink": [
+    22,
+    32,
+    48,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    408,
+    85
+   ],
+   "vehicles": [
+    "cmetro_tyexp_head",
+    "cmetro_tyexp_mid",
+    "cmetro_tyexp_mid_access",
+    "cmetro_tyloc_head",
+    "cmetro_tyloc_mid"
+   ],
+   "before": "706436c8399336e916176201753691917a205f70e1db1814a8fa7e5f2827a34e"
+  },
+  {
+   "key": "tcgreen",
+   "brand": "tcgreen",
+   "name": "臺中捷運",
+   "atlas": "citymap11.png",
+   "box": [
+    1116,
+    2405,
+    1530,
+    2518
+   ],
+   "tile": [
+    888,
+    2405,
+    1653,
+    2518
+   ],
+   "ink": [
+    16,
+    106,
+    93,
+    255
+   ],
+   "fit": [
+    4,
+    14,
+    405,
+    85
+   ],
+   "vehicles": [
+    "cmetro_tcgreen_head"
+   ],
+   "before": "0ae4483527aad3e3114a21c4797f4abe34ea947c6076cb69968e59561e6e4109"
+  }
+ ]
+}

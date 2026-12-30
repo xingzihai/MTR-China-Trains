@@ -60,14 +60,23 @@ def build(source,out,keys):
             if k in used:raise ValueError(k)
             used.add(k)
             entry=zipfile.ZipInfo(k,(2026,1,1,0,0,0))
+            # Mirror the Emblems descriptor's Info-ZIP text metadata, including
+            # only its regular-file permissions, for byte-identical MTR 3 builds.
+            if k=='pack.mcmeta' and 'LETTERING.tsv' in z.NameToInfo:
+                descriptor=z.getinfo(k)
+                entry.create_version=descriptor.create_version
+                entry.internal_attr=descriptor.internal_attr & 1
+                entry.external_attr=(0o100000 | ((descriptor.external_attr >> 16) & 0o666)) << 16
             dest.writestr(entry,v,compress_type=zipfile.ZIP_DEFLATED,compresslevel=4)
         @lru_cache(40)
         def read(r):return z.read(path(r))
         vs={v['id']:v for v in json.loads(z.read(index))['vehicles']}
         for filename in z.namelist():
-            if filename in ['pack.png','NOTICE.txt','CREDITS.md'] or filename.startswith('LICENSES/'):put(filename,z.read(filename))
+            if filename in ['pack.png','NOTICE.txt','CREDITS.md','OPERATOR_MARKS.md','MARK_SOURCES.tsv','LETTERING.md','LETTERING.tsv'] or filename.startswith('LICENSES/'):put(filename,z.read(filename))
         desc=json.loads(z.read('pack.mcmeta'))['pack']['description']
         series='实车精修版 Precision' if 'Precision' in str(desc) else '实车精修版' if '实车精修版' in str(desc) else '中国列车'
+        if '车徽校正版' in str(desc):series='Precision 车徽校正版'
+        if '车徽与字标校正版' in str(desc):series='Precision 车徽与字标校正版'
         guide={}
         if 'FORMATIONS.tsv' in z.namelist():
             rows=csv.reader(io.StringIO(z.read('FORMATIONS.tsv').decode('utf-8-sig')),delimiter='\t')

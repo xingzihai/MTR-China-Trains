@@ -1,0 +1,561 @@
+[
+ {
+  "key": "bj1",
+  "art": "bj1",
+  "box": [
+   2136,
+   1718,
+   2340,
+   1771
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap1.png",
+  "src": "d093c1609feb23fa143a7facce25eef9e8c0079ca63783aa19f0d2b2e64df931",
+  "dst": "3becdb21ea4d3013dd908f0e79b2b5ffd773e4f6f080a3d9153a733f94bc0018"
+ },
+ {
+  "key": "bj14",
+  "art": "bj14",
+  "box": [
+   3081,
+   1785,
+   3205,
+   1838
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap1.png",
+  "src": "538198eb8b6add8036e2dc754a81e298a9f03b8d12001702ad1e2cb5fe6ecfbd",
+  "dst": "071160b11cfe344f208c6e60668be9e2669a187f69d9ef52efdd1227d2daaeb0"
+ },
+ {
+  "key": "bj19",
+  "art": "bj19",
+  "box": [
+   1773,
+   1785,
+   1977,
+   1838
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap1.png",
+  "src": "e20e541023b69aafe47bd3e1bbc3fe70cbef1d60dc8ad40e53d1d26da38eb7d2",
+  "dst": "065c4f0b46ed0c47534cfac581dc6c3d420a2ba59f6a30a28e86e86599945cf9"
+ },
+ {
+  "key": "bj2",
+  "art": "bj2",
+  "box": [
+   3008,
+   1718,
+   3212,
+   1771
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap1.png",
+  "src": "c1f5a42796dc683a83143c7b75d114b57a037d008a750cabddac4b7ef8af5ac2",
+  "dst": "e03c6d6b51bb46f5ebbc7020c4d259d66ee2be5f33f29fefecd5b0c59cb9889f"
+ },
+ {
+  "key": "cc1",
+  "art": "cc1",
+  "box": [
+   897,
+   1637,
+   1061,
+   1690
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap10.png",
+  "src": "7624b3cb332c41750b9c79bae76bab7c9c9962fe035324efa4a063a8d27d7ef3",
+  "dst": "fa7e650f2bd5245303878352ec29d9c08930156d03ccdfcf0ca4060e80d8d2d8"
+ },
+ {
+  "key": "cd18",
+  "art": "cd18",
+  "box": [
+   671,
+   1700,
+   955,
+   1753
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap4.png",
+  "src": "17771cf22b55a551909a34e1ac40adddc4906f8384faca8a944a4c0d1eee5703",
+  "dst": "06c374fdd11f3499640df22a89e031dffd23a062d9577c9276801e442cd03564"
+ },
+ {
+  "key": "cq1",
+  "art": "cq1",
+  "box": [
+   969,
+   1700,
+   1213,
+   1753
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap4.png",
+  "src": "a87f2db2a0cfacf415c10644b551fd1831e6f7f00749b7b18e9269d0a30b31de",
+  "dst": "57755068156160dccbb9af8418cbb3885d1e92a81d29ce6afb874a32d4f3aa17"
+ },
+ {
+  "key": "cq10",
+  "art": "cq10",
+  "box": [
+   2059,
+   1712,
+   2303,
+   1765
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap4.png",
+  "src": "ed14821c4d6f71a1d8d90aadd83808fb95b261397255d860b91f4007e3304632",
+  "dst": "adca449d756ffa13bcc2b287d8661d507eb9d32292e60b8f0979dfe37c1b1636"
+ },
+ {
+  "key": "cz1",
+  "art": "cz1",
+  "box": [
+   227,
+   1675,
+   391,
+   1728
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap7.png",
+  "src": "bcc531d6148eb5cc8bdda2482fe0cc3caf615e17ae46b5ca5386b578bb9b8bc8",
+  "dst": "b0f3023836cd11aa6db74d4ac8db67bc93571e7ead757550afbef55abc713686"
+ },
+ {
+  "key": "dl2",
+  "art": "dl2",
+  "box": [
+   3867,
+   1637,
+   4031,
+   1690
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap10.png",
+  "src": "63c431f7d2be5abbeef8e9c31e7784312aae3347000bed21ef4c670876cf4bf0",
+  "dst": "25b5907e1a0ff91f18808d818d4b918f286a71c626882f6b6bbd4bb1725c3a4d"
+ },
+ {
+  "key": "fs2",
+  "art": "fs2",
+  "box": [
+   708,
+   1565,
+   957,
+   1618
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap9.png",
+  "src": "11fa3e941fb6c85fd84fa68da8279b2270fb0d8d4e20f298abcb25190d97d4f0",
+  "dst": "6b73eecb2dcf0050e8366861d80d3b31f5413dc8d6f6d7e6ec8dd3c1890ab3d3"
+ },
+ {
+  "key": "gz1",
+  "art": "gz1",
+  "box": [
+   3623,
+   1850,
+   3787,
+   1902
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap2.png",
+  "src": "409539031716a0945e25eb0f091746a88eed34691435782bc52d328e28451884",
+  "dst": "203372b4102b1d15fc9b5cc38ef875b7e912eaab99fe7e85b0bc27f9bf7818a5"
+ },
+ {
+  "key": "gz5",
+  "art": "gz5",
+  "box": [
+   2276,
+   1832,
+   2517,
+   1885
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap2.png",
+  "src": "93247c0f59e41c03fb7437c7e576deeb1efb2239c9d54dcf592f812f503787b4",
+  "dst": "8ca676fe6fb6e9ec7c92b3f46d883cee1df32d22931d422c633f237a67e8101f"
+ },
+ {
+  "key": "heb1",
+  "art": "heb1",
+  "box": [
+   363,
+   1635,
+   527,
+   1688
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap10.png",
+  "src": "77a1d5f72a0ee95cafdff6c69e42b141216016f7d6c79ccdd01e4ac4b387fcf5",
+  "dst": "770846057d5073fe87c4427bb39e72cb2db9c45cb881517fb22f5ae7e39de987"
+ },
+ {
+  "key": "hf1",
+  "art": "hf1",
+  "box": [
+   2526,
+   1643,
+   2690,
+   1696
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap8.png",
+  "src": "ff14551ae053fd83e4cc62dc03e23b64e35eeedcd5a314dc2cab5bd8f981bcaf",
+  "dst": "65049708f8c570dcc0f59f35b08ed85c951660e1a2b7227118c26db07fe57d52"
+ },
+ {
+  "key": "hh1",
+  "art": "hh1",
+  "box": [
+   3680,
+   1731,
+   3844,
+   1784
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap6.png",
+  "src": "93fe5b27c30d4d397ecb221b1573af15e568d4eda19b0c9479522516242ea9a9",
+  "dst": "2374f7c7e8dbc299109b32c075202f55c553967aea1b12fd0c22cb76500eeb63"
+ },
+ {
+  "key": "hkm",
+  "art": "hkm",
+  "box": [
+   3524,
+   1864,
+   3648,
+   1917
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap3.png",
+  "src": "39b677920dbefd8b52ab84fea8eb2950ebfac719407ff2486b006aac1e9f901a",
+  "dst": "13f0f566c227d01fb5bc547464a6dd94e0034ecf4ec60a23e1a6c236e17a423e"
+ },
+ {
+  "key": "hkq",
+  "art": "hkq",
+  "box": [
+   827,
+   1903,
+   951,
+   1956
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap3.png",
+  "src": "6cc02090465e74fd18e984b4a9948e4982d2327e5f6cc1af6776f25db8200487",
+  "dst": "a68837b69386e775bd01142e5d44949da2618b2ff2f6e1f5f7ac68637cc049c0"
+ },
+ {
+  "key": "jn1",
+  "art": "jn1",
+  "box": [
+   2796,
+   1640,
+   3005,
+   1693
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap8.png",
+  "src": "f44007fbbd3591b09849beff77c1709664e7165d82e34228a74e6e66da17cb08",
+  "dst": "871b2280f25348fe03624d7ee143965a1dbec8b483f8cb609837bc33f702f61d"
+ },
+ {
+  "key": "km1",
+  "art": "km1",
+  "box": [
+   3447,
+   1632,
+   3611,
+   1685
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap9.png",
+  "src": "c52424c1b1e5c9740a66a80d886ebe672517087b40277f6b5beec1605c5d9b1d",
+  "dst": "00581e9f643645880adfc23766866db1783d3708d734fc0edab84a198d59ed45"
+ },
+ {
+  "key": "ly1",
+  "art": "ly1",
+  "box": [
+   7,
+   1634,
+   171,
+   1687
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap10.png",
+  "src": "b16531309a410ce2024c1134c0705bb7284f1a510cba27a6edfb7fc5b6ec7e08",
+  "dst": "c8aaf4ee6ce9b94c7628b4e672cbf0dd28d211046a7e084e7ac388bc612a5ae8"
+ },
+ {
+  "key": "nc1",
+  "art": "nc1",
+  "box": [
+   623,
+   1632,
+   787,
+   1685
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap9.png",
+  "src": "62f9687add8e6242a3fc07cae65868a31e09408b7bd511813d947729e735ae4e",
+  "dst": "221ff8f03494736340f2394fd6f901d42019620c2271b68a63f642d33f98859f"
+ },
+ {
+  "key": "nj1",
+  "art": "nj1-L",
+  "box": [
+   3431,
+   1706,
+   3555,
+   1759
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap5.png",
+  "src": "3bade50abd7d981aa32e029f83694cda8bb97bb73884475ff214551fa75d67f6",
+  "dst": "3e5eb4b72407d8108dd8fd8c6fd16c64900209af81faac7e3d58e1d36d05ea52"
+ },
+ {
+  "key": "nj1",
+  "art": "nj1-R",
+  "box": [
+   3569,
+   1706,
+   3693,
+   1759
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap5.png",
+  "src": "f0cc44f763c060a466fbe349c2a51dd1cae0ac7fe6f444987e98db56b9e0d520",
+  "dst": "d3b1b2dc5dbf302726dba64003869c071aecc0d35eef200d26a667adec17e968"
+ },
+ {
+  "key": "sh1",
+  "art": "sh1",
+  "box": [
+   2645,
+   1785,
+   2849,
+   1838
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap1.png",
+  "src": "33ecd5ae5d26a7e2909167d56c9b6f54328ffb074f4f031403aa3dddb5134de3",
+  "dst": "69e83e09642a705f4ce3fe61a1792438b1e6dfbad9d95d882674dc32671b2812"
+ },
+ {
+  "key": "sh11",
+  "art": "sh11",
+  "box": [
+   2786,
+   1832,
+   2950,
+   1885
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap2.png",
+  "src": "ecebcde3dc0c4a909b414238d2204e6b89b9f308a5fb4f20fad2263b24d052cd",
+  "dst": "9de732096b91fab26e5d4f7127fd52c64441e88c583c63ad7bbd140f502bc2f5"
+ },
+ {
+  "key": "sh14",
+  "art": "sh14",
+  "box": [
+   1954,
+   1836,
+   2158,
+   1889
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap2.png",
+  "src": "2f53d1561dc5becf70cb3a140bc50b0678a92b6fc4eccc7821140bb7c9d8581e",
+  "dst": "f2b0da6244fe8dc87eed4d119183170b631ff5a952717c1f57345940b203c3b8"
+ },
+ {
+  "key": "sh2",
+  "art": "sh2",
+  "box": [
+   3662,
+   1785,
+   3866,
+   1838
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap1.png",
+  "src": "3e09873d4d0ae25e2a8939f8d3442af81b51dc31088b9549d059d4c09dd3b4b4",
+  "dst": "c7154aa2428f01555aafb5eed3f161a5fbfc06e83aa3387cff073e7a56d29d4c"
+ },
+ {
+  "key": "sjz1",
+  "art": "sjz1",
+  "box": [
+   1804,
+   1665,
+   2008,
+   1718
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap6.png",
+  "src": "f080ae04e02c0f024c5e41e68e9f6e59f88d867a65a645f5a6c9082fdf561e66",
+  "dst": "28a0a6c6ec1e8ad23358b9d336fc70eff8946e57aff2d2da5b1b7f35a3ebe1bb"
+ },
+ {
+  "key": "sx1",
+  "art": "sx1",
+  "box": [
+   1365,
+   1617,
+   1609,
+   1670
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap7.png",
+  "src": "7e9d49205ffeab788e6a43588b25fef0ed2162ca6cff66cf71c399080abb123b",
+  "dst": "e1c4e3547c34aea904843ce568e3a191d579bbd5e1d73af787126b1a6690ffce"
+ },
+ {
+  "key": "sy1",
+  "art": "sy1",
+  "box": [
+   541,
+   1728,
+   705,
+   1781
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap6.png",
+  "src": "54517817b25aed590a9d11ffad65e3f8f1af9b6b07fe7310bd3239a117486ee3",
+  "dst": "a5d4d4552b5173ae4dc94b0803d7e8b6a2dd508c88d1a9ef2b148c565c663fa4"
+ },
+ {
+  "key": "tj1",
+  "art": "tj1",
+  "box": [
+   2719,
+   1699,
+   2883,
+   1752
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap5.png",
+  "src": "862e350c594b9bd8ef086a0b07a14e30740eb8fc880d5d53228867ad5b571d44",
+  "dst": "48fd0cd268ed54f951620bb5644aa48b6eabb57dcf362378db913d3da0ae1f28"
+ },
+ {
+  "key": "tp381",
+  "art": "tp381",
+  "box": [
+   3033,
+   1927,
+   3157,
+   1980
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap11.png",
+  "src": "9d2d9ec137cfd7838e31a31720c29274b70b0b40106c87e99a1e289637fac89b",
+  "dst": "a1f50bde18b80e32b8000f7e0e7bcbd8348d2d7331a65a6032e47849e30be20f"
+ },
+ {
+  "key": "tyexp",
+  "art": "tyexp",
+  "box": [
+   3585,
+   1927,
+   3709,
+   1980
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap11.png",
+  "src": "3596dbe95438bec601988dbd7fb00afdc230240db7d771e16691410e86ea94e9",
+  "dst": "be95d2adefe00a4b406b9498deb9f98ff28e62b55356951548ee5f792ab67362"
+ },
+ {
+  "key": "tyloc",
+  "art": "tyloc",
+  "box": [
+   1289,
+   1949,
+   1413,
+   2002
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap11.png",
+  "src": "c37e41b7416397f459baa8c2b7b65cd148b4f1a08234fab5e8c2d64863ecc706",
+  "dst": "80e7348c986170e6966f0243336ccb95829f90287f101335e42210817f593ba3"
+ },
+ {
+  "key": "wh2",
+  "art": "wh2",
+  "box": [
+   3171,
+   1763,
+   3299,
+   1814
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap4.png",
+  "src": "91402db3da5c07c5edee3e21a1350c6e22e420ca18cfe46961980a45ad4cddf5",
+  "dst": "0db80e996174142bd9b3bef5f0bdec16fb372b3cceebf341840365f9f3a69d6a"
+ },
+ {
+  "key": "wh6",
+  "art": "wh6",
+  "box": [
+   2279,
+   1707,
+   2402,
+   1760
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap5.png",
+  "src": "e9ec229d30516916f2d41dc9bdecec9adf1e384ada6c210f786e2b3fa76ce8d6",
+  "dst": "214d0b8036dc4629752f3c216cfea561269d42238eb01de1fb4de6e19e019b3e"
+ },
+ {
+  "key": "wl1",
+  "art": "wl1",
+  "box": [
+   2267,
+   1692,
+   2431,
+   1745
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap10.png",
+  "src": "e26865d7901b887b2c9a51c36df28476484ab9f3e05e506d8b85dc3e85e9ee65",
+  "dst": "4077b04ed78f69ca487e8c9228075c41f7fbabfc2fbf7a1394be8d2729de0539"
+ },
+ {
+  "key": "wzs1",
+  "art": "wzs1",
+  "box": [
+   1623,
+   1617,
+   1829,
+   1670
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap7.png",
+  "src": "4ca5560bfdab656fca6ccd1fb15274db688146088c5a0042b8a2a22c2eb46dc9",
+  "dst": "f6e896e0877b863c6885f35a70a6409b2f91c3eff3f1a5fbcf07a28ad1e3dee6"
+ },
+ {
+  "key": "xa2",
+  "art": "xa2",
+  "box": [
+   718,
+   1699,
+   882,
+   1752
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap5.png",
+  "src": "185bcdd08f921dfa3396502f042657860490f7585db1eb2ee008b01d417e9871",
+  "dst": "b13ef57328eb5671102784618a51db8852831896163054a861a6e55ce39bb59a"
+ },
+ {
+  "key": "xz1",
+  "art": "xz1",
+  "box": [
+   2061,
+   1649,
+   2265,
+   1702
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap7.png",
+  "src": "83b5362d0be8fa7eaeafd761dae61c1f0fef7b7d060cff66c43611fa0c8d063b",
+  "dst": "e57fd712f9fbb1ea4687ab24f08b6e61efab93993edafe613364a057de17e4ad"
+ },
+ {
+  "key": "zz1",
+  "art": "zz1",
+  "box": [
+   3253,
+   1706,
+   3417,
+   1759
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap5.png",
+  "src": "45a827355055a6cad2ff75e13444c7f14336ca392dfd1d8cd658e00339249bf7",
+  "dst": "b0bcf9089359fa831c1b0ee028f5834be2857370a948d29ea686d8640395734f"
+ },
+ {
+  "key": "tcgreen",
+  "art": "tcgreen",
+  "box": [
+   4009,
+   551,
+   4089,
+   604
+  ],
+  "atlas": "assets/mtr/cnmetro/citymap11.png",
+  "src": "b152efcc2e7ecd58d828829822c22a5cad4956692c4ad7a644400e1ec50d735f",
+  "dst": "602385f1b245f2af85721eb62566c7c78a913af1fcb0f243c3d342f98dd99e2e"
+ }
+]

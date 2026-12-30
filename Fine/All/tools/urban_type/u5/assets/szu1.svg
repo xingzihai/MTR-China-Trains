@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 275 112">
+<title>0106</title><desc>0101 image https://jsnews.jschina.com.cn/sz/a/201707/W020170715374394726187.jpg ; 6 adapted from https://static.jstv.com/img/2018/12/24/201812241545617735094_10000299.jpg</desc>
+<g fill="#f6f4e8" fill-rule="evenodd">
+<path id="zero" d="M33 2C75 2 75 110 33 110C-9 110 -9 2 33 2ZM33 17C12 17 12 95 33 95C54 95 54 17 33 17Z"/>
+<path d="M79 26L106 4H120V108H102V26L82 40Z"/>
+<use xlink:href="#zero" x="139"/>
+<path d="M270 29H254C251 10 229 10 229 49C243 33 273 40 273 76C273 121 212 126 212 65C212 -11 266 -11 270 29ZM230 75C230 104 257 104 257 75C257 47 230 47 230 75Z"/>
+</g></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 268 120">
+<title>0206</title><desc>Reconstructed from the 0216 cab-side digits in https://static.jstv.com/img/2018/12/24/201812241545617735094_10000299.jpg</desc>
+<g fill="#18242e" fill-rule="evenodd">
+<path id="zero" d="M2 33Q2 2 27 2Q54 2 54 33V88Q54 118 27 118Q2 118 2 88ZM15 33V88Q15 106 27 106Q41 106 41 88V33Q41 14 27 14Q15 14 15 33Z"/>
+<path d="M73 36C73 9 83 2 98 2C115 2 124 14 124 32C124 60 91 83 87 103H124V116H72V106C72 85 111 54 111 32C111 21 108 14 98 14C88 14 86 23 86 36Z"/>
+<use xlink:href="#zero" x="140"/>
+<path d="M263 30H251C250 10 225 5 225 35V52C242 34 265 44 265 75V89Q265 118 238 118Q212 118 212 86V37C212 -9 263 -10 263 30ZM225 75V86Q225 106 238 106Q252 106 252 87V76C252 48 225 50 225 75Z"/>
+</g></svg>

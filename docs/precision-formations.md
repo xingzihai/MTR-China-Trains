@@ -1,10 +1,10 @@
-# v1.3.0 · 170 款编组与停车轨
+# v1.4.0 · 170 款编组与停车轨
 
 [铁路](#铁路)　·　[地铁](#地铁)　·　[其他城轨](#其他城轨)　·　[返回安装说明](../README.md)
 
 在页面内搜索城市、车型或代号。**MTR 3 + NTE** 按表内建议的有效长度铺设停车轨，选择整列。**MTR 4** 按最后一列的顺序逐节加车，同名车厢出现几次就添加几次。表中的停车轨长度仅适用于 MTR 3。
 
-[下载 MTR 4 逐车名称、车长与 ID](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision-MTR4-1.21.4.tsv)　·　[下载 MTR 3 停车轨表](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision-MTR3-NTE-1.20.1.tsv)　·　[双版本检查表](precision.tsv)　·　[互动图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision.html)
+[下载 MTR 4 逐车名称、车长与 ID](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems-MTR4-1.21.4.tsv)　·　[下载 MTR 3 停车轨表](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems-MTR3-NTE-1.20.1.tsv)　·　[双版本检查表](precision.tsv)　·　[互动图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems.html)
 
 ## 铁路
 

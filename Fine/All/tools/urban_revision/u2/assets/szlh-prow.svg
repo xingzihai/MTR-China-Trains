@@ -1,0 +1,10 @@
+<svg viewBox="0 0 1000 1000" width="1000" height="1000" xmlns="http://www.w3.org/2000/svg">
+ <title>Longhua tram — gold livery</title>
+ <desc>The emblem on the front fairing, based on detail.urban_marks, using the launch and CASCO photos to set the scale and the gold rim.</desc>
+ <circle cx="500" cy="500" r="500" fill="#dec386"/>
+ <circle cx="500" cy="500" r="383" fill="#71a532"/>
+ <g fill="#fff9db">
+  <path id="s" d="M148 618L257 401C292 321 349 311 427 311H812L822 341H634C556 341 531 359 501 414L416 571C393 610 368 618 323 618Z"/>
+  <path transform="rotate(180 500 500)" d="M148 618L257 401C292 321 349 311 427 311H812L822 341H634C556 341 531 359 501 414L416 571C393 610 368 618 323 618Z"/>
+ </g>
+</svg>

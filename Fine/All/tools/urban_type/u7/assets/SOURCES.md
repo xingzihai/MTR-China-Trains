@@ -1,0 +1,2 @@
+- 128.png 取自香港电车公司[128 号左侧原图](https://www.hktramways.com/images/servicesCharters2/landing/tram_RedAntiqueTram.png)的 (296,343) 至 (353,372)，提取金色数字轮廓。两侧及两端使用该样式，端部未获等清晰的近照。
+- gm.svg 依[同批 GM105](https://image.thepaper.cn/www/image/39/724/304.jpg)透视校正描摹 GM10。末位 4 保留原模型的开口形式并统一笔宽，非 GM104 原车照片。前后和车侧套用同一组字形，颜色随原车体底色。gm.png 由 SVG 栅格化。

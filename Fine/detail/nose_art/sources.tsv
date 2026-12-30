@@ -1,0 +1,67 @@
+bj1	https://commons.wikimedia.org/wiki/File:01_048_at_Bangzijing_East_%2820240827145149%29.jpg	01048 实车照片，按红度提取书法「北京」轮廓。无独立图形徽，非运营方标准文件。
+bj14	https://www.mtr.bj.cn/mtr-logo.png	京港地铁官网图标提取透明通道矢量轮廓，保留红色，白色负形按实车补衬。右上另有书法字标。
+bj19	https://commons.wikimedia.org/wiki/File:19_007_reversing_at_Mudanyuan_%2820220107124954%29.jpg	19007 实车白色字标，经亮度阈值和连通域处理提取轮廓。非官方图。
+bj2	https://commons.wikimedia.org/wiki/File:19_007_reversing_at_Mudanyuan_%2820220107124954%29.jpg	与 02012 白色书法比对后，取同式 19007 实照提取轮廓，避免 02012 正面反光横线。非官方图。
+cc1	http://www.ccqg.com/tpl/index/pc/default/static/images/logo.png	长春市轨道交通集团官网图版，分离白色双弯道，按 0110 正面涂装改为红色无圆底。 实车 https://commons.wikimedia.org/wiki/File:0110_leaving_Hongzuizi_%2820220825160632%29.jpg
+cd1	https://apps.apple.com/cn/app/id1303414976	成都地铁官方 APP 翼形与集团 https://www.chengdurail.com/images/logo1.png 的彩色翼尖矢量化，字标取自 1 号线开通纪念卡 https://news.chengdu.cn/2024/1028/2469234.shtml。车头字标核对东洋电机百年史第 131 页右上角的 2009 年同型车原照，非 107 号单车。 车头对照 https://www.toyodenki.co.jp/100th/history_pdf/overview/11.pdf#page=7
+cd18	https://apps.apple.com/cn/app/id1303414976	成都地铁官方 APP 翼形与集团 https://www.chengdurail.com/images/logo1.png 的彩色翼尖矢量化，字标取自 1 号线开通纪念卡 https://news.chengdu.cn/2024/1028/2469234.shtml。 车头对照 https://www.china-emu.cn/Trains/UrbanRails/Model/M-160-T.html
+cd3	https://apps.apple.com/cn/app/id1303414976	成都地铁官方 APP 翼形与集团 https://www.chengdurail.com/images/logo1.png 的彩色翼尖矢量化，字标取自 1 号线开通纪念卡 https://news.chengdu.cn/2024/1028/2469234.shtml。 车头对照 https://commons.wikimedia.org/wiki/File:Chengdu_Metro_Line_3_Panda_Themed_Train_(cropped).jpeg
+cq1	https://apps.apple.com/cn/app/id1491110313	重庆轨道交通集团渝畅行官方 App 的 CRT 标志矢量化，按实车色彩另绘白色椭圆及右侧线路号 1。 车头对照 https://www.china-emu.cn/Trains/UrbanRails/Model/M-336-T.html
+cq10	https://apps.apple.com/cn/app/id1491110313	重庆轨道交通集团渝畅行官方 App 的 CRT 标志矢量化，按实车色彩另绘白色椭圆及右侧线路号 10。 车头对照 https://www.china-emu.cn/Trains/UrbanRails/Model/M-502-T.html
+cs2	https://en.wikipedia.org/wiki/File:Changsha_Metro_logo.svg	采用注明源自长沙地铁官网页眉的公开矢量复刻，并依照 2024 年长沙晚报实车照调整为红蓝双色并加细银边，非运营方原稿。实车 https://hunan.voc.com.cn/news/202407/22119812.html 。
+cz1	https://www.czmetro.net.cn/img/logo2.png	常州地铁官网 24px 图核色校形，细节用公开矢量 https://en.wikipedia.org/wiki/File:ChangzhouMetro.svg ，保留外框缺口。实车 https://commons.wikimedia.org/wiki/File:A_Line_1_Train_Approaching_Yanghu_Lu_Station_in_Changzhou_2026.jpg 。
+dg2	https://www.dggdjt.com/template/5/default/_files/img/index/top-bg.png	东莞轨道交通官网页眉 PNG 左侧图形，按透明度轮廓及细线端点拟合矢量，依实车黑底提亮为黄绿色，保留中空。黑色面板按照片另绘。局部实拍仅作核对。Baycrest，东莞轨道交通 2 号线。https://commons.wikimedia.org/wiki/File:Dongguan_Rail_Transit_Line_2_CIVAS_Train.jpg
+dl2	https://www.dltransgrp.com/common/image/ic_logo.png	大连交通集团官网图标，提取 D 与折轨负形，按 0201 出厂图转为蓝色正形，补圆边和白色中央衬板。圆边和衬板为实车参照拟合。 实车 https://www.hkcd.com.hk/content_p/2014-04/22/content_7682.html
+fs2	https://www.fmetro.net/upload/main/site/logo/image/1e5d40cf770b49af960390786fed5fe2.png	佛山地铁官网页眉 PNG 左侧红色流线图形，按透明度轮廓拟合矢量，参照实车改为银白色。红色面板按照片另绘。局部实拍仅作核对。Tim Wu，2023-05-28，02050。https://commons.wikimedia.org/wiki/File:F2_02x049-050_entering_Linyue_Xi_Station,_Foshan_Metro_20230528.jpg
+fz1	https://www.fzmtr.com/images/logo.png	福州地铁官方站点透明图标轮廓，保留顶瓣、双侧树冠和中间分轨。实拍 https://m.tunnelling.cn/news_detail.aspx?Type=NewsDetail.aspx&id=4473
+gy1	https://en.wikipedia.org/wiki/File:GuiyangMetro.png	维基百科收录的贵阳地铁标志，原文件将作者列为贵阳地铁，未取得官网原件。按 PM094 实拍转为绿色单色。 车头对照 https://www.china-emu.cn/Trains/UrbanRails/Model/M-182-T.html
+gz1	https://www.gzmtr.com/gywm/gggk/qypp.htm	广州地铁官网企业品牌页首张透明 PNG（2783×769），提取左端 615×740 羊角图形，按原轮廓拟合对称贝塞尔曲线并保留负形。局部实拍仅作核对。TONY LU，西塱，2122，同号。https://commons.wikimedia.org/wiki/File:Refurbished_1x21-22_at_Xilang.jpg
+gz18	https://www.gzmtr.com/gywm/gggk/qypp.htm	广州地铁官网企业品牌页首张透明 PNG（2783×769），提取左端 615×740 羊角图形，按原轮廓拟合对称贝塞尔曲线并保留负形。局部实拍仅作核对。羊城晚报车辆下线报道，D1 蓝车。https://ycpai.ycwb.com/ycppad/content/2020-09/25/content_1184576.html
+gz3	https://www.gzmtr.com/gywm/gggk/qypp.htm	广州地铁官网企业品牌页首张透明 PNG（2783×769），提取左端 615×740 羊角图形，按原轮廓拟合对称贝塞尔曲线并保留负形。局部实拍仅作核对。广州交通维基，B2，原图 https://zswikipic.zbc.wiki/ctwiki/202501/d38be536310c5.jpeg/wiki 。https://ctwiki.top/index.php?title=广州地铁B2型电动列车
+gz5	https://www.gzmtr.com/gywm/gggk/qypp.htm	广州地铁官网企业品牌页首张透明 PNG（2783×769），提取左端 615×740 羊角图形，按原轮廓拟合对称贝塞尔曲线并保留负形。局部实拍仅作核对。05025，L2 同型。https://commons.wikimedia.org/wiki/File:CSR_Qingdao_Sifang_L2_EMU.jpg
+heb1	https://commons.wikimedia.org/wiki/File:0111_entering_Museum_of_Heilongjiang_Province_Station_%2820230721102111%29.jpg	参照同批 0111 号实车，正面无独立图标，移除字母 M。空白图层只记录此车不装标，勿贴车体，司机室侧面的标志保留。
+hf1	https://zh.wikipedia.org/wiki/File:Hefei_Metro_Logo.png	从标注来源合肥轨道官网的公开图像分离红色拱门与列车矢量化，非运营方原稿。实车 https://m.thepaper.cn/newsDetail_forward_34135406 ，仅核对同线运营车，车号未核清。
+hh1	https://www.hhhtmetro.com/images/hsdt/logo.png	呼市地铁官网白色版，取左侧圆轨图，按 0118 前脸照片单色转蓝。 实车 https://commons.wikimedia.org/wiki/File:A_Hohhot_Metro_Line_1_Train_Approaching_BAYAN_%28Airport%29_Station_2026.jpg
+hkm	https://www.mtr.com.hk/archive/ch/pdf/fam2021/Octopus_and_QRCode.pdf#page=1	从港铁公司官方折页首页提取左上角红色横椭圆与白色轨形两条原始矢量路径，移除文字，未重画。实拍为荃湾线 A148/A123，LN9267，2020-05-02，CC BY-SA 4.0，裁切放大。https://commons.wikimedia.org/wiki/File:A148-A123(022)_MTR_Tsuen_Wan_Line_02-05-2020.jpg 照片部分依原许可 https://creativecommons.org/licenses/by-sa/4.0/ 。实车徽章嵌在通长红带正中，原模型红带还缺失。
+hkq	https://www.mtr.com.hk/archive/ch/pdf/fam2021/Octopus_and_QRCode.pdf#page=1	从港铁公司官方折页首页提取左上角红色横椭圆与白色轨形两条原始矢量路径，移除文字，未重画。实车照来自港铁公司 PR-22-071-C 第 3 页，2022 年 11 月，正面车徽局部裁切放大，保留原权利，仅作比对。https://www.mtr.com.hk/archive/corporate/en/press_release/PR-22-071-C.pdf#page=3 。独立车徽在正中黑面、红白弧带上方。
+hz1	https://apps.apple.com/cn/app/id1131121104	杭州市地铁集团官方 App 图标，提取红色断环 m 图形；Potrace 矢量化，依实车另加圆形衬底。图形用色 #DA251C。
+hz19	https://apps.apple.com/cn/app/id1131121104	杭州市地铁集团官方 App 图标，提取红色断环 m 图形；Potrace 矢量化，依实车另加圆形衬底。图形用色 #DA251C。
+jh1	https://apps.apple.com/cn/app/id6503238645	金华轨道数智发布的轨道交通服务 App 任我行图标，提取红色掠影图形；Potrace 矢量化，依实车另加圆形衬底。图形用色 #CB271E。
+jn1	https://www.jngdjt.cn/statics/images/jngd/navlogo.png	济南轨道交通集团官网蓝色方圆与泉形负空间，按 R0104 实拍转银白。 实车 https://jinan.dzwww.com/qcxw/201901/t20190106_16772561.htm
+khred	https://corp.krtc.com.tw/Content/Files/userfiles/images/KRTC_logo.png	高雄捷运官网企业识别图版分离 K 与双弧，按实拍门板色改为深色外弧、亮蓝中心。实拍 https://www.travel-taiwan-rail.idv.tw/MRT/train/02KRT_train.htm
+km1	https://apps.apple.com/cn/app/id1567723215	昆明地铁官方 APP（开发者为八维通）双色原标分层矢量化，参照0129车头将深蓝调整为浅蓝。 车头对照 https://commons.wikimedia.org/wiki/File:0129_leaving_Erji_Rd_Station_(20180214170406).jpg
+ly1	https://www.lysubway.com.cn/img/index/logo.png	洛阳轨道官网图形分离牡丹、列车负形并矢量化，按 0110 运营车实拍采用玫红单色，镂空露黑底。实车 https://commons.wikimedia.org/wiki/File:20231231_Trainset_0110_entering_Hongshan_Station_01.jpg 。
+lz1	https://www.lzgdjt.com/lzgd/template/img/headerLogo.png	兰州市轨道交通有限公司官网横标提取左侧圆章印刷轮廓，反白形状转蓝，按实车加白衬。 车头对照 https://gansu.gscn.com.cn/system/2017/03/24/011651358.shtml
+nb1	https://apps.apple.com/cn/app/id1029370787	宁波市轨道交通集团官方 App 图标，提取白色球状图形，依 NBL1 实车反为蓝色正形；Potrace 矢量化，依实车另加圆形衬底。图形用色 #1394DA。
+nc1	https://apps.apple.com/cn/app/id1434799948	南昌轨道官方鹭鹭行 App 白色双峰轮廓及底色，红色外牌按南昌轨道 2023 年募集说明书封面比例补齐。https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2023-09-08/115891_20230908_HD3T.pdf#page=1 侧面照片中，驾驶室旁仅见红色车号，未见独立红牌。https://img.toursline.cn/2025/06/16/p/6DCF2AA6-7F14-4BFB-BB31-646E2CF285BA.png-webp 车头按实车使用深红底。
+nj1	https://commons.wikimedia.org/wiki/File:Nanjing_L1_train_set_097-098_receding_from_Changgan_Gate_20260114151137.jpg	PM079 的 097–098 号同批车实拍中驾驶窗下无运营徽，保留原有分色和中缝，不加图章。
+nn1	https://www.nngdjt.com/img/icon/title-logo.png	南宁轨道交通投资集团官网标题标识，深浅蓝交织两通道矢量化，保持原始色值。 车头对照 https://www.china-emu.cn/Trains/UrbanRails/Model/M-902-T.html
+nt1	https://www.ntrailway.com/html/default/images/logo.png	南通轨道交通官网页眉分离红色圆环折带并矢量化，依照首列车实拍增加白圆底。试车实拍 https://commons.wikimedia.org/wiki/File:20211017_%E5%8D%97%E9%80%9A%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A1%E5%8F%B7%E7%BA%BF_%E6%B5%A6%E9%95%87%E8%AF%95%E8%BD%A6.jpg ，另见运营实拍 https://commons.wikimedia.org/wiki/File:A_train_of_Nantong_Metro_Line_1_approaching_Wenfeng_Station.jpg 。
+qd3	https://www.qd-metro.com/images/logo.png	青岛地铁官网取左侧绿色弧门与浪花，按 SFM17 首车实拍反白。 实车 https://www.crrcgc.cc/sfgf/2013-12/03/article_011710E849EE4A0EBD5234F47806AFF1.html
+sh1	https://www.shmetro.com/r/cms/www/default/index/images/logo-b@3x.png	上海地铁官网首页组合标左侧透明图形，按原始透明度轮廓描摹；Potrace 矢量化，依实车另加圆形衬底。图形用色 #E60012。
+sh11	https://www.shmetro.com/r/cms/www/default/index/images/logo-b@3x.png	上海地铁官网首页组合标左侧透明图形，按原始透明度轮廓描摹；Potrace 矢量化，依实车另加圆形衬底。图形用色 #E60012。
+sh14	https://www.shmetro.com/r/cms/www/default/index/images/logo-b@3x.png	从上海地铁官网组合标提取红色双峰断环。按 14001 首列照片移除独立圆形衬底。
+sh2	https://www.shmetro.com/r/cms/www/default/index/images/logo-b@3x.png	上海地铁官网首页组合标左侧透明图形，按原始透明度轮廓描摹；Potrace 矢量化，加银边镂空。图形用色 #E60012。
+sjz1	https://shijiazhuangdt.etrading.cn/images/img_logo.png	石家庄地铁电子招采服务平台页眉原标。提取三段独立轮廓，按李昂 01001 与 01007 实拍分配左上角绿、内部黄两色。
+su1	https://www.sz-mtr.com/company/Logo/	苏州地铁 2025 官网发布的《苏州地铁Logo标准图_Ai矢量.pdf》直接分离双带原始矢量曲线，颜色取自同页面 1150px 标准图。比对同线 PM087 实车 https://commons.wikimedia.org/wiki/File:PM087.jpg ，PM0K 同车号仍待核实。
+sx1	https://apps.apple.com/cn/app/id1616810165	绍兴市轨道交通集团官方 App 图标，提取红色列车负形圆章；Potrace 矢量化，依实车另加圆形衬底。图形用色 #B81C31。
+sy1	https://www.symtc.com/assets/logo-sy4-99bfafdb.png	沈阳地铁集团官网红色图形单独取轮廓，按同线 101、142、144 号照片转白。未核到同车号。 实车 https://commons.wikimedia.org/wiki/File:Shenyang_Metro_Line_1_Train.png
+sz1	https://www.szmc.net/home/a/C1598273781995S.png	深圳地铁官网页眉透明 PNG 左端图标，按 alpha 轮廓测量、以双直轨与半圆弧拟合矢量，保留中心空孔。颜色取自原图 #009943。不是官方矢量原文件。实拍为 2025-07-17 后瑞站 MOVIA 456 编号 1026，N00800032，CC0，裁切放大。https://commons.wikimedia.org/wiki/File:MOVIA_456型列车驶入后瑞站.jpg 同车 2023-04-12 仍有绿色圆底反白旧标 https://commons.wikimedia.org/wiki/File:Changchun_Bombardier_MOVIA_01A2206_EMU.jpg 。这里采用 2025 年样式，未核对到 114 车组的同日期实拍。
+sz11	https://www.szmc.net/home/a/C1598273781995S.png	深圳地铁官网页眉透明 PNG 左端图标，按 alpha 轮廓测量并拟合对称曲线，双直轨、中央留空，无底圆，非官方 SVG 原文件。实拍为 2025-06-02 沙井站 11A4008长，编号 11528，N00800032，CC0，裁切放大。https://commons.wikimedia.org/wiki/File:11A4008长型列车驶入沙井站.jpg
+tcgreen	https://www.tmrt.com.tw/static/img/sidebar/main-logo-tw2.png	直接从台中捷运网站图版分离绿蓝两色轮廓，按 06 号车正面核对。实拍 https://www.tmrt.com.tw/metro-status/train-info
+tj1	https://commons.wikimedia.org/wiki/File:123_leaving_Benxilu_%2820251003152551%29.jpg	123 实拍无正面徽标。仅提供 tj1-number.png 车号轮廓参考，勿加城市地铁徽标。非官方图。
+tp301	https://2427junction.com/taiwantaipeic301.html	C301 更新车正面未印图案，故不生成图案文件。实拍 https://2427junction.com/63a-12a11.jpg
+tp381	https://www-ws.gov.taipei/001/Upload/388/relpic/17619/6608/bc294e64-3b7a-4ed5-9f4e-26472c823ff6.png	取台北市捷运工程局发布的 824×417 透明局徽轮廓，保留单蓝色及内槽。说明 https://www.dorts.gov.taipei/cp.aspx?n=B4C4A02DC0F1271D 实拍 https://2427junction.com/taiwantaipeic381.html
+ty2	https://en.wikipedia.org/wiki/File:Taiyuan_Metro_logo.svg	未取得官网原件。与 02017 展车实拍放大比对后，采用公开上传的太原地铁金色标志矢量图作参考。
+tyexp	https://www.tymetro.com.tw/tymetro-new/tw/_images/travel-guide/t_04.jpg	以桃园捷运官方车辆页的同款下部飞鸟图形为底稿，用贝塞尔曲线人工描摹，与 2000 型实车逐项比对。非企业标志。实拍 https://2427junction.com/taiwantaoyuancar2000.html
+tyloc	https://www.tymetro.com.tw/tymetro-new/tw/_images/travel-guide/t_04.jpg	桃园捷运官方普通车正面照片中的下部飞鸟与双轨，用贝塞尔曲线人工描摹。实拍 https://www.tymetro.com.tw/tymetro-new/tw/_pages/travel-guide/introduce.html
+tytop	https://www.tymetro.com.tw/tymetro-new/tw/_images/travel-guide/t_04.jpg	桃园两型共用，官方照片上部白边圆标约 27 像素，按实拍拟合圆形、分条和弧线，未获取圆标独立矢量原稿。
+wh2	https://www.wuhanrt.com/images/logo.png	武汉地铁集团官网图形仅约 38 像素，提取色度边界、拟合直线和左右对称，依 B27 实拍用红 M 与深蓝轨座。
+wh6	https://www.wuhanrt.com/images/logo.png	武汉地铁集团官网图形仅约 38 像素，提取色度边界、拟合直线和左右对称，依 F19 实拍用红 M 与深蓝轨座。
+wl1	https://apps.apple.com/cn/app/id1392820823	乌鲁木齐城市轨道集团官方 App，提取白色飞翼与双弧负形，剔除下方中英文。 车头对照 https://commons.wikimedia.org/wiki/File:01010_leaving_Balou_(20230921204127).jpg
+wx1	https://www.wxmetro.net/logo.png	无锡地铁官网图形矢量化，白波透出车体。实车 https://commons.wikimedia.org/wiki/File:Wuxi_Metro_Line_1_train.jpg 。
+wzs1	https://apps.apple.com/cn/app/id1446154869	温州市铁路与轨道交通投资集团官方 App 图标，截取上方红色图形，去除下方 WZ-MTR 字标；Potrace 矢量化，无底板。图形用色 #C10015。
+xa2	https://apps.apple.com/cn/app/id1325483350	西安地铁官方 App 图标内的白色城垛与两拱直接描摹，红底按实体徽牌补小圆角。 车头对照 https://www.slrbs.com/news/guonei/2010-06-22/16146.html
+xm1	https://apps.apple.com/cn/app/id1320551178	厦门轨道建设发展集团 App 图标双层矢量化，移除深蓝背景。新华社侧面实拍显示司机室右侧黑玻璃有白 M 和红折带，车号在下方独立。https://www.xinhuanet.com/english/2017-12/31/136863258_15147194783641n.jpg 车头反白部分按实车改银灰。
+xz1	https://www.xzdtjt.com/static/images/desktop/logo.png	徐州地铁官网白色标志取透明通道矢量化，按 0112 运营车改红。实车 https://commons.wikimedia.org/wiki/File:Xuzhou_Metro_0112_approaching_Luwo_station.jpg 。
+zz1	https://www.zzmetro.cn/statics/home/png/logo-2.png?v=20250124	郑州交投集团官网大尺寸白色透明图提取轮廓，以同站 logo-3.png 的金色值着色，保持原比例。

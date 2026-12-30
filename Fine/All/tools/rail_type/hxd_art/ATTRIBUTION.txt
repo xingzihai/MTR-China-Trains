@@ -1,0 +1,13 @@
+he_xie.json – raised and painted 和谐 contours, including rendered uses
+Source photograph "China Railways HXD1C 6217 20150606.jpg" by Changzhensky
+https://commons.wikimedia.org/wiki/File:China_Railways_HXD1C_6217_20150606.jpg
+https://commons.wikimedia.org/wiki/User:Changzhensky
+Licensed under Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: selected only the name on the side of locomotive HXD1C 6217,
+isolated red strokes by chroma, corrected the sloping baseline, vectorised
+the contours and counters, rescaled and projected the words onto each cab
+and side. No image of the photograph is included.
+The resulting name contours and their adaptations remain under CC BY-SA 4.0.
+This notice concerns those contours, not Python code or unrelated files.

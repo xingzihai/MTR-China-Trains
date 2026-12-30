@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 790 242" width="790" height="242">
+<title>Qingdao QT003 · corrected perspective from front panel</title>
+<g fill="none" stroke="#40251c" stroke-width="16" transform="translate(21 0)">
+<path d="M66 212C23 212 16 169 16 113C16 50 28 22 65 22C103 22 113 52 113 116C113 179 102 212 66 212Z M77 170L116 225 M165 29H271M217 28V216"/>
+<path id="zero" d="M374 218C336 218 326 186 326 124C326 58 335 30 374 30C411 30 422 56 422 124C422 190 412 218 374 218Z"/>
+<use xlink:href="#zero" x="161"/>
+<path d="M650 66Q663 27 703 29C733 29 747 47 747 70C747 95 730 110 704 114L687 115C726 113 750 130 750 163Q750 218 700 218Q655 220 647 174"/>
+</g></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 103" width="184" height="103">
+<title>G54 · seven row amber display, reconstructed from the photograph</title>
+<defs><pattern id="dots" width="11" height="13" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="6.5" r="5.25" fill="#fff"/></pattern></defs>
+<g fill="url(#dots)" transform="translate(4 6)">
+<path d="M11 0H44V13H11Z M0 13H11V78H0Z M11 78H44V91H11Z M44 13H55V26H44Z M22 39H55V78H44V52H22Z"/>
+<path d="M66 0H121V13H77V39H110V52H66Z M110 52H121V78H110Z M66 78H110V91H66Z M66 65H77V78H66Z"/>
+<path d="M154 0H165V91H154Z M143 13H154V39H143Z M132 26H143V52H132Z M121 39H132V65H121Z M132 52H176V65H132Z"/>
+</g></svg>

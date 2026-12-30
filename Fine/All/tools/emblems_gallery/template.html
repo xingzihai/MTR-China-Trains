@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>MTR 中国列车图鉴</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="brand"><i></i><b>MTR</b><strong>中国列车图鉴</strong></div><span class="version">EMBLEMS　/　V1.4.0</span><a href="https://github.com/xingzihai/MTR-China-Trains" target="_blank" rel="noopener noreferrer">powered by xingzihai　↗</a></header>
+<div class="layout">
+<aside id="rail">
+ <div class="lookup"><div class="row"><h2>车型目录</h2><span id="total"></span><button id="hide">关闭</button></div>
+ <div class="find"><input id="query" type="search" aria-label="搜索车型、城市、代号或制造单位" placeholder="搜索车型、城市、代号或制造单位"></div>
+ <nav id="filters"><button aria-pressed="true">全部</button><button>铁路</button><button>地铁</button><button>其他城轨</button></nav></div>
+ <div id="index"></div>
+</aside>
+<main id="main">
+ <button id="show">☰　车型目录</button>
+ <div id="empty" hidden><h2>没有找到相符车型</h2><button id="reset">清除筛选</button></div>
+ <article>
+  <div class="row eyebrow"><span id="identity"></span><div class="switch"><button aria-label="上一款" id="prev">←</button><span id="position"></span><button aria-label="下一款" id="next">→</button></div></div>
+  <div class="row title"><h1 id="name"></h1><nav id="views"><button id="front">正面</button><button id="side">侧面</button></nav></div>
+  <section id="stage">
+   <div id="big">
+    <div class="raster"><canvas id="base"></canvas><canvas id="now"></canvas></div>
+    <div class="handle"></div><input type="range" min="0" max="100" value="28" id="split" aria-label="拖动分隔线对比原版和新版">
+    <div class="badges"><b>原版</b><b>新版</b></div>
+    <button id="enlarge" title="放大查看 (F)">⤢　放大</button>
+   </div>
+   <div id="details">
+    <div class="row"><h2>细节对照</h2><select id="focus" aria-label="选择观察区域"></select></div>
+    <figure><canvas id="oldDetail"></canvas><figcaption>原版　v1.3.0</figcaption></figure>
+    <figure><canvas id="newDetail"></canvas><figcaption>新版　v1.4.0</figcaption></figure>
+   </div>
+  </section>
+  <section id="metrics"></section>
+  <section id="story"><h2 id="status">车徽与字形</h2><p id="changes"></p><details><summary>字形依据与参考链接</summary><p id="notes"></p><div id="links"></div></details></section>
+  <section id="formation"><h2>车厂编组</h2><p id="maker"></p><p id="info"></p><h3>MTR 4 · 从前至后逐节添加</h3><ol id="train"></ol></section>
+  <footer>采用两版 MTR 4 成品包的同机位模型渲染。行先牌为示例，模型细节按车系或具体批次近似。车身标志与字形归相关权利人所有。<br>左右键切换车型，按 / 搜索，按 F 放大。拖动分隔线可对照两个版本。图鉴可离线使用，访问参考链接需要网络。</footer>
+ </article>
+</main></div>
+<dialog id="zoom"><div id="tray"><strong id="zoomTitle"></strong><button id="out" aria-label="缩小">−</button><button id="level">100%</button><button id="in" aria-label="放大">＋</button><button id="close">关闭</button></div><div id="pane"><canvas id="magnified"></canvas></div><div class="slide"><b>原版</b><input type="range" id="compare" min="0" max="100" aria-label="放大后对照两个版本"><b>新版</b></div></dialog>
+<noscript>请启用 JavaScript 查看离线图鉴。</noscript>
+<script type="application/json" id="cards">/*DATA*/</script>
+<!--MEDIA-->
+<script>/*CODE*/</script></body></html>

@@ -3,3 +3,5 @@
 *.png binary
 # A trailing tab represents a valid empty field in the edit and station tables.
 *.tsv whitespace=-blank-at-eol
+# Preserve the byte-exact notice embedded in both Emblems release ZIPs.
+Fine/detail/LETTERING.md whitespace=-blank-at-eof

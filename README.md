@@ -1,6 +1,6 @@
 # MTR China Trains · 中国列车追加包
 
-**v1.3.0 Precision**　·　170 款编组　·　634 个车辆定义　·　5 种轨道外观
+**v1.4.0 Emblems · 车徽与字形校正版**　·　170 款编组　·　634 个车辆定义　·　5 种轨道外观
 
 从复兴号、25G 客车到地铁、有轨电车和磁浮，MTR 3 与 MTR 4 均收录全部 170 款编组。**官方发布永久免费**，无需付费入群或购买激活码。powered by xingzihai
 
@@ -8,30 +8,42 @@
 
 | 完整资源包 | Minecraft Java · Fabric | 必装模组 | 车厂设置 |
 | --- | --- | --- | --- |
-| **[下载 MTR 4 · 393 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision-MTR4-1.21.4.zip)** | 1.21.4 | MTR 4.1.0-beta.2 | [逐节选车](docs/precision-formations.md) |
-| **[下载 MTR 3 + NTE · 394 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision-MTR3-NTE-1.20.1.zip)** | 1.20.1 | MTR 3.2.2-hotfix-1 和 [NTE 0.5.2](https://github.com/zbx1425/mtr-nte) | [整列选车与停车轨](compat/mtr3/README.md) |
+| **[下载 MTR 4 · 395 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems-MTR4-1.21.4.zip)** | 1.21.4 | MTR 4.1.0-beta.2 | [逐节选车](docs/precision-formations.md) |
+| **[下载 MTR 3 + NTE · 396 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems-MTR3-NTE-1.20.1.zip)** | 1.20.1 | MTR 3.2.2-hotfix-1 和 [NTE 0.5.2](https://github.com/zbx1425/mtr-nte) | [整列选车与停车轨](compat/mtr3/README.md) |
 
-**[下载互动图鉴 · HTML](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision.html)**　·　[双版本源码与验证记录 · 416 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/MTR-China-Trains-Precision-Source.zip)　·　[文件校验](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/SHA256SUMS.txt)　·　[本次发布](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.3.0)　·　[历史版本](https://github.com/xingzihai/MTR-China-Trains/releases)
+**[下载互动图鉴 · HTML](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems.html)**　·　[双版本源码、构建输入与图鉴工具](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/MTR-China-Trains-Emblems-Source.zip)　·　[文件校验](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/SHA256SUMS.txt)　·　[本次发布](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.4.0)　·　[历史版本](https://github.com/xingzihai/MTR-China-Trains/releases)
 
-图鉴下载后用浏览器打开即可离线使用。按车型、城市或制造单位查找全部 170 款编组，点开卡片查看车辆顺序、停车轨长度和动态显示配置。顶部有 18 组同机位对照，可拖动分界线查看精修前后的差异。图片从成品模型离线渲染。
+图鉴是独立的 HTML 文件。保存到本地后用浏览器打开，搜索车型、城市或制造单位，查看每款车的模型对照、车厢顺序与停车轨长度。图片来自资源包中的模型。实拍与官方图稿的出处见[逐车资料表](Fine/detail/mark_sources.tsv)。
+
+[![下载图鉴，查看车头、车侧和编组](docs/emblems-gallery.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems.html)
+
+## v1.4.0 更新了什么
+
+对照实车资料复核了全部 **170 款**。其中 **164 款** 有可见改动，涉及标志与相关涂装的有 163 款，涉及题字、字标或静态车号的有 127 款。两项有重叠。
+
+- **地铁**　分开核对车头徽标与车侧企业标识。53 款更新了车侧标准字，42 款重绘了静态车号。实车没有正面标志的车型，按资料去掉多余图案。
+- **国铁与高铁**　按实拍提取或描摹「复兴号」「和谐号」「跨越」等字样，调整路徽、机车型号字与客车小下标。
+- **其他城轨**　调整有轨电车、单轨、磁浮等车型的标记和字形。车载动态行先、速度和站名仍由 MTR 或 NTE 刷新。
+
+部分车型参考同线、同批次车辆。25G、25K、北京西郊线、成都蓉 2 号线、黄石有轨电车 1 号线、成都双流空铁试验线本轮维持原样。可按车型代号查阅[逐车改动与待考证项](Fine/detail/lettering.tsv)、[运营商标志说明](Fine/detail/OPERATOR_MARKS.md)和[字形来源](Fine/detail/LETTERING.md)。
 
 ## 安装与升级
 
 1. 按上表准备对应实例和模组。在「选项 → 资源包 → 打开资源包文件夹」中放入一份完整 ZIP，保留压缩格式。源码 ZIP 和 HTML 图鉴无需放进游戏。
-2. 停用同系列的旧包、分包和自选包，只启用与实例匹配的 **Precision** 资源包。**v1.2.0 自选工具不适用于 Precision**。
+2. 停用同系列的旧包、分包和自选包，按实例版本只启用带有「**Precision 车徽与字标校正版**」字样的资源包。v1.2.0 自选工具不适用于本版。
 3. 在铁路仪表板进入车厂，按[编组与停车轨表](docs/precision-formations.md)设置车辆。首次使用建议在测试线路确认站台、车门及轨道位置。
 
 ### MTR 4 逐节选车
 
-选中停车轨并编辑车辆，按车位顺序逐节添加。例如 CR400AF 的第 02、07 车使用相同的二等座车厢，第 04 车选带无障碍区的专用车厢。可下载[包含名称与车辆 ID 的完整清单](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision-MTR4-1.21.4.tsv)，包内也附有 `FORMATIONS.tsv`。
+选中停车轨并编辑车辆，按车位顺序逐节添加。例如 CR400AF 的第 02、07 车使用相同的二等座车厢，第 04 车选带无障碍区的专用车厢。可下载[包含名称与车辆 ID 的完整清单](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems-MTR4-1.21.4.tsv)，包内也附有 `FORMATIONS.tsv`。
 
-升级时保留原有 626 个车辆 ID。已有存档不会自动改编组。要体验新增的 8 个车厢定义，请按新表调整 CR400AF、CR400BF、700T 和 EMU3000 的对应车位。
+从 v1.3.0 升级时，634 个车辆 ID 与推荐编组顺序不变，可以保留已有配置。从更早的版本升级时，如需使用 v1.3.0 新增的 8 个车厢定义，请按表调整 CR400AF、CR400BF、700T 和 EMU3000 的对应车位。
 
 ### MTR 3 + NTE 整列选车
 
-选择名称以「[中国]」开头的车型。停车轨有效长度决定节数，8 节 CR400AF 建议 209 格，9 节 HXD3D 牵引 25G 建议 226 格。[下载全部停车轨长度](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision-MTR3-NTE-1.20.1.tsv)，包内也附有 `MTR3.tsv`。详见[安装与操作指南](compat/mtr3/README.md)。
+选择名称以「[中国]」开头的车型。停车轨有效长度决定节数，8 节 CR400AF 建议 209 格，9 节 HXD3D 牵引 25G 建议 226 格。[下载全部停车轨长度](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems-MTR3-NTE-1.20.1.tsv)，包内也附有 `MTR3.tsv`。详见[安装与操作指南](compat/mtr3/README.md)。
 
-## v1.3.0 精修亮点
+## 继承自 v1.3.0 的车体与客室细节
 
 - **客室**　CR400AF、CR400BF 标准八节编组各有 576 个可见座位，头尾各设 5 席商务座。700T 第 6 车调整为 66 席，EMU3000 第 6 车改为 1+2 排列。模型座位数不改变游戏模拟载客量。
 - **车身和走行部**　细化 66 款地铁的车顶设备，重做 15 款机车及动力车、31 款有轨电车的轮架。调整 27 张图集上的车漆、玻璃和金属表现，修正 529 处贴花底色。部分车型按车系近似建模。
@@ -39,11 +51,11 @@
 
 [查看同机位对照大图](docs/precision-comparison.jpg)　·　[驾驶室文字对照](docs/precision-cab.png)　·　[逐编组检查表](docs/precision.tsv)　·　[实车资料与建模边界](docs/precision.md)
 
-[![精修前后同机位对照，含贯通道、客室、机车轮架、地铁车顶、车号底色和有轨电车](docs/precision-comparison.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision.html)
+[![精修前后同机位对照，含贯通道、客室、机车轮架、地铁车顶、车号底色和有轨电车](docs/precision-comparison.jpg)](docs/precision-comparison.jpg)
 
 ## 收录内容
 
-系列链接可查看早期车型长图。精修版外观和编组以[本版图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/ChinaTrains-Precision.html)为准。
+系列链接可查看早期车型长图。精修版外观和编组以[本版图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/ChinaTrains-Emblems.html)为准。
 
 | 系列 | 示例编组 | 车辆条目 | 部分代表 |
 | --- | ---: | ---: | --- |
@@ -60,7 +72,7 @@
 
 列车驾驶室和车厢内可找到作者署名与仓库地址。[CR400AF 驾驶台](docs/plate-cr400af.jpg)　·　[香港电车驾驶台](docs/plate-hkt.jpg)　·　[C381 客室](docs/interior-tp381.jpg)　·　[文湖线端墙](docs/interior-tpbr.jpg)
 
-## 上一版宣传片 · 《轨变 · 万象》原生 4K60 完整版
+## 已发布宣传片 · v1.2.1 · 《轨变 · 万象》原生 4K60 完整版
 
 [![点击下载《轨变 · 万象》，水墨机车、蓝图地铁与漫画高铁](film/cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)
 
@@ -78,9 +90,9 @@
 
 ## 构建与反馈
 
-[下载带构建输入的源码包](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.3.0/MTR-China-Trains-Precision-Source.zip)　·　[重建与检查步骤](docs/precision.md#从源码重建)　·　[反馈问题](https://github.com/xingzihai/MTR-China-Trains/issues)
+[下载带构建输入的源码包](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.0/MTR-China-Trains-Emblems-Source.zip)　·　[重建与检查步骤](docs/emblems.md#重建)　·　[反馈问题](https://github.com/xingzihai/MTR-China-Trains/issues)
 
-MTR 4 原生加载器离线解析全部 634 个车辆定义，MTR 3 + NTE 离线加载全部 170 款编组。3,400 个编组长度工况和 1,536 个门灯工况通过测试。游戏存档内的急弯、乘降、联机、帧率和光影兼容性尚待实测。反馈时请注明 Minecraft、MTR 和 NTE 版本、车型及复现步骤。
+MTR 4 原生加载器离线解析全部 634 个车辆定义，MTR 3 + NTE 离线加载全部 170 款编组。3,400 个编组长度工况和 1,536 个门灯工况通过测试。游戏存档内的急弯、乘降、联机、帧率和光影兼容性尚待实测。[查看双版本验证范围](docs/emblems.md#复核)。反馈时请注明 Minecraft、MTR 和 NTE 版本、车型及复现步骤。
 
 ## 免费声明与许可
 
@@ -88,7 +100,7 @@ MTR 4 原生加载器离线解析全部 634 个车辆定义，MTR 3 + NTE 离线
 
 - **程序代码**采用 [GNU AGPL v3 only](Fine/All/LICENSES/AGPL-3.0-only.txt)。这份强著佐权许可允许商业使用。分发适用的修改版时应按许可提供相应源码。若修改后的程序支持通过网络远程交互，还须按第 13 条向相应用户提供获取对应源码的机会。
 - **原创美术、影音与文档**采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。在作者有权许可的范围内可非商业分享和改编，第三方材料及生成素材详见[视频工程说明](film/README.md)。合理署名并注明来源、许可及改动情况，分享改编作品须遵守相同方式共享条款。购买本包不会使购买者获得额外的商业授权。
-- **第三方内容**按其原条款使用。[贴图原素材](Fine/assets/textures/SOURCES.md)保留 CC0 许可。列车名称、标志和商标的相关权利归其权利人。本项目由社区独立制作，与游戏、模组和铁路运营方无官方隶属关系。
+- **第三方内容**按其原条款使用。[贴图原素材](Fine/assets/textures/SOURCES.md)保留 CC0 许可。列车名称、标志、商标和字形的相关权利归其权利人。[车徽](Fine/detail/OPERATOR_MARKS.md)与[题字](Fine/detail/LETTERING.md)所附的其他许可和署名要求继续适用。本项目由社区独立制作，与游戏、模组和铁路运营方无官方隶属关系。
 
 建议署名为 [MTR China Trains · powered by xingzihai](https://github.com/xingzihai/MTR-China-Trains)，并附 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 链接。详见[许可范围](LICENSE)和[包内免费声明](Fine/All/NOTICE.txt)。
 
