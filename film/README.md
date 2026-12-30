@@ -1,14 +1,18 @@
-# 轨变 · 万象 / 170 款完整版
+# 轨变 · 万象 / 170 款原生 4K60 完整版
 
-[项目首页](../README.md)　·　[统一速度榜](ranking.md)　·　[制作手册](handbook.md)　·　[本版下载](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.1.1)
+[项目首页](../README.md)　·　[统一速度榜](ranking.md)　·　[制作手册](handbook.md)　·　[本版下载](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.2.1)
 
-[![轨变 · 万象，水墨、蓝图与漫画三幅画面的 4K 封面](cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)
+[![轨变 · 万象，水墨、蓝图与漫画三幅画面的 4K 封面](cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)
 
-**[下载 170 款完整版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)**　·　[4K JPG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.jpg)　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[下载源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Source.zip)　·　[下载复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)
+**[下载 4K60 完整版 · 约 717 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)**　·　[渲染源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-4K60-Source.zip)　·　[170 款镜头清单](uhd/coverage.tsv)　·　[制作与验证](uhd/README.md)
 
-77.6 秒，1920 × 1080，60 帧/秒，4,656 帧，[22 章](edit/170.ffmetadata)。影片使用原创器乐和拟音，无旁白。左上角是 170 款车的全榜名次，左下角是当前出场序号。右下角区分最高运营速度、历史记录、车辆设计值或线路上限。详见[逐拍表](edit/170.tsv)与[线路资料](../Promo/Prism/Island/source/sources.md)。
+77.6 秒，3840 × 2160，60 帧/秒，4,656 帧，[22 章](edit/170.ffmetadata)。170 款列车全部使用 v1.2.0 精修模型。画面采用 HEVC Main 10，支持杜比视界 Profile 8.1 和 HDR10。原创器乐与拟音保留为 24 位 48 kHz 双声道 ALAC，无旁白。建议本地播放。
 
-将 MP4 和[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放进同一文件夹并保留原文件名，打开 HTML，按车型、站名或名次定位镜头。要从模型直接跳到影片，可把 MP4 放进[三维图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Gallery.zip)解压后的 `film/` 目录，再打开 `Fine/列车总览.html`。
+左上角是速度榜名次，左下角是出场序号。右下角区分最高运营速度、历史记录、车辆设计值或线路上限。详见[逐拍表](edit/170.tsv)和[线路资料](../Promo/Prism/Island/source/sources.md)。
+
+**沿用的封面和历史工程**　[4K JPG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.jpg)　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[旧版 1080p 成片](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)　·　[旧版复剪包](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)
+
+将 v1.1.1 的 1080p MP4 和[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放进同一文件夹并保留原文件名，打开 HTML，按车型、站名或名次定位镜头。要从模型直接跳到影片，可把 MP4 放进[三维图鉴](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Gallery.zip)解压后的 `film/` 目录，再打开 `Fine/列车总览.html`。
 
 ## 三处值得逐帧看的地方
 
@@ -22,7 +26,8 @@
 
 | 想做什么 | 从这里开始 | 所需文件 |
 | --- | --- | --- |
-| 重排镜头、修改节奏、导入剪辑软件 | [剪辑与 XML 时间线](edit/README.md) | [下载复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)，内含视频、无字底片、母带和脚本 |
+| 研究或重渲 4K60 版 | [原生 4K 工作流程](uhd/README.md) | [完整仓库源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-Source.zip)和本版 4K MP4，具体依赖见工程说明 |
+| 重排 1080p 镜头、修改节奏、导入剪辑软件 | [剪辑与 XML 时间线](edit/README.md) | [下载复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)，内含视频、无字底片、母带和脚本 |
 | 从模型重建 4K 封面 | [三联画渲染说明](cover/README.md) | [下载源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Source.zip)，生成车辆后运行 `bash film/cover/rebuild.sh` |
 | 换车、换景、改速度 | [从 OBJ 渲染单镜头](render/README.md) | 本版仓库源码和构建出的车辆 |
 | 改配乐、拟音或混音 | [声音与分轨](audio.md) | [声音工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/MTR-China-Trains-Audio.zip)，含 35 个 WAV 和重建脚本 |
@@ -31,7 +36,7 @@
 
 声音、原镜头和早期视觉素材沿用 v1.1.0。复剪、封面和放映室请使用 v1.1.1 对应的文件。
 
-## 从复剪包开始
+## 从 v1.1.1 的 1080p 复剪包开始
 
 解压后进入包含 `cut.py` 的文件夹。安装 Python 3.10 或更新版本、FFmpeg 和 ffprobe，执行下列命令校验素材、合成完整版，再剪出一段 2 秒的静音样片。
 
@@ -47,7 +52,7 @@ python3 cut.py remix 170 hkt cq3 cr300bf cr400af smt -o rush.mp4
 
 ## 素材范围和使用说明
 
-- 用于制作的程序、着色器、剪辑表、字幕、原始分镜、方案和实验记录在仓库中。大体积素材按用途放到 Releases，本版文件可用 [SHA256SUMS.txt](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/SHA256SUMS.txt) 校验，沿用的上游素材请用 [v1.1.0 校验表](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/SHA256SUMS.txt)。
+- 用于制作的程序、着色器、剪辑表、字幕、原始分镜、方案和实验记录在仓库中。大体积素材按用途放到 Releases，原生 4K 与源码见 [v1.2.1 校验表](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/SHA256SUMS.txt)，1080p 与封面可用 [v1.1.1 校验表](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/SHA256SUMS.txt) 校验，沿用的上游素材请用 [v1.1.0 校验表](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.0/SHA256SUMS.txt)。
 - [Promo](../Promo/README.md) 保留历代设计和渲染过程。旧版部分脚本需要当时的字体、Linux 路径、GPU 驱动和上游中间文件。发布包未逐版存放每一次导出、临时渲染缓存、字体、第三方软件或模型权重。当前复剪、单镜头渲染和无旁白混音分别有独立入口。
 - 车体、客室与驾驶室使用追加包模型离线渲染，场景按镜头构图搭建。早期 Atlas 版本使用 14 张为本项目生成的 ImageGen 图集，Focus 及后续镜头以三维方块几何重做主要沿线布景。反射使用[标注为 CC0 的环境全景](../Fine/assets/textures/ENV.md)。
 - 器乐使用本项目的 Sound 原创素材，音效来自项目拟音。公开成片无旁白。没有收录未确认可公开分发的语音、音色模型、参考音频和服务私有续作数据。旧版[台词与时间点](../Promo/source/voice.tsv)和[混音脚本](../Promo/source/mix.py)供接入有权使用的配音。

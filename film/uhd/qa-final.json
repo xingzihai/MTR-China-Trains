@@ -1,0 +1,14 @@
+{
+  "start": 0,
+  "end": 4656,
+  "rate": {
+    "frames": 4656,
+    "average_mbps": 75.4801368041237,
+    "max_1s_mbps": 124.18120000000002,
+    "peak_frame": 3919
+  },
+  "identical": [],
+  "pcm_sha256": "e0f105a04540e683980e4de0325d339a04a1c9672163661a0486c60f919671fc",
+  "pcm_samples_per_channel": 3724800,
+  "sha256": "fbf0eae3d959930615e2d10b5095e066a47e0aa982d18f85e150079ddafdd3fa"
+}

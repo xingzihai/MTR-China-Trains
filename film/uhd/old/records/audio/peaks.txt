@@ -1,0 +1,19 @@
+[out#0/null @ 0x59ccbe39dcc0] video:0kB audio:14550kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:01:17.50 bitrate=N/A speed=68.2x
+[Parsed_ebur128_0 @ 0x59ccbe3a05c0] Summary:
+
+  Integrated loudness:
+    I:         -14.6 LUFS
+    Threshold: -24.7 LUFS
+
+  Loudness range:
+    LRA:         3.7 LU
+    Threshold: -34.6 LUFS
+    LRA low:   -16.8 LUFS
+    LRA high:  -13.1 LUFS
+
+  Sample peak:
+    Peak:       -2.2 dBFS
+
+  True peak:
+    Peak:       -2.1 dBFS

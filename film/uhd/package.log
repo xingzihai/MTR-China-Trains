@@ -1,0 +1,24 @@
+RPU 174 shots, MaxCLL 727 MaxFALL 162
+Reading generate config file...
+Generating metadata: Profile 8.1 (HDR10)...
+Generated metadata for 4656 frames
+Done.
+Parsing RPU file...
+Processing input video for frame order info...
+Rewriting file with interleaved RPU NALs..
+Video Mbps 75.47965690721648 peak 1s 124.18072 starting 3919
+Verified 4656 frames at 60p UHD, 4656 RPUs, DV 8.1 L9, 22 chapters, 24-bit 48 kHz ALAC, duration 77.600000s
+Reordering metadata... Done.
+Parsing RPU file...
+
+Summary:
+  Frames: 4656
+  Profile: 8
+  DM version: 2 (CM v4.0)
+  Scene/shot count: 174
+  RPU mastering display: 0.0001/1000 nits
+  RPU content light level (L1): MaxCLL: 727.63 nits, MaxFALL: 45.10 nits
+  L6 metadata: Mastering display: 0.0001/1000 nits. MaxCLL: 727 nits, MaxFALL: 162 nits
+  L5 offsets: top=0, bottom=0, left=0, right=0
+  L9 MDP: BT.2020
+RPU round-trip verified ${MTR_ROOT}/Promo/Prism/UHD/Native-4K/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4

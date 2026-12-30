@@ -1,0 +1,30 @@
+Mesa Intel(R) Iris(R) Xe Graphics (RPL-P) {8, 9, 10, 11, 12, 13, 14, 15}
+Start intro 0 96 18
+band 0 at 72 / 96 9.45 fps
+intro 18 96 frames, 78.0 Mbps, 9.01 fps, 10.65s
+Peak 95.2 Mbps by 24 frames: [56, 105, 102, 49]
+Start pixel 744 840 18
+band 3 at 816 / 840 11.40 fps
+pixel 18 96 frames, 82.9 Mbps, 10.97 fps, 8.75s
+Peak 82.7 Mbps by 24 frames: [87, 77, 78, 90]
+Start nx70 2952 2976 18
+nx70 18 24 frames, 74.6 Mbps, 8.28 fps, 2.90s
+Peak 74.6 Mbps by 24 frames: [75]
+Start x70 3048 3072 18
+x70 18 24 frames, 98.9 Mbps, 7.96 fps, 3.01s
+Peak 98.9 Mbps by 24 frames: [99]
+Start station 1680 1872 18
+band 7 at 1752 / 1872 11.05 fps
+band 7 at 1824 / 1872 10.50 fps
+station 18 192 frames, 62.8 Mbps, 10.11 fps, 18.99s
+Peak 74.9 Mbps by 24 frames: [73, 70, 79, 69, 49, 48, 42, 73]
+Start cab 1872 2064 19
+band 8 at 1944 / 2064 11.01 fps
+band 8 at 2016 / 2064 11.30 fps
+cab 19 192 frames, 51.7 Mbps, 11.03 fps, 17.41s
+Peak 53.4 Mbps by 24 frames: [48, 52, 53, 52, 50, 47, 52, 59]
+Start fly 4152 4272 19
+band 20 at 4224 / 4272 10.54 fps
+fly 19 120 frames, 61.9 Mbps, 10.06 fps, 11.93s
+Peak 73.5 Mbps by 24 frames: [52, 44, 60, 69, 84]
+Start yard 1272 1656 20

@@ -1,0 +1,9 @@
+Mesa Intel(R) Iris(R) Xe Graphics (RPL-P) {8, 9, 10, 11, 12, 13, 14, 15}
+Start yard 1272 1656 20
+band 6 at 1344 / 1656 11.56 fps
+band 6 at 1416 / 1656 11.02 fps
+band 6 at 1488 / 1656 10.75 fps
+band 6 at 1560 / 1656 10.69 fps
+band 6 at 1632 / 1656 10.52 fps
+yard 20 384 frames, 81.2 Mbps, 10.33 fps, 37.18s
+Peak 101.3 Mbps by 24 frames: [52, 57, 73, 78, 75, 86, 90, 94, 89, 90, 100, 102, 93, 83, 74, 64]

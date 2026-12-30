@@ -1,0 +1,18 @@
+Source full-length 170.wav SHA-256 82029e5386eb792727cb4333fddba100fa7f5bb1c0454e8ac04f7decc474b986
+ALAC sample count 3724800 per channel. Original MP4 AAC decoded total including tail padding 3725312 padding 512
+Peak amplitude per channel [0.7616806  0.77624714] dBFS [-2.3645422 -2.1999998]
+Overall correlation coefficients per channel [0.9993048652546205, 0.9992784277356076]
+  0.0s to   2.0s · channel 0 · lag +0 samples · normalized peak 0.9986153
+  0.0s to   2.0s · channel 1 · lag +0 samples · normalized peak 0.9985982
+  1.6s to   3.6s · channel 0 · lag +0 samples · normalized peak 0.9991581
+  1.6s to   3.6s · channel 1 · lag +0 samples · normalized peak 0.9990994
+ 12.0s to  14.0s · channel 0 · lag +0 samples · normalized peak 0.9997680
+ 12.0s to  14.0s · channel 1 · lag +0 samples · normalized peak 0.9997605
+ 38.8s to  40.8s · channel 0 · lag +0 samples · normalized peak 0.9995052
+ 38.8s to  40.8s · channel 1 · lag +0 samples · normalized peak 0.9994892
+ 47.0s to  49.0s · channel 0 · lag +0 samples · normalized peak 0.9994284
+ 47.0s to  49.0s · channel 1 · lag +0 samples · normalized peak 0.9994491
+ 64.0s to  66.0s · channel 0 · lag +0 samples · normalized peak 0.9988951
+ 64.0s to  66.0s · channel 1 · lag +0 samples · normalized peak 0.9987828
+ 75.6s to  77.6s · channel 0 · lag +0 samples · normalized peak 0.9996661
+ 75.6s to  77.6s · channel 1 · lag +0 samples · normalized peak 0.9996689

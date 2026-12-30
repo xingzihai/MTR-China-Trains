@@ -1,0 +1,9 @@
+Mesa Intel(R) Iris(R) Xe Graphics (RPL-P) {8, 9, 10, 11, 12, 13, 14, 15}
+Start end 4272 4656 19
+band 21 at 4344 / 4656 9.86 fps
+band 21 at 4416 / 4656 10.69 fps
+band 21 at 4488 / 4656 11.12 fps
+band 21 at 4560 / 4656 11.21 fps
+band 21 at 4632 / 4656 11.23 fps
+end 19 384 frames, 67.8 Mbps, 11.08 fps, 34.64s
+Peak 94.5 Mbps by 24 frames: [124, 76, 71, 74, 51, 82, 84, 70, 60, 65, 54, 53, 54, 54, 54, 59]

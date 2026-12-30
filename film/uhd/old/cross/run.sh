@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+X="$(cd "$(dirname "$0")" && pwd)"
+export OMP_NUM_THREADS=1 THREADS=1 OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 RAYON_NUM_THREADS=1 EGL_PLATFORM=surfaceless PYTHONDONTWRITEBYTECODE=1
+exec taskset -c 8-15 nice -n 14 python3 -B "$X/build.py" "$@"

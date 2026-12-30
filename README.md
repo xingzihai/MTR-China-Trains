@@ -8,6 +8,8 @@ Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xi
 
 从复兴号和 25G 客车到地铁、有轨电车和磁浮，在 MTR 车厂里按节编排自己的列车。只想在游戏里开车，下载上方的 **ChinaTrains-All-MTR4-1.21.4.zip** 就够了。官方版本永久免费，无需付费入群或购买激活码。
 
+**[《轨变 · 万象》原生 4K60 完整版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)**　·　[制作源码与逐帧记录](film/uhd/README.md)　·　[170 款列车出场时间](film/uhd/coverage.tsv)
+
 ![v1.2.0 模型近景，复兴号、上海地铁、磁浮、驾驶室、客室、香港电车、转向架与有轨电车](docs/preview.jpg)
 
 ## v1.2.0 全车队精修
@@ -50,18 +52,21 @@ Minecraft Java 1.21.4　·　Fabric　·　MTR 4.1.0-beta.2　·　powered by xi
 
 列车驾驶室和车厢内可找到作者署名与仓库地址。[CR400AF 驾驶台](docs/plate-cr400af.jpg)　·　[香港电车驾驶台](docs/plate-hkt.jpg)　·　[C381 客室](docs/interior-tp381.jpg)　·　[文湖线端墙](docs/interior-tpbr.jpg)
 
-## 《轨变 · 万象》宣传片与制作工程
+## 《轨变 · 万象》原生 4K60 完整版
 
-[影片和封面](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.1.1)保留 v1.1.1 版本。新版模型请看上方渲染图和离线图鉴。
+[![点击下载《轨变 · 万象》，水墨机车、蓝图地铁与漫画高铁](film/cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)
 
-[![《轨变 · 万象》170 款完整版，水墨机车、蓝图地铁与漫画高铁](film/cover.jpg)](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)
+**[下载 4K60 完整版 · MP4，约 717 MiB](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-170-Native-4K60-DV-HDR10-ALAC.mp4)**　·　[下载渲染源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/MTR-China-Trains-4K60-Source.zip)　·　[浏览制作工程](film/uhd/README.md)　·　[文件校验](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.2.1/SHA256SUMS.txt)
 
-从 25 km/h 的银川云轨到 430 km/h 的上海磁浮，77.6 秒看遍 170 款列车。音乐每分钟 150 拍，车头每 24 帧换一次。所有编组共用[一张速度榜](film/ranking.md)，同速并列。片中速度按各车标注口径计算，出场顺序可随镜头交叉切换。
+从 25 km/h 的银川云轨到 430 km/h 的上海磁浮，77.6 秒看遍 170 款列车。150 BPM，每 24 帧换一辆车。全部编组使用 v1.2.0 精修模型，共用[一张速度榜](film/ranking.md)，同速并列。片中各车按画面标注的速度口径排序，部分出场顺序按镜头交叉剪辑。
 
-- **看全片**　[1080p 60 帧完整版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)含音乐和轮轨音效，共 22 章。把 MP4 和[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放进同一文件夹，打开网页搜索车型或车站即可跳转。
+v1.2.1 更新宣传片与制作工程。已安装 v1.2.0 完整追加包的玩家无需重新安装。影片由模型离线渲染，保留 22 章、蓝图转场、像素画风、双线竞速和片尾沙盘。[查看八张成片抽帧](film/uhd/preview.jpg)
+
+- **播放 4K**　3840 × 2160，60 帧/秒，HEVC Main 10，杜比视界 Profile 8.1 兼容 HDR10，ALAC 24 位 48 kHz 双声道无损音轨。建议下载后用支持 HEVC 和 ALAC 的播放器打开。
+- **旧版与放映室**　[v1.1.1 的 1080p 版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-170-Music.mp4)使用当时的模型。与[离线放映室](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Player.html)放在同一目录，可按车型或车站定位。
 - **看制作**　[从四拍蓝图转场开始](film/handbook.md#先做一个四拍样片)，再看 [41 个跟拍镜头](film/edit/motion/README.md)怎样让近轨和远景按车速后退，以及[双线竞速的 96 帧运镜](film/edit/camera/README.md)怎样衔接下一个车头。
-- **动手复剪**　[下载复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)，按[逐拍表和 XML 时间线说明](film/edit/README.md)调整顺序。更多内容见[单镜头渲染](film/render/README.md)、[配乐与拟音](film/audio.md)和[封面渲染源码](film/cover/README.md)。
-- **保存封面**　[4K JPG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.jpg)　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[下载当时的源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Source.zip)
+- **动手复剪**　[下载 1080p 复剪工程](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Edit.zip)，按[逐拍表和 XML 时间线说明](film/edit/README.md)调整顺序。更多内容见[单镜头渲染](film/render/README.md)、[配乐与拟音](film/audio.md)和[封面渲染源码](film/cover/README.md)。
+- **保存封面**　[4K JPG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.jpg)　·　[4K 无损 PNG](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Cover-4K.png)　·　[封面配套源码](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.1.1/MTR-China-Trains-Source.zip)
 
 ## 构建与反馈
 
