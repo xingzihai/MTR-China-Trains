@@ -1,0 +1,4 @@
+RPU round-trip verified MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4
+Reviewed 170 beats 194 GOPs 4656 PQ measurements 43 tracking shots
+Verified 4656 frames at 60p UHD, 4656 RPUs, DV 8.1 L9, 22 chapters, 24-bit 48 kHz ALAC, duration 77.600000s
+Verified all 4656 pictures against the newly encoded VCL payloads and 910 unchanged ALAC packets

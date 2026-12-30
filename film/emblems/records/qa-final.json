@@ -1,0 +1,15 @@
+{
+  "model": "v1.4.0 Emblems",
+  "start": 0,
+  "end": 4656,
+  "rate": {
+    "frames": 4656,
+    "average_mbps": 86.59655721649484,
+    "max_1s_mbps": 126.48884000000001,
+    "peak_frame": 133
+  },
+  "identical": [],
+  "pcm_sha256": "e0f105a04540e683980e4de0325d339a04a1c9672163661a0486c60f919671fc",
+  "pcm_samples_per_channel": 3724800,
+  "sha256": "c69f078f6c336fd7d1ef61fb0dfcfb15f67cbc4de65ce5e6253364dd4b75d58d"
+}

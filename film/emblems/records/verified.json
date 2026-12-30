@@ -1,0 +1,31 @@
+{
+  "pack_sha256": "757b063d1262ba1bfc443c132234754474183d50395d1ca1a3aa172aec082fe5",
+  "staged_input_counts": {
+    "Rail": {
+      "staged_files": 1094,
+      "textures": 13,
+      "objects": 254,
+      "vehicles": 234,
+      "formations": 54
+    },
+    "Metro": {
+      "staged_files": 1850,
+      "textures": 16,
+      "objects": 211,
+      "vehicles": 249,
+      "formations": 66
+    },
+    "Urban": {
+      "staged_files": 1085,
+      "textures": 14,
+      "objects": 182,
+      "vehicles": 151,
+      "formations": 50
+    }
+  },
+  "native_uhd_pngs_crc_verified": 4656,
+  "unique_pngs": 4656,
+  "hevc_gops_verified": 194,
+  "original_alac_packets_verified": 910,
+  "original_chapters_verified": 22
+}

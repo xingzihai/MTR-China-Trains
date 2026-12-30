@@ -1,0 +1,163 @@
+{
+  "audio": {
+    "bits_per_raw_sample": "24",
+    "channels": 2,
+    "codec_name": "alac",
+    "sample_rate": "48000"
+  },
+  "chapters": [
+    {
+      "end_time": "1.600000",
+      "start_time": "0.000000",
+      "title": "磁浮前灯"
+    },
+    {
+      "end_time": "5.600000",
+      "start_time": "1.600000",
+      "title": "街巷与港湾"
+    },
+    {
+      "end_time": "12.400000",
+      "start_time": "5.600000",
+      "title": "电车入城"
+    },
+    {
+      "end_time": "14.000000",
+      "start_time": "12.400000",
+      "title": "像素四城"
+    },
+    {
+      "end_time": "17.200000",
+      "start_time": "14.000000",
+      "title": "沿线四季"
+    },
+    {
+      "end_time": "21.200000",
+      "start_time": "17.200000",
+      "title": "穿楼与翻梁"
+    },
+    {
+      "end_time": "27.600000",
+      "start_time": "21.200000",
+      "title": "出库与夜航"
+    },
+    {
+      "end_time": "31.200000",
+      "start_time": "27.600000",
+      "title": "站厅与车门"
+    },
+    {
+      "end_time": "34.400000",
+      "start_time": "31.200000",
+      "title": "迎面会车"
+    },
+    {
+      "end_time": "38.800000",
+      "start_time": "34.400000",
+      "title": "雨中的车站"
+    },
+    {
+      "end_time": "42.800000",
+      "start_time": "38.800000",
+      "title": "镜桥与机场"
+    },
+    {
+      "end_time": "46.000000",
+      "start_time": "42.800000",
+      "title": "蓝图剖面"
+    },
+    {
+      "end_time": "51.200000",
+      "start_time": "46.000000",
+      "title": "钢铁与海港"
+    },
+    {
+      "end_time": "54.800000",
+      "start_time": "51.200000",
+      "title": "沿线城际"
+    },
+    {
+      "end_time": "56.400000",
+      "start_time": "54.800000",
+      "title": "城际提速"
+    },
+    {
+      "end_time": "59.200000",
+      "start_time": "56.400000",
+      "title": "水墨河山"
+    },
+    {
+      "end_time": "60.800000",
+      "start_time": "59.200000",
+      "title": "落日提速"
+    },
+    {
+      "end_time": "64.000000",
+      "start_time": "60.800000",
+      "title": "双线竞速"
+    },
+    {
+      "end_time": "66.000000",
+      "start_time": "64.000000",
+      "title": "漫画追越"
+    },
+    {
+      "end_time": "69.200000",
+      "start_time": "66.000000",
+      "title": "复兴号追越"
+    },
+    {
+      "end_time": "71.200000",
+      "start_time": "69.200000",
+      "title": "磁浮飞城"
+    },
+    {
+      "end_time": "77.600000",
+      "start_time": "71.200000",
+      "title": "沙盘点灯"
+    }
+  ],
+  "dv": {
+    "bl_present_flag": 1,
+    "dv_bl_signal_compatibility_id": 1,
+    "dv_level": 9,
+    "dv_profile": 8,
+    "dv_version_major": 1,
+    "dv_version_minor": 0,
+    "el_present_flag": 0,
+    "rpu_present_flag": 1,
+    "side_data_type": "DOVI configuration record"
+  },
+  "hdr10": [
+    {
+      "blue_x": "6550/50000",
+      "blue_y": "2300/50000",
+      "green_x": "8500/50000",
+      "green_y": "39850/50000",
+      "max_luminance": "10000000/10000",
+      "min_luminance": "1/10000",
+      "red_x": "35400/50000",
+      "red_y": "14600/50000",
+      "side_data_type": "Mastering display metadata",
+      "white_point_x": "15635/50000",
+      "white_point_y": "16450/50000"
+    },
+    {
+      "max_average": 162,
+      "max_content": 727,
+      "side_data_type": "Content light level metadata"
+    }
+  ],
+  "video": {
+    "avg_frame_rate": "60/1",
+    "codec_name": "hevc",
+    "color_primaries": "bt2020",
+    "color_space": "bt2020nc",
+    "color_transfer": "smpte2084",
+    "height": 2160,
+    "nb_frames": "4656",
+    "pix_fmt": "yuv420p10le",
+    "profile": "Main 10",
+    "width": 3840
+  }
+}
