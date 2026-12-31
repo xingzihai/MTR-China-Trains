@@ -4,6 +4,8 @@
 
 从复兴号、25G 客车到地铁、有轨电车和磁浮，MTR 3 与 MTR 4 均收录全部 170 款编组。**官方发布永久免费**，无需付费入群或购买激活码。powered by xingzihai
 
+[爱发电自愿支持](https://afdian.com/a/xingzihai) · 资源包和更新永久免费
+
 **原生 4K60 宣传片**　[P1《轨变 · 万象》原创音乐版](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.1/MTR-China-Trains-170-Emblems-4K60-DV-HDR10-ALAC.mp4)　·　[P2《普通MTR》](https://github.com/xingzihai/MTR-China-Trains/releases/download/v1.4.2/MTR-China-Trains-170-P2-PutongMTR-4K60-DV-HDR10-ALAC.mp4)　·　[按车型查两版出场时间](film/ranking.md)　·　[影片制作源码](film/README.md)　·　[最新发布 v1.4.2](https://github.com/xingzihai/MTR-China-Trains/releases/tag/v1.4.2)
 
 ## 按游戏版本下载
